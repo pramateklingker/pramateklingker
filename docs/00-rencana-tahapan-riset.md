@@ -1,0 +1,90 @@
+# Rencana Tahapan Riset Situs Pramatek
+
+Status dokumen: acuan resmi penomoran tahap riset.
+Tanggal pembaruan: 3 Desember 2026.
+Jumlah tahap utama: **5 tahap**.
+
+Dokumen ini menjadi sumber kebenaran untuk penomoran progres. Aktivitas, commit, dan nomor dokumen bukan jumlah tahap utama.
+
+## Ringkasan progres
+
+| Tahap | Nama | Status |
+|---|---|---|
+| 1/5 | Inventarisasi situs dan navigasi | Selesai |
+| 2/5 | Audit konten dan fitur | Selesai |
+| 3/5 | Audit visual, aset, dan multilingual | Sedang dikerjakan |
+| 4/5 | Spesifikasi teknis Astro | Draft tersedia; menunggu hasil tahap 3 |
+| 5/5 | Validasi akhir dan penutupan riset | Belum dimulai |
+
+## Tahap 1/5 — Inventarisasi situs dan navigasi
+
+Cakupan: menemukan halaman publik, URL, navigasi global, struktur halaman, dan hubungan antarhalaman.
+
+Output utama: docs/01-peta-situs.md.
+
+Kriteria selesai: halaman utama dan layanan terinventarisasi, sumber URL dicatat, dan batasan crawl ditandai.
+
+Status: **SELESAI**.
+
+## Tahap 2/5 — Audit konten dan fitur
+
+Cakupan: inventaris konten halaman, rincian tujuh layanan, profil, sertifikasi, dokumen unduhan, kontak, dan fungsi yang tampak dari situs.
+
+Output utama: docs/02 sampai docs/10.
+
+Kriteria selesai: konten yang berhasil diamati dicatat; tautan dokumen diinventarisasi; hal yang belum diketahui dipisahkan sebagai pertanyaan/verifikasi.
+
+Status: **SELESAI untuk inventaris publik**. Validitas hukum sertifikat, backend form, dan persetujuan pemilik bukan bagian yang dapat disahkan oleh riset publik.
+
+## Tahap 3/5 — Audit visual, aset, dan multilingual
+
+Cakupan:
+1. Inspeksi visual halaman desktop dan mobile.
+2. Inventaris URL gambar spesifik setiap layanan, hero, logo, ikon, font, dan aset pendukung.
+3. Catat ukuran, format, rasio, alt text, dan peran visual aset jika dapat diperiksa.
+4. Verifikasi pasangan halaman Indonesia–Inggris melalui tautan navigasi dan halaman yang benar-benar tersedia.
+5. Catat variasi layout, menu, slider, CTA, footer, dan elemen interaktif.
+
+Output utama: pembaruan docs/03, docs/04, docs/05, docs/11 dan daftar gap visual.
+
+Kriteria selesai: seluruh 11 halaman utama ID dan halaman EN yang tersedia telah diperiksa sejauh dapat diakses; setiap aset penting memiliki URL atau status belum ditemukan; gap desktop/mobile dicatat tanpa menebak.
+
+Status: **SEDANG DIKERJAKAN**. Enam dari tujuh gambar hero layanan sudah ditemukan; gambar Biomonitoring dan inspeksi screenshot responsif masih terbuka.
+
+## Tahap 4/5 — Spesifikasi teknis Astro
+
+Cakupan: menetapkan usulan routing, struktur data, komponen, layout, SEO, multilingual, pengelolaan dokumen, form, integrasi, hosting, deployment, redirect, dan kebutuhan nonfungsional.
+
+Output utama: penyempurnaan docs/07 dan docs/12 serta spesifikasi teknis final.
+
+Kriteria selesai: semua keputusan teknis yang dapat diturunkan dari hasil riset sudah terdokumentasi; keputusan yang membutuhkan pemilik diberi label pending, tidak diasumsikan.
+
+Status: **DRAFT TERSEDIA**, finalisasi menunggu hasil audit visual dan aset tahap 3.
+
+## Tahap 5/5 — Validasi akhir dan penutupan riset
+
+Cakupan:
+1. Cross-check konsistensi URL, konten, aset, sertifikat, bahasa, dan rekomendasi teknis.
+2. Tandai konflik dan ketidakpastian yang belum dapat diselesaikan dari sumber publik.
+3. Susun daftar keputusan/konfirmasi pemilik situs.
+4. Terbitkan spesifikasi final sebagai dasar implementasi Astro.
+5. Buat ringkasan serah terima dan nyatakan secara eksplisit bahwa fase riset selesai.
+
+Output utama: dokumen final spesifikasi dan checklist kesiapan implementasi.
+
+Kriteria selesai: tidak ada temuan yang disamarkan sebagai fakta, seluruh gap penting diberi pemilik/aksi tindak lanjut, dan dokumen final dapat digunakan sebagai brief implementasi.
+
+Status: **BELUM DIMULAI**.
+
+## Aturan penomoran progres
+
+- Selalu gunakan format **Tahap X/5** untuk tahap utama.
+- Subpekerjaan menggunakan format **Tahap 3/5 — Subtahap 3.1**, bukan mengubah total tahap.
+- Nomor file docs/01 sampai docs/12, nomor commit, dan jumlah aktivitas tidak pernah disebut sebagai jumlah tahap utama.
+- Tahap hanya dinyatakan selesai jika kriteria selesai pada dokumen ini terpenuhi.
+- Jangan mulai implementasi website Astro sebelum tahap 5/5 selesai dan pengguna menyetujui spesifikasi.
+
+## Jawaban status saat ini
+
+Progres utama: **Tahap 3/5 — sedang dikerjakan**.
+Sisa: tahap aktif 3/5, lalu 4/5 dan 5/5. Dengan demikian ada tiga tahap yang belum selesai jika tahap aktif ikut dihitung; setelah tahap 3 selesai, tersisa dua tahap utama.
