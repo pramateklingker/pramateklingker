@@ -1,0 +1,50 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { blockRegistry, blockSchema, BLOCK_NAMES } from '../src/lib/blocks/registry.ts';
+
+test('registry contains only active project blocks', () => {
+  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel']);
+  assert.deepEqual(Object.keys(blockRegistry).sort(), [...BLOCK_NAMES].sort());
+});
+
+test('every registered block has a strict schema and renderer mapping', () => {
+  for (const name of BLOCK_NAMES) {
+    const entry = blockRegistry[name];
+    assert.ok(entry.schema, `missing schema for ${name}`);
+    assert.ok(entry.renderer, `missing renderer for ${name}`);
+  }
+});
+
+test('hero accepts documented props and rejects unknown props', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 1, component: 'hero', title: 'Judul', image: { src: '/hero.webp', alt: 'Foto' },
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 1, component: 'hero', title: 'Judul', surprise: true,
+  }));
+});
+
+test('service-list requires at least one valid service ID', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 2, component: 'service-list', title: 'Layanan', serviceIds: [100, 102],
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 2, component: 'service-list', title: 'Layanan', serviceIds: [],
+  }));
+});
+
+test('decorative and CTA blocks reject unsupported Schema.org pairing', () => {
+  assert.throws(() => blockSchema.parse({
+    id: 1, component: 'hero', title: 'Judul', schema: { type: 'FAQPage' },
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 3, component: 'cta', title: 'Hubungi', schema: { type: 'HowTo' },
+  }));
+});
+
+test('unknown block and unknown props are rejected', () => {
+  assert.throws(() => blockSchema.parse({ id: 9, component: 'unknown' }));
+  assert.throws(() => blockSchema.parse({
+    id: 3, component: 'cta', title: 'Hubungi', unregistered: 'value',
+  }));
+});
