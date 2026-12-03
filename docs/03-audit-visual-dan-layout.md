@@ -147,3 +147,20 @@ Jangan menetapkan angka final hanya dari dugaan. Tahap visual berikutnya perlu s
 - Profil perusahaan: https://www.pramatek.co.id/about-us
 - Kontak: https://pramatek.co.id/contact-us
 - Halaman layanan terdaftar di `01-peta-situs.md`.
+
+## 8. Pembaruan audit struktur halaman detail layanan (3 Desember 2026)
+
+Pemeriksaan halaman detail melalui navigasi dan tautan internal menunjukkan pola struktur yang konsisten pada halaman layanan yang berhasil dibuka:
+
+1. Header dengan menu/dropdown tujuh layanan, logo, dan pilihan bahasa.
+2. Gambar pengenal layanan di bagian awal konten.
+3. Judul halaman dan paragraf deskripsi.
+4. Subjudul kategori dan daftar parameter/ruang lingkup yang berbeda menurut layanan.
+5. Tautan Our Services/Layanan Kami yang mengarah ke tujuh layanan.
+6. Footer dengan alamat, telepon, WhatsApp, email, quick access, dan empat aset sertifikasi.
+
+Contoh yang diperiksa langsung: Environmental Consulting & Licensing, Environmental Laboratory, OHS Workplace Environmental Testing, Greenship Building Assessment, Wastewater Quality Monitoring, RoHS & SoC Test, dan Biomonitoring. Sumber halaman detail dan gambar spesifik dicatat di docs/11-pemetaan-multilingual-dan-aset-layanan.md.
+
+### Batas audit visual
+
+Struktur dan urutan konten di atas berasal dari ekstraksi halaman dan pembukaan gambar tertaut. Ini belum menjadi audit pixel-perfect. Screenshot desktop/mobile, ukuran font, warna, jarak, breakpoint, perilaku dropdown/slider, hover/focus, crop gambar, dan perbedaan layout responsif masih perlu diperiksa. Jangan menganggap urutan teks hasil ekstraksi sebagai ukuran/posisi visual final.
