@@ -1,0 +1,149 @@
+# Audit Visual dan Layout — Pramatek
+
+Tanggal pemeriksaan: 2026-12-03  
+Sumber utama: https://www.pramatek.co.id/
+
+## Status dan metode
+
+Audit ini menggunakan struktur halaman yang dapat diekstrak dari halaman publik dan tautan aset yang tertanam. Pemeriksaan ini **belum setara dengan inspeksi screenshot pixel-perfect**: ukuran font, kode warna, jarak, breakpoint, animasi, hover state, dan komposisi visual presisi masih perlu pemeriksaan browser pada desktop dan mobile.
+
+## 1. Header dan navigasi global
+
+Halaman beranda memperlihatkan struktur navigasi berikut:
+
+- Logo Pramatek.
+- Beranda.
+- Tentang Kami, dengan submenu:
+  - Profil Perusahaan.
+  - Sertifikasi.
+- Layanan Kami, dengan tujuh submenu layanan.
+- Kontak.
+- Pemilih bahasa: Indonesia dan English.
+
+Temuan implementasi:
+- Menu layanan merupakan dropdown/kelompok navigasi, bukan hanya daftar kartu di halaman beranda.
+- Menu Tentang Kami juga memiliki submenu Sertifikasi.
+- Pemilih bahasa terlihat di navigasi dan menampilkan pilihan Indonesia serta English.
+- Halaman kontak yang diekstrak memperlihatkan header ringkas berbeda dalam urutan tautan yang terbaca. Perlu pemeriksaan visual untuk memastikan apakah ini variasi template atau efek ekstraksi halaman.
+
+Rekomendasi Astro:
+- Komponen `SiteHeader.astro` dengan menu data-driven.
+- Komponen `LanguageSwitcher.astro` dengan pasangan route yang benar.
+- Navigasi mobile perlu dirancang dan diuji terpisah; perilakunya belum terverifikasi.
+
+## 2. Beranda
+
+Urutan elemen yang terdeteksi:
+1. Header dan navigasi.
+2. Tiga slide/visual hero (diberi label Image: 1, Image: 2, Image: 3 oleh ekstraksi).
+3. Visual pendamping bagian Tentang Kami.
+4. Ringkasan profil perusahaan.
+5. Bagian Layanan Kami dengan tujuh layanan.
+6. CTA “Lihat Selengkapnya”.
+7. Daftar/ulang konten layanan yang juga muncul dalam ekstraksi halaman.
+8. Footer dengan kontak dan aset sertifikasi.
+
+Catatan:
+- Teks hero tidak terbaca dari ekstraksi. Perlu dilihat langsung pada gambar slide.
+- Duplikasi daftar layanan pada ekstraksi bisa merupakan bagian layout yang berbeda atau pengulangan DOM; jangan langsung dianggap duplikasi visual sebelum inspeksi browser.
+- Slider teridentifikasi dari tiga aset gambar terpisah. Autoplay, navigasi panah/dots, swipe, dan durasi belum diuji.
+
+## 3. Halaman profil perusahaan
+
+Bagian konten yang diketahui:
+- Profil Perusahaan.
+- Visi & Misi.
+- Mengapa Kami?
+- Komitmen.
+- Sertifikasi (tautan navigasi).
+
+Aset visual:
+- Satu gambar bagian About Us terdeteksi.
+- Empat gambar/tautan sertifikasi muncul pada footer.
+
+Belum terverifikasi:
+- Apakah halaman sertifikasi merupakan halaman mandiri atau anchor di halaman profil.
+- Susunan kartu, ikon, ilustrasi, dan galeri sertifikat.
+- Interaksi lightbox atau unduhan sertifikat.
+
+## 4. Halaman kontak
+
+Urutan elemen hasil ekstraksi:
+1. Header.
+2. Gambar/visual “Kontak Kami”.
+3. Heading “Hubungi kami” dan kalimat pengantar.
+4. Form Nama, Alamat Email, Nomor telepon, Pesan, tombol Kirim.
+5. Informasi alamat.
+6. Iframe Google Maps.
+7. Nomor telepon dan WhatsApp.
+8. Email.
+9. Footer.
+
+Implementasi Astro:
+- Form perlu integrasi endpoint/backend atau layanan form; Astro statis sendiri tidak otomatis mengirim pesan.
+- Embed peta harus mempertimbangkan privasi, consent bila dibutuhkan, dan fallback berupa tautan peta.
+- Validasi, loading, pesan sukses/gagal, serta anti-spam harus dirancang.
+
+## 5. Halaman detail layanan
+
+Pola umum dari konten yang diperiksa:
+- Header global.
+- Gambar pengenal layanan.
+- Judul.
+- Deskripsi ringkas.
+- Subheading dan kelompok parameter/dokumen.
+- Footer dan akses cepat.
+
+Tiap layanan memiliki struktur isi yang berbeda. Hindari memaksakan semua daftar menjadi komponen yang sama persis; gunakan field konten fleksibel (intro, sections, groups, list, notes, CTA).
+
+## 6. Footer global
+
+Elemen yang terdeteksi:
+- Logo/footer logo.
+- Alamat kantor.
+- Telepon.
+- WhatsApp.
+- Email.
+- Akses Cepat: Beranda, Tentang Kami, Kontak.
+- Empat aset sertifikasi/registrasi.
+- Copyright “© 2024 PT. Pramatek Andal Analitika. All rights reserved”.
+
+Rekomendasi:
+- `SiteFooter.astro` data-driven.
+- Link telepon gunakan `tel:`, email `mailto:`, WhatsApp menggunakan URL resmi.
+- Pastikan teks copyright/tahun ditentukan sesuai kebutuhan pemilik situs, bukan otomatis diasumsikan mengikuti tahun sistem.
+
+## 7. Design system — belum terukur
+
+Belum ada pengukuran yang dapat dipertanggungjawabkan untuk:
+- Palet warna (HEX/RGB).
+- Font family, weight, ukuran, line-height.
+- Lebar container dan grid.
+- Radius, shadow, border.
+- Spacing scale.
+- Breakpoint.
+- Aspect ratio gambar.
+- State hover/focus/active.
+
+Jangan menetapkan angka final hanya dari dugaan. Tahap visual berikutnya perlu screenshot viewport desktop dan mobile atau akses inspeksi browser yang dapat membaca CSS terhitung.
+
+## 8. Checklist inspeksi visual lanjutan
+
+- [ ] Beranda desktop 1440px.
+- [ ] Beranda mobile 390px.
+- [ ] Header sticky atau non-sticky.
+- [ ] Dropdown desktop hover/click dan keyboard.
+- [ ] Menu mobile dan tombol hamburger.
+- [ ] Hero slider: kontrol, autoplay, transisi, teks.
+- [ ] Profil: urutan section, gambar, sertifikasi.
+- [ ] Tujuh halaman layanan: hero, daftar, CTA, tautan silang.
+- [ ] Kontak: form, peta, layout.
+- [ ] Footer desktop/mobile.
+- [ ] Focus state, kontras, reduced motion, alt text.
+
+## Sumber
+
+- Beranda dan struktur navigasi: https://www.pramatek.co.id/
+- Profil perusahaan: https://www.pramatek.co.id/about-us
+- Kontak: https://pramatek.co.id/contact-us
+- Halaman layanan terdaftar di `01-peta-situs.md`.
