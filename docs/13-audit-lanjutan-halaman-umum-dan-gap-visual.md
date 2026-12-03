@@ -128,3 +128,40 @@ Akses halaman publik melalui ekstraksi teks tidak memberikan stylesheet mentah a
 | Hak penggunaan aset | Perlu persetujuan pemilik |
 
 Tahap 3/5 tetap **SEDANG DIKERJAKAN**. Tidak ada temuan visual pixel-level yang diklaim tanpa screenshot atau inspeksi browser yang dapat diverifikasi.
+
+
+## 7. Inspeksi gambar homepage dan pasangan banner ID–EN
+
+Pemeriksaan langsung terhadap tiga gambar hero ID dan tiga gambar hero EN berhasil dilakukan. Masing-masing slide memiliki teks yang tertanam pada gambar. Versi EN memakai file gambar terpisah yang sudah memuat teks Inggris, bukan sekadar satu aset gambar yang digunakan bersama kedua bahasa.
+
+| Konsep slide | ID | EN |
+|---|---|---|
+| Sambutan | Selamat Datang di Pramatek | Welcome to Pramatek |
+| Pesan layanan | Lebih Dari Sekedar “Pengujian” | More Than Just “Testing” |
+| Efisiensi | Cost-Effective | Cost-Effective |
+
+URL pasangan lengkap dicatat pada docs/04-inventaris-aset.md.
+
+Temuan ini mengubah tingkat kepastian inventaris: sebelumnya URL tiga slide ID/EN ditemukan, kini konten visual dan keberadaan pasangan aset EN telah diverifikasi. Model data Astro perlu memetakan gambar hero per bahasa. Tetap sediakan heading dan teks HTML yang setara untuk aksesibilitas, karena pesan pada gambar tidak boleh menjadi satu-satunya sumber informasi.
+
+## 8. Inspeksi visual gambar hero layanan
+
+Tiga dari tujuh aset layanan berhasil dibuka:
+- Laboratorium Lingkungan: foto personel dan instrumen di ruang laboratorium.
+- Greenship Building Assessment: foto inspeksi/pengukuran lapangan di luar ruangan.
+- Biomonitoring: foto tangan bersarung tangan menangani sampel/peralatan laboratorium.
+
+Empat aset lain belum berhasil ditampilkan melalui alat pemeriksaan. Status URL tetap ditemukan; konten visual belum diverifikasi. Detail dan URL tercatat di docs/04-inventaris-aset.md.
+
+## 9. Checklist gap setelah inspeksi tambahan
+
+- [ ] Pastikan urutan tayang aktual ketiga slide ID dan EN melalui browser.
+- [ ] Periksa apakah banner memiliki versi mobile/crop alternatif.
+- [ ] Periksa keterbacaan teks banner pada viewport kecil.
+- [ ] Sediakan teks HTML/alt yang setara untuk konten yang tertanam dalam gambar.
+- [ ] Dapatkan screenshot desktop/mobile dan computed styles.
+- [ ] Dapatkan metadata dimensi/ukuran byte melalui browser atau file asli.
+- [ ] Konfirmasi izin penggunaan ulang aset hero dan foto layanan.
+- [ ] Coba akses empat gambar hero layanan yang belum dapat dilihat melalui sumber/browser lain.
+
+Status Tahap 3/5 tetap berjalan. Pemeriksaan visual aset yang berhasil dibuka tidak menyelesaikan inspeksi responsif, CSS, font, warna, interaksi, atau hak penggunaan.
