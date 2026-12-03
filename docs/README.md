@@ -65,3 +65,11 @@ Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat
 - Logo footer dipisahkan secara eksplisit dari dokumen sertifikat resmi/unduhan.
 - Urutan tautan gambar berbeda antar bahasa; urutan tampilan aktual masih perlu screenshot.
 - Tahap 3/5 tetap berjalan; detail dicatat di docs/03, docs/04, dan docs/13.
+
+
+### Pembaruan pemetaan hero layanan bilingual (3 Desember 2026)
+
+- Seluruh 7/7 pasangan URL hero layanan ID–EN telah ditemukan dan gambar 7/7 ID serta 7/7 EN telah diperiksa.
+- Tiga pasangan memakai URL sama; empat pasangan memakai URL berbeda dengan foto/adegan yang tampak sepadan.
+- Koreksi atribusi URL dan matriks pasangan tercatat di docs/04 dan docs/11.
+- Tahap 3/5 masih berjalan karena audit screenshot responsif, CSS/font/warna/favicon, metadata file, interaksi, dan hak penggunaan belum tuntas.
