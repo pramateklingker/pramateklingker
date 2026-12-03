@@ -191,3 +191,27 @@ Dua hash yang sebelumnya sempat dicatat sebagai kandidat URL lama (IRWq... dan m
 ## 12. Percobaan favicon dan manifest
 
 Kandidat favicon.ico dan site.webmanifest dicoba pada host www serta non-www, tetapi tidak dapat dibaca melalui alat pemeriksaan. Ini bukan bukti bahwa ikon/manifest tidak ada; path aktual masih perlu diperiksa dari elemen head atau browser DevTools. CSS, font, dan warna juga tetap belum terukur.
+
+
+## 13. Pemeriksaan ulang homepage dan Sertifikasi — pola pengulangan ekstraksi (3 Desember 2026)
+
+Sumber:
+- ID homepage: https://pramatek.co.id/
+- EN homepage: https://www.pramatek.co.id/en
+- ID Sertifikasi: https://pramatek.co.id/certificate
+- EN Sertifikasi: https://www.pramatek.co.id/en/certificate
+
+### Homepage ID dan EN
+Pada kedua versi, hasil ekstraksi menunjukkan dua kelompok konten tujuh layanan dengan nama dan deskripsi yang sama: kelompok pertama setelah ringkasan About Us dan kelompok kedua setelah CTA “Lihat Selengkapnya”. Ini memastikan pengulangan di struktur yang diekstrak, tetapi belum memastikan apakah kedua kelompok sama-sama tampil kepada pengunjung atau salah satunya merupakan markup untuk state/viewport lain.
+
+### Halaman Sertifikasi ID dan EN
+Kedua halaman menampilkan empat kategori sertifikasi dan daftar berkas dalam pola berulang pada hasil ekstraksi. Versi ID mengurutkan ISO/IEC 17025, PJK3, Registrasi KLH, ISO 9001. Versi EN mengurutkan ISO 9001, Registrasi KLH, PJK3, ISO/IEC 17025. Pengulangan kelompok kategori muncul berulang beberapa kali, bukan hanya sekali.
+
+Percobaan mengikuti tautan navigasi kategori pada halaman ID kembali menghasilkan URL halaman Sertifikasi dengan konten penuh; alat penelusuran tidak memperlihatkan state visual atau perubahan scroll. Karena itu belum dapat disimpulkan bahwa navigasi tersebut tab, accordion, anchor, atau sekadar tautan yang memuat ulang halaman.
+
+### Tindak lanjut
+- [ ] Screenshot seluruh halaman Sertifikasi ID dan EN pada desktop untuk melihat apakah panel konten tampil berulang atau hanya satu panel aktif.
+- [ ] Periksa perilaku klik kategori dan posisi scroll.
+- [ ] Ulangi pemeriksaan pada mobile.
+- [ ] Cocokkan urutan visual kategori dengan urutan yang dimaksud pemilik.
+- [ ] Jangan menafsirkan pengulangan DOM sebagai duplikasi visual tanpa bukti browser.
