@@ -2,13 +2,13 @@
 id: 24
 slug: contact-us
 title: Kontak Kami
-description: Kontak Pramatek Andal Analitika.
+description: Informasi kontak resmi menunggu verifikasi.
 intro: Informasi kontak resmi akan ditampilkan setelah diverifikasi pemilik.
 schema:
   type: ContactPage
 seo:
   title: Kontak
-  description: Kontak.
+  description: Informasi kontak resmi menunggu verifikasi.
 blocks:
   - id: 1
     component: rich-text
