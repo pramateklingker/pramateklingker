@@ -35,7 +35,7 @@
 | 102 | service | id | laboratorium-lingkungan | src/content/service/laboratorium-lingkungan-id.md | /services/laboratorium-lingkungan | Active |
 | 103 | service | en | environmental-laboratory | src/content/service/environmental-laboratory-en.md | /en/services/environmental-laboratory | Active |
 | 104 | service | id | pemantauan-kualitas-air-limbah | src/content/service/pemantauan-kualitas-air-limbah-id.md | /services/pemantauan-kualitas-air-limbah | Active |
-| 105 | service | en | wastewater-quality-monitoring | src/content/service/wastewater-quality-monitoring-en.md | /en/services/wastewater-quality-monitoring | Active |
+| 105 | service | en | wastewater-quality-monitoring | src/content/service/pemantauan-kualitas-air-limbah-en.md | /en/services/wastewater-quality-monitoring | Active |
 | 106 | service | id | riksa-uji-k3-lingkungan-kerja | src/content/service/riksa-uji-k3-lingkungan-kerja-id.md | /services/riksa-uji-k3-lingkungan-kerja | Active |
 | 107 | service | en | occupational-health-safety-ohs-workplace-environmental-testing | src/content/service/occupational-health-safety-ohs-workplace-environmental-testing-en.md | /en/services/occupational-health-safety-ohs-workplace-environmental-testing | Active |
 | 108 | service | id | biomonitoring | src/content/service/biomonitoring-id.md | /services/biomonitoring | Active |
