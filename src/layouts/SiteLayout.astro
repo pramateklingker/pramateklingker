@@ -24,8 +24,9 @@ interface Props {
   pages: ContentEntry[];
   services: ContentEntry[];
   homepages: ContentEntry[];
+  serviceTitle?: string;
 }
-const { title, description, locale, headerItems, footerItems, pages, services, homepages } = Astro.props as Props;
+const { title, description, locale, headerItems, footerItems, pages, services, homepages, serviceTitle } = Astro.props as Props;
 ---
 <!doctype html>
 <html lang={locale}>
@@ -42,6 +43,6 @@ const { title, description, locale, headerItems, footerItems, pages, services, h
     <main id="main">
       <slot />
     </main>
-    <SiteFooter items={footerItems} pages={pages} services={services} homepages={homepages} locale={locale} />
+    <SiteFooter items={footerItems} pages={pages} services={services} homepages={homepages} locale={locale} serviceTitle={serviceTitle} />
   </body>
 </html>
