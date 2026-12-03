@@ -71,7 +71,9 @@ Pemeriksaan statis repository pada 4 Desember 2026 telah menghasilkan baseline d
 - [x] Struktur repository, stack, konfigurasi, scripts, dependency, lockfile, dan branch/HEAD telah diinventarisasi secara statis.
 - [x] Seluruh file route Astro aktual diperiksa dan dibandingkan dengan IA serta route manifest; hanya homepage ID memiliki file route.
 - [x] Audit source homepage, CSS, content model, SEO, test files, dan aset lokal telah didokumentasikan.
-- [~] Audit browser desktop/tablet/mobile, eksekusi test/type check/validator/build, serta pengukuran performa belum dapat dilakukan pada environment sesi ini.
+- [~] Audit browser desktop/tablet/mobile, eksekusi test/type check/validator/build, serta pengukuran performa belum dapat dilakukan pada environment sesi ini; checkout lokal gagal karena DNS github.com tidak dapat di-resolve.
+- [x] Membandingkan PRD read-only dengan Technical Architecture proyek dan menemukan konflik scope collection; ADR-001 dibuat dengan status Pending approval.
+- [x] Memastikan belum ada workflow GitHub Actions pada tree main; CI belum menyediakan bukti test/build.
 - [x] Temuan, prioritas, acceptance criteria, risiko, dan urutan tindak lanjut tersedia di docs/FRONTEND-AUDIT.md.
 
 Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm run validate, npm run build, browser test, maupun audit aksesibilitas.
@@ -91,8 +93,9 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Memeriksa instruksi repository dan standar PRD yang menjadi acuan.
   - [x] Menginventarisasi struktur direktori, konfigurasi Astro/Tailwind/TypeScript, scripts, dependency, versi deklaratif, dan lockfile.
   - [x] Memeriksa branch main, HEAD, status perlindungan branch, dan riwayat commit terbaru.
-  - [x] Mencatat ketidaksesuaian package-lock.json terhadap package.json serta keberadaan dua lockfile.
-  - [~] Eksekusi clean install dan verifikasi versi terpasang menunggu environment proyek.
+  - [x] Mencatat ketidaksesuaian package-lock.json dan pnpm-lock.yaml terhadap package.json; keduanya tidak mencantumkan @tailwindcss/vite dan tailwindcss pada root dependency importer.
+  - [x] Memastikan package.json belum menetapkan field packageManager dan dua lockfile sama-sama berada di root.
+  - [~] Clean install tidak dapat dijalankan: checkout repository terhalang kegagalan DNS pada host github.com; pemilihan package manager juga menunggu keputusan yang sesuai deployment.
 - [x] **1.2 — Audit halaman, route, dan IA**
   - [x] Memeriksa seluruh isi src/pages pada HEAD terkini; hanya index.astro tersedia.
   - [x] Membandingkan route aktual dengan IA dan src/config/route-manifest.ts.
@@ -120,6 +123,9 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Mencatat dampak dan acceptance criteria setiap temuan.
   - [x] Menyusun urutan tindak lanjut berdasarkan dependensi.
   - [x] Menerbitkan docs/FRONTEND-AUDIT.md sebagai hasil audit statis.
+  - [x] Memeriksa PRD read-only: Content Contract/validator mendukung enam kind inti, sementara Technical Architecture proyek menyebut empat kind; ketidaksesuaian dicatat.
+  - [x] Membuat docs/decisions/ADR-001-CONTENT-COLLECTION-SCOPE.md dengan opsi dan gate persetujuan; tidak mengubah collection atau menghapus data.
+  - [x] Mencatat tidak adanya workflow GitHub Actions di .github/workflows pada tree main yang diperiksa.
 
 ### Keluaran wajib
 
@@ -137,6 +143,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [x] Risiko, dependensi, prioritas, dan acceptance criteria diketahui.
 - [x] Audit statis serta prioritas tersimpan di docs/FRONTEND-AUDIT.md.
 - [ ] Runtime checks dan browser validation selesai; menjadi syarat penutupan Tahap 1/8.
+- [ ] Scope collection diputuskan pemilik proyek melalui ADR-001.
+- [ ] Package manager/lockfile diselaraskan dan CI menjalankan pemeriksaan pada commit yang dapat diakses.
 
 ---
 
@@ -562,14 +570,14 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 
 | Tanggal | Tahap/subtahap | Commit SHA / tautan | Ringkasan | Verifikasi |
 |---|---|---|---|---|
-| 2026-12-04 | Roadmap | Diisi setelah commit dokumen | Menambahkan roadmap dan checklist pelacakan | File dibuat di repository; commit dicatat setelah berhasil |
+| 2026-12-04 | Roadmap | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Menambahkan roadmap dan checklist pelacakan | File diverifikasi pada branch main |\n| 2026-12-04 | Tahap 1/8 — audit | `0b1a00160efb005a7d6f176f70dd87a2b509784e` | Menerbitkan audit frontend statis | File audit dibaca ulang dari main |\n| 2026-12-04 | Tahap 1/8 — tracking | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Mengisi checklist awal berdasarkan bukti audit | Checklist diverifikasi pada main |\n| 2026-12-04 | ADR-001 | `57812260f27e8f26c1756d0df159c09bb27addf9` | Mencatat konflik scope collection dan opsi keputusan | ADR dibuat; status Pending approval |\n| 2026-12-04 | Audit lanjutan | `4af7d701668ab3d64574fba82f219f8f9bc8f8d6` | Menambahkan temuan PRD, lockfile, dan CI | Audit dibaca ulang dari main |
 
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
 |---|---|---|---|
 | 2026-12-04 | Keputusan | Palet Teal–Burgundy–Warm Cream dipertahankan sebagai dasar visual | Rujuk `docs/design/COLOR-SYSTEM.md`; tidak membuka ulang tanpa alasan |
-| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |
+| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |\n| 2026-12-04 | Blocker | Checkout lokal gagal karena DNS tidak dapat me-resolve github.com; belum ada workflow CI pada repository | Test/build belum dapat dieksekusi atau dibuktikan; siapkan environment/CI sebelum gate runtime |\n| 2026-12-04 | Pending decision | Empat collection pada Technical Architecture proyek berkonflik dengan enam collection pada PRD dan src/content.config.ts | Jangan menghapus/menambah route publik sampai ADR-001 disetujui |\n| 2026-12-04 | Blocker | package.json, package-lock.json, dan pnpm-lock.yaml tidak konsisten | Tetapkan package manager berdasarkan deployment, regenerasi satu lockfile, lalu verifikasi clean install |
 
 ## 7. Format pembaruan progres
 
@@ -588,4 +596,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |
+| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |
