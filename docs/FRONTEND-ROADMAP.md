@@ -1,0 +1,586 @@
+# Frontend Enhancement Roadmap & Progress Tracker
+
+> **Proyek:** Pramatek Lingker  
+> **Repository:** `pramateklingker/pramateklingker`  
+> **Branch kerja:** `main`  
+> **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
+> **Status keseluruhan:** In progress — Tahap 1/8  
+> **Terakhir diperbarui:** 2026-12-04
+
+Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
+
+## 1. Tujuan dan batas pekerjaan
+
+Meningkatkan situs dari prototipe sederhana menjadi website perusahaan yang profesional, meyakinkan, konsisten, responsif, mudah diakses, cepat, dan mudah dikembangkan.
+
+Pekerjaan mencakup audit, art direction, design system, fondasi UI, homepage, template halaman yang memang dibutuhkan oleh Information Architecture (IA), interaksi, optimasi, dan quality assurance.
+
+### 1.1 Batas dan aturan yang tidak boleh dilanggar
+
+1. Implementasi tetap mengikuti [PRD Situs Astro](https://github.com/skyforgged/prd-situs-astro). Repository PRD tersebut bersifat **read-only** untuk pekerjaan ini.
+2. Patuhi instruksi repository `AGENTS.md`, Website Constitution, Content Contract, Content & Information Architecture, Technical Architecture, Quality Gates, serta dokumen proyek yang relevan.
+3. Konten substantif halaman harus bersumber dari Markdown/frontmatter sesuai kontrak. Jangan menanam salinan konten halaman ke komponen atau layout.
+4. Komponen bertanggung jawab atas presentasi dan perilaku; layout bertanggung jawab atas kerangka; urutan dan isi section mengikuti data konten.
+5. Jangan membuat halaman, collection, fitur, klaim perusahaan, sertifikasi, testimoni, statistik, atau detail layanan yang tidak memiliki dasar/bukti.
+6. Keputusan IA menentukan template halaman yang dibangun. Daftar template pada roadmap adalah kandidat sesuai kebutuhan, bukan kewajiban membuat semuanya.
+7. **Palet warna yang sudah disepakati tidak dibuka ulang tanpa alasan dan persetujuan:** Teal sebagai identitas utama, Burgundy sebagai warna karakter, dan Warm Cream sebagai fondasi. Rujukan nilai dan pemakaian warna adalah [`docs/design/COLOR-SYSTEM.md`](design/COLOR-SYSTEM.md).
+8. Jangan menambahkan teknologi atau dependency hanya karena sedang populer. Setiap penambahan harus punya kebutuhan, manfaat, dampak bundle/performa, aksesibilitas, dan biaya pemeliharaan yang jelas.
+9. Tahap implementasi ini merupakan penyempurnaan **prototipe terbatas**. Penyelesaian roadmap frontend tidak dengan sendirinya menyatakan Implementation Readiness Review telah disetujui atau situs siap produksi.
+10. Jangan mengklaim test, build, browser audit, WCAG, Core Web Vitals, atau deployment berhasil sebelum pemeriksaan aktual dijalankan dan hasilnya dicatat.
+
+## 2. Sistem status checklist
+
+Gunakan penanda berikut pada setiap item:
+
+- [ ] **Belum dikerjakan** — belum ada pekerjaan/bukti.
+- [~] **Sebagian / sedang dikerjakan** — pekerjaan sudah dimulai tetapi keluaran atau verifikasinya belum lengkap.
+- [x] **Selesai** — keluaran tersedia dan acceptance criteria item terpenuhi.
+- [!] **Blocked** — tidak dapat dilanjutkan; alasan, dampak, dan langkah pembukaan blocker wajib dicatat.
+- [N/A] **Tidak berlaku** — wajib disertai alasan dan persetujuan/keputusan yang mendasari.
+
+Status tahap:
+- **Not started**
+- **In progress**
+- **Blocked**
+- **Ready for review**
+- **Approved**
+- **Rework required**
+
+Sebuah tahap hanya boleh berstatus **Approved** setelah seluruh sub-tahap yang berlaku selesai, acceptance criteria terpenuhi, bukti dicatat, dan hasilnya ditinjau. Checklist bukan pengganti bukti.
+
+## 3. Ringkasan progres
+
+| Tahap | Nama | Status |
+|---|---|---|
+| 1/8 | Audit frontend dan penetapan baseline | **In progress** |
+| 2/8 | Art direction dan sistem desain profesional | Not started |
+| 3/8 | Fondasi UI dan komponen global | Not started |
+| 4/8 | Redesain homepage | Not started |
+| 5/8 | Pembangunan template halaman | Not started |
+| 6/8 | Interaksi, animasi, dan UX | Not started |
+| 7/8 | Optimasi media, SEO, dan performa | Not started |
+| 8/8 | Quality assurance dan serah terima | Not started |
+
+### 3.1 Status awal berdasarkan pekerjaan yang sudah tercatat
+
+Pemeriksaan repository dan homepage telah dilakukan pada pekerjaan sebelumnya. Homepage dan sistem warna juga telah menerima implementasi awal. Namun, itu **belum** sama dengan audit frontend menyeluruh atau redesain profesional.
+
+- [x] Sistem palet warna master telah ditetapkan dan didokumentasikan.
+- [x] Token warna dan pemakaian awal palet telah diterapkan pada prototipe homepage.
+- [x] Pemeriksaan statis awal atas konsistensi palet/homepage pernah dilakukan.
+- [~] Struktur proyek, stack, dan homepage telah diperiksa pada baseline sebelumnya; inventaris dan audit formal masih perlu diselesaikan.
+- [ ] Audit menyeluruh semua route, konten, aset, UX, aksesibilitas, SEO, dan performa belum selesai.
+- [ ] Audit visual browser desktop/tablet/mobile belum dilakukan.
+- [ ] Test suite, type check, validator proyek, dan production build belum dibuktikan berjalan pada baseline sebelumnya.
+
+Catatan: pemeriksaan statis awal yang pernah dilaporkan bukan hasil `npm test`, `npm run check`, validator konten, production build, browser test, maupun audit aksesibilitas. Jangan menyamakan jenis bukti tersebut.
+
+---
+
+# 4. Rencana kerja terperinci
+
+## Tahap 1/8 — Audit frontend dan penetapan baseline
+
+**Status:** In progress  
+**Tujuan:** mengetahui kondisi aktual, gap, dependensi, dan urutan pekerjaan sebelum perubahan desain besar.
+
+### Checklist pekerjaan
+
+- [~] **1.1 — Audit repository dan stack**
+  - [x] Memeriksa instruksi repository dan standar PRD yang menjadi acuan.
+  - [x] Memeriksa baseline implementasi Astro, stylesheet global, dan homepage pada pekerjaan sebelumnya.
+  - [ ] Inventarisasi lengkap struktur direktori, konfigurasi, scripts, dependency, dan versi aktual.
+  - [ ] Periksa branch, HEAD, status perubahan, serta riwayat commit terbaru sebelum pekerjaan implementasi berikutnya.
+- [~] **1.2 — Audit halaman, route, dan IA**
+  - [x] Pemeriksaan sebelumnya menemukan `src/pages/index.astro` sebagai halaman yang tersedia saat itu.
+  - [ ] Periksa ulang seluruh route dan file halaman pada HEAD terkini.
+  - [ ] Cocokkan route dan navigasi dengan IA/sitemap proyek.
+  - [ ] Daftarkan template yang benar-benar diperlukan dan halaman yang belum tersedia.
+- [x] **1.3 — Audit awal homepage dan implementasi visual**
+  - [x] Mengidentifikasi bahwa homepage masih merupakan prototipe sederhana.
+  - [x] Meninjau penerapan awal palet warna dan stylesheet global.
+  - [ ] Audit terperinci komposisi, hierarki visual, ritme section, tipografi, CTA, dan konsistensi komponen.
+- [ ] **1.4 — Audit aset**
+  - [ ] Inventaris logo, foto, ilustrasi, ikon, font, dan aset lain.
+  - [ ] Periksa lisensi, sumber, kualitas, dimensi, format, dan relevansi aset.
+  - [ ] Identifikasi kebutuhan aset yang belum tersedia; jangan mengarang foto/bukti perusahaan.
+- [ ] **1.5 — Audit kualitas pengalaman dan teknis**
+  - [ ] Audit responsive layout pada desktop, tablet, dan mobile.
+  - [ ] Audit navigasi, keterbacaan, hierarchy, usability, dan conversion path.
+  - [ ] Audit aksesibilitas awal: semantic HTML, keyboard, focus, contrast, alt text, reduced motion.
+  - [ ] Audit metadata/SEO dan struktur heading.
+  - [ ] Ambil baseline performa jika environment/browser tersedia.
+  - [ ] Catat keterbatasan alat dan bukti yang belum dapat diperoleh.
+- [ ] **1.6 — Prioritas dan rencana eksekusi**
+  - [ ] Kelompokkan temuan menjadi blocker, critical, high, medium, dan low.
+  - [ ] Catat dampak pengguna, dependensi, perkiraan kompleksitas, dan acceptance criteria.
+  - [ ] Susun urutan implementasi dan unit commit.
+  - [ ] Terbitkan `docs/FRONTEND-AUDIT.md` sebagai hasil audit.
+
+### Keluaran wajib
+
+- `docs/FRONTEND-AUDIT.md`
+- Inventaris halaman/route dan aset.
+- Daftar temuan terurut beserta bukti dan acceptance criteria.
+- Rencana implementasi yang tidak menduplikasi dokumen ini.
+
+### Gate Tahap 1
+
+- [ ] Struktur dan stack aktual terinventarisasi.
+- [ ] Semua route/halaman yang ada telah diperiksa.
+- [ ] Gap visual dan UX memiliki bukti/referensi.
+- [ ] Aset dan kekurangannya terpetakan.
+- [ ] Risiko dan dependensi diketahui.
+- [ ] Audit serta prioritas disimpan di repository dan siap ditinjau.
+
+---
+
+## Tahap 2/8 — Art direction dan sistem desain profesional
+
+**Status:** Not started  
+**Tujuan:** menghasilkan bahasa visual yang khas dan konsisten untuk seluruh situs.
+
+### Checklist pekerjaan
+
+- [ ] **2.1 — Art direction**
+  - [ ] Tetapkan karakter visual, positioning visual, dan prinsip desain.
+  - [ ] Tentukan tingkat formalitas, keramahan, ketegasan, dan karakter brand.
+  - [ ] Susun referensi visual dengan alasan pemilihan, bukan menyalin kompetitor.
+- [ ] **2.2 — Tipografi**
+  - [ ] Evaluasi pasangan font heading dan body yang mendukung karakter brand.
+  - [ ] Tentukan sumber font, lisensi, strategi self-hosting, dan fallback.
+  - [ ] Tentukan skala tipografi, line-height, letter-spacing, dan measure.
+- [ ] **2.3 — Layout dan grid**
+  - [ ] Tentukan max-width container dan lebar konten.
+  - [ ] Tentukan grid, gutter, spacing scale, dan breakpoint.
+  - [ ] Evaluasi CSS Grid, Flexbox, `clamp()`, dan container queries sesuai kebutuhan.
+- [ ] **2.4 — Visual primitives**
+  - [ ] Tetapkan radius, border, shadow/elevation, divider, dan overlay.
+  - [ ] Tetapkan aturan bentuk tombol, kartu, media, dan section.
+- [ ] **2.5 — Semantic design tokens**
+  - [ ] Pertahankan warna kanonis dari `COLOR-SYSTEM.md`.
+  - [ ] Audit dan lengkapi token semantic untuk surface, text, border, brand, state, dan focus.
+  - [ ] Tetapkan aturan pemakaian warna dan kombinasi yang perlu diuji kontrasnya.
+  - [ ] Hindari hard-coded warna di komponen jika token tersedia.
+- [ ] **2.6 — Art direction media**
+  - [ ] Tentukan gaya fotografi/ilustrasi yang relevan dengan identitas perusahaan.
+  - [ ] Tetapkan rasio gambar dan treatment media per konteks.
+  - [ ] Tetapkan pedoman ikon dan ilustrasi.
+- [ ] **2.7 — Spesifikasi dan dokumentasi**
+  - [ ] Buat spesifikasi design system dan contoh penerapan.
+  - [ ] Catat keputusan, alternatif yang ditolak, alasan, dan hal yang masih menunggu aset/persetujuan.
+
+### Keluaran wajib
+
+- Dokumen art direction/design system di `docs/`.
+- Token dan aturan desain yang siap diterapkan.
+- Referensi visual dan spesifikasi responsif.
+
+### Gate Tahap 2
+
+- [ ] Identitas visual konsisten dengan palet yang telah disepakati.
+- [ ] Tipografi dan layout memiliki aturan jelas.
+- [ ] Token tidak menduplikasi atau bertentangan dengan sumber warna kanonis.
+- [ ] Semua keputusan desain penting terdokumentasi.
+- [ ] Spesifikasi dapat diterapkan lintas halaman.
+
+---
+
+## Tahap 3/8 — Fondasi UI dan komponen global
+
+**Status:** Not started  
+**Tujuan:** membuat komponen presentasi reusable dan aksesibel sebagai fondasi halaman.
+
+### Checklist pekerjaan
+
+- [ ] **3.1 — Global layout**
+  - [ ] Bangun kerangka halaman dan content container.
+  - [ ] Tetapkan struktur semantic landmark dan skip link.
+  - [ ] Integrasikan global stylesheet dan design tokens.
+- [ ] **3.2 — Header desktop**
+  - [ ] Bangun brand area dan primary navigation.
+  - [ ] Tetapkan active state, hover, focus, dan behavior saat scroll bila diperlukan.
+  - [ ] Pastikan navigasi tetap usable pada lebar menengah.
+- [ ] **3.3 — Navigasi mobile**
+  - [ ] Bangun menu mobile dengan kontrol yang dapat diakses keyboard.
+  - [ ] Kelola expanded state, focus, Escape, dan penutupan menu.
+  - [ ] Uji tanpa JavaScript berlebihan dan tanpa layout shift yang mengganggu.
+- [ ] **3.4 — Footer**
+  - [ ] Bangun struktur footer berdasarkan data/konfigurasi yang sah.
+  - [ ] Pastikan tautan, identitas, dan informasi kontak bersumber benar.
+- [ ] **3.5 — Komponen dasar**
+  - [ ] Button/link variants dan state.
+  - [ ] Card, badge, section heading, divider, container.
+  - [ ] Breadcrumb dan elemen navigasi sesuai IA.
+  - [ ] Form field, validation feedback, dan status jika diperlukan.
+- [ ] **3.6 — Komponen media**
+  - [ ] Buat pola image/picture yang responsif.
+  - [ ] Tentukan alt text dan dekoratif/non-dekoratif.
+  - [ ] Tentukan aspect ratio, object fit, dan loading behavior.
+- [ ] **3.7 — Pengujian komponen**
+  - [ ] Uji variasi props dan state.
+  - [ ] Uji keyboard/focus dan responsive behavior.
+  - [ ] Tambahkan test regresi untuk perilaku penting.
+
+### Keluaran wajib
+
+- Komponen dan layout global pada `src/components/` dan `src/layouts/` sesuai arsitektur proyek.
+- Dokumentasi komponen dan test relevan.
+
+### Gate Tahap 3
+
+- [ ] Komponen reusable tidak menyimpan konten spesifik halaman.
+- [ ] State interaksi utama berfungsi.
+- [ ] Komponen responsive dan dapat diakses.
+- [ ] Struktur layout sesuai standar Astro dan PRD.
+- [ ] Tidak ada dependency tanpa justifikasi.
+
+---
+
+## Tahap 4/8 — Redesain homepage
+
+**Status:** Not started  
+**Tujuan:** membuat homepage menjadi representasi utama kualitas, identitas, dan penawaran perusahaan.
+
+### Checklist pekerjaan
+
+- [ ] **4.1 — Struktur dan hero**
+  - [ ] Tetapkan urutan informasi berdasarkan kebutuhan pengguna dan IA.
+  - [ ] Rancang hero dengan hierarchy jelas dan komposisi visual kuat.
+  - [ ] Pastikan pesan dan CTA didukung konten yang disetujui.
+- [ ] **4.2 — Pengenalan perusahaan**
+  - [ ] Rancang section pengenalan dengan konten bersumber.
+  - [ ] Gunakan media hanya jika relevan dan sah.
+- [ ] **4.3 — Penyajian layanan**
+  - [ ] Rancang ringkasan layanan dengan pembeda dan jalur menuju detail.
+  - [ ] Hindari klaim atau manfaat yang tidak terverifikasi.
+- [ ] **4.4 — Kredibilitas**
+  - [ ] Gunakan bukti nyata seperti sertifikasi, pengalaman, proyek, atau testimoni hanya jika tersedia dan disetujui.
+  - [ ] Jika bukti belum tersedia, jangan mengisi dengan angka atau logo rekaan.
+- [ ] **4.5 — Proses/keunggulan**
+  - [ ] Rancang proses atau keunggulan jika didukung data bisnis.
+  - [ ] Pastikan informasi membantu pengambilan keputusan pengguna.
+- [ ] **4.6 — Conversion path**
+  - [ ] Susun CTA utama dan sekunder.
+  - [ ] Periksa tujuan link, konsistensi label, dan friction pengguna.
+- [ ] **4.7 — Responsive refinement**
+  - [ ] Sempurnakan komposisi mobile, tablet, dan desktop.
+  - [ ] Uji panjang judul, wrapping, media, dan urutan konten.
+- [ ] **4.8 — Homepage acceptance**
+  - [ ] Periksa visual akhir pada browser.
+  - [ ] Periksa aksesibilitas, link, dan konsistensi design system.
+  - [ ] Catat screenshot/evidence bila fasilitas tersedia.
+
+### Keluaran wajib
+
+- Homepage yang telah didesain ulang dan dirender dari sumber konten sesuai kontrak.
+- Test/regression checks dan bukti visual.
+
+### Gate Tahap 4
+
+- [ ] Hierarki informasi jelas dan sesuai IA.
+- [ ] Tidak ada konten substantif rekaan/duplikat dalam komponen.
+- [ ] Semua CTA dan tautan memiliki tujuan yang benar.
+- [ ] Tampilan desktop/tablet/mobile diperiksa.
+- [ ] Homepage konsisten dengan design system.
+
+---
+
+## Tahap 5/8 — Pembangunan template halaman
+
+**Status:** Not started  
+**Tujuan:** menerapkan kualitas desain dan pola interaksi yang konsisten ke seluruh jenis halaman yang benar-benar dibutuhkan.
+
+### Checklist pekerjaan
+
+- [ ] **5.1 — Pemetaan template**
+  - [ ] Cocokkan kebutuhan template dengan IA, content model, dan route aktual.
+  - [ ] Kelompokkan halaman yang dapat berbagi template.
+  - [ ] Hindari template/halaman tanpa kebutuhan.
+- [ ] **5.2 — Halaman profil/tentang perusahaan**
+  - [ ] Implementasikan hanya jika tercantum dalam IA.
+  - [ ] Pastikan konten dan fakta bersumber.
+- [ ] **5.3 — Listing layanan**
+  - [ ] Bangun listing jika dibutuhkan.
+  - [ ] Pastikan card dan urutan berasal dari query konten.
+- [ ] **5.4 — Detail layanan**
+  - [ ] Bangun template detail berdasarkan kontrak konten dan block registry.
+  - [ ] Pastikan CTA dan relasi konten valid.
+- [ ] **5.5 — Kontak**
+  - [ ] Bangun informasi kontak dan form hanya sesuai kebutuhan nyata.
+  - [ ] Verifikasi tujuan pengiriman dan mekanisme privasi sebelum mengaktifkan form.
+- [ ] **5.6 — Artikel/kategori**
+  - [ ] Bangun listing/detail artikel atau kategori jika IA membutuhkannya.
+  - [ ] Pastikan metadata, tanggal, kategori, dan relasi benar.
+- [ ] **5.7 — Halaman pendukung**
+  - [ ] Implementasikan template lain yang disahkan IA.
+  - [ ] Catat alasan untuk template yang tidak berlaku.
+- [ ] **5.8 — Integrasi konten**
+  - [ ] Pastikan semua template membaca Markdown/Content Collections.
+  - [ ] Pastikan block renderer mengikuti registry dan tidak mengabaikan block tak dikenal.
+  - [ ] Pastikan relasi dan route tervalidasi.
+- [ ] **5.9 — Konsistensi lintas halaman**
+  - [ ] Audit header, footer, typography, spacing, breadcrumb, dan CTA.
+  - [ ] Audit tampilan responsif lintas template.
+
+### Keluaran wajib
+
+- Seluruh template yang dibutuhkan IA.
+- Integrasi konten dan pengujian route/template.
+
+### Gate Tahap 5
+
+- [ ] Semua template yang diwajibkan IA tersedia.
+- [ ] Tidak ada halaman tambahan tanpa dasar.
+- [ ] Konten terpisah dari presentasi.
+- [ ] Route, relasi, dan navigasi bekerja.
+- [ ] Kualitas visual konsisten lintas halaman.
+
+---
+
+## Tahap 6/8 — Interaksi, animasi, dan pengalaman pengguna
+
+**Status:** Not started  
+**Tujuan:** menambahkan perilaku yang membantu pemahaman dan penggunaan, bukan dekorasi yang mengganggu.
+
+### Checklist pekerjaan
+
+- [ ] **6.1 — State interaksi**
+  - [ ] Definisikan hover, focus-visible, active, disabled, dan loading state.
+  - [ ] Pastikan state tidak hanya dibedakan melalui warna.
+- [ ] **6.2 — Navigasi**
+  - [ ] Sempurnakan menu mobile dan perilaku keyboard.
+  - [ ] Periksa focus management dan Escape behavior.
+- [ ] **6.3 — Micro-interactions**
+  - [ ] Tambahkan feedback halus pada tombol, link, card, dan form jika bermanfaat.
+  - [ ] Hindari animasi yang memperlambat tugas pengguna.
+- [ ] **6.4 — Scroll/reveal animation**
+  - [ ] Gunakan secara selektif.
+  - [ ] Pastikan konten tetap terlihat jika animasi tidak berjalan.
+- [ ] **6.5 — Page transitions**
+  - [ ] Evaluasi native View Transitions/progressive enhancement.
+  - [ ] Pastikan navigasi tetap berfungsi dan tidak mengganggu assistive technology.
+- [ ] **6.6 — Form feedback**
+  - [ ] Tampilkan validasi, error, success, dan status proses yang jelas.
+  - [ ] Jangan menyatakan form berhasil sebelum layanan pengiriman benar-benar mengonfirmasi.
+- [ ] **6.7 — Motion accessibility**
+  - [ ] Dukung `prefers-reduced-motion`.
+  - [ ] Batasi gerakan yang berpotensi memicu ketidaknyamanan.
+- [ ] **6.8 — Interaksi test**
+  - [ ] Uji keyboard, pointer, touch, dan state error.
+  - [ ] Tambahkan regresi untuk interaksi kritis.
+
+### Keluaran wajib
+
+- Interaksi yang terdokumentasi dan diuji.
+- Tidak ada ketergantungan animasi yang tidak diperlukan.
+
+### Gate Tahap 6
+
+- [ ] Setiap interaksi memiliki tujuan UX.
+- [ ] Keyboard dan touch dapat digunakan.
+- [ ] Reduced motion dihormati.
+- [ ] Tidak ada interaksi palsu atau kontrol tanpa fungsi.
+- [ ] Animasi tidak menutupi konten atau menghambat performa.
+
+---
+
+## Tahap 7/8 — Optimasi media, SEO, dan performa
+
+**Status:** Not started  
+**Tujuan:** memastikan kualitas visual tidak mengorbankan kecepatan, aksesibilitas, dan keterindeksan.
+
+### Checklist pekerjaan
+
+- [ ] **7.1 — Optimasi gambar**
+  - [ ] Evaluasi Astro Image/`<Image>`/`<Picture>` sesuai konfigurasi dan sumber gambar.
+  - [ ] Gunakan format modern yang didukung dan fallback yang tepat.
+  - [ ] Tentukan dimensi, responsive srcset, sizes, dan aspect ratio.
+  - [ ] Atur eager/lazy loading sesuai prioritas visual.
+- [ ] **7.2 — Font**
+  - [ ] Optimalkan WOFF2 dan subset bila diperlukan.
+  - [ ] Gunakan preload secara selektif.
+  - [ ] Periksa fallback dan layout shift.
+- [ ] **7.3 — CSS/JavaScript**
+  - [ ] Kurangi CSS/JS yang tidak terpakai.
+  - [ ] Hindari hydration/island jika tidak ada kebutuhan interaktif.
+  - [ ] Evaluasi bundle dan dependency.
+- [ ] **7.4 — SEO teknis**
+  - [ ] Verifikasi title, description, canonical, robots, Open Graph, dan Twitter metadata.
+  - [ ] Verifikasi heading dan semantic HTML.
+  - [ ] Verifikasi sitemap dan robots.txt sesuai arsitektur/deployment.
+- [ ] **7.5 — Structured data**
+  - [ ] Implementasikan JSON-LD hanya untuk data yang benar-benar tersedia dan terlihat.
+  - [ ] Validasi tipe, properti, dan relasi terhadap konten.
+  - [ ] Jangan menjanjikan rich result hanya karena JSON-LD tersedia.
+- [ ] **7.6 — Performa**
+  - [ ] Ukur Core Web Vitals/lab metrics dengan alat yang tersedia.
+  - [ ] Identifikasi LCP, CLS, INP, ukuran transfer, dan bottleneck.
+  - [ ] Catat lingkungan, perangkat, dan metode pengukuran.
+- [ ] **7.7 — Integritas situs**
+  - [ ] Periksa link internal, route, asset path, dan error console.
+  - [ ] Periksa halaman 404 dan fallback yang dibutuhkan.
+- [ ] **7.8 — Dokumentasi hasil**
+  - [ ] Catat baseline dan hasil optimasi.
+  - [ ] Catat item yang belum bisa diukur dan alasannya.
+
+### Keluaran wajib
+
+- Media dan aset yang dioptimalkan.
+- Metadata/SEO dan structured data yang sesuai.
+- Laporan performa dengan metode pengukuran.
+
+### Gate Tahap 7
+
+- [ ] Tidak ada aset rusak atau referensi lokal yang hilang.
+- [ ] Gambar/font dimuat dengan strategi yang sesuai.
+- [ ] Metadata hasil render tervalidasi.
+- [ ] Structured data didukung konten.
+- [ ] Hasil pengukuran performa tercatat dan temuan kritis ditangani.
+
+---
+
+## Tahap 8/8 — Quality assurance dan serah terima
+
+**Status:** Not started  
+**Tujuan:** membuktikan kualitas implementasi dan mencatat sisa risiko secara transparan.
+
+### Checklist pekerjaan
+
+- [ ] **8.1 — Visual QA desktop**
+  - [ ] Periksa seluruh template pada viewport desktop.
+  - [ ] Periksa hierarchy, spacing, typography, media, dan alignment.
+- [ ] **8.2 — Visual QA tablet**
+  - [ ] Periksa breakpoint dan komposisi tablet.
+  - [ ] Periksa navigasi dan grid.
+- [ ] **8.3 — Visual QA mobile**
+  - [ ] Periksa viewport kecil, overflow, wrapping, touch target, dan urutan konten.
+- [ ] **8.4 — Accessibility QA**
+  - [ ] Audit semantic structure, landmarks, heading, label, alt text, dan keyboard.
+  - [ ] Audit contrast sesuai WCAG 2.2 AA.
+  - [ ] Audit focus visibility, reduced motion, dan status dinamis.
+  - [ ] Catat metode, alat, dan temuan manual/otomatis.
+- [ ] **8.5 — Functional QA**
+  - [ ] Uji seluruh navigasi, CTA, link, form, dan interaksi.
+  - [ ] Uji route valid, route tidak ditemukan, dan halaman tanpa data bila relevan.
+- [ ] **8.6 — Automated checks**
+  - [ ] Jalankan test suite.
+  - [ ] Jalankan type check/lint bila tersedia.
+  - [ ] Jalankan validator konten/route yang berlaku.
+  - [ ] Jalankan production build.
+  - [ ] Catat command, commit SHA, tanggal, dan output ringkas.
+- [ ] **8.7 — SEO/performance QA**
+  - [ ] Periksa HTML hasil build/render.
+  - [ ] Periksa metadata, canonical, sitemap, dan structured data.
+  - [ ] Catat hasil pengukuran performa.
+- [ ] **8.8 — Perbaikan dan regression**
+  - [ ] Prioritaskan temuan berdasarkan severity.
+  - [ ] Perbaiki blocker/critical.
+  - [ ] Jalankan ulang pemeriksaan terdampak.
+- [ ] **8.9 — Serah terima**
+  - [ ] Buat laporan akhir dan daftar bukti.
+  - [ ] Catat known issues, risiko, dan pekerjaan lanjutan.
+  - [ ] Catat status review/approval manusia yang memang diperlukan.
+
+### Keluaran wajib
+
+- Laporan QA dan serah terima.
+- Bukti test/build/browser/accessibility/performance sesuai pemeriksaan yang benar-benar dilakukan.
+- Daftar known issues dan keputusan yang masih menunggu.
+
+### Gate Tahap 8
+
+- [ ] Seluruh template yang berlaku telah diuji pada desktop/tablet/mobile.
+- [ ] Tidak ada blocker atau critical issue yang belum ditangani/diterima secara eksplisit.
+- [ ] Test, validator, dan production build yang relevan berhasil atau kegagalannya terdokumentasi.
+- [ ] Hasil accessibility dan performance memiliki bukti.
+- [ ] Known issues dan batas verifikasi dinyatakan.
+- [ ] Serah terima ditinjau dan status persetujuan dicatat.
+
+---
+
+## 5. Teknologi dan kriteria pemilihan
+
+Teknologi di bawah ini adalah kandidat evaluasi, bukan kewajiban memasukkan seluruhnya ke proyek.
+
+| Teknologi/pendekatan | Tujuan evaluasi | Kriteria penggunaan |
+|---|---|---|
+| Astro | Framework utama | Dipertahankan; ikuti Technical Architecture PRD |
+| Tailwind CSS v4 | Utility styling dan token | Gunakan jika versi/config aktual kompatibel dan tidak menduplikasi sistem CSS |
+| Modern CSS: Grid/Flexbox/`clamp()` | Layout responsif | Gunakan native browser capability sebelum menambah library |
+| CSS container queries | Komponen adaptif terhadap container | Gunakan pada komponen yang memang membutuhkan adaptasi lokal |
+| Astro Image/Picture | Optimasi gambar | Gunakan sesuai sumber gambar dan adapter/build target |
+| Native View Transitions | Transisi antarhalaman | Progressive enhancement; sediakan fallback |
+| CSS animations | Micro-interactions | Prioritaskan animasi ringan dan reduced-motion support |
+| SVG | Ikon/ilustrasi | Utamakan aset yang konsisten, accessible, dan memiliki sumber jelas |
+| Self-hosted WOFF2 | Kontrol font dan loading | Periksa lisensi, subset, fallback, dan performa |
+| TypeScript | Kontrak props dan tipe | Pertahankan/tingkatkan sesuai struktur proyek |
+| Automated tests | Regresi | Tambahkan pada perilaku dan kontrak yang kritis |
+| Browser automation/visual testing | QA lintas viewport | Evaluasi sesuai ketersediaan tooling dan manfaat pemeliharaan |
+
+### 5.1 Prinsip dependency
+
+- Jangan menambahkan React/Vue/Svelte hanya untuk komponen statis.
+- Jangan menambahkan GSAP/Framer Motion atau library animasi besar tanpa kebutuhan yang tidak dapat dipenuhi CSS/native browser secara memadai.
+- Jangan menambahkan UI framework besar jika design system proyek memerlukan kontrol visual khusus dan komponen yang dibutuhkan relatif sedikit.
+- Pertimbangkan bundle size, client JavaScript, maintenance, aksesibilitas, keamanan, lisensi, dan kompatibilitas Astro.
+- Setiap dependency baru harus dicatat beserta alasan, versi, alternatif, dan konsekuensi.
+
+### 5.2 Referensi dokumentasi primer
+
+- [Astro documentation](https://docs.astro.build/)
+- [Astro Images](https://docs.astro.build/en/guides/images/)
+- [Astro View Transitions](https://docs.astro.build/en/guides/view-transitions/)
+- [Tailwind CSS documentation](https://tailwindcss.com/docs)
+- [MDN CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)
+- [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- [web.dev — Core Web Vitals](https://web.dev/articles/vitals)
+
+Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh API dari versi lama masih berlaku.
+
+## 6. Aturan commit dan pelacakan
+
+1. Kerjakan pada branch yang telah ditentukan pengguna; baseline saat dokumen ini dibuat adalah `main`.
+2. Setiap commit menyelesaikan unit pekerjaan yang terukur dan tidak mencampur perubahan tak terkait.
+3. Gunakan pesan commit deskriptif, misalnya:
+   - `docs(frontend): add enhancement roadmap tracker`
+   - `docs(frontend): record audit findings`
+   - `feat(design): establish frontend design tokens`
+   - `feat(ui): build responsive site navigation`
+4. Setelah commit, perbarui bagian progres di dokumen ini jika status checklist atau bukti berubah.
+5. Jangan membuat commit yang hanya mengulang penjelasan yang sudah ada tanpa perubahan artefak yang berguna.
+6. Untuk setiap tahap, catat commit SHA/tautan, hasil test, bukti visual bila ada, dan blocker.
+7. Jika ada perubahan ruang lingkup, catat alasan dan dampaknya sebelum mengubah roadmap.
+8. Jangan menandai item selesai hanya karena file telah dibuat; verifikasi acceptance criteria terlebih dahulu.
+
+### 6.1 Log commit
+
+| Tanggal | Tahap/subtahap | Commit SHA / tautan | Ringkasan | Verifikasi |
+|---|---|---|---|---|
+| 2026-12-04 | Roadmap | Diisi setelah commit dokumen | Menambahkan roadmap dan checklist pelacakan | File dibuat di repository; commit dicatat setelah berhasil |
+
+### 6.2 Log keputusan dan blocker
+
+| Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
+|---|---|---|---|
+| 2026-12-04 | Keputusan | Palet Teal–Burgundy–Warm Cream dipertahankan sebagai dasar visual | Rujuk `docs/design/COLOR-SYSTEM.md`; tidak membuka ulang tanpa alasan |
+| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |
+
+## 7. Format pembaruan progres
+
+Setiap kali pekerjaan dilanjutkan, pembaruan harus memuat:
+
+1. **Posisi:** tahap/subtahap yang sedang dikerjakan.
+2. **Selesai sejak pembaruan terakhir:** checklist yang berubah menjadi selesai, dengan bukti.
+3. **Commit:** SHA dan tautan commit yang benar.
+4. **Verifikasi:** command dan hasil aktual; bedakan static inspection, automated test, build, browser audit, dan manual review.
+5. **Belum selesai/blocker:** item tersisa beserta alasan.
+6. **Langkah berikutnya:** unit pekerjaan berikut yang langsung memajukan tahap aktif.
+
+Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau bukti baru yang mengharuskan pembukaan kembali.
+
+## 8. Riwayat revisi
+
+| Versi | Tanggal | Perubahan |
+|---|---|---|
+| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |
