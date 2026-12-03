@@ -149,3 +149,10 @@ Form belum diuji pengiriman dan posisi pin belum diverifikasi secara visual. Sta
 Homepage ID, homepage EN, Profil ID, dan Sertifikasi ID diperiksa ulang melalui ekstraksi halaman publik. Pola kelompok layanan berulang pada homepage kembali terlihat; halaman Sertifikasi ID menunjukkan empat rangkaian kategori/daftar berkas pada hasil ekstraksi. Halaman /about-us menampilkan konten profil, tetapi label judul dari alat pemeriksaan berbunyi “Kontak Kami”; statusnya dicatat sebagai anomali yang perlu verifikasi elemen title aktual, bukan kesimpulan kesalahan SEO. Snapshot homepage EN yang tersedia berusia sekitar lima bulan sehingga perlu revalidasi mutakhir.
 
 Catatan rinci ditambahkan pada docs/03 dan docs/13. Tidak ada checklist visual utama yang ditandai selesai dari pemeriksaan ekstraksi ini. Screenshot desktop/mobile, inspeksi CSS/font/warna/favicon, metadata aset, validasi interaksi, dan persetujuan hak penggunaan tetap terbuka. **Tahap 3/5 tetap SEDANG DIKERJAKAN.**
+
+ 
+## Pembaruan progres Tahap 3/5 — revalidasi Profil Perusahaan EN (3 Desember 2026)
+
+Halaman Profil Perusahaan EN berhasil dibuka kembali dan dibandingkan dengan ID. Struktur utama sepadan; perbedaan redaksi/penempatan uraian Impartiality dan Responsible Governance dikonfirmasi kembali sebagai pertanyaan persetujuan pemilik. Label judul hasil pemeriksaan untuk kedua URL profil menampilkan “Kontak Kami”, tetapi elemen title HTML aktual belum diperiksa sehingga belum boleh disebut kesalahan SEO terkonfirmasi. Rincian dicatat pada docs/13.
+
+Tahap 3/5 tetap **SEDANG DIKERJAKAN**. Tidak ada gap screenshot, CSS, metadata aset, interaksi, maupun hak penggunaan yang ditutup oleh pemeriksaan ekstraksi ini.
