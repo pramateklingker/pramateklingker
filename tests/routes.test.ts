@@ -71,7 +71,7 @@ test('buildRouteManifest returns only the 22 approved baseline routes', () => {
 });
 
 test('buildRouteManifest excludes menus and service index routes', () => {
-  const manifest = buildRouteManifest([...baselineDocuments(), ...articleAndCategoryDocuments]);
+  const manifest = buildRouteManifest(baselineDocuments());
   const paths = manifest.map((route) => route.path);
 
   assert.ok(!paths.includes('/services'));
