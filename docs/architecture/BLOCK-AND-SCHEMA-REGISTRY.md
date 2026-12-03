@@ -87,6 +87,7 @@ The content validator additionally verifies:
 | Cross-document reference checks | `src/lib/validation/validate.ts` |
 | Shared page shell | `src/layouts/SiteLayout.astro` |
 | Menu rendering from content | `src/components/navigation/MenuItem.astro`, `SiteHeader.astro`, `SiteFooter.astro` |
+| Shared UI primitives | `src/components/ui/Container.astro`, `SectionHeading.astro`, `ServiceCard.astro`, `ButtonLink.astro` |
 | Astro block renderer | `src/components/blocks/BlockRenderer.astro` |
 | Homepage source documents | `src/content/homepage/home-id.md`, `home-en.md` |
 | Registry/schema tests | `tests/blocks.test.ts`, `tests/content-schemas.test.ts` |
