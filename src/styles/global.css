@@ -668,3 +668,8 @@ a:hover {
 .service-card {
   min-height: 100%;
 }
+
+.cta-section .section-heading h2,
+.cta-section .section-heading__description {
+  color: var(--color-text-inverse);
+}
