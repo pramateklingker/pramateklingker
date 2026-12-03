@@ -24,7 +24,7 @@ export interface ValidationResult {
   issues: ValidationIssue[];
 }
 
-const KINDS: ContentKind[] = ['homepage', 'menu', 'page', 'service', 'article', 'category'];
+const KINDS: ContentKind[] = ['homepage', 'menu', 'page', 'service'];
 
 export async function validateContent(
   rootDir: string,
@@ -198,51 +198,6 @@ export async function validateContent(
           message: `Terjemahan service tidak resiprokal dengan ID ${data.translationServiceId}.`,
           action: 'Pastikan service target menunjuk kembali.',
         });
-      }
-    }
-
-    if (doc.kind === 'article' && typeof data.translationArticleId === 'number') {
-      const reciprocal = findTranslation(doc, documents);
-      if (!reciprocal) {
-        issues.push({
-          gate: 'QG-05',
-          file: doc.filePath,
-          field: 'translationArticleId',
-          value: data.translationArticleId,
-          message: `Terjemahan article tidak resiprokal dengan ID ${data.translationArticleId}.`,
-          action: 'Pastikan article target menunjuk kembali.',
-        });
-      }
-    }
-
-    if (doc.kind === 'category' && typeof data.translationCategoryId === 'number') {
-      const reciprocal = findTranslation(doc, documents);
-      if (!reciprocal) {
-        issues.push({
-          gate: 'QG-05',
-          file: doc.filePath,
-          field: 'translationCategoryId',
-          value: data.translationCategoryId,
-          message: `Terjemahan category tidak resiprokal dengan ID ${data.translationCategoryId}.`,
-          action: 'Pastikan category target menunjuk kembali.',
-        });
-      }
-    }
-
-    if (doc.kind === 'article') {
-      const categoryIds = (data.categoryIds as number[]) ?? [];
-      for (const catId of categoryIds) {
-        const cat = documents.find((d) => d.kind === 'category' && d.data.id === catId);
-        if (!cat) {
-          issues.push({
-            gate: 'QG-05',
-            file: doc.filePath,
-            field: 'categoryIds',
-            value: catId,
-            message: `categoryIds menunjuk ID kategori ${catId} yang tidak ditemukan.`,
-            action: 'Gunakan ID kategori yang valid.',
-          });
-        }
       }
     }
 
