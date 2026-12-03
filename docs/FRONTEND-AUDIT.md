@@ -64,7 +64,7 @@ Konfigurasi Astro menggunakan @tailwindcss/vite sebagai plugin Vite. Tidak ditem
 
 ### 2.3 Temuan tooling dan dependency
 
-**P0 — Dua lockfile aktif dan metadata lock npm tidak sinkron.** package.json mencantumkan @tailwindcss/vite dan tailwindcss sebagai dependencies, tetapi root package entry di package-lock.json tidak mencantumkan keduanya. Ini berisiko membuat instalasi reproducible berbasis npm gagal atau berbeda dari deklarasi package. pnpm-lock.yaml juga ada. Tetapkan satu package manager sebagai sumber kebenaran, regenerasi lockfile yang dipilih, dan hapus lockfile yang tidak digunakan setelah keputusan disetujui.
+**P0 — Dua lockfile aktif dan keduanya tidak sinkron dengan manifest.** package.json mencantumkan @tailwindcss/vite dan tailwindcss sebagai dependencies, tetapi root package entry di package-lock.json dan root importer pnpm-lock.yaml tidak mencantumkan keduanya. Ini berisiko membuat instalasi reproducible berbasis npm/pnpm gagal atau berbeda dari deklarasi package. Tidak ada field packageManager. Tetapkan satu package manager setelah memeriksa instruksi deployment, regenerasi lockfile yang dipilih, dan hapus lockfile yang tidak digunakan setelah keputusan disetujui.
 
 **P1 — Skrip smoke:routes menunjuk scripts/smoke-routes.ts, tetapi file tersebut tidak ditemukan pada branch main.** Skrip tersebut belum dapat dianggap berfungsi.
 
@@ -258,7 +258,7 @@ Akses repository melalui GitHub memungkinkan pemeriksaan source dan metadata, te
 | FE-11 | P1 | Browser, responsive, keyboard, contrast, dan screen-reader belum diuji | Kualitas pengalaman belum terbukti | Audit viewport dan aksesibilitas menghasilkan bukti serta perbaikan |
 | FE-12 | P2 | CSS global mencampur token, primitive, dan homepage | Pemeliharaan dan konsistensi sulit | Styling dipisah berdasarkan tanggung jawab tanpa duplikasi token |
 | FE-13 | P2 | Belum ada font lokal dan favicon terverifikasi | Identitas visual belum matang | Font/favicon berizin dan fallback ditetapkan |
-| FE-14 | P2 | Pengujian visual/performa otomatis belum ada | Regresi visual/performa sulit dideteksi | Tooling dipilih berdasarkan kebutuhan dan biaya pemeliharaan |
+| FE-14 | P2 | Pengujian visual/performa otomatis belum ada | Regresi visual/performa sulit dideteksi | Tooling dipilih berdasarkan kebutuhan dan biaya pemeliharaan |\n| FE-15 | P0 | Scope collection proyek bertentangan dengan konfigurasi dan kontrak PRD | Model konten, route, dan template dapat salah scope | ADR disetujui; IA, arsitektur, schema, manifest, konten, dan test konsisten |\n| FE-16 | P1 | Belum ditemukan workflow CI pada repository | Tidak ada bukti otomatis untuk build/test pada commit | Workflow CI disetujui, berjalan pada push/PR, dan hasilnya tercatat |
 
 ## 11. Urutan tindak lanjut yang direkomendasikan
 
@@ -287,7 +287,26 @@ Urutan ini adalah rekomendasi dependensi teknis, bukan perubahan terhadap 8 taha
 | Versi final font dan favicon | Belum diputuskan/tersedia |
 | Browser visual baseline | Menunggu environment browser dan bukti screenshot |
 
-## 13. Batasan audit dan status tahap
+## 13. Rekonsiliasi standar PRD dan arsitektur proyek
+
+Pemeriksaan lanjutan terhadap PRD read-only menemukan ketidaksesuaian material pada cakupan collection:
+
+- PRD mendefinisikan enam jenis konten inti: homepage, menu, page, article, service, dan category.
+- Dokumen Technical Architecture proyek menyebut baseline empat collection (homepage, menu, page, service) dan menyatakan article/category tidak digunakan.
+- src/content.config.ts mendaftarkan keenam collection dan repository berisi konten article/category.
+
+Standar PRD menyediakan kontrak untuk enam jenis konten, tetapi tidak mewajibkan setiap proyek menggunakan seluruh jenis halaman. Keputusan subset tetap harus berasal dari IA dan kebutuhan proyek. Karena itu tidak boleh menghapus data atau collection, maupun menambahkan route publik artikel/kategori, sebelum konflik ini diselesaikan. Analisis opsi dan gate persetujuan dicatat pada [ADR-001 — Scope Collection Konten Astro](decisions/ADR-001-CONTENT-COLLECTION-SCOPE.md).
+
+## 14. CI dan keterbatasan eksekusi
+
+- Tidak ditemukan workflow GitHub Actions di direktori .github/workflows pada tree branch main yang diperiksa.
+- Tidak ada workflow run bertipe push yang terkait dengan baseline audit sebelumnya.
+- Percobaan mengambil checkout repository untuk menjalankan perintah lokal tidak berhasil karena environment sesi tidak dapat menyelesaikan host github.com. Karena itu npm install, test, check, validate, dan build tidak dapat dieksekusi di sini.
+- Ketiadaan workflow dan hasil run bukan bukti bahwa kode gagal; statusnya belum diverifikasi. CI proyek perlu ditetapkan dan dijalankan pada environment yang memiliki akses repository serta registry package.
+
+Pemeriksaan lockfile juga diperjelas: package.json mencantumkan @tailwindcss/vite dan tailwindcss, tetapi keduanya tidak tampak pada root importer/package entry **baik package-lock.json maupun pnpm-lock.yaml**. Dua lockfile hadir tanpa deklarasi package manager, sehingga belum ada dasar aman untuk memilih salah satunya secara sepihak.
+
+## 15. Batasan audit dan status tahap
 
 Audit ini memeriksa repository GitHub pada branch main, struktur direktori, konfigurasi, beberapa file implementasi dan data konten, dokumen IA, inventaris aset, test files, serta roadmap. Pemeriksaan ini **tidak** menjalankan dependency install, test, type check, validator, build, browser, Lighthouse, axe, atau screen reader.
 
@@ -298,7 +317,7 @@ Tahap 1/8 tetap **In progress**, bukan Approved. Output audit statis sudah terse
 - pemeriksaan aset dan data kontak yang memerlukan konfirmasi pemilik;
 - bukti hasil dan review acceptance criteria.
 
-## 14. Referensi repository
+## 16. Referensi repository
 
 - [AGENTS.md](../AGENTS.md)
 - [Frontend Roadmap](FRONTEND-ROADMAP.md)
@@ -309,5 +328,5 @@ Tahap 1/8 tetap **In progress**, bukan Approved. Output audit statis sudah terse
 - [Global Styles](../src/styles/global.css)
 - [Asset Inventory](04-inventaris-aset.md)
 - [Site Map](01-peta-situs.md)
-- [Canonical Color System](design/COLOR-SYSTEM.md)
+- [Canonical Color System](design/COLOR-SYSTEM.md)\n- [ADR-001 — Scope Collection Konten Astro](decisions/ADR-001-CONTENT-COLLECTION-SCOPE.md)
 - [Astro PRD (read-only)](https://github.com/skyforgged/prd-situs-astro)
