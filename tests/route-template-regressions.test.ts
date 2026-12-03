@@ -40,3 +40,44 @@ test('service footer context is descriptive rather than a generated service clai
   assert.match(footer, /Service page: \$\{serviceTitle\}/);
   assert.doesNotMatch(footer, /provides integrated environmental|menyediakan layanan jasa lingkungan/);
 });
+
+test('Page templates render the optional intro from content frontmatter', () => {
+  for (const route of ['../src/pages/[slug].astro', '../src/pages/en/[slug].astro']) {
+    const markup = source(route);
+    assert.match(markup, /page\.data\.intro/);
+    assert.match(markup, /page-template__intro/);
+  }
+});
+
+test('Service templates use the menu collection for a non-route breadcrumb parent', () => {
+  for (const route of ['../src/pages/services/[slug].astro', '../src/pages/en/services/[slug].astro']) {
+    const markup = source(route);
+    assert.match(markup, /import Breadcrumb/);
+    assert.match(markup, /serviceMenuGroup/);
+    assert.match(markup, /<Breadcrumb/);
+  }
+});
+
+test('Breadcrumb component exposes navigation and current-page semantics', () => {
+  const breadcrumb = source('../src/components/navigation/Breadcrumb.astro');
+  assert.match(breadcrumb, /<nav class="breadcrumbs"/);
+  assert.match(breadcrumb, /aria-label=/);
+  assert.match(breadcrumb, /aria-current=/);
+});
+
+test('unverified contact details and placeholder profile images are not rendered as approved content', () => {
+  const contentFiles = [
+    '../src/content/page/about-us-id.md',
+    '../src/content/page/about-us-en.md',
+    '../src/content/page/contact-us-id.md',
+    '../src/content/page/contact-us-en.md',
+    '../src/content/page/certificate-id.md',
+    '../src/content/page/certificate-en.md',
+  ];
+
+  for (const file of contentFiles) {
+    const content = source(file);
+    assert.doesNotMatch(content, /placeholder-profile\.svg/);
+    assert.doesNotMatch(content, /\+62 21 1234 5678|info@pramatek\.co\.id|Jl\. Dr\. Setiabudi No\. 123/);
+  }
+});
