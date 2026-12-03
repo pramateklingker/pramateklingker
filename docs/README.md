@@ -57,3 +57,11 @@ Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat
 - Tiga dari tujuh hero layanan berhasil dilihat langsung; empat sisanya masih belum terverifikasi secara visual.
 - Temuan dicatat di audit visual dan layout (docs/03), inventaris aset (docs/04), dan audit lanjutan halaman umum (docs/13).
 - Tahap 3/5 tetap berjalan. Screenshot desktop/mobile, computed CSS, font, warna, favicon, metadata ukuran aset, dan validasi interaksi belum tuntas.
+
+
+### Pembaruan pemeriksaan logo footer (3 Desember 2026)
+
+- Empat aset logo/marka footer ID dan empat aset EN telah dibuka secara visual dan dipetakan sebagai pasangan.
+- Logo footer dipisahkan secara eksplisit dari dokumen sertifikat resmi/unduhan.
+- Urutan tautan gambar berbeda antar bahasa; urutan tampilan aktual masih perlu screenshot.
+- Tahap 3/5 tetap berjalan; detail dicatat di docs/03, docs/04, dan docs/13.
