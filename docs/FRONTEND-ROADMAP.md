@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — quality gates terakhir lulus pada merge PR #3 (Node 22.23.4/npm 10.9.9, 54/54 tests, 26 dokumen, 22 route, 0 issue, Astro check, build, route smoke); penyempurnaan Page/Service setelahnya menunggu verifikasi CI berikutnya; QA browser, aset, dan data perusahaan masih pending  
+> **Status keseluruhan:** In progress — PR #4 telah di-merge; dokumen arsitektur konten layanan modular telah ditetapkan. Implementasi block baru dan quality gates setelah perubahan dokumentasi masih menunggu; QA browser, aset, dan data perusahaan tetap pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -187,8 +187,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Menambahkan token tipografi, spacing, layout, radius, dan elevation pada `src/styles/global.css`.
   - [x] Mempertahankan semantic color tokens yang sudah ada dan melarang hard-coded color baru.
   - [ ] Menguji kontras pada seluruh rendered state ketika komponen dan halaman sudah tersedia.
-- [~] **2.6 — Art direction media**
-  - [x] Menetapkan arah fotografi dokumenter/autentik, ilustrasi teknis, ikon, rasio, dan alt text.
+- [~] **2.6 — Art direction media**  - [x] Menetapkan arah fotografi dokumenter/autentik, ilustrasi teknis, ikon, rasio, dan alt text.
   - [ ] Memverifikasi aset aktual, lisensi, crop, dan persetujuan pemilik; tidak menggunakan placeholder sebagai aset final.
 - [x] **2.7 — Spesifikasi dan dokumentasi**
   - [x] Membuat `docs/design/ART-DIRECTION-DESIGN-SYSTEM.md`.
@@ -377,8 +376,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [~] **5.4 — Detail layanan**
   - [x] Bangun dynamic route ID/EN berdasarkan `getStaticPaths()` dan koleksi Service.
   - [x] Render judul, intro, dan blocks dari frontmatter melalui BlockRenderer.
-  - [x] Gunakan SiteLayout bersama serta konteks footer yang netral pada halaman layanan.
-  - [ ] Verifikasi seluruh halaman layanan hasil build, relasi CTA, dan detail konten.
+  - [x] Gunakan SiteLayout bersama serta konteks footer yang netral pada halaman layanan.  - [ ] Verifikasi seluruh halaman layanan hasil build, relasi CTA, dan detail konten.
 - [~] **5.5 — Kontak**
   - [x] Pertahankan route Contact ID/EN sebagai Page template berbasis frontmatter.
   - [x] Menahan alamat, nomor telepon, dan email yang belum diverifikasi; konten menampilkan status menunggu owner verification.
@@ -567,7 +565,6 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - Laporan QA dan serah terima.
 - Bukti test/build/browser/accessibility/performance sesuai pemeriksaan yang benar-benar dilakukan.
 - Daftar known issues dan keputusan yang masih menunggu.
-
 ### Gate Tahap 8
 
 - [ ] Seluruh template yang berlaku telah diuji pada desktop/tablet/mobile.
@@ -737,3 +734,26 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.7.0 | 2026-12-04 | Mencatat merge PR #2, upgrade Astro, dynamic route templates awal, koreksi Node CI, perbaikan landmark/factual copy, dan penambahan smoke test 22 route. |
 | 2.8.0 | 2026-12-04 | Mencatat hasil quality gate pasca-merge PR #2, menyelaraskan Node/npm baseline, dan memutakhirkan progres Tahap 5/8. |
 | 2.9.0 | 2026-12-04 | Memperhalus Page/Service templates dengan intro dan breadcrumb, menahan data kontak/profil yang belum disetujui, serta menambah regression tests. |
+| 3.0.0 | 2026-12-04 | Mencatat merge PR #4, memperbarui Service Authoring Guide agar sesuai registry aktif, dan menetapkan arsitektur modular block-driven untuk layanan; implementasi block baru masih pending. |
+
+## 9. Pembaruan setelah PR #4 dan keputusan arsitektur layanan
+
+### 9.1 Merge dan dokumentasi
+
+- [x] PR #4 — Service Authoring Guide telah di-merge ke `main` pada merge commit `a2cdc4ce9d172b658637edffc4d59cfd29095583`.
+- [x] Memeriksa ulang guide terhadap `src/lib/blocks/registry.ts`, `src/lib/validation/content-schemas.ts`, dan `src/components/blocks/BlockRenderer.astro`.
+- [x] Memperbarui `docs/architecture/SERVICE-AUTHORING-GUIDE.md`: menghapus media placeholder dari contoh, menegaskan block aktif dan field yang benar-benar diadopsi, serta menandai block modular sebagai planned sampai implementasinya tersedia.
+- [x] Membuat `docs/architecture/SERVICE-BLOCK-DRIVEN-CONTENT-ARCHITECTURE.md` sebagai spesifikasi arah modular: `content-section`, `faq`, `howto`, layout, surface, aturan Schema.org, validasi, aksesibilitas, dan tahapan implementasi.
+- [x] Mencocokkan arah tersebut dengan PRD read-only: katalog PRD mendokumentasikan kontrak TNV untuk content-section/faq/howto; proyek akan mengadaptasinya ke discriminator `component` dan strict registry milik proyek.
+- [ ] Menambahkan Zod schema, Astro renderer, styling, dan tests untuk tiga block baru.
+- [ ] Mengaktifkan FAQPage/HowTo schema hanya setelah mapping JSON-LD dan visible-content parity teruji.
+- [ ] Mengisi contoh/halaman layanan dengan fakta yang disahkan pemilik konten.
+
+### 9.2 Catatan commit dan verifikasi
+
+| Tanggal | Commit | Perubahan | Status verifikasi |
+|---|---|---|---|
+| 2026-12-04 | `a2cdc4ce9d172b658637edffc4d59cfd29095583` | Merge PR #4 — Service Authoring Guide | Merge terkonfirmasi; CI pasca-merge belum dikonfirmasi |
+| 2026-12-04 | `6e994c2f61b5ebbb9c91444834bbb2ce959ca940` | Menambahkan Service Block-Driven Content Architecture | Commit berhasil; CI belum diperiksa |
+| 2026-12-04 | `ea5a1c4ec3dec65f14414151123a5b6f2c24ae22` | Menyelaraskan Service Authoring Guide dengan registry aktual | Commit berhasil; CI belum diperiksa |
+
