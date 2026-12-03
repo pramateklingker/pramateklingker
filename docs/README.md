@@ -6,19 +6,28 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 **Acuan penomoran resmi:** [Rencana Tahapan Riset — 5 Tahap](./00-rencana-tahapan-riset.md). Selalu gunakan format Tahap X/5. Nomor dokumen dan jumlah aktivitas bukan jumlah tahap.
 
-**Progres saat ini: Tahap 1/5–4/5 selesai; Tahap 5/5 sedang berjalan.** Tahap 4/5 ditutup pada docs/26. Tahap 5/5 dimulai dengan sub-tahap 5.1/5 (Project discovery & brief); kontrol kerja pada docs/27 dan draft brief pada docs/architecture/PROJECT-BRIEF.md.
+**Progres saat ini: Tahap 1/5–4/5 selesai; Tahap 5/5 sedang berjalan.** Tahap 4/5 ditutup pada docs/26. Tahap 5/5 telah menghasilkan draft 5.1/5–5.4/5 dan sedang menjalani 5.5/5 (final validation & handover). Hasil readiness sementara **NOT READY** karena keputusan pemilik dan bukti operasional/teknis masih pending.
 
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
 - Tahap 3/5: audit visual, aset, dan multilingual — selesai dengan gap eksternal/teknis terdokumentasi.
 - Tahap 4/5: riset 10 situs kompetitor — **selesai**, seluruh sub-tahap 4.1/5 sampai 4.5/5 ditutup.
-- Tahap 5/5: spesifikasi teknis Astro, validasi akhir, dan serah terima — **berjalan; 5.1/5 draft tersedia, menunggu review pemilik**.
+- Tahap 5/5: spesifikasi teknis Astro, validasi akhir, dan serah terima — **berjalan; 5.1/5–5.4/5 draft selesai, 5.5/5 review kesiapan berstatus NOT READY**.
 - Jangan mengulang audit Tahap 1/5–3/5. Gunakan dokumen baseline yang sudah ada dan catat hanya temuan komparatif baru.
 
 ## Dokumen
 
 - [Kontrol Tahap 5/5](./27-kontrol-tahap-5.md)
 - [Project Brief — draft](./architecture/PROJECT-BRIEF.md)
+- [Information Architecture & Route Plan](./architecture/INFORMATION-ARCHITECTURE.md)
+- [Content Model & Relation Matrix](./architecture/CONTENT-MODEL.md)
+- [Content ID Registry](./architecture/CONTENT-ID-REGISTRY.md)
+- [Content Governance](./architecture/CONTENT-GOVERNANCE.md)
+- [Technical Architecture Astro](./architecture/TECHNICAL-ARCHITECTURE.md)
+- [PRD proyek](./PRD.md)
+- [Requirements Traceability Matrix](./architecture/REQUIREMENTS-TRACEABILITY-MATRIX.md)
+- [Implementation Readiness Review](./architecture/IMPLEMENTATION-READINESS-REVIEW.md)
+- [ADR-001 — target parent menu](./decisions/ADR-001-menu-parent-target.md)
 
 0. [Rencana tahapan riset (5 tahap)](./00-rencana-tahapan-riset.md)
 
