@@ -738,6 +738,7 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.8.0 | 2026-12-04 | Mencatat hasil quality gate pasca-merge PR #2, menyelaraskan Node/npm baseline, dan memutakhirkan progres Tahap 5/8. |
 | 2.9.0 | 2026-12-04 | Memperhalus Page/Service templates dengan intro dan breadcrumb, menahan data kontak/profil yang belum disetujui, serta menambah regression tests. |
 | 3.0.0 | 2026-12-04 | Mencatat merge PR #4, memperbarui Service Authoring Guide agar sesuai registry aktif, dan menetapkan arsitektur modular block-driven untuk layanan; implementasi block baru masih pending. |
+| 3.1.0 | 2026-12-04 | Membuat halaman layanan Indonesia pertama dari hasil riset dengan block aktif `rich-text` dan `cta`, menghapus placeholder image, menambahkan CTA internal, dan memperbarui checklist Tahap 5/8; CI, terjemahan EN, persetujuan konten, dan browser QA masih pending. |
 
 ## 9. Pembaruan setelah PR #4 dan keputusan arsitektur layanan
 
@@ -776,11 +777,27 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 - [ ] Memvalidasi ruang lingkup layanan, alur operasional, deliverable, tenaga ahli, dan klaim teknis bersama pemilik layanan.
 - [ ] Review legal atas terminologi dan rujukan peraturan yang berlaku saat publikasi.
 - [ ] Implementasikan block `content-section`, `howto`, dan `faq` pada Zod registry, renderer Astro, styling, dan tests sebelum migrasi konten ke runtime.
-- [ ] Setelah persetujuan, migrasikan konten ke `src/content/service/konsultasi-perizinan-lingkungan-id.md` dan selaraskan versi EN.
+- [~] Implementasi halaman Indonesia dimulai pada 4 Desember 2026 menggunakan block aktif `rich-text` dan `cta`; versi EN belum diselaraskan dan konten tetap memerlukan verifikasi pemilik.
 
 ### 10.2 Batas status
 
-Draft ini merupakan rancangan konten editorial berbasis sumber publik, bukan bukti bahwa seluruh jenis layanan, tahapan, output, atau pendampingan telah disetujui dan tersedia dalam ruang lingkup operasional Pramatek. Penapisan dan keputusan penerbitan persetujuan tetap mengikuti ketentuan serta kewenangan instansi terkait. Block modular yang direncanakan belum tersedia di runtime.
+Draft riset merupakan rancangan konten editorial berbasis sumber publik, bukan bukti bahwa seluruh jenis layanan, tahapan, output, atau pendampingan telah disetujui dan tersedia dalam ruang lingkup operasional Pramatek. Penapisan dan keputusan penerbitan persetujuan tetap mengikuti ketentuan serta kewenangan instansi terkait. Block modular `content-section`, `howto`, dan `faq` yang direncanakan belum tersedia di runtime; halaman pertama ini sengaja menggunakan block aktif `rich-text` dan `cta` agar frontmatter lolos kontrak saat ini.
+
+### 10.3 Implementasi halaman layanan pertama
+
+- [x] Memperbarui konten aktif Indonesia ID 100 pada `src/content/service/konsultasi-perizinan-lingkungan-id.md`; tidak membuat ID baru.
+- [x] Menghapus `featuredImage` placeholder agar tidak menampilkan aset yang bukan foto/ilustrasi final terverifikasi.
+- [x] Menyusun intro, SEO title/description, uraian AMDAL, UKL-UPL, SPPL, DELH/DPLH, instrumen teknis, proses konsultasi, informasi awal, dan FAQ sebagai Markdown dalam block `rich-text`.
+- [x] Menambahkan CTA menuju halaman kontak internal ID 24 (`/contact-us`) melalui kontrak `pageId`.
+- [x] Menjaga klaim tetap bersyarat: penapisan menentukan instrumen; konsultasi tidak menjamin persetujuan pemerintah; konsultan tidak diposisikan sebagai penerbit persetujuan.
+- [ ] Menyelaraskan konten versi Inggris ID 101 setelah terjemahan dan terminologi ditinjau.
+- [ ] Memvalidasi ruang lingkup layanan, proses, deliverable, dan seluruh klaim teknis dengan pemilik layanan.
+- [ ] Menjalankan CI untuk branch implementasi ini dan memeriksa hasil test, validator, Astro check, build, serta route smoke.
+- [ ] Melakukan browser visual QA pada halaman `/services/konsultasi-perizinan-lingkungan` desktop/tablet/mobile.
+
+### 10.4 Catatan implementasi dan batas verifikasi
+
+Halaman memanfaatkan template Service yang sudah tersedia di `src/pages/services/[slug].astro`, termasuk breadcrumb, SiteLayout, metadata, dan BlockRenderer. Tidak ada perubahan pada template global atau registry block. Pada saat pembaruan ini, perubahan konten sudah dikomit di branch kerja; quality gates dan browser QA belum dinyatakan lulus.
 
 ### 10.3 Catatan commit
 
