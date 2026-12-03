@@ -135,3 +135,10 @@ Tahap 3/5 tetap **SEDANG DIKERJAKAN** sampai inspeksi browser desktop/mobile ata
 Pemeriksaan ulang halaman ID dan EN mengonfirmasi bahwa hasil ekstraksi homepage menampilkan kelompok tujuh layanan dua kali. Halaman Sertifikasi ID dan EN juga menampilkan kelompok kategori serta daftar berkas dalam pola berulang. Tautan navigasi kategori yang dicoba kembali menghasilkan URL halaman Sertifikasi dengan konten penuh; alat pemeriksaan tidak menunjukkan state tab/accordion atau scroll yang dapat dipastikan.
 
 Temuan dicatat sebagai pengulangan pada hasil ekstraksi, bukan kesimpulan bahwa konten tampil ganda di layar. Screenshot dan uji browser tetap diperlukan. Status **Tahap 3/5 tetap berjalan**; belum ada perubahan tahap dan tidak ada pembahasan implementasi teknis.
+
+
+## Pembaruan progres Tahap 3/5 — verifikasi Kontak EN dan peta (3 Desember 2026)
+
+Halaman Kontak EN berhasil diakses melalui host non-www. Empat field form dan struktur kontaknya sepadan dengan versi ID. Kedua halaman menautkan Google Maps embed yang sama untuk PT Pramatek Andal Analitika (koordinat yang ter-encode sekitar -6.2719008, 106.9486419). Temuan dan batas verifikasi dicatat pada docs/03, docs/04, dan docs/13.
+
+Form belum diuji pengiriman dan posisi pin belum diverifikasi secara visual. Status **Tahap 3/5 tetap berjalan**.
