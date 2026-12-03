@@ -78,3 +78,56 @@ Setiap dokumen sebaiknya memiliki ID stabil, kategori, judul, nama file unduhan,
 ## Batasan
 
 Audit ini memvalidasi target tautan dan keterbukaan file. Bukan validasi hukum, status terkini ke badan penerbit, atau izin reproduksi.
+## 6. Pemeriksaan silang halaman Sertifikasi bahasa Inggris
+
+URL: https://www.pramatek.co.id/en/certificate
+
+Halaman Inggris memiliki daftar dokumen yang tidak identik dengan halaman Indonesia. Tautan yang terlihat pada halaman EN:
+
+| Kategori | Nama file tampilan | Target aktual |
+|---|---|---|
+| ISO 9001:2015 | 3209_PT PRAMATEK ANDAL ANALITIKA_9K_KAN_CERT.pdf | https://www.pramatek.co.id/storage/certificate_files/YJRHPXvOR7DIPwaO1lAEWCVsBGpOBUOi9tkeiddM.pdf |
+| ISO 9001:2015 | 3209_PT PRAMATEK ANDAL ANALITIKA_9K_UKAS_CERT.pdf | https://www.pramatek.co.id/storage/certificate_files/DHioKFQVr0jsHBwW2WYV9taLfSAVfuQVumW2etwL.pdf |
+| Registrasi KLH | Registrasi KLHK 2025.pdf | https://www.pramatek.co.id/storage/certificate_files/sIrhsgRuiFWhvn5uzU7euQJJWiJ5qgtjeKsdx91I.pdf |
+| PJK3 | SKP PJK3 Pramatek 2025.pdf | https://www.pramatek.co.id/storage/certificate_files/9JvDbobeWiIFFaahGE5fbVS2dTBy26oLoA88zjvg.pdf |
+| PJK3 | SKP PJK3 Pramatek 2025_page-0001.jpg | https://www.pramatek.co.id/storage/certificate_files/DwagHXfb04ccsRN769yGJg5GJTRqqO2Wdc4RFIkV.jpg |
+| Registrasi KLH | page-0001.jpg | https://www.pramatek.co.id/storage/certificate_files/gEfM1U6GGwLrs2i2LjXeArgOhi8N46By0f8QWkoX.jpg |
+| Registrasi KLH | page-0002.jpg | https://www.pramatek.co.id/storage/certificate_files/OLzv6fBHlPJy2lyfzKLcFIHBpK83rB3gBMoSEybU.jpg |
+| Registrasi KLH | page-0003.jpg | https://www.pramatek.co.id/storage/certificate_files/bpD4KwNF0O6vLggpSmZ7R8O11JQ4e8KlyDaA0SB7.jpg |
+| Registrasi KLH | page-0004.jpg | https://www.pramatek.co.id/storage/certificate_files/oX7ndVqq8wdLA3JYg9LXAwsU0yuJr9x9r5pAYHws.jpg |
+| Registrasi KLH | page-0005.jpg | https://www.pramatek.co.id/storage/certificate_files/RiAjw3fveEwrvnqKL9YLJz2WbZaQjHVVJ47NG0Fo.jpg |
+| ISO/IEC 17025 | Sertifikat KAN.jpg | https://www.pramatek.co.id/storage/certificate_files/wZM14oYFMT1QCU1JyqkvJLMyS24y1BP061552IFh.jpg |
+
+Halaman EN juga menampilkan tautan Sertifikat KAN.pdf, tetapi target PDF tersebut tidak berhasil dibuka pada alat pemeriksaan. Referensi sertifikat PDF lama yang pernah tercatat adalah https://www.pramatek.co.id/storage/certificate_files/bWOaZDcLVFPkmQXd1NK16nOJzNHV09NogmAeyHkJ.pdf; jangan menganggap kedua target identik tanpa verifikasi ulang.
+
+### Metadata ISO 9001 yang berhasil dibaca
+
+File yang ditampilkan sebagai KAN pada halaman Indonesia dan file dengan nama serupa pada halaman Inggris mengarah ke dokumen dengan isi sertifikat Bureau Veritas Indonesia:
+- Nomor sertifikat ID006523.
+- Standar ISO 9001:2015.
+- Issue/original cycle start: 18 Desember 2025.
+- Tanggal audit: 18 November 2025.
+- Masa berlaku tertulis hingga 17 Desember 2028.
+- Ruang lingkup: provision of laboratory testing and consultation occupational safety/industrial hygiene and environment sector.
+
+File yang ditampilkan sebagai UKAS mengarah ke sertifikat Bureau Veritas Certification Holding SAS - UK Branch:
+- Nomor sertifikat ID006522.
+- Standar ISO 9001:2015.
+- Tanggal penerbitan dan awal siklus: 18 Desember 2025.
+- Tanggal audit: 18 November 2025.
+- Masa berlaku tertulis hingga 17 Desember 2028.
+
+Nama file yang memuat kata KAN/UKAS tidak sesuai dengan badan sertifikasi yang terbaca pada isi kedua PDF. Jangan menamai atau mengelompokkan sertifikat berdasarkan nama file saja. Minta pemilik memastikan apakah dua sertifikat BV ini memang hendak ditampilkan sebagai dua dokumen.
+
+### Perbedaan penting ID–EN
+
+- Halaman ID menampilkan LP 1655 IDN (L) AMD1_2026.pdf, sedangkan daftar EN menampilkan Sertifikat KAN.pdf yang targetnya belum berhasil dibaca. Perlu konfirmasi apakah EN belum diperbarui atau tautan tersebut mengarah ke dokumen lain.
+- Halaman ID menyatakan tidak ada berkas PJK3, sedangkan EN menampilkan SKP PJK3 2025 PDF dan JPG. PDF EN berhasil dibuka dan menyebut penunjukan berlaku dua tahun sejak 10 Juli 2025. Status aktual tetap perlu dicek kepada pemilik/penerbit sebelum klaim publik.
+- Halaman EN menampilkan PDF gabungan Registrasi KLH, sedangkan ID menampilkan lima JPG halaman terpisah.
+- Lima gambar registrasi pada halaman EN merupakan versi aset berbeda dari gambar pada halaman ID, walaupun isi dokumennya sama.
+
+### Catatan penghitungan
+
+Jumlah sembilan tautan pada bagian 1 adalah tautan yang terdaftar di halaman ID. Halaman EN memiliki kumpulan target tambahan/berbeda. Jangan menyatukan jumlah tautan mentah sebagai jumlah sertifikat unik karena beberapa file merupakan representasi berbeda dari dokumen yang sama.
+
+Sumber: https://www.pramatek.co.id/en/certificate dan https://pramatek.co.id/certificate.
