@@ -187,3 +187,15 @@ Batasan: halaman EN profil terkena bot verification saat pemeriksaan terakhir. T
 ## 10. Status pemeriksaan visual terbaru
 
 Belum tersedia bukti screenshot viewport desktop/mobile yang bisa dianalisis. Karena itu seluruh detail pixel-level (warna, font, ukuran, jarak, breakpoint, crop, hover/focus, sticky header, kontrol slider, dan menu mobile) tetap berstatus belum terukur. Pemeriksaan favicon dan pengukuran file aset juga belum menghasilkan data yang dapat dipertanggungjawabkan. Lihat docs/11 dan docs/04 untuk status aset serta keterbatasan pengukuran.
+
+
+## 11. Status perbandingan konten ID–EN seluruh layanan (3 Desember 2026)
+
+Semua tujuh pasangan halaman detail layanan kini telah dibandingkan pada tingkat paragraf pengantar, heading, dan daftar parameter/ruang lingkup. Rincian per layanan serta daftar istilah/typo yang perlu persetujuan pemilik dicatat di docs/11-pemetaan-multilingual-dan-aset-layanan.md.
+
+Temuan tambahan dari pembukaan ulang halaman:
+- Pada footer halaman ID, urutan empat aset sertifikasi yang diekstrak adalah ISO/IEC 17025, ISO 9001, Registrasi Laboratorium Lingkungan, PJK3. Pada footer EN, urutan yang diekstrak adalah ISO/IEC 17025, PJK3, Registrasi Laboratorium Lingkungan, ISO 9001. Perlu konfirmasi apakah ini memang urutan visual yang diinginkan.
+- Halaman K3 EN menampilkan item "Sanitation hygiene assessment", "Indoor air quality testing", dan "SUKET processing and submission to Disnaker", yang sepadan dengan tiga item "Lainnya" pada ID.
+- Perbedaan konten Greenship, Biomonitoring, K3, dan RoHS yang perlu review editorial telah ditambahkan ke dokumen multilingual.
+
+Status: audit parity teks tujuh layanan selesai pada tingkat ekstraksi. Audit visual screenshot, typography, warna, responsif, dan interaksi tetap terbuka.
