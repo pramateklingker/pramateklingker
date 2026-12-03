@@ -55,7 +55,7 @@ Sebuah tahap hanya boleh berstatus **Approved** setelah seluruh sub-tahap yang b
 | 1/8 | Audit frontend dan penetapan baseline | **In progress** |
 | 2/8 | Art direction dan sistem desain profesional | **In progress** |
 | 3/8 | Fondasi UI dan komponen global | **In progress** |
-| 4/8 | Redesain homepage | Not started |
+| 4/8 | Redesain homepage | **In progress** |
 | 5/8 | Pembangunan template halaman | Not started |
 | 6/8 | Interaksi, animasi, dan UX | Not started |
 | 7/8 | Optimasi media, SEO, dan performa | Not started |
@@ -296,33 +296,37 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ## Tahap 4/8 — Redesain homepage
 
-**Status:** Not started  
-**Tujuan:** membuat homepage menjadi representasi utama kualitas, identitas, dan penawaran perusahaan.
+**Status:** In progress  
+**Tujuan:** mengubah homepage dari susunan sederhana menjadi pengalaman editorial profesional, tanpa menambah klaim atau bukti yang tidak tersedia.
 
 ### Checklist pekerjaan
 
-- [ ] **4.1 — Struktur dan hero**
-  - [ ] Tetapkan urutan informasi berdasarkan kebutuhan pengguna dan IA.
-  - [ ] Rancang hero dengan hierarchy jelas dan komposisi visual kuat.
-  - [ ] Pastikan pesan dan CTA didukung konten yang disetujui.
+- [~] **4.1 — Struktur dan hero**
+  - [x] Mempertahankan urutan konten dari frontmatter: hero → service-list → CTA.
+  - [x] Membuat hero editorial dua kolom desktop dan satu kolom mobile.
+  - [x] Menambahkan eyebrow "Website resmi / Official website" yang didukung konteks dokumen homepage.
+  - [x] Menghapus logo placeholder dari hero; menggunakan komposisi geometris CSS sampai aset final diverifikasi.
+  - [ ] Meninjau copy final dan CTA dengan pemilik konten.
 - [ ] **4.2 — Pengenalan perusahaan**
-  - [ ] Rancang section pengenalan dengan konten bersumber.
-  - [ ] Gunakan media hanya jika relevan dan sah.
-- [ ] **4.3 — Penyajian layanan**
-  - [ ] Rancang ringkasan layanan dengan pembeda dan jalur menuju detail.
-  - [ ] Hindari klaim atau manfaat yang tidak terverifikasi.
+  - [ ] Rancang section pengenalan dari sumber konten Page yang telah disetujui.
+  - [ ] Jangan menggandakan intro halaman Tentang Kami atau menambah klaim baru.
+- [~] **4.3 — Penyajian layanan**
+  - [x] Menggunakan service-list yang mengambil data Service berdasarkan ID dan locale dari frontmatter.
+  - [x] Menyajikan layanan sebagai card grid responsif dengan jalur ke halaman detail.
+  - [ ] Memperhalus pembeda visual dan deskripsi layanan setelah konten bisnis diverifikasi.
 - [ ] **4.4 — Kredibilitas**
-  - [ ] Gunakan bukti nyata seperti sertifikasi, pengalaman, proyek, atau testimoni hanya jika tersedia dan disetujui.
-  - [ ] Jika bukti belum tersedia, jangan mengisi dengan angka atau logo rekaan.
+  - [ ] Gunakan sertifikasi, pengalaman, proyek, atau testimoni hanya jika file/data asli diserahkan dan disetujui.
+  - [ ] Jangan mengisi kekosongan bukti dengan statistik, logo, atau testimonial rekaan.
 - [ ] **4.5 — Proses/keunggulan**
-  - [ ] Rancang proses atau keunggulan jika didukung data bisnis.
-  - [ ] Pastikan informasi membantu pengambilan keputusan pengguna.
-- [ ] **4.6 — Conversion path**
-  - [ ] Susun CTA utama dan sekunder.
-  - [ ] Periksa tujuan link, konsistensi label, dan friction pengguna.
-- [ ] **4.7 — Responsive refinement**
-  - [ ] Sempurnakan komposisi mobile, tablet, dan desktop.
-  - [ ] Uji panjang judul, wrapping, media, dan urutan konten.
+  - [ ] Tambahkan proses atau keunggulan hanya jika tersedia sumber bisnis yang valid.
+- [~] **4.6 — Conversion path**
+  - [x] Mempertahankan CTA utama yang menuju halaman kontak berdasarkan page ID.
+  - [x] Memvalidasi target CTA terhadap collection Page dan locale.
+  - [ ] Tinjau label/tujuan CTA dengan pemilik konten.
+- [~] **4.7 — Responsive refinement**
+  - [x] Menyediakan perubahan hero dari dua kolom ke satu kolom.
+  - [x] Menyediakan service grid adaptif dan CTA dengan ukuran fluid.
+  - [ ] Browser review desktop/tablet/mobile dan uji judul panjang masih menunggu.
 - [ ] **4.8 — Homepage acceptance**
   - [ ] Periksa visual akhir pada browser.
   - [ ] Periksa aksesibilitas, link, dan konsistensi design system.
@@ -330,16 +334,18 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ### Keluaran wajib
 
-- Homepage yang telah didesain ulang dan dirender dari sumber konten sesuai kontrak.
+- Homepage dengan hero editorial, service-list yang dikendalikan konten, dan CTA.
+- CSS responsif yang memakai token design system.
 - Test/regression checks dan bukti visual.
 
 ### Gate Tahap 4
 
-- [ ] Hierarki informasi jelas dan sesuai IA.
-- [ ] Tidak ada konten substantif rekaan/duplikat dalam komponen.
-- [ ] Semua CTA dan tautan memiliki tujuan yang benar.
-- [ ] Tampilan desktop/tablet/mobile diperiksa.
-- [ ] Homepage konsisten dengan design system.
+- [x] Urutan section dan data tetap berasal dari frontmatter.
+- [x] Tidak ada gambar placeholder logo yang ditampilkan sebagai aset hero final.
+- [x] Semua CTA dan service links dibentuk dari ID/slug konten dan locale yang benar.
+- [ ] Pengenalan perusahaan dan credibility proof hanya ditambahkan setelah sumber disetujui.
+- [ ] Tampilan desktop/tablet/mobile diperiksa pada browser.
+- [ ] Homepage acceptance dan visual evidence selesai.
 
 ---
 
@@ -648,6 +654,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — site config dan mobile accessibility | `261db35dcf480de2688ae58351ec80c52ae7f7bf`, `4d0faa39532bf353e1318be1b7db827df977e1fe`, `27405ad98e55d490f59fc7277ff900ca089e447c`, `f3cbbcd7005bb122c1774a19c6cc6c51f1ab63e6`, `e293abf23febf9693fa7081cb7353553307459c3` | Memusatkan nama brand/theme color, menghubungkan konfigurasi ke layout/header/footer, dan menambahkan Escape close dengan focus return | Source diverifikasi; test ditambahkan |
 | 2026-12-04 | Tahap 3/8 — navigation tests and CI | `81c9d6bd356bf7f8707dfef45f58606a45b9e1e2`, `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` | Menambahkan test recursive menu, mobile disclosure, Escape, focus restore, dan brand config | [GitHub Actions run 47207967914](https://github.com/pramateklingker/pramateklingker/actions/runs/47207967914) sukses: 47/47 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 | 2026-12-04 | Tahap 3/8 — renderer coverage verification | `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` | Menambahkan regression test bahwa setiap block registry memiliki renderer Astro eksplisit dan renderer memvalidasi data sebelum render | [GitHub Actions run 47208187592](https://github.com/pramateklingker/pramateklingker/actions/runs/47208187592) sukses: 48/48 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
+| 2026-12-04 | Tahap 4/8 — homepage hero | `a22c057a146a0c7edb1b339a76fe38bf483362c5`, `e28a17fc33cb90f0490166136aad20e644ade04d`, `ab0aa5d371f43bd2d2ae9753bf00c56ed9618e22`, `4936024fe3bd63b16af70143f5cc7050393715ef`, `91216876fd35120171945e8c09c6c1029f629603`, `e730e890a1e6fac5dc6b9187faa7a617876ea26e`, `74a585e0734f95182ebc05a12a04d6e677917c55` | Menambahkan eyebrow hero, menghapus logo placeholder, menerapkan komposisi geometris editorial responsif, dan menjaga alt text bila image informatif dipakai | Source diterapkan; quality run menunggu |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -690,3 +697,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.0.0 | 2026-12-04 | Menambahkan komponen UI reusable yang dipakai renderer, memperbarui checklist 3.5, dan mencatat CI ulang yang lulus pada 44/44 test. |
 | 2.1.0 | 2026-12-04 | Memusatkan identitas brand, menambahkan Escape handling pada navigasi mobile, dan mencatat CI sukses dengan 47/47 test serta content validation tanpa issue. |
 | 2.2.0 | 2026-12-04 | Menambahkan pemeriksaan cakupan renderer untuk seluruh block aktif dan mencatat CI sukses 48/48 test; checklist Tahap 3 diperbarui. |
+| 2.3.0 | 2026-12-04 | Memulai Tahap 4 dengan redesain hero editorial, menghapus placeholder logo, serta memperbarui checklist dan acceptance criteria homepage. |
