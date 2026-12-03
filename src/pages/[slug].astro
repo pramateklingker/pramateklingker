@@ -1,0 +1,46 @@
+---
+import { getPages, getServices, getMenu } from '../lib/content/load';
+import BlockRenderer from '../components/blocks/BlockRenderer.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteConfig } from '../config/site';
+
+export async function getStaticPaths() {
+  const pages = await getPages('id');
+  return pages.map((page) => ({
+    params: { slug: page.data.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const locale = 'id' as const;
+const [services, pages, headerMenu, footerMenu] = await Promise.all([
+  getServices(locale),
+  getPages(locale),
+  getMenu(locale, 'header'),
+  getMenu(locale, 'footer'),
+]);
+
+const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
+const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
+const seo = page.data.seo as Record<string, unknown> | undefined;
+const title = String(seo?.title || page.data.title || siteConfig.name);
+const description = String(seo?.description || page.data.description || '');
+const blocks = (page.data.blocks as unknown[]) || [];
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  locale={locale}
+  headerItems={headerItems}
+  footerItems={footerItems}
+  pages={pages}
+  services={services}
+  homepages={[]}
+>
+  <main class="mx-auto max-w-7xl px-5 py-10">
+    <h1 class="text-3xl font-extrabold text-slate-950 mb-6">{page.data.title}</h1>
+    <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
+  </main>
+</SiteLayout>

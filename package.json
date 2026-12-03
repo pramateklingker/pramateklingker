@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",
-    "astro": "^5.18.2",
+    "astro": "7.4.13",
     "marked": "^18.4.0",
     "tailwindcss": "4.3.5",
     "yaml": "^2.9.1"
@@ -23,6 +23,17 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3"
+    "typescript": "^5.7.3",
+    "@astrojs/compiler-binding": "0.5.2",
+    "@rolldown/binding-linux-x64-gnu": "1.2.14",
+    "rolldown": "1.2.14",
+    "vite": "8.3.8"
+  },
+  "overrides": {
+    "astro": "7.4.13",
+    "@astrojs/compiler-binding": "0.5.2",
+    "vite": "8.3.8",
+    "rolldown": "1.2.14",
+    "@rolldown/binding-linux-x64-gnu": "1.2.14"
   }
 }

@@ -1,0 +1,44 @@
+---
+import { getHomepage, getServices, getPages, getMenu } from '../../lib/content/load';
+import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { siteConfig } from '../../config/site';
+
+const locale = 'en' as const;
+const [homepage, services, pages, headerMenu, footerMenu] = await Promise.all([
+  getHomepage(locale),
+  getServices(locale),
+  getPages(locale),
+  getMenu(locale, 'header'),
+  getMenu(locale, 'footer'),
+]);
+
+const data = homepage?.data as Record<string, any> | undefined;
+const blocks = (data?.blocks as unknown[]) || [];
+const seo = data?.seo as Record<string, unknown> | undefined;
+const homepages = homepage ? [homepage] : [];
+const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
+const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
+const title = String(seo?.title || data?.title || siteConfig.name);
+const description = String(seo?.description || data?.description || '');
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  locale={locale}
+  headerItems={headerItems}
+  footerItems={footerItems}
+  pages={pages}
+  services={services}
+  homepages={homepages}
+>
+  {data ? (
+    <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
+  ) : (
+    <section class="empty-state">
+      <h1>PT Pramatek Andal Analitika</h1>
+      <p>Integrated Workplace OHS Testing, Environmental Laboratory, and Permitting Consulting.</p>
+    </section>
+  )}
+</SiteLayout>
