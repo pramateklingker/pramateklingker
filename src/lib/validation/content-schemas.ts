@@ -1,0 +1,129 @@
+import { z } from 'astro/zod';
+import { blockSchema } from '../blocks/registry';
+import {
+  imageSchema,
+  isoDateTimeSchema,
+  localeSchema,
+  menuItemSchema,
+  positiveIntSchema,
+  schemaObjectSchema,
+  seoSchema,
+  slugSchema,
+} from './common';
+
+export type ContentKind = 'homepage' | 'menu' | 'page' | 'service' | 'article' | 'category';
+
+const baseIdentity = {
+  id: positiveIntSchema,
+  slug: slugSchema,
+};
+
+const blocksRequired = z.array(blockSchema).min(1);
+
+export const homepageSchema = z
+  .object({
+    ...baseIdentity,
+    title: z.string().min(1),
+    description: z.string().min(1),
+    schema: schemaObjectSchema,
+    seo: seoSchema,
+    blocks: blocksRequired,
+    updatedDate: isoDateTimeSchema,
+    locale: localeSchema,
+    translationHomepageId: positiveIntSchema.optional(),
+  })
+  .strict();
+
+export const menuSchema = z
+  .object({
+    ...baseIdentity,
+    title: z.string().min(1),
+    schema: schemaObjectSchema,
+    location: z.enum(['header', 'footer', 'mobile', 'utility']),
+    items: z.array(menuItemSchema).min(1),
+    updatedDate: isoDateTimeSchema,
+    locale: localeSchema,
+  })
+  .strict();
+
+export const pageSchema = z
+  .object({
+    ...baseIdentity,
+    title: z.string().min(1),
+    description: z.string().min(1),
+    intro: z.string().min(1),
+    schema: schemaObjectSchema,
+    seo: seoSchema,
+    blocks: blocksRequired,
+    updatedDate: isoDateTimeSchema,
+    locale: localeSchema,
+    translationPageId: positiveIntSchema.optional(),
+    featuredImage: imageSchema.optional(),
+    publishedDate: isoDateTimeSchema.optional(),
+  })
+  .strict();
+
+export const serviceSchema = z
+  .object({
+    ...baseIdentity,
+    title: z.string().min(1),
+    description: z.string().min(1),
+    intro: z.string().min(1),
+    schema: schemaObjectSchema,
+    seo: seoSchema,
+    blocks: blocksRequired,
+    updatedDate: isoDateTimeSchema,
+    locale: localeSchema,
+    translationServiceId: positiveIntSchema.optional(),
+    relatedServiceIds: z.array(positiveIntSchema).optional(),
+    featuredImage: imageSchema.optional(),
+  })
+  .strict();
+
+export const articleSchema = z
+  .object({
+    ...baseIdentity,
+    title: z.string().min(1),
+    description: z.string().min(1),
+    intro: z.string().min(1),
+    schema: schemaObjectSchema,
+    seo: seoSchema,
+    featuredImage: imageSchema,
+    publishedDate: isoDateTimeSchema,
+    updatedDate: isoDateTimeSchema,
+    blocks: blocksRequired,
+    locale: localeSchema,
+    categoryIds: z.array(positiveIntSchema).min(1),
+    translationArticleId: positiveIntSchema.optional(),
+    relatedArticleIds: z.array(positiveIntSchema).optional(),
+    relatedServiceId: positiveIntSchema.optional(),
+  })
+  .strict();
+
+export const categorySchema = z
+  .object({
+    ...baseIdentity,
+    title: z.string().min(1),
+    description: z.string().min(1),
+    schema: schemaObjectSchema,
+    seo: seoSchema,
+    updatedDate: isoDateTimeSchema,
+    locale: localeSchema,
+    translationCategoryId: positiveIntSchema.optional(),
+    blocks: z.array(blockSchema).optional(),
+  })
+  .strict();
+
+export const contentSchemas: Record<ContentKind, z.ZodTypeAny> = {
+  homepage: homepageSchema,
+  menu: menuSchema,
+  page: pageSchema,
+  service: serviceSchema,
+  article: articleSchema,
+  category: categorySchema,
+};
+
+export function parseContent(kind: ContentKind, data: unknown) {
+  const schema = contentSchemas[kind];
+  return schema.parse(data);
+}
