@@ -12,7 +12,7 @@ Dokumen ini menjadi sumber kebenaran untuk penomoran progres. Aktivitas, commit,
 |---|---|---|
 | 1/5 | Inventarisasi situs dan navigasi | Selesai |
 | 2/5 | Audit konten dan fitur | Selesai |
-| 3/5 | Audit visual, aset, dan multilingual | Sedang dikerjakan |
+| 3/5 | Audit visual, aset, dan multilingual | Selesai (dengan gap terdokumentasi) |
 | 4/5 | Spesifikasi teknis Astro | Draft tersedia; menunggu hasil tahap 3 |
 | 5/5 | Validasi akhir dan penutupan riset | Belum dimulai |
 
@@ -49,7 +49,7 @@ Output utama: pembaruan docs/03, docs/04, docs/05, docs/11 dan daftar gap visual
 
 Kriteria selesai: seluruh 11 halaman utama ID dan halaman EN yang tersedia telah diperiksa sejauh dapat diakses; setiap aset penting memiliki URL atau status belum ditemukan; gap desktop/mobile dicatat tanpa menebak.
 
-Status: **SEDANG DIKERJAKAN**. Seluruh 11 kelompok halaman utama memiliki pasangan URL ID–EN yang ditemukan, dan 7/7 URL gambar hero layanan sudah ditemukan. Parity teks tujuh layanan sudah dibandingkan; halaman profil dan kontak juga telah diperiksa ulang. Screenshot desktop/mobile, CSS/font/warna/favicon, pengukuran aset, dan validasi interaksi masih terbuka.
+Status: **SELESAI untuk audit publik yang dapat diakses, dengan gap teknis/eksternal terdokumentasi**. Seluruh 11 kelompok halaman utama ID dan halaman EN yang tersedia telah diperiksa sejauh akses memungkinkan; 7/7 pasangan halaman layanan dibandingkan dan 7/7 pasangan hero layanan ditemukan serta diperiksa visual. Screenshot desktop/mobile, CSS/font/warna/favicon, pengukuran aset, validasi interaksi, hak penggunaan, dan persetujuan pemilik tetap terbuka sebagai tindak lanjut.
 
 ## Tahap 4/5 — Spesifikasi teknis Astro
 
@@ -86,8 +86,8 @@ Status: **BELUM DIMULAI**.
 
 ## Jawaban status saat ini
 
-Progres utama: **Tahap 3/5 — sedang dikerjakan**.  
-Sisa: tahap aktif 3/5, lalu 4/5 dan 5/5. Dengan demikian ada tiga tahap yang belum selesai jika tahap aktif ikut dihitung; setelah tahap 3 selesai, tersisa dua tahap utama.
+Progres utama: **Tahap 3/5 — selesai**.  
+Sisa: Tahap 4/5 dan Tahap 5/5. Implementasi Astro tetap menunggu penyelesaian riset dan persetujuan pengguna.
 
 ## Pembaruan progres Tahap 3/5 (3 Desember 2026)
 
@@ -198,3 +198,20 @@ Tautan gambar logo pada header dan footer halaman Profil Perusahaan ID dan EN di
 ## Pembaruan progres Tahap 3/5 — validasi target CTA layanan (3 Desember 2026)
 
 CTA “Lihat Selengkapnya” pada homepage ID dan EN telah diklik langsung. Kedua tautan ternyata kembali ke homepage bahasa masing-masing, bukan menuju indeks layanan. Pada versi EN, labelnya juga masih berbahasa Indonesia. Temuan target href dan keterbatasan verifikasi route /services dicatat di docs/01, docs/03, dan docs/13. Ini menambahkan satu temuan fungsi navigasi yang konkret; tidak mengubah status Tahap 3/5.
+
+
+## Penutupan Tahap 3/5 — 3 Desember 2026
+
+**Status: SELESAI, dengan gap eksternal/teknis yang dicatat sebagai tindak lanjut dan bukan fakta yang diasumsikan.**
+
+Dasar penutupan terhadap kriteria dokumen kontrol:
+- 11 kelompok halaman utama Bahasa Indonesia (beranda, profil, sertifikasi, kontak, dan tujuh layanan) telah diinventarisasi dan diperiksa sejauh dapat diakses.
+- Pasangan halaman Bahasa Inggris yang tersedia telah dipetakan; tujuh pasangan detail layanan dibandingkan pada tingkat paragraf pengantar, heading, dan daftar ruang lingkup/parameter. Halaman utama bilingual yang tersedia juga diperiksa dan perbedaan dicatat.
+- URL aset penting yang ditemukan dicatat pada docs/04 dan docs/11. Aset/metadata yang tidak berhasil diverifikasi diberi status belum diketahui/belum terukur; tidak ada URL, ukuran, warna, atau font yang ditebak.
+- Variasi layout, navigasi, slider, CTA, footer, pengulangan hasil ekstraksi, serta perbedaan ID–EN dicatat pada docs/03 dan docs/13. Temuan ekstraksi tidak disamakan dengan tampilan visual tanpa bukti.
+- Gap desktop/mobile dan hal yang memerlukan browser/DevTools, file sumber, persetujuan pemilik, atau prosedur uji aman telah didokumentasikan.
+
+### Batasan yang tetap terbuka (bukan penghalang penutupan inventaris publik)
+Screenshot desktop/mobile dan inspeksi pixel-level; computed CSS, font, warna, ikon, favicon/manifest; pengukuran dimensi/byte/rasio dan crop responsif; perilaku dropdown, hamburger, slider, kategori sertifikasi; pengiriman form; validasi title/canonical/hreflang dari HTML mentah; hak penggunaan aset; dan persetujuan redaksi/urutan konten dari pemilik. Semua tetap berstatus belum diverifikasi atau menunggu pemilik, dan wajib dipertahankan sebagai risiko/tindak lanjut pada Tahap 5/5.
+
+Tahap 3/5 ditutup sebagai **audit visual, aset, dan multilingual berdasarkan bukti publik yang dapat diakses**, bukan sebagai sertifikasi bahwa seluruh detail visual/interaksi atau hak penggunaan telah diuji. Tahap 4/5 tidak dimulai atau difinalisasi oleh pembaruan ini; implementasi Astro tetap tidak dimulai.
