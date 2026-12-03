@@ -220,3 +220,12 @@ Percobaan membuka kandidat berikut melalui alat pemeriksaan tidak menghasilkan f
 - https://www.pramatek.co.id/site.webmanifest
 
 Status favicon/manifest tetap **belum diketahui**. Hasil gagal akses pada kandidat path umum tidak membuktikan bahwa file tidak tersedia; ikon dapat memakai nama/path lain atau disediakan melalui metadata halaman. Perlu inspeksi elemen link di bagian head melalui browser/DevTools atau sumber HTML mentah.
+
+
+## 15. Peta tertanam halaman Kontak
+
+Kedua halaman Kontak ID dan EN menautkan iframe Google Maps ke lokasi bernama PT Pramatek Andal Analitika dengan koordinat URL sekitar -6.2719008, 106.9486419. Place ID yang terlihat di URL: 0x2e698d0cf89040a7:0x79ac8d9c8a2c530b.
+
+Alamat teks yang ditampilkan: Jl. Dr. Ratna No. 108 A, Jatikramat, Jatiasih, Kota Bekasi 17421, Jawa Barat, Indonesia.
+
+URL embed yang teramati sama pada kedua halaman; target peta bukan dua lokasi berbeda. Koordinat berasal dari parameter URL iframe, belum diverifikasi dengan pengukuran lapangan.
