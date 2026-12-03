@@ -3,11 +3,11 @@ import path from 'node:path';
 import yaml from 'yaml';
 import { contentSchemas, type ContentKind } from '../validation/content-schemas';
 import { blockSchema } from '../../lib/blocks/registry';
-import { buildRouteManifest, routePathFor } from './routes';
-import { findTranslation } from './translations';
+import { buildRouteManifest } from '../../lib/content/routes';
+import { findTranslation } from '../../lib/content/translations';
 import { resolveSeo } from '../seo/metadata';
 import { BASELINE_ROUTES } from '../../config/route-manifest';
-import type { ContentDocument, RouteEntry } from './types';
+import type { ContentDocument, RouteEntry } from '../../lib/content/types';
 
 export interface ValidationIssue {
   gate: string;
