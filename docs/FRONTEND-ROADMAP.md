@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — quality gates lulus pada Node 22.23.4/npm 10.9.9 (54/54 tests, 26 dokumen, 22 route, 0 issue, Astro check, build, route smoke); QA browser, aset, dan data perusahaan masih pending  
+> **Status keseluruhan:** In progress — quality gates terakhir lulus pada merge PR #3 (Node 22.23.4/npm 10.9.9, 54/54 tests, 26 dokumen, 22 route, 0 issue, Astro check, build, route smoke); penyempurnaan Page/Service setelahnya menunggu verifikasi CI berikutnya; QA browser, aset, dan data perusahaan masih pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -366,9 +366,11 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Gunakan pola dynamic route terpisah untuk homepage EN, Page ID/EN, dan Service ID/EN.
   - [x] Hindari route artikel/kategori dan service index yang tidak termasuk scope IA.
   - [ ] Review seluruh 22 URL hasil build dan konsistensi navigasinya.
-- [ ] **5.2 — Halaman profil/tentang perusahaan**
-  - [ ] Implementasikan hanya jika tercantum dalam IA.
-  - [ ] Pastikan konten dan fakta bersumber.
+- [~] **5.2 — Halaman profil/tentang perusahaan**
+  - [x] Implementasikan sebagai Page template ID/EN sesuai enam route Page pada IA.
+  - [x] Render title, intro opsional, dan blocks dari frontmatter melalui BlockRenderer.
+  - [x] Tahan klaim profil dan gambar placeholder sampai copy/aset disetujui pemilik.
+  - [ ] Lengkapi konten profil setelah owner verification dan lakukan browser review.
 - [ ] **5.3 — Listing layanan**
   - [ ] Bangun listing jika dibutuhkan.
   - [ ] Pastikan card dan urutan berasal dari query konten.
@@ -377,9 +379,11 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Render judul, intro, dan blocks dari frontmatter melalui BlockRenderer.
   - [x] Gunakan SiteLayout bersama serta konteks footer yang netral pada halaman layanan.
   - [ ] Verifikasi seluruh halaman layanan hasil build, relasi CTA, dan detail konten.
-- [ ] **5.5 — Kontak**
-  - [ ] Bangun informasi kontak dan form hanya sesuai kebutuhan nyata.
-  - [ ] Verifikasi tujuan pengiriman dan mekanisme privasi sebelum mengaktifkan form.
+- [~] **5.5 — Kontak**
+  - [x] Pertahankan route Contact ID/EN sebagai Page template berbasis frontmatter.
+  - [x] Menahan alamat, nomor telepon, dan email yang belum diverifikasi; konten menampilkan status menunggu owner verification.
+  - [ ] Tampilkan kanal kontak yang disahkan pemilik.
+  - [ ] Verifikasi tujuan pengiriman, backend, anti-spam, dan mekanisme privasi sebelum mengaktifkan form.
 - [ ] **5.6 — Artikel/kategori**
   - [ ] Bangun listing/detail artikel atau kategori jika IA membutuhkannya.
   - [ ] Pastikan metadata, tanggal, kategori, dan relasi benar.
@@ -388,11 +392,14 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [ ] Catat alasan untuk template yang tidak berlaku.
 - [~] **5.8 — Integrasi konten**
   - [x] Dynamic page/service templates membaca Content Collections dan frontmatter.
+  - [x] Page intro, service intro, dan blocks dirender dari dokumen konten.
   - [x] Template menggunakan BlockRenderer untuk blocks dan mempertahankan kontrak registry aktif.
-  - [ ] Verifikasi runtime semua relasi dan route melalui CI smoke test.
+  - [x] Seluruh 22 route baseline telah lulus smoke test pada CI sebelum penyempurnaan Page/Service terbaru.
+  - [ ] Jalankan ulang CI setelah perubahan template dan konten terbaru.
 - [~] **5.9 — Konsistensi lintas halaman**
-  - [x] Seluruh route baru memakai SiteLayout, header, dan footer bersama.
-  - [ ] Audit typography, spacing, breadcrumb, CTA, dan active navigation lintas template.
+  - [x] Seluruh route memakai SiteLayout, header, dan footer bersama.
+  - [x] Terapkan pola Page/Service header dan breadcrumb layanan yang responsif melalui token CSS.
+  - [ ] Audit typography, spacing, CTA, dan active navigation lintas template di browser.
   - [ ] Audit tampilan responsif melalui browser.
 
 ### Keluaran wajib
@@ -402,10 +409,11 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ### Gate Tahap 5
 
-- [~] Template awal untuk homepage EN, Page ID/EN, dan Service ID/EN telah tersedia; listing/contact/other page visual masih perlu penyesuaian.
+- [~] Template homepage EN, Page ID/EN, dan Service ID/EN tersedia; pola visual Page/Service telah diperhalus dan perlu verifikasi ulang.
 - [x] Tidak menambahkan route article/category atau service index di luar scope.
 - [x] Konten halaman dan layanan dibaca dari Content Collections/frontmatter.
-- [~] Route dan relasi menunggu CI smoke test seluruh 22 hasil build.
+- [x] 22 route lulus smoke test pada CI run 47225203349 sebelum perubahan template terbaru.
+- [ ] CI ulang untuk commit template terbaru harus lulus.
 - [ ] Kualitas visual konsisten lintas halaman dan browser QA selesai.
 
 ---
@@ -668,6 +676,11 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/5 — factual content guard | `cfd8faece17c80a4238dcac7a44b8851e68385cf`, `089609b7c7ecf15091e18e07fc81227a8375b43c` | Menghapus klaim kemampuan fallback homepage EN yang belum disahkan dan membuat footer hanya menampilkan konteks halaman layanan secara netral | Source inspection; regression tests ditambahkan |
 | 2026-12-04 | Quality gate hardening | `1fee2f5fd5d2089468504bcbc24f9bc194c5277b`, `3fabcd168a06006496c335677718d31f9c715fb4` | Menambahkan route smoke test ke CI dan regression tests untuk landmarks serta factual fallback copy | [GitHub Actions run 47224940097](https://github.com/pramateklingker/pramateklingker/actions/runs/47224940097) sukses: Node 22.23.4, npm 10.9.9, 54/54 tests, 26 dokumen, 22 route, 0 issue, Astro check, build, dan seluruh 22 route smoke test |
 | 2026-12-04 | PR #3 — toolchain and roadmap verification | `038b6204ed3a2e25fce245f52215380f128137ce`, `962277d90a7f746813077334a3d62a4a522b6a78` | Memperbarui roadmap dan Technical Architecture setelah hasil CI, serta menyelaraskan deklarasi packageManager ke npm 10.9.9 yang benar-benar dipakai Node 22.23.4 | [PR #3](https://github.com/pramateklingker/pramateklingker/pull/3); run `47224940097` lulus; run ulang pada perubahan metadata menunggu |
+| 2026-12-04 | PR #3 merged | `a8c9cf4f7d7e9ab2a3cbb7ec93db197f73a6b04a` | Merge dokumentasi toolchain/roadmap dan metadata npm 10.9.9 | [GitHub Actions run 47225203349](https://github.com/pramateklingker/pramateklingker/actions/runs/47225203349) sukses: 54/54 tests, 26 dokumen, 22 route, 0 issue, Astro check, build, dan smoke 22 route |
+| 2026-12-04 | Tahap 5/8 — Page/Service presentation | `19f8016ff176bc6b8e415c71fe80b32b1b2a1cbf`, `08f378fa204392c02bbd1b83551d72b803c25969`, `248c794e44eeaaec9220c580a3b16dcc527ee65e`, `f4053a08c07325405e99179b2fec3a39ba3c60ca`, `288a6452b1067e3a0cc40ace83ba1c7e4d7dc433`, `ebe31a62537d38c74de1f504f083ceb5fc125fc0` | Menambahkan Breadcrumb aksesibel, intro Page, hierarki judul Service, dan styling template berbasis token | Source inspection; CI dan browser QA menunggu |
+| 2026-12-04 | Tahap 5/8 — content safeguards | `e06d04c8d44689fac6fa02434b592acc0b5f0f54`, `6a012c6192dc230387d2892ae69626d77a102949`, `6a95fece3d516ddc3852e1e0edcfd7487355bbf2`, `22b3d32386c1755c432901b5a973dae5a8d413c9`, `db8235cc7cd503093ed5e7ee30380fb704fc137f`, `2308bcfa0fb00d0e4f89be470399d1c82ef6ee97`, `45eb897fe72f027b505a3c2f58209b17ba49fd8b`, `1489e21cccffed5884d697a5ef5324ee5af89e3d`, `4e65dce9c32831faee43ca812e95e291caac86c0`, `9a942aff980e13875dd839ab8cb0712ddebe2cf6` | Menahan data kontak dan klaim profil yang belum disetujui serta menghapus referensi gambar placeholder dari Page | Source inspection; konten final menunggu owner approval |
+| 2026-12-04 | Tahap 5/8 — template regression coverage | `4b6a72be89b24cb7f8092d6d0c17086f25272481` | Menambah regresi untuk Page intro, breadcrumb ID/EN, semantic current-page, serta larangan menampilkan data kontak/placeholder yang belum disetujui | Test source ditambahkan; CI terbaru menunggu |
+
 
 | 2026-12-04 | Tahap 3/8 — renderer coverage verification | `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` | Menambahkan regression test bahwa setiap block registry memiliki renderer Astro eksplisit dan renderer memvalidasi data sebelum render | [GitHub Actions run 47208187592](https://github.com/pramateklingker/pramateklingker/actions/runs/47208187592) sukses: 48/48 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 | 2026-12-04 | Tahap 4/8 — homepage hero | `a22c057a146a0c7edb1b339a76fe38bf483362c5`, `e28a17fc33cb90f0490166136aad20e644ade04d`, `ab0aa5d371f43bd2d2ae9753bf00c56ed9618e22`, `4936024fe3bd63b16af70143f5cc7050393715ef`, `91216876fd35120171945e8c09c6c1029f629603`, `e730e890a1e6fac5dc6b9187faa7a617876ea26e`, `74a585e0734f95182ebc05a12a04d6e677917c55` | Menambahkan eyebrow hero, menghapus logo placeholder, menerapkan komposisi geometris editorial responsif, dan menjaga alt text bila image informatif dipakai | Source diterapkan; quality run menunggu |
@@ -723,3 +736,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.6.0 | 2026-12-04 | Mencatat CI sukses untuk roadmap dan content-owner inputs; 50/50 test, 26 dokumen, 22 route, 0 issue, Astro check, dan build. |
 | 2.7.0 | 2026-12-04 | Mencatat merge PR #2, upgrade Astro, dynamic route templates awal, koreksi Node CI, perbaikan landmark/factual copy, dan penambahan smoke test 22 route. |
 | 2.8.0 | 2026-12-04 | Mencatat hasil quality gate pasca-merge PR #2, menyelaraskan Node/npm baseline, dan memutakhirkan progres Tahap 5/8. |
+| 2.9.0 | 2026-12-04 | Memperhalus Page/Service templates dengan intro dan breadcrumb, menahan data kontak/profil yang belum disetujui, serta menambah regression tests. |
