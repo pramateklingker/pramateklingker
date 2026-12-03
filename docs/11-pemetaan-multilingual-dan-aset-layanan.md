@@ -129,3 +129,39 @@ Tindak lanjut ketika tersedia browser/devtools atau akses file langsung:
 - Tidak diuji pengiriman form ke backend.
 - URL route yang tersedia tidak membuktikan kesetaraan isi terjemahan.
 - Hak penggunaan ulang logo, foto, dan dokumen tetap perlu persetujuan pemilik.
+
+
+## 10. Pemeriksaan parity dua halaman layanan (3 Desember 2026)
+
+### Konsultasi & Perizinan Lingkungan
+
+Halaman ID dan EN memuat set dokumen yang secara umum sepadan: AMDAL, UKL-UPL, SPPL, DELH, DPLH, ANDALALIN, RKL-RPL rinci, persetujuan teknis BMAL/BME, rincian teknis limbah B3, Surat Layak Operasi, dan monitoring lingkungan.
+
+Perbedaan struktur yang terlihat:
+- Di ID, Ka-ANDAL, ANDAL, dan RKL-RPL ditampilkan sebagai anak AMDAL; di EN, KA-ANDAL dan ANDAL berada di bawah AMDAL sedangkan RKL-RPL tampil sebagai item tersendiri.
+- Nama item di EN merupakan terjemahan dan ekspansi istilah Indonesia, misalnya Detailed RKL-RPL dan Operational Feasibility Certificate.
+- Belum dapat dipastikan apakah struktur tersebut sengaja berbeda atau sekadar perbedaan penyajian daftar.
+
+Tindak lanjut: minta pemilik menyetujui terminologi Inggris dan hierarki dokumen sebelum konten dipindahkan.
+
+### Laboratorium Lingkungan
+
+Halaman ID dan EN memiliki kelompok parameter yang sama:
+- Kualitas udara / Air Quality.
+- Kualitas air / Water Quality.
+- Kualitas tanah / Soil Quality.
+- Kualitas lumpur / Sludge Quality.
+- Biota.
+
+Sebagian besar daftar item berpadanan. Catatan editorial:
+- Halaman ID menampilkan ejaan "Air Limbah Domestil" pada daftar Kualitas Air; kemungkinan typo dari "Domestik", tetapi perlu konfirmasi editorial.
+- Halaman EN menerjemahkan item menjadi "Domestic wastewater".
+- Daftar sumber emisi, jenis air, parameter tanah/lumpur, dan biota pada umumnya sepadan; ada ekspansi penjelasan istilah TCLP pada versi EN.
+
+Sumber pembandingan:
+- https://pramatek.co.id/services/konsultasi-perizinan-lingkungan
+- https://pramatek.co.id/en/services/environmental-consulting-licensing
+- https://pramatek.co.id/services/laboratorium-lingkungan
+- https://pramatek.co.id/en/services/environmental-laboratory
+
+Catatan: pemeriksaan ini membandingkan teks dan hierarki yang diekstrak dari halaman publik, bukan layout visual atau keabsahan ruang lingkup layanan.
