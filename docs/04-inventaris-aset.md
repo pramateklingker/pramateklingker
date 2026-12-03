@@ -1,0 +1,98 @@
+# Inventaris Aset Publik — Pramatek
+
+Tanggal pemeriksaan: 2026-12-03  
+Sumber: tautan gambar dan dokumen yang tertanam pada halaman publik.
+
+## 1. Aset gambar yang berhasil diidentifikasi
+
+URL di bawah berasal dari tautan aset yang tertanam pada beranda. Nama file bersifat hash/acak dari sistem sumber; simpan URL asli sebagai referensi sampai file disalin dan diberi nama bermakna pada proyek Astro.
+
+| ID | Peran terdeteksi | Format | URL sumber |
+|---|---|---|---|
+| IMG-001 | Slide hero 1 | WebP | https://www.pramatek.co.id/storage/sliders/oSer80BxlOsWRntWbSmqHLTGuAkVMf0ji624cE92.webp |
+| IMG-002 | Slide hero 2 | WebP | https://www.pramatek.co.id/storage/sliders/4ubCLmvKnOxRsDorm7Q58hBDhBhcHr51rpL9k8OD.webp |
+| IMG-003 | Slide hero 3 | WebP | https://www.pramatek.co.id/storage/sliders/nxCkf0GePZhf2KxAy9SkS7mQ9JvCTomZrw5QYaVF.webp |
+| IMG-004 | Visual bagian About Us | WebP | https://www.pramatek.co.id/storage/landing-page/about-us/m03AVK6OCvCQCnWz7bKrworlsXV27KKvIGbE5Tiq.webp |
+| IMG-005 | Logo web | PNG | https://www.pramatek.co.id/assets/image/logo-web-2.png |
+| IMG-006 | Footer logo | belum dipastikan | Referensi gambar terdeteksi sebagai “Footer Logo”; URL belum berhasil diekstrak |
+
+## 2. Aset sertifikasi pada footer
+
+| ID | Label yang tampil | Format | URL sumber |
+|---|---|---|---|
+| CERT-001 | ISO/IEC 17025:2017 | WebP | https://www.pramatek.co.id/storage/certificates/GiQ2bo4iuqnA3dMOMn0bbnhKsm1r8RRt4kvNgTf0.webp |
+| CERT-002 | ISO 9001:2015 | WebP | https://www.pramatek.co.id/storage/certificates/y2y1n0iwwrlF6avdKN0puSD7XnxqtQoDCuUiHPQF.webp |
+| CERT-003 | Surat Registrasi Laboratorium Lingkungan dari Kementerian Lingkungan Hidup | WebP | https://www.pramatek.co.id/storage/certificates/G8uJdyRwnSflerJFdZgVJ30834s9w3ILFbcfSN6o.webp |
+| CERT-004 | Penunjukan PJK3 dari Kementerian Ketenagakerjaan | WebP | https://www.pramatek.co.id/storage/certificates/e76UV1lDhd9O4mPzj9eWEPJmzWeZ0vCU5ZP2qBfe.webp |
+
+## 3. Dokumen sertifikat publik yang ditemukan
+
+### Sertifikat akreditasi KAN
+- URL: https://www.pramatek.co.id/storage/certificate_files/bWOaZDcLVFPkmQXd1NK16nOJzNHV09NogmAeyHkJ.pdf
+- Nomor: LP-1655-IDN.
+- Pemegang: PT Pramatek Andal Analitika.
+- Standar: SNI ISO/IEC 17025:2017.
+- Tanggal ditetapkan: 22 Juni 2022.
+- Tanggal berlaku hingga: 21 Juni 2027.
+- Catatan dokumen menyebut sertifikat tidak boleh direproduksi sebagian; verifikasi ketentuan penggunaan sebelum menyalin/menampilkan ulang.
+
+### Surat registrasi Laboratorium Lingkungan
+- URL: https://pramatek.co.id/public/assets/image/certificate/Sertifikat%20KLHK/Registrasi%20KLHK%202025.pdf
+- Surat bertanggal: 24 April 2025.
+- Nomor registrasi tercantum: 00216/LPJ/LABLING-1/LRK/KLH (ejaan/format nomor pada lampiran perlu dicek langsung).
+- Masa berlaku yang tertulis: 21 Juni 2027.
+- Dokumen memiliki tiga halaman dan lampiran ruang lingkup parameter.
+- Ada ketidaksesuaian pengetikan nama/alamat dan referensi pemohon pada teks hasil ekstraksi. Jangan menyalin data legal dari hasil OCR tanpa membaca dokumen visual dan konfirmasi pemilik.
+
+## 4. Inventaris aset yang masih kosong
+
+Perlu pemeriksaan seluruh halaman detail layanan untuk menemukan:
+- Gambar hero tiap layanan.
+- Foto laboratorium, alat, sampling, tim/personel, atau fasilitas.
+- Ikon kategori parameter.
+- Ilustrasi/ornamen.
+- Aset sertifikasi tambahan pada halaman profil.
+- Favicon dan variasi logo (horizontal, vertikal, monokrom).
+- Font web lokal atau file icon.
+
+## 5. Usulan penamaan aset pada proyek Astro
+
+Setelah file sumber berhasil diperoleh dan pengguna memiliki hak untuk menggunakannya, gunakan nama yang stabil dan deskriptif, misalnya:
+
+```text
+public/
+└── images/
+    ├── brand/
+    │   ├── logo.svg
+    │   └── favicon.ico
+    ├── hero/
+    │   ├── home-01.webp
+    │   ├── home-02.webp
+    │   └── home-03.webp
+    ├── about/
+    │   └── company-profile.webp
+    ├── services/
+    │   ├── environmental-consulting.webp
+    │   ├── environmental-laboratory.webp
+    │   └── ...
+    └── certificates/
+        ├── iso-iec-17025.webp
+        ├── iso-9001.webp
+        ├── environmental-lab-registration.webp
+        └── ohs-appointment.webp
+```
+
+## 6. Catatan teknis pengelolaan aset
+
+- Jangan hotlink permanen ke domain sumber untuk produksi tanpa persetujuan pemilik dan pertimbangan stabilitas.
+- Catat sumber, lisensi/hak penggunaan, alt text, dimensi, dan ukuran file.
+- Gunakan WebP/AVIF untuk foto bila sesuai, tetapi pertahankan PDF sertifikat sebagai dokumen unduhan jika memang dibutuhkan.
+- Jangan mengubah atau memotong sertifikat resmi tanpa memeriksa aturan reproduksi.
+- Buat variasi ukuran gambar responsif dan lazy-load untuk aset non-hero.
+- Hero utama sebaiknya memiliki prioritas pemuatan dan dimensi/aspect ratio yang konsisten.
+
+## Sumber
+
+- Beranda: https://www.pramatek.co.id/
+- Sertifikat KAN: https://www.pramatek.co.id/storage/certificate_files/bWOaZDcLVFPkmQXd1NK16nOJzNHV09NogmAeyHkJ.pdf
+- Registrasi KLH: https://pramatek.co.id/public/assets/image/certificate/Sertifikat%20KLHK/Registrasi%20KLHK%202025.pdf
