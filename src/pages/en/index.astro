@@ -2,6 +2,7 @@
 import { getHomepage, getServices, getPages, getMenu } from '../../lib/content/load';
 import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { siteConfig } from '../../config/site';
 
 const locale = 'en' as const;
 const [homepage, services, pages, headerMenu, footerMenu] = await Promise.all([
