@@ -9,7 +9,7 @@ interface MenuEntry {
   children?: MenuEntry[];
 }
 interface ContentEntry {
-  kind: 'homepage' | 'page' | 'service';
+  kind: string;
   data: Record<string, any>;
 }
 interface Props {
