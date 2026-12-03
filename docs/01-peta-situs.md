@@ -12,7 +12,7 @@ Situs publik yang diperiksa menampilkan halaman beranda, halaman profil perusaha
 |---|---|---|
 | Beranda | https://pramatek.co.id/ | Terbaca |
 | Tentang Kami / Profil Perusahaan | https://pramatek.co.id/about-us | Terbaca |
-| Kontak Kami | https://pramatek.co.id/contact-us | Terbaca |\n| Sertifikasi | https://www.pramatek.co.id/certificate | Tautan ditemukan dari menu; isi halaman belum berhasil diperiksa |
+| Kontak Kami | https://pramatek.co.id/contact-us | Terbaca |\n| Sertifikasi | https://pramatek.co.id/certificate | Terbaca; diaudit pada dokumen 09 dan 10 |
 | Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/services/konsultasi-perizinan-lingkungan | Terbaca |
 | Laboratorium Lingkungan | https://pramatek.co.id/services/laboratorium-lingkungan | Terbaca |
 | Pemantauan Kualitas Air Limbah | https://pramatek.co.id/services/pemantauan-kualitas-air-limbah | Terbaca |
