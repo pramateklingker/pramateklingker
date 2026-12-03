@@ -99,7 +99,10 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Mencatat ketidaksesuaian package-lock.json dan pnpm-lock.yaml terhadap package.json; keduanya tidak mencantumkan @tailwindcss/vite dan tailwindcss pada root dependency importer.
   - [x] Memastikan package.json belum menetapkan field packageManager dan dua lockfile sama-sama berada di root.
   - [!] Sinkronisasi lockfile belum dilakukan karena tidak tersedia environment checkout lokal yang berhasil; workflow CI menggunakan npm install sementara, bukan npm ci. Ini belum memenuhi reproducible clean install.
-  - [~] Clean install lokal tidak dapat dijalankan pada sesi sebelumnya akibat kegagalan DNS. npm dipilih sebagai package manager operasional berdasarkan npm scripts dan package-lock.json yang sudah ada; workflow CI menjalankan npm install. Lockfile masih belum disinkronkan/di-commit dan pnpm-lock.yaml masih perlu dihapus setelah pemeriksaan workflow serta deployment.
+  - [x] npm ditetapkan sebagai satu-satunya package manager melalui package.json `packageManager: npm@10.9.0`.
+  - [x] package-lock.json diregenerasi melalui npm install di CI; @tailwindcss/vite dan tailwindcss kini tercatat.
+  - [x] pnpm-lock.yaml dihapus setelah lock npm tervalidasi.
+  - [x] Clean install reproducible diverifikasi menggunakan `npm ci --no-audit --no-fund` pada GitHub Actions.
 - [x] **1.2 — Audit halaman, route, dan IA**
   - [x] Memeriksa seluruh isi src/pages pada HEAD terkini; hanya index.astro tersedia.
   - [x] Membandingkan route aktual dengan IA dan src/config/route-manifest.ts.
@@ -151,11 +154,11 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [~] Aset lokal dan referensi eksternal terpetakan; metadata file dan hak penggunaan belum diverifikasi.
 - [x] Risiko, dependensi, prioritas, dan acceptance criteria diketahui.
 - [x] Audit statis serta prioritas tersimpan di docs/FRONTEND-AUDIT.md.
-- [~] CI telah dibuat dan berjalan; beberapa run sebelumnya dibatalkan oleh concurrency karena commit beruntun. Tunggu satu run untuk HEAD stabil sampai selesai dan perbaiki temuan aktual.
+- [x] GitHub Actions quality gates lulus pada commit `dbfc589ae5d20846bf5a16efecb8520480710ef7`: npm ci, npm test (34/34), npm run validate (26 dokumen, 22 route, 0 issue), npm run check, dan npm run build.
 - [ ] Browser validation desktop/tablet/mobile, keyboard, contrast, dan aksesibilitas selesai.
 - [x] Scope empat collection diputuskan dan dicatat pada ADR-001 berdasarkan IA; implementasi collection dan validator sudah diselaraskan.
-- [!] Package manager npm dipilih operasional, tetapi lockfile belum diregenerasi; pnpm lockfile belum diarsipkan/dihapus.
-- [ ] Smoke test seluruh 22 route lulus setelah route Astro diimplementasikan; saat ini file route dinamis masih belum dibangun.
+- [x] Package manager npm, package-lock, dan workflow npm ci sudah diselaraskan.
+- [ ] Smoke test seluruh 22 route lulus setelah route Astro diimplementasikan; saat ini file route dinamis masih belum dibangun. Ini gate implementasi routing, bukan klaim bahwa route sudah tersedia.
 
 ---
 
@@ -588,7 +591,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
 |---|---|---|---|
 | 2026-12-04 | Keputusan | Palet Teal–Burgundy–Warm Cream dipertahankan sebagai dasar visual | Rujuk `docs/design/COLOR-SYSTEM.md`; tidak membuka ulang tanpa alasan |
-| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |\n| 2026-12-04 | Blocker | Checkout lokal gagal karena DNS tidak dapat me-resolve github.com; belum ada workflow CI pada repository | Test/build belum dapat dieksekusi atau dibuktikan; siapkan environment/CI sebelum gate runtime |\n| 2026-12-04 | Scope decision | IA proyek secara eksplisit tidak memasukkan artikel/kategori; Technical Architecture menetapkan empat collection | Empat collection diadopsi sebagai subset scope proyek; PRD tetap menjadi kontrak teknis |\n| 2026-12-04 | Blocker | package.json, package-lock.json, dan pnpm-lock.yaml tidak konsisten | npm dipilih operasional; lockfile perlu diregenerasi dan pnpm lockfile dibersihkan setelah CI/deployment terverifikasi |\n| 2026-12-04 | Quality gate | Workflow frontend-quality.yml baru ditambahkan; run masih berjalan | Catat hasil CI setelah status completed; jangan menandai test/build lulus sebelum bukti tersedia |
+| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |\n| 2026-12-04 | Blocker | Checkout lokal gagal karena DNS tidak dapat me-resolve github.com; belum ada workflow CI pada repository | Test/build belum dapat dieksekusi atau dibuktikan; siapkan environment/CI sebelum gate runtime |\n| 2026-12-04 | Scope decision | IA proyek secara eksplisit tidak memasukkan artikel/kategori; Technical Architecture menetapkan empat collection | Empat collection diadopsi sebagai subset scope proyek; PRD tetap menjadi kontrak teknis |\n| 2026-12-04 | Resolved | package manager dan lockfile tidak konsisten | npm@10.9.0 ditetapkan; package-lock diperbarui; pnpm-lock dihapus; npm ci lulus |\n| 2026-12-04 | Quality gate | Workflow frontend-quality.yml | Run `47203397552` pada HEAD `dbfc589` sukses untuk npm ci, test, validate, Astro check, dan build |
 
 ## 7. Format pembaruan progres
 
@@ -607,4 +610,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |\n| 1.2.0 | 2026-12-04 | Menambahkan workflow CI, route smoke script, mengadopsi empat collection sesuai IA, dan memperbarui blocker/checklist berdasarkan eksekusi aktual. |\n| 1.3.0 | 2026-12-04 | Menerapkan scope empat collection pada konfigurasi Astro, validator, route resolver, loader, dan tests; mengarsipkan seed article/category serta memperbarui registry ID. |
+| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |\n| 1.2.0 | 2026-12-04 | Menambahkan workflow CI, route smoke script, mengadopsi empat collection sesuai IA, dan memperbarui blocker/checklist berdasarkan eksekusi aktual. |\n| 1.3.0 | 2026-12-04 | Menerapkan scope empat collection pada konfigurasi Astro, validator, route resolver, loader, dan tests; mengarsipkan seed article/category serta memperbarui registry ID. |\n| 1.4.0 | 2026-12-04 | Menetapkan npm tunggal, meregenerasi package-lock melalui CI, menghapus pnpm-lock, beralih ke npm ci, dan membuktikan seluruh quality gates lulus pada GitHub Actions. |
