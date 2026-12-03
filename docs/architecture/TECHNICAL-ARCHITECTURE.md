@@ -84,7 +84,7 @@ Aturan:
 - Nama collection harus konsisten dengan Content Contract.
 - Tidak menyimpan copy halaman, daftar layanan, FAQ, atau teks CTA spesifik di komponen/config.
 - Hindari catch-all route bila route file eksplisit lebih aman; pilih strategi setelah evaluasi route Astro dan uji collision. Daftar path tetap harus dapat dibandingkan dengan manifest IA.
-- Package manager baseline ditetapkan npm 10.9.0 dan satu package-lock.json; npm ci menjadi install gate. Versi runtime Node untuk CI ditetapkan 22.12.0. Adapter dan provider deployment tetap menunggu bukti lingkungan hosting.
+- Package manager baseline ditetapkan npm 10.9.9 dan satu package-lock.json; npm ci menjadi install gate. Versi runtime Node untuk CI ditetapkan 22.23.4 agar memenuhi minimum Astro 7.4.13 (`>=22.23.4`). Adapter dan provider deployment tetap menunggu bukti lingkungan hosting.
 
 ## 4. Content collections dan skema
 
