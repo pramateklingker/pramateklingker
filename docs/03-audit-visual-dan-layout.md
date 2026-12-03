@@ -248,3 +248,10 @@ Urutan aset yang diekstrak dari homepage:
 - EN: KAN/ISO/IEC 17025, PJK3, KLH, ISO 9001.
 
 URL pasangan dan pemetaan lengkap dicatat di docs/04-inventaris-aset.md. Perlu dibedakan antara logo/marka footer dan PDF/berkas sertifikat resmi pada halaman Sertifikasi. Urutan ekstraksi ini belum membuktikan urutan posisi visual final di browser.
+
+
+## 14. Perbandingan hero layanan ID–EN
+
+Seluruh tujuh gambar hero layanan pada halaman ID dan seluruh tujuh gambar hero layanan pada halaman EN telah dibuka melalui tautan gambar langsung. Tiga layanan menggunakan URL yang sama lintas bahasa (Laboratorium, Biomonitoring, Greenship); empat layanan menggunakan URL berbeda tetapi adegan foto terlihat sepadan (Konsultasi, Pemantauan Air Limbah, Riksa Uji K3, RoHS & SoC). Matriks URL pasangan lengkap ada di docs/04-inventaris-aset.md.
+
+Perbandingan ini hanya menilai isi visual yang tampak. Tidak membuktikan kesamaan file byte, resolusi, crop responsif, lisensi, atau izin pemakaian.
