@@ -40,11 +40,11 @@ const blocks = (service.data.blocks as unknown[]) || [];
   homepages={[]}
   serviceTitle={String(service.data.title)}
 >
-  <main class="mx-auto max-w-7xl px-5 py-10">
+  <article class="mx-auto max-w-7xl px-5 py-10">
     <header class="mb-8">
       <h1 class="text-3xl font-extrabold text-slate-950 mb-3">{service.data.title}</h1>
       <p class="text-lg text-slate-600">{service.data.intro}</p>
     </header>
     <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
-  </main>
+  </article>
 </SiteLayout>
