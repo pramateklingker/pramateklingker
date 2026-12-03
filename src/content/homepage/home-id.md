@@ -17,7 +17,7 @@ blocks:
       src: /images/placeholder-logo.svg
       alt: Logo abstrak PT Pramatek Andal Analitika
   - id: 2
-    component: service-grid
+    component: service-list
     title: Layanan Utama Kami
     serviceIds: [100, 102, 104, 106, 108, 110, 112]
   - id: 3
