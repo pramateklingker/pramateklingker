@@ -11,7 +11,7 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 - Aktivitas historis 1–9 telah dikelompokkan ke dalam lima tahap utama sesuai dokumen rencana.
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
-- Tahap 3/5: audit visual, aset, dan multilingual — sedang dikerjakan; 7/7 URL gambar hero layanan sudah teridentifikasi, inspeksi screenshot responsif masih terbuka.
+- Tahap 3/5: audit visual, aset, dan multilingual — sedang dikerjakan; 7/7 URL gambar hero layanan dan 11/11 pasangan rute utama ID–EN sudah teridentifikasi; inspeksi screenshot responsif dan pengukuran aset masih terbuka.
 - Tahap 4/5: spesifikasi teknis Astro — draft tersedia, menunggu hasil tahap 3.
 - Tahap 5/5: validasi akhir dan penutupan riset — belum dimulai.
 - Temuan yang berasal dari pemeriksaan halaman dicatat bersama URL sumber. Hal yang belum dapat dipastikan ditandai sebagai perlu verifikasi.
