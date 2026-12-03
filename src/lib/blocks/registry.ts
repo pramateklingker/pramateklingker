@@ -26,6 +26,7 @@ const heroSchema = z.object({
   component: z.literal('hero'),
   schema: schemaField,
   title: z.string().trim().min(1),
+  eyebrow: z.string().trim().min(1).optional(),
   description: z.string().trim().min(1).optional(),
   image: imageSchema.optional(),
 }).strict();
