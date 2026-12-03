@@ -1,0 +1,97 @@
+# Project Block & Schema Registry
+
+> **ID:** ARCH-BLOCK-001  
+> **Version:** 1.0.0  
+> **Status:** Active implementation baseline  
+> **Normative reference:** [PRD Situs Astro](https://github.com/skyforgged/prd-situs-astro) — read-only
+
+## 1. Purpose and authority
+
+This document records the explicit subset of the PRD's block and Schema.org contracts adopted by this project. It does not replace or modify the PRD.
+
+Authority order:
+1. PRD Website Constitution and Content Contract.
+2. PRD Validator Milestone 4 and component/block catalog.
+3. Project Information Architecture and four active content collections.
+4. This project registry and its tested implementation.
+
+A block may be added only when its frontmatter contract, renderer, reference rules, and tests are delivered together. A visual UI component is not automatically a frontmatter block.
+
+## 2. Active content contract
+
+The project currently exposes four runtime collections: `homepage`, `menu`, `page`, and `service`. Article and category are not active public collections.
+
+Every active document has a required `schema.type` whose value is constrained by its content kind:
+
+| Content kind | Allowed `schema.type` | Mapping source |
+|---|---|---|
+| homepage | `WebPage` | `title` → `name`; `description` → `description`; canonical route → `url` |
+| menu | `SiteNavigationElement` | `title` → `name` |
+| page | `WebPage`, `AboutPage`, `ContactPage`, `CollectionPage` | `title` → `name`; `description` → `description`; canonical route → `url` |
+| service | `Service` | `title` → `name`; `description` → `description`; provider → Organization |
+
+`DefinedTerm` is not a page-level type. When a future glossary/definition page is approved, it must use a valid page-level type and declare `schema.mainEntity.type: DefinedTerm` with the PRD's semantic intro rules and a dedicated JSON-LD mapping. The current project has no such page, so it is not enabled in the active content schema.
+
+Unknown page-level schema types and unknown properties are rejected by the active Zod schemas. The active registry deliberately does not claim support for all Schema.org types in the PRD catalog.
+
+## 3. Active block registry
+
+The current runtime registry is `src/lib/blocks/registry.ts`. Only these identifiers are currently accepted:
+
+| Frontmatter `component` | Status/source | Required props | Optional props | Renderer |
+|---|---|---|---|---|
+| `hero` | PRD page-structure block | `id`, `title` | `description`, `image {src, alt}` | Hero branch in `BlockRenderer.astro` |
+| `service-list` | PRD catalog block; project adapter | `id`, `title`, `serviceIds[]` | none | ServiceList branch in `BlockRenderer.astro` |
+| `cta` | PRD catalog block | `id`, `title` | `description`, `action` | CTA branch in `BlockRenderer.astro` |
+| `rich-text` | Retained project extension for existing Page/Service content; not claimed as a PRD catalog identifier | `id`, `content` | none | RichText branch in `BlockRenderer.astro` |
+| `contact-panel` | PRD catalog block | `id`, `title` | `channels[]` | ContactPanel branch in `BlockRenderer.astro` |
+
+### 3.1 Explicit project adapter: service-list
+
+The PRD catalog records several source-specific APIs for `service-list`; there is no single universal props shape across those projects. This project adopts a small explicit adapter:
+
+- `serviceIds` is an ordered array of numeric IDs referencing active Service documents in the same locale.
+- The renderer resolves each ID to a Service document and renders its title, description, and locale-aware route.
+- Missing or cross-locale IDs are validation errors; they are never silently omitted.
+- The adapter does not copy service content into the homepage frontmatter.
+
+This preserves the existing editorial selection of homepage services while using the PRD's `service-list` identifier. It is a project-specific API, not a claim that every PRD implementation uses `serviceIds`.
+
+### 3.2 Explicit project extension: rich-text
+
+Existing Page and Service documents use `rich-text`. It is retained temporarily as a project extension so content is not lost during the transition. Its content is Markdown authored in the repository. It must not be used for arbitrary untrusted HTML. A later content migration may adopt a canonical PRD editorial block after its exact props contract is selected.
+
+### 3.3 Strict behavior
+
+- Block IDs are positive integers and unique within their owning document.
+- The discriminator is `component`; unknown identifiers fail Zod validation.
+- Each block object is strict; unknown props fail validation.
+- The renderer parses each block against the same registry before rendering.
+- The renderer has an explicit branch for every registered identifier; no generic silent fallback exists.
+- Block order is the original frontmatter array order.
+- Active blocks currently allow no block-level Schema.org declaration. This is intentional: none of the five active block contracts has an approved block schema mapping. A future FAQ/HowTo/ItemList block must be registered with an approved type, exact source mapping, visible-content parity, and tests before `schema` can be enabled.
+
+## 4. Cross-reference rules
+
+The content validator additionally verifies:
+- `service-list.serviceIds[]` points to an active Service document with the same locale.
+- `cta.action.pageId` points to an active Page or Homepage document with the same locale.
+- Each CTA action has exactly one target: `pageId` or `url`.
+
+## 5. Implementation map
+
+| Concern | File |
+|---|---|
+| Block identifier, strict props schemas, renderer mapping, allowed block schema types | `src/lib/blocks/registry.ts` |
+| Active document schemas and page-level Schema.org type constraints | `src/lib/validation/content-schemas.ts` |
+| Cross-document reference checks | `src/lib/validation/validate.ts` |
+| Astro block renderer | `src/components/blocks/BlockRenderer.astro` |
+| Homepage source documents | `src/content/homepage/home-id.md`, `home-en.md` |
+| Registry/schema tests | `tests/blocks.test.ts`, `tests/content-schemas.test.ts` |
+
+## 6. PRD references
+
+- [Content Contract 1.6](https://github.com/skyforgged/prd-situs-astro/blob/main/content-contract/CONTENT-CONTRACT.md)
+- [Frontmatter Templates 1.4](https://github.com/skyforgged/prd-situs-astro/blob/main/content-contract/FRONTMATTER-TEMPLATES.md)
+- [Astro Component & Block Catalog](https://github.com/skyforgged/prd-situs-astro/blob/main/catalog/ASTRO-COMPONENT-BLOCK-CATALOG.md)
+- [Validator Milestone 4](https://github.com/skyforgged/prd-situs-astro/blob/main/VALIDATOR-MILESTONE-4.md)
