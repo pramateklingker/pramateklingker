@@ -146,12 +146,12 @@ Temuan ini mengubah tingkat kepastian inventaris: sebelumnya URL tiga slide ID/E
 
 ## 8. Inspeksi visual gambar hero layanan
 
-Tiga dari tujuh aset layanan berhasil dibuka:
+Seluruh tujuh aset layanan berhasil dibuka melalui tautan gambar langsung pada masing-masing halaman. Empat gambar yang sebelumnya belum terlihat kemudian berhasil diperiksa: Konsultasi & Perizinan (konsultasi melalui laptop), Riksa Uji K3 (diskusi tim), Pemantauan Air Limbah (pengambilan sampel di instalasi), dan RoHS & SoC (pengujian instrumen laboratorium). Tiga gambar lainnya telah dicatat sebelumnya (Laboratorium Lingkungan, Greenship, Biomonitoring):
 - Laboratorium Lingkungan: foto personel dan instrumen di ruang laboratorium.
 - Greenship Building Assessment: foto inspeksi/pengukuran lapangan di luar ruangan.
 - Biomonitoring: foto tangan bersarung tangan menangani sampel/peralatan laboratorium.
 
-Empat aset lain belum berhasil ditampilkan melalui alat pemeriksaan. Status URL tetap ditemukan; konten visual belum diverifikasi. Detail dan URL tercatat di docs/04-inventaris-aset.md.
+Status visual hero layanan: **7/7 diperiksa**. URL aktif dan riwayat koreksi hash dicatat di docs/04-inventaris-aset.md.
 
 ## 9. Checklist gap setelah inspeksi tambahan
 
