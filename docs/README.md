@@ -49,3 +49,11 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 ## Batasan
 
 Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat diakses. Belum mencakup inspeksi browser pixel-perfect pada seluruh viewport, pengujian backend form, pengujian seluruh target unduhan, audit SEO teknis lengkap, atau pengujian performa.
+
+
+### Pembaruan inspeksi visual aset (3 Desember 2026)
+
+- Tiga banner homepage ID dan tiga banner EN telah dilihat langsung; versi EN memakai aset gambar terpisah dengan teks Inggris tertanam.
+- Tiga dari tujuh hero layanan berhasil dilihat langsung; empat sisanya masih belum terverifikasi secara visual.
+- Temuan dicatat di audit visual dan layout (docs/03), inventaris aset (docs/04), dan audit lanjutan halaman umum (docs/13).
+- Tahap 3/5 tetap berjalan. Screenshot desktop/mobile, computed CSS, font, warna, favicon, metadata ukuran aset, dan validasi interaksi belum tuntas.
