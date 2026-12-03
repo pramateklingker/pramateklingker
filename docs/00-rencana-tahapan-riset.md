@@ -188,3 +188,8 @@ Tahap 3/5 tetap **SEDANG DIKERJAKAN** karena screenshot desktop/mobile, DOM/inte
 Klik langsung pada gambar “Tentang Kami” di halaman Profil Perusahaan ID dan EN membuktikan kedua halaman menggunakan URL yang sama: https://pramatek.co.id/assets/image/about-us-image.webp. URL yang sebelumnya tercatat sebagai IMG-004 pada inventaris bukan target gambar yang ditautkan halaman saat pemeriksaan. Referensi aktif dan riwayat koreksi telah dicatat di docs/04; rincian visual dicatat di docs/03 dan docs/13.
 
 Pemeriksaan ini menutup satu ketidakpastian URL aset profil saja. Status Tahap 3/5 tetap **SEDANG DIKERJAKAN**; screenshot viewport, metadata byte/dimensi seluruh aset, CSS/font/favicon, dan uji interaksi tetap belum terverifikasi.
+
+ 
+## Pembaruan progres Tahap 3/5 — identifikasi logo footer (3 Desember 2026)
+
+Tautan gambar logo pada header dan footer halaman Profil Perusahaan ID dan EN diikuti. Keduanya merujuk ke file yang sama: https://pramatek.co.id/assets/image/logo-web-2.png. Status IMG-006 yang sebelumnya “URL belum diketahui” diperbarui menjadi URL terverifikasi di docs/04. Belum ada bukti tentang variasi logo lain untuk latar gelap atau tampilan mobile. Tahap 3/5 tetap berjalan.
