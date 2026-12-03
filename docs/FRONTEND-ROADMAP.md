@@ -232,11 +232,13 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [~] **3.3 — Navigasi mobile**
   - [x] Gunakan native `details/summary` disclosure agar menu tetap bekerja tanpa JavaScript.
   - [x] Sediakan nested menu dan focus state yang terlihat.
-  - [ ] Uji keyboard, Escape/close behavior, screen reader, dan viewport perangkat aktual.
-- [~] **3.4 — Footer**
+  - [x] Tangani Escape untuk menutup menu dan mengembalikan fokus ke summary; ditambah source-level regression test.
+  - [ ] Uji screen reader dan viewport perangkat aktual di browser.
+- [x] **3.4 — Footer**
   - [x] Render tautan footer dari collection `menu` lokasi `footer`.
   - [x] Gunakan tahun copyright dinamis.
-  - [ ] Pindahkan identitas dan informasi kontak footer ke konfigurasi organisasi yang telah diverifikasi.
+  - [x] Pindahkan nama brand dan theme color ke `src/config/site.ts`.
+  - [ ] Data kontak footer belum ditampilkan karena data kontak saat ini masih menunggu verifikasi pemilik.
 - [~] **3.5 — Komponen dasar**
   - [x] Terapkan primitive awal hero, service card/list, CTA, rich text, dan contact panel.
   - [x] Ekstrak Container, SectionHeading, ServiceCard, dan ButtonLink sebagai komponen reusable serta gunakan pada BlockRenderer.
@@ -263,8 +265,9 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Dokumentasikan project Block & Schema Registry serta adapter `serviceIds` yang spesifik proyek.
   - [x] Tambahkan pemeriksaan referensi service-list dan CTA ke dokumen target dengan locale yang sama.
   - [~] Block-level Schema.org belum diaktifkan untuk lima block ini; perluasan hanya dilakukan setelah pasangan type, mapping, dan test disetujui.
-  - [x] Unit test registry/schema dan UI shell, content validation, Astro check, serta production build lulus pada commit `eac2528de2ab4fbc8bb344f750b703d3e4dafd91`.
-  - [ ] Render/browser test dan keyboard/visual QA masih menunggu.
+  - [x] Unit test registry/schema, UI shell, navigasi, content validation, Astro check, serta production build lulus pada commit `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879`.
+  - [x] 47/47 unit test lulus; validasi 26 dokumen, 22 route, 0 issue.
+  - [ ] Render/browser test, screen reader, dan responsive visual QA masih menunggu.
 
 ### Keluaran wajib
 
@@ -284,7 +287,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
 - [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
-- [x] Quality gates CI lulus pada commit `eac2528de2ab4fbc8bb344f750b703d3e4dafd91` (run `47207592576`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
+- [x] Quality gates CI lulus pada commit `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` (run `47207967914`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
 - [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
@@ -640,6 +643,8 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — quality verification | `8f4cca9d879d8b25d9419831f788e131817c5c54` | Memperbaiki regression test setelah shell dipindahkan dari index ke layout/component; seluruh gate lulus: npm ci, npm test (44/44), validate (26 dokumen, 22 route, 0 issue), Astro check, dan build | [GitHub Actions run 47207101082](https://github.com/pramateklingker/pramateklingker/actions/runs/47207101082) sukses |
 | 2026-12-04 | Tahap 3/8 — reusable UI primitives | `08189961683fd13f8c2bf12d569198eaa8c42545`, `8f6b406119cacf6e3396c858c404ae8fd02ef4c1`, `d84737666ae66ee7948e7ec7b57672216a3498ea`, `fea9608cfca03ac30831aebae77af124eb1112ba`, `ada20128692aed9606ba477815c3b9590d100da7`, `3806fd0a1b3d928e296bccd7cb482ac5eec044ec`, `585c245814985bcdc2099d96ceac563ea05ceaf4` | Menambahkan Container, SectionHeading, ServiceCard, ButtonLink, mengintegrasikan ke BlockRenderer, dan menjaga kontras CTA | Source terverifikasi; CI berikutnya lulus |
 | 2026-12-04 | Tahap 3/8 — UI regression test | `eac2528de2ab4fbc8bb344f750b703d3e4dafd91` | Memperbarui test agar mengikuti pemisahan homepage ke layout, navigasi, block renderer, dan UI primitives | [GitHub Actions run 47207592576](https://github.com/pramateklingker/pramateklingker/actions/runs/47207592576) sukses: 44/44 tests, 26 dokumen, 22 routes, 0 issues, Astro check, build |
+| 2026-12-04 | Tahap 3/8 — site config dan mobile accessibility | `261db35dcf480de2688ae58351ec80c52ae7f7bf`, `4d0faa39532bf353e1318be1b7db827df977e1fe`, `27405ad98e55d490f59fc7277ff900ca089e447c`, `f3cbbcd7005bb122c1774a19c6cc6c51f1ab63e6`, `e293abf23febf9693fa7081cb7353553307459c3` | Memusatkan nama brand/theme color, menghubungkan konfigurasi ke layout/header/footer, dan menambahkan Escape close dengan focus return | Source diverifikasi; test ditambahkan |
+| 2026-12-04 | Tahap 3/8 — navigation tests and CI | `81c9d6bd356bf7f8707dfef45f58606a45b9e1e2`, `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` | Menambahkan test recursive menu, mobile disclosure, Escape, focus restore, dan brand config | [GitHub Actions run 47207967914](https://github.com/pramateklingker/pramateklingker/actions/runs/47207967914) sukses: 47/47 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -680,3 +685,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 1.8.0 | 2026-12-04 | Menambahkan SiteLayout reusable, header/footer berbasis menu Markdown, navigasi desktop/mobile, dan memperbarui checklist Tahap 3. |
 | 1.9.0 | 2026-12-04 | Mencatat hasil quality gates Tahap 3: 44/44 test, validasi 26 dokumen/22 route tanpa issue, Astro check, dan build berhasil; menandai item CI yang telah terbukti. |
 | 2.0.0 | 2026-12-04 | Menambahkan komponen UI reusable yang dipakai renderer, memperbarui checklist 3.5, dan mencatat CI ulang yang lulus pada 44/44 test. |
+| 2.1.0 | 2026-12-04 | Memusatkan identitas brand, menambahkan Escape handling pada navigasi mobile, dan mencatat CI sukses dengan 47/47 test serta content validation tanpa issue. |
