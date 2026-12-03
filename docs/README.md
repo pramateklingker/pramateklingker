@@ -93,3 +93,8 @@ Halaman Kontak EN telah berhasil dibuka melalui host non-www. Struktur field kon
 ### Pembaruan revalidasi Profil Perusahaan (3 Desember 2026)
 
 Halaman Profil Perusahaan ID dan EN dibuka ulang. Struktur bagian utama sepadan; anomali uraian Ketidakberpihakan/Impartiality dan Tata Kelola/Responsible Governance kembali dikonfirmasi untuk persetujuan redaksi pemilik. Label judul hasil pemeriksaan kedua halaman berbunyi “Kontak Kami”, tetapi elemen title HTML belum diverifikasi. Rincian dan batas interpretasi dicatat di docs/13. Tahap 3/5 tetap berjalan.
+
+ 
+### Pembaruan audit sertifikasi (3 Desember 2026)
+
+Tautan unduhan sertifikasi ID–EN diperiksa langsung. Amendemen lampiran akreditasi LP-1655-IDN AMD-1 berhasil dibuka (7 halaman, ditetapkan 27 Februari 2026, masa berlaku tertulis 30 April 2025–28 April 2030); halaman ID dan EN berbeda pada daftar berkas PJK3; dan dua PDF ISO 9001 yang berlabel KAN/UKAS di halaman EN menyebut Bureau Veritas sebagai penerbit. Detail target dan batas interpretasi dicatat di docs/08, docs/09, dan docs/10. Tahap 3/5 tetap berjalan.
