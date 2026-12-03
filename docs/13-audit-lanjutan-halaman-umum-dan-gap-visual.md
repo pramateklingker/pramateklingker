@@ -298,3 +298,23 @@ Namun isi halaman /about-us dan /en/about-us adalah Company Profile, Vision & Mi
 - Ada typo pada bagian “Mengapa Kami?”: “menentuakan” (seharusnya diperiksa dan disetujui redaksi pemilik).
 
 Halaman EN memperlihatkan uraian komitmen yang berbeda dan lebih konsisten dengan heading masing-masing. Jadikan sebagai bahan review editorial, bukan koreksi otomatis tanpa persetujuan pemilik.
+
+ 
+## 18. Revalidasi homepage ID–EN (3 Desember 2026)
+
+Kedua homepage dibuka langsung:
+- ID: https://pramatek.co.id/
+- EN: https://pramatek.co.id/en
+
+Hasil ekstraksi hari ini:
+- ID memuat tiga image hero berurutan Image 1, Image 2, Image 3; EN memuat Image 3, Image 2, Image 1. Belum diketahui apakah ini urutan tayang slider atau urutan DOM.
+- Keduanya memuat kelompok tujuh layanan dua kali, satu sebelum dan satu setelah CTA “Lihat Selengkapnya”. Pada halaman EN, teks CTA juga masih “Lihat Selengkapnya”, belum diterjemahkan.
+- Judul halaman yang dikembalikan sesuai bahasa: “Pramatek | Konsultan dan Laboratorium Lingkungan” pada ID dan “Environmental Consulting & Laboratory | Pramatek” pada EN.
+- Footer masih mencantumkan copyright © 2024 pada kedua bahasa.
+
+Tindak lanjut:
+- [ ] Periksa screenshot dan DOM untuk memastikan apakah kelompok layanan kedua tampil ganda atau merupakan markup panel/responsif.
+- [ ] Konfirmasi teks CTA bahasa Inggris yang seharusnya.
+- [ ] Verifikasi urutan slide sebenarnya pada browser, termasuk autoplay dan kontrol.
+- [ ] Konfirmasi apakah copyright 2024 memang dipertahankan.
+
