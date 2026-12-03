@@ -12,12 +12,9 @@ seo:
 blocks:
   - id: 1
     component: rich-text
-    content: Pramatek Andal Analitika provides environmental K3 testing, environmental laboratory, and environmental consulting services.
+    content: The organization profile is pending owner verification and approval.
 updatedDate: 2026-12-03T00:00:00Z
 locale: en
 translationPageId: 20
-featuredImage:
-  src: /images/placeholder-profile.svg
-  alt: Abstract logo profile
 publishedDate: 2026-12-03T00:00:00Z
 ---
