@@ -10,9 +10,7 @@ const data = homepage?.data as Record<string, unknown> | undefined;
 const blocks = (data?.blocks as Array<any>) || [];
 const seo = data?.seo as Record<string, unknown> | undefined;
 
-// Helper to find service by ID
 const getServiceById = (id: number) => services.find((s) => Number(s.data.id) === id);
-// Helper to find page URL by ID
 const getPageUrl = (pageId?: number) => {
   if (!pageId) return '#';
   const page = pages.find((p) => Number(p.data.id) === pageId);
@@ -28,16 +26,18 @@ const getPageUrl = (pageId?: number) => {
     <title>{seo?.title || data?.title || 'PT Pramatek Andal Analitika'}</title>
     <meta name="description" content={seo?.description || data?.description || ''} />
   </head>
-  <body style="font-family: system-ui, -apple-system, sans-serif; color: #1e293b; line-height: 1.6; margin: 0; background: #f8fafc;">
-    <a href="#main" class="sr-only" style="position: absolute; left: -9999px;">Lewati ke konten utama</a>
-    
-    <header style="background: #0f172a; color: #fff; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center;">
-      <div style="font-weight: bold; font-size: 1.25rem;">PT Pramatek Andal Analitika</div>
-      <nav style="display: flex; gap: 1.5rem; font-size: 0.95rem;">
-        <a href="/" style="color: #fff; text-decoration: none;">Beranda</a>
-        <a href="/about-us" style="color: #cbd5e1; text-decoration: none;">Tentang Kami</a>
-        <a href="/certificate" style="color: #cbd5e1; text-decoration: none;">Sertifikat</a>
-        <a href="/contact-us" style="color: #cbd5e1; text-decoration: none;">Kontak</a>
+  <body>
+    <a href="#main" class="skip-link">Lewati ke konten utama</a>
+
+    <header class="site-header">
+      <a class="site-brand" href="/" aria-label="PT Pramatek Andal Analitika — Beranda">
+        PT Pramatek Andal Analitika
+      </a>
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="/" aria-current="page">Beranda</a>
+        <a href="/about-us">Tentang Kami</a>
+        <a href="/certificate">Sertifikat</a>
+        <a href="/contact-us">Kontak</a>
       </nav>
     </header>
 
@@ -47,13 +47,13 @@ const getPageUrl = (pageId?: number) => {
           {blocks.map((block: any) => {
             if (block.component === 'hero') {
               return (
-                <section style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); color: #fff; padding: 5rem 2rem; text-align: center;">
-                  <div style="max-width: 800px; margin: 0 auto;">
-                    <h1 style="font-size: 2.75rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2;">{block.title}</h1>
-                    {block.description && <p style="font-size: 1.25rem; color: #93c5fd; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">{block.description}</p>}
+                <section class="hero">
+                  <div class="hero__inner">
+                    <h1>{block.title}</h1>
+                    {block.description && <p class="hero__description">{block.description}</p>}
                     {block.image && (
-                      <div style="margin-top: 2rem;">
-                        <img src={block.image.src} alt={block.image.alt} style="max-height: 180px; margin: 0 auto; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3));" />
+                      <div class="hero__media">
+                        <img src={block.image.src} alt={block.image.alt} />
                       </div>
                     )}
                   </div>
@@ -63,18 +63,20 @@ const getPageUrl = (pageId?: number) => {
 
             if (block.component === 'service-grid') {
               return (
-                <section style="max-width: 1200px; margin: 4rem auto; padding: 0 1.5rem;">
-                  <h2 style="font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 2.5rem; color: #0f172a;">{block.title}</h2>
-                  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem;">
+                <section class="content-section" aria-labelledby="services-title">
+                  <h2 class="section-title" id="services-title">{block.title}</h2>
+                  <div class="service-grid">
                     {block.serviceIds.map((sId: number) => {
                       const srv = getServiceById(sId);
                       if (!srv) return null;
                       return (
-                        <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.75rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); transition: transform 0.2s;">
-                          <h3 style="font-size: 1.25rem; font-weight: 600; color: #1e3a8a; margin-bottom: 0.75rem;">{srv.data.title}</h3>
-                          <p style="color: #64748b; font-size: 0.95rem; margin-bottom: 1.25rem;">{srv.data.description}</p>
-                          <a href={`/services/${srv.data.slug}`} style="display: inline-block; color: #2563eb; font-weight: 600; text-decoration: none; font-size: 0.9rem;">Selengkapnya →</a>
-                        </div>
+                        <article class="service-card">
+                          <h3>{srv.data.title}</h3>
+                          <p>{srv.data.description}</p>
+                          <a class="service-card__link" href={`/services/${srv.data.slug}`}>
+                            Selengkapnya <span aria-hidden="true">→</span>
+                          </a>
+                        </article>
                       );
                     })}
                   </div>
@@ -84,12 +86,12 @@ const getPageUrl = (pageId?: number) => {
 
             if (block.component === 'cta') {
               return (
-                <section style="background: #1e3a8a; color: #fff; padding: 4rem 2rem; text-align: center; margin-top: 4rem;">
-                  <div style="max-width: 700px; margin: 0 auto;">
-                    <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem;">{block.title}</h2>
-                    {block.description && <p style="font-size: 1.1rem; color: #bfdbfe; margin-bottom: 2rem;">{block.description}</p>}
+                <section class="cta-section">
+                  <div class="cta-section__inner">
+                    <h2>{block.title}</h2>
+                    {block.description && <p class="cta-section__description">{block.description}</p>}
                     {block.action && (
-                      <a href={block.action.url || getPageUrl(block.action.pageId)} style="display: inline-block; background: #f97316; color: #fff; padding: 0.875rem 2rem; border-radius: 0.5rem; text-decoration: none; font-weight: 700; font-size: 1rem; box-shadow: 0 4px 12px rgba(249,115,22,0.4);">
+                      <a class="cta-button" href={block.action.url || getPageUrl(block.action.pageId)}>
                         {block.action.label}
                       </a>
                     )}
@@ -102,14 +104,14 @@ const getPageUrl = (pageId?: number) => {
           })}
         </div>
       ) : (
-        <div style="padding: 4rem; text-align: center;">
+        <section class="empty-state">
           <h1>PT Pramatek Andal Analitika</h1>
           <p>Layanan Riksa Uji K3, Laboratorium Lingkungan, dan Konsultasi Perizinan Terpadu.</p>
-        </div>
+        </section>
       )}
     </main>
 
-    <footer style="background: #0f172a; color: #94a3b8; padding: 3rem 2rem; text-align: center; font-size: 0.875rem; border-top: 1px solid #1e293b;">
+    <footer class="site-footer">
       <p>&copy; 2026 PT. Pramatek Andal Analitika. Hak cipta dilindungi undang-undang.</p>
     </footer>
   </body>
