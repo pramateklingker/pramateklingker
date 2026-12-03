@@ -759,3 +759,32 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2026-12-04 | `a2cdc4ce9d172b658637edffc4d59cfd29095583` | Merge PR #4 — Service Authoring Guide | Merge terkonfirmasi; CI pasca-merge belum dikonfirmasi |
 | 2026-12-04 | `6e994c2f61b5ebbb9c91444834bbb2ce959ca940` | Menambahkan Service Block-Driven Content Architecture | Commit berhasil; CI belum diperiksa |
 | 2026-12-04 | `ea5a1c4ec3dec65f14414151123a5b6f2c24ae22` | Menyelaraskan Service Authoring Guide dengan registry aktual | Commit berhasil; CI belum diperiksa |
+
+## 10. Contoh halaman layanan berbasis riset — Konsultasi & Perizinan Lingkungan
+
+### 10.1 Riset dan penyusunan draft
+
+- [x] Membuka pasangan halaman layanan Pramatek bahasa Inggris karena URL Indonesia tidak berhasil diakses pada pemeriksaan ini.
+- [x] Membandingkan daftar layanan Pramatek dengan inventaris konten publik dan entri Service aktif (ID 100 / EN 101).
+- [x] Menggunakan hasil riset kompetitor terdahulu sebagai konteks, dengan batas bahwa docs/14–docs/26 berfokus pada Riksa Uji Lingkungan Kerja/higiene industri.
+- [x] Menambahkan benchmark yang lebih langsung untuk konsultansi perizinan lingkungan: Medialab, Surveyor Indonesia, SUCOFINDO, Greenfield Environment Solution, Deka Konsultan Indonesia, dan Enviro Buntari.
+- [x] Meninjau sumber regulasi primer/otoritatif: PP 22/2021, PP 28/2025, Permen LHK 4/2021, dan Permen LH/BPLH 22/2025.
+- [x] Membuat `docs/examples/DRAFT-SERVICE-KONSULTASI-PERIZINAN-LINGKUNGAN.md` dengan draft YAML 10 block, struktur section, proses usulan, FAQ, CTA, benchmark, sumber, dan checklist persetujuan.
+- [x] Mempertahankan ID 100 dan translationServiceId 101 sebagai draft pengganti konten aktif; tidak membuat ID baru.
+- [x] Tidak mengubah entri Service aktif dan tidak menggunakan featuredImage placeholder dalam draft.
+- [x] Menambahkan tautan draft pada `docs/README.md`.
+- [ ] Memvalidasi ruang lingkup layanan, alur operasional, deliverable, tenaga ahli, dan klaim teknis bersama pemilik layanan.
+- [ ] Review legal atas terminologi dan rujukan peraturan yang berlaku saat publikasi.
+- [ ] Implementasikan block `content-section`, `howto`, dan `faq` pada Zod registry, renderer Astro, styling, dan tests sebelum migrasi konten ke runtime.
+- [ ] Setelah persetujuan, migrasikan konten ke `src/content/service/konsultasi-perizinan-lingkungan-id.md` dan selaraskan versi EN.
+
+### 10.2 Batas status
+
+Draft ini merupakan rancangan konten editorial berbasis sumber publik, bukan bukti bahwa seluruh jenis layanan, tahapan, output, atau pendampingan telah disetujui dan tersedia dalam ruang lingkup operasional Pramatek. Penapisan dan keputusan penerbitan persetujuan tetap mengikuti ketentuan serta kewenangan instansi terkait. Block modular yang direncanakan belum tersedia di runtime.
+
+### 10.3 Catatan commit
+
+| Tanggal | Commit | Perubahan | Status |
+|---|---|---|---|
+| 2026-12-04 | `2032cce1dd5f4a2e9b43aeaca238cd1c16adc2bc` | Draft riset dan YAML halaman Konsultasi & Perizinan Lingkungan | Tersimpan di docs; belum disetujui untuk publikasi |
+| 2026-12-04 | `f6abe44453c066864315e95c30ac7ca1b00a45d8` | Menambahkan tautan draft pada indeks dokumentasi | Commit berhasil |
