@@ -1,0 +1,80 @@
+# Audit Halaman Sertifikasi dan Kontak
+
+Tanggal: 3 Desember 2026  
+Sumber: halaman publik `/certificate` dan `/contact-us`, termasuk tautan unduhan yang terdaftar pada halaman.
+
+## 1. Halaman Sertifikasi
+
+URL: https://pramatek.co.id/certificate
+
+Halaman menampilkan kelompok dokumen berikut:
+
+| Kelompok | Berkas yang ditampilkan | Catatan |
+|---|---|---|
+| ISO/IEC 17025:2017 | Sertifikat KAN.jpg; LP 1655 IDN (L) AMD1_2026.pdf | Ada dua tautan unduhan yang ditampilkan. |
+| Penunjukan PJK3 dari Kementerian tenaga Kerja | “Tidak ada berkas” pada daftar halaman | Tidak konsisten dengan PDF SKP PJK3 2025 yang ditemukan pada direktori publik situs. |
+| Surat Registrasi Laboratorium Lingkungan dari Kementerian Lingkungan Hidup | Registrasi KLHK 2025_page-0001.jpg sampai page-0005.jpg | Lima berkas gambar terpisah. |
+| ISO 9001:2015 | SERTIFIKAT_ISO_9001_2015_KAN_PRAMATEK.pdf; SERTIFIKAT_ISO_9001_2015_UKAS_PRAMATEK.pdf | Dua berkas unduhan. |
+
+### Temuan anomali
+
+1. Ekstraksi halaman menampilkan kelompok sertifikasi berulang beberapa kali. Ini bisa berasal dari struktur tab/slider atau duplikasi DOM untuk layout responsif, tetapi belum dapat dipastikan tanpa inspeksi browser.
+2. Bagian PJK3 menampilkan “Tidak ada berkas”, padahal direktori aset publik memiliki PDF `SKP PJK3 Pramatek 2025.pdf`. Perlu diperiksa apakah file belum ditautkan pada CMS, apakah PDF tersebut sudah diganti, atau apakah memang sengaja tidak ditampilkan.
+3. Daftar ISO/IEC 17025 mencantumkan file `LP 1655 IDN (L) AMD1_2026.pdf`, sedangkan inventaris aset sebelumnya memiliki URL sertifikat KAN versi terdahulu. Perlu memperbarui inventaris aset setelah target tautan aktual diunduh/diperiksa.
+4. Nama kelompok PJK3 menggunakan kapitalisasi dan istilah yang tidak konsisten. Standarkan hanya setelah persetujuan pemilik.
+
+### Rekomendasi struktur data Astro
+
+Satu kategori sertifikasi sebaiknya menjadi satu objek dengan daftar dokumen:
+
+- `id`: slug internal stabil.
+- `title.id` / `title.en`.
+- `documents[]`: nama file, URL/path, format, bahasa, tanggal dokumen, masa berlaku, nomor, penerbit, dan status verifikasi.
+- `displayOrder`.
+- `showOnFooter`: boolean untuk membedakan daftar dokumen lengkap dengan logo footer.
+
+Jangan menampilkan label “berlaku” otomatis hanya karena dokumen masih dapat diunduh. Status legal perlu ditinjau pada tanggal publikasi dan disetujui pemilik.
+
+## 2. Halaman Kontak
+
+URL: https://pramatek.co.id/contact-us
+
+Konten form yang berhasil diekstrak:
+- Nama
+- Alamat Email
+- Nomor telepon
+- Pesan
+- Tombol Kirim
+
+Teks pengantar menyatakan pengunjung dapat mengisi formulir dan perusahaan akan menanggapi sesegera mungkin.
+
+Informasi kontak:
+- Alamat: Jl. Dr. Ratna No. 108 A, Jatikramat, Jatiasih, Kota Bekasi 17421 Jawa Barat – Indonesia.
+- Telepon: +62 21-22106968 (footer juga menampilkan format lokal (021) 2210-6968).
+- WhatsApp: +62 899-2829-100.
+- Email: info@pramatek.co.id.
+- Google Maps iframe tersedia pada halaman.
+
+### Rekomendasi implementasi form
+
+- Gunakan label eksplisit yang terhubung ke setiap input.
+- Tentukan field wajib dan format validasi bersama pemilik.
+- Validasi ulang di server, bukan hanya browser.
+- Berikan status loading, sukses, dan gagal yang dapat diakses.
+- Tambahkan rate limiting dan proteksi spam yang tidak mengganggu pengguna.
+- Jangan mengirim isi pesan ke layanan pihak ketiga tanpa persetujuan dan kebijakan privasi yang sesuai.
+- Tentukan tujuan pengiriman (email/API/CRM), retensi data, dan penanggung jawab sebelum implementasi.
+- Pertahankan nomor telepon dan WhatsApp sebagai tautan `tel:` dan `https://wa.me/` setelah URL tujuan diverifikasi.
+
+## 3. Pekerjaan verifikasi berikutnya
+
+1. Buka dan periksa visual setiap dokumen sertifikat, terutama file AMD1_2026.
+2. Periksa target URL dari setiap tombol “Unduh” dan validasi format file.
+3. Konfirmasi mengapa berkas PJK3 2025 belum muncul di daftar halaman Sertifikasi.
+4. Inspeksi halaman pada desktop dan mobile untuk mengetahui apakah pengulangan konten berasal dari tabs, carousel, atau markup duplikat.
+5. Uji form secara terkontrol hanya dengan izin pemilik; jangan mengirim pesan uji ke alamat produksi tanpa persetujuan.
+6. Verifikasi tujuan WhatsApp, nomor telepon, dan titik peta.
+
+## 4. Batasan
+
+Audit ini menggunakan teks dan tautan yang dapat diekstrak dari halaman. Ia belum menguji pengunduhan file, pengiriman form, tampilan pixel-perfect, validitas hukum sertifikat, atau status akreditasi melalui badan penerbit.
