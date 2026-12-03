@@ -47,7 +47,7 @@ Detail implementasi harus mengikuti PRD Astro dan dokumen arsitektur proyek yang
 Sistem warna ini menggabungkan dua referensi yang dipilih dan disetujui dalam diskusi proyek:
 
 - Color Hunt — [Warm palette: FFEFD2, 6AB0AF, F5A89A, FFF2A5](https://colorhunt.co/palette/ffefd26ab0aff5a89afff2a5)
-- Color Hunt — [Earth / red palette: 8E1523, CE4F2F, E29B6A, F3B6B6](https://colorhunt.co/palette/8e1523ce4f2fe29b6b)
+- Color Hunt — [Earth / red palette: 8E1523, CE4F2F, E29B6A, F3B6B6](https://colorhunt.co/palette/8e1523ce4f2fe29b6af3b6b6)
 
 Warna tambahan Deep Charcoal, Pure White, Soft Border, Warm Sand, dan Deep Sage ditambahkan sebagai warna fungsional agar sistem memiliki warna teks, permukaan, pembatas, serta pasangan kontras yang memadai. Warna tambahan tersebut adalah keputusan sistem desain proyek, bukan bagian dari dua palet Color Hunt asli.
 
@@ -436,7 +436,7 @@ Setiap perubahan harus mencatat tanggal, versi, ringkasan, alasan, dan status pe
 ## 15. Referensi
 
 - [Color Hunt — Palet Warm](https://colorhunt.co/palette/ffefd26ab0aff5a89afff2a5)
-- [Color Hunt — Palet Earth/Red](https://colorhunt.co/palette/8e1523ce4f2fe29b6b)
+- [Color Hunt — Palet Earth/Red](https://colorhunt.co/palette/8e1523ce4f2fe29b6af3b6b6)
 - [Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/)
 - [Understanding Success Criterion 1.4.3 — Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 - [Understanding Success Criterion 1.4.11 — Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
