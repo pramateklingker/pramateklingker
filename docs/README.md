@@ -6,12 +6,12 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 **Acuan penomoran resmi:** [Rencana Tahapan Riset — 5 Tahap](./00-rencana-tahapan-riset.md). Selalu gunakan format Tahap X/5. Nomor dokumen dan jumlah aktivitas bukan jumlah tahap.
 
-**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja.** Sub-tahap 4.1/5–4.4/5 selesai; sub-tahap berikutnya 4.5/5 (sintesis dan penutupan).
+**Progres saat ini: Tahap 1/5–4/5 selesai.** Tahap 4/5 telah ditutup melalui sintesis dan prioritas pada docs/26. Tahap berikutnya dalam roadmap adalah Tahap 5/5; belum dimulai.
 
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
 - Tahap 3/5: audit visual, aset, dan multilingual — selesai dengan gap eksternal/teknis terdokumentasi.
-- Tahap 4/5: riset 10 situs kompetitor — berjalan; 4.1/5 sampai 4.4/5 selesai, 4.5/5 berikutnya.
+- Tahap 4/5: riset 10 situs kompetitor — **selesai**, seluruh sub-tahap 4.1/5 sampai 4.5/5 ditutup.
 - Tahap 5/5: spesifikasi teknis Astro, validasi akhir, dan serah terima — belum dimulai.
 - Jangan mengulang audit Tahap 1/5–3/5. Gunakan dokumen baseline yang sudah ada dan catat hanya temuan komparatif baru.
 
@@ -44,6 +44,7 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 23. [Kompetitor 09 — Riksa Jaya Swastika](./23-kompetitor-09-riksa-jaya-swastika.md)
 24. [Kompetitor 10 — Sinergi Mekatrotama](./24-kompetitor-10-sinergi-mekatrotama.md)
 25. [Matriks perbandingan Pramatek + 10 kompetitor](./25-matriks-perbandingan-pramatek-10-kompetitor.md)
+26. [Sintesis dan penutupan Tahap 4/5](./26-sintesis-dan-penutupan-tahap-4.md)
 
 ## Prinsip pencatatan
 
@@ -124,7 +125,7 @@ Tahap 4/5 dibatasi menjadi lima sub-tahap tetap (4.x/5):
 - 4.2/5 — audit homepage dan satu halaman layanan kompetitor nomor 1–5: selesai.
 - 4.3/5 — audit homepage dan satu halaman layanan kompetitor nomor 6–10: selesai.
 - 4.4/5 — matriks perbandingan Pramatek dengan 10 kompetitor: selesai.
-- 4.5/5 — sintesis gap, peluang, prioritas, dan penutupan: berikutnya.
+- 4.5/5 — sintesis gap, peluang, prioritas, dan penutupan: selesai.
 
 Tidak mengulang audit Tahap 1/5–3/5, tidak mengulang situs yang sudah selesai, dan tidak memperluas cakupan tanpa persetujuan. Detailnya ada di docs/14-kontrol-riset-kompetitor.md.
 
@@ -143,4 +144,4 @@ Pemeriksaan kompetitor nomor 6–10 selesai dan dicatat pada docs/20–docs/24. 
 
 Matriks perbandingan Pramatek + 10 kompetitor selesai dan disimpan pada docs/25. Matriks membandingkan posisi layanan, cakupan/parameter, proses/metode, output, regulasi, sinyal kepercayaan, CTA, serta skor kejelasan penyajian. Asteria tetap N/A karena tidak dapat diperiksa; Riksa Jaya Swastika dan Sinergi Mekatrotama tetap pembanding tidak langsung. Tidak dilakukan audit ulang situs.
 
-Berikutnya hanya **4.5/5 — sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5**.
+Tahap 4/5 **ditutup**. Sintesis akhir, gap terkonfirmasi, prioritas, prasyarat validasi internal, dan keterbatasan dicatat pada [docs/26-sintesis-dan-penutupan-tahap-4.md](./26-sintesis-dan-penutupan-tahap-4.md). Tahap berikutnya dalam roadmap adalah Tahap 5/5 dan belum dimulai.
