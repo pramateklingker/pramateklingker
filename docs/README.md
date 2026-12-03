@@ -8,7 +8,9 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 - Tahap 2: audit struktur visual, aset publik, multilingual, dan catatan kepatuhan.
 - Tahap 3: audit rinci halaman layanan.
 - Tahap 4: audit awal SEO dan kebutuhan teknis.
-- Berikutnya: inspeksi visual/responsivitas dan interaksi, verifikasi metadata/crawlability, lalu spesifikasi arsitektur Astro.
+- Tahap 5: riset lanjutan konten, profil, dan dokumen sertifikasi.
+- Tahap 6: audit halaman Sertifikasi dan Kontak.
+- Berikutnya: verifikasi visual/responsivitas, audit seluruh target unduhan dan metadata, lalu spesifikasi arsitektur Astro.
 - Temuan yang berasal dari pemeriksaan halaman dicatat bersama URL sumber. Hal yang belum dapat dipastikan ditandai sebagai perlu verifikasi.
 
 ## Dokumen
@@ -20,6 +22,8 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 5. [Catatan multilingual dan kepatuhan](./05-catatan-multilingual-dan-kepatuhan.md)
 6. [Audit detail halaman layanan](./06-audit-detail-halaman-layanan.md)
 7. [Audit SEO dan kebutuhan teknis](./07-audit-seo-dan-kebutuhan-teknis.md)
+8. [Temuan riset lanjutan konten dan sertifikasi](./08-temuan-riset-lanjutan-konten-dan-sertifikasi.md)
+9. [Audit halaman Sertifikasi dan Kontak](./09-audit-halaman-sertifikasi-dan-kontak.md)
 
 ## Prinsip pencatatan
 
@@ -36,4 +40,4 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 ## Batasan
 
-Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat diakses. Belum mencakup inspeksi browser pixel-perfect pada seluruh viewport, pengujian backend form, seluruh file media pada setiap halaman, audit SEO teknis lengkap, atau pengujian performa.
+Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat diakses. Belum mencakup inspeksi browser pixel-perfect pada seluruh viewport, pengujian backend form, pengujian seluruh target unduhan, audit SEO teknis lengkap, atau pengujian performa.
