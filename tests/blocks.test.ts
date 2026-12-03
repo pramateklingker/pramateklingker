@@ -4,6 +4,9 @@ import { readFileSync } from 'node:fs';
 import { blockRegistry, blockSchema, BLOCK_NAMES } from '../src/lib/blocks/registry.ts';
 
 const blockRenderer = readFileSync(new URL('../src/components/blocks/BlockRenderer.astro', import.meta.url), 'utf8');
+const homepageId = readFileSync(new URL('../src/content/homepage/home-id.md', import.meta.url), 'utf8');
+const homepageEn = readFileSync(new URL('../src/content/homepage/home-en.md', import.meta.url), 'utf8');
+const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 test('registry contains only active project blocks', () => {
   assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel']);
@@ -66,4 +69,11 @@ test('hero schema accepts optional eyebrow for homepage art direction', () => {
   assert.doesNotThrow(() => blockSchema.parse({
     id: 1, component: 'hero', eyebrow: 'Website resmi', title: 'Pramatek',
   }));
+});
+
+test('homepage hero does not present a placeholder logo as final media', () => {
+  assert.doesNotMatch(homepageId, /placeholder-logo\.svg/);
+  assert.doesNotMatch(homepageEn, /placeholder-logo\.svg/);
+  assert.ok(blockRenderer.includes('hero__visual-panel'), 'hero decorative composition must exist');
+  assert.ok(globalStyles.includes('color-mix(in srgb, var(--color-teal)'), 'hero accents must derive from canonical palette tokens');
 });
