@@ -88,3 +88,9 @@ Status: **BELUM DIMULAI**.
 
 Progres utama: **Tahap 3/5 — sedang dikerjakan**.
 Sisa: tahap aktif 3/5, lalu 4/5 dan 5/5. Dengan demikian ada tiga tahap yang belum selesai jika tahap aktif ikut dihitung; setelah tahap 3 selesai, tersisa dua tahap utama.
+
+## Pembaruan progres Tahap 3/5 (3 Desember 2026)
+
+Perbandingan konten ID–EN untuk **seluruh tujuh halaman detail layanan** telah dilakukan pada tingkat paragraf pengantar, heading, dan daftar ruang lingkup/parameter. Temuan editorial dan perbedaan istilah dicatat di docs/11-pemetaan-multilingual-dan-aset-layanan.md.
+
+Tahap 3/5 tetap **SEDANG DIKERJAKAN**, karena inspeksi screenshot desktop/mobile, pengukuran metadata gambar, pemeriksaan CSS/font/warna/favicon, dan validasi interaksi belum selesai. Keberhasilan audit parity teks tidak dianggap sebagai penyelesaian audit visual.
