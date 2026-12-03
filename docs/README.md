@@ -22,6 +22,7 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 - [Color System & Visual Color Standard](./design/COLOR-SYSTEM.md) — standar resmi palet induk, semantic color tokens, aturan penggunaan, kontras, aksesibilitas, dan tata kelola warna Pramateklingker.
 
 - [Kontrol Tahap 5/5](./27-kontrol-tahap-5.md)
+- [Draft halaman layanan — Konsultasi & Perizinan Lingkungan](./examples/DRAFT-SERVICE-KONSULTASI-PERIZINAN-LINGKUNGAN.md) — contoh konten berbasis sumber Pramatek, benchmark konsultan lingkungan, dan regulasi; belum siap publikasi.
 - [Project Brief — draft](./architecture/PROJECT-BRIEF.md)
 - [Information Architecture & Route Plan](./architecture/INFORMATION-ARCHITECTURE.md)
 - [Content Model & Relation Matrix](./architecture/CONTENT-MODEL.md)
