@@ -165,3 +165,15 @@ Empat aset lain belum berhasil ditampilkan melalui alat pemeriksaan. Status URL 
 - [ ] Coba akses empat gambar hero layanan yang belum dapat dilihat melalui sumber/browser lain.
 
 Status Tahap 3/5 tetap berjalan. Pemeriksaan visual aset yang berhasil dibuka tidak menyelesaikan inspeksi responsif, CSS, font, warna, interaksi, atau hak penggunaan.
+
+
+## 10. Pemeriksaan langsung logo footer sertifikasi
+
+Empat aset footer ID dan empat aset footer EN berhasil dibuka. Secara visual, isinya adalah marka KAN/ISO/IEC 17025, logo ISO 9001:2015, identitas Registrasi Laboratorium Lingkungan/KLH, dan simbol PJK3. Aset EN menggunakan URL file yang berbeda dari aset ID.
+
+Urutan tautan gambar:
+- ID: KAN/ISO/IEC 17025, ISO 9001, KLH, PJK3.
+- EN: KAN/ISO/IEC 17025, PJK3, KLH, ISO 9001.
+
+Kesimpulan yang aman: daftar aset dan perbedaan urutan link terverifikasi; posisi visual final masih perlu screenshot. Logo footer bukan dokumen sertifikat lengkap. Inventaris URL pasangan disimpan pada docs/04-inventaris-aset.md.
+
