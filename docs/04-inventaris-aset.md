@@ -99,7 +99,7 @@ public/
 
 ## 7. Pembaruan aset hero halaman layanan (3 Desember 2026)
 
-Enam dari tujuh URL gambar spesifik layanan berhasil diekstrak dengan mengikuti tautan gambar pada halaman detail:
+Tujuh dari tujuh URL gambar spesifik layanan berhasil diekstrak dengan mengikuti tautan gambar pada halaman detail:
 
 | Layanan | URL sumber |
 |---|---|
@@ -109,8 +109,15 @@ Enam dari tujuh URL gambar spesifik layanan berhasil diekstrak dengan mengikuti 
 | Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp |
 | Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp |
 | RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp |
-| Biomonitoring | Belum berhasil diekstrak; halaman EN mengalami bot verification pada sesi pemeriksaan |
+| Biomonitoring | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp |
 
 URL gambar adalah aset aktual yang ditautkan halaman. Hak penggunaan, resolusi, ukuran file, dimensi, dan kebutuhan crop mobile belum diaudit. Foto generik yang tampak mirip atau berulang perlu dikonfirmasi pemilik sebelum digunakan.
 
 Sumber halaman: https://pramatek.co.id/services/pemantauan-kualitas-air-limbah, https://pramatek.co.id/services/rohs-soc-test, dan halaman EN masing-masing layanan.
+### Koreksi status Biomonitoring
+
+Halaman EN Biomonitoring sempat menampilkan bot verification pada host www, tetapi berhasil dibuka melalui https://pramatek.co.id/en/services/biomonitoring. URL gambar hero yang ditautkan halaman:
+
+https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp
+
+Status terbaru: seluruh **7/7 URL gambar hero layanan** sudah ditemukan. Dimensi, ukuran file, varian mobile, dan izin penggunaan belum diperiksa.
