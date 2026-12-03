@@ -15,7 +15,7 @@ Dokumen ini menerjemahkan kebutuhan situs Pramatek ke rancangan teknis Astro. In
 |---|---|---|
 | Framework | Astro sesuai arahan proyek | Arah proyek; versi belum dipilih |
 | Rendering | Utamakan pre-render/static untuk halaman informasi yang kontennya disimpan saat build | Rekomendasi; hosting dan kebutuhan runtime perlu konfirmasi |
-| Data konten | Markdown + frontmatter, Astro Content Collections dengan schema per kind | Wajib mengikuti PRD |
+| Data konten | Markdown + frontmatter, Astro Content Collections dengan schema per kind | Wajib mengikuti PRD |\n| Package manager | npm 10.9.0; package-lock.json sebagai satu-satunya lockfile | Ditetapkan dan diverifikasi dengan npm ci pada GitHub Actions |
 | Collection baseline | homepage, menu, page, service | Ditetapkan pada model konten; artikel/kategori tidak digunakan |
 | Bahasa | Route ID root, EN prefix `/en`; slug mapping eksplisit | Berdasar URL teramati |
 | Route | Dibentuk deterministik dari kind + locale + slug; homepage memakai route khusus | Detail trailing slash/host menunggu keputusan |
@@ -84,7 +84,7 @@ Aturan:
 - Nama collection harus konsisten dengan Content Contract.
 - Tidak menyimpan copy halaman, daftar layanan, FAQ, atau teks CTA spesifik di komponen/config.
 - Hindari catch-all route bila route file eksplisit lebih aman; pilih strategi setelah evaluasi route Astro dan uji collision. Daftar path tetap harus dapat dibandingkan dengan manifest IA.
-- Tidak menetapkan package manager, versi runtime, adapter, atau library sebelum memeriksa lingkungan deployment.
+- Package manager baseline ditetapkan npm 10.9.0 dan satu package-lock.json; npm ci menjadi install gate. Versi runtime Node untuk CI ditetapkan 22.12.0. Adapter dan provider deployment tetap menunggu bukti lingkungan hosting.
 
 ## 4. Content collections dan skema
 
