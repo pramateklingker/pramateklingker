@@ -124,3 +124,47 @@ PDF yang terindeks menyatakan penunjukan PT Pramatek Andal Analitika sebagai PJK
 2. Minta salinan/konfirmasi versi final LP-1655-IDN AMD1_2026 dan izin penggunaan sesuai ketentuan KAN.
 3. Cocokkan dokumen PJK3 yang ditautkan di EN dengan kategori PJK3 ID yang saat ini menyatakan tidak ada berkas.
 4. Verifikasi isi dan penerbit dua PDF ISO 9001; nama file halaman tidak boleh menjadi dasar penyebutan lembaga sertifikasi.
+
+ 
+## 9. Klik langsung tautan Sertifikasi ID–EN dan verifikasi dokumen terbaru (3 Desember 2026)
+
+Halaman publik dibuka langsung dan tautan unduhan diikuti sampai target file aktual. Ini memperbarui beberapa status yang sebelumnya masih belum diketahui.
+
+### Amendemen lampiran akreditasi KAN
+Tautan ID pada baris LP 1655 IDN (L) AMD1_2026.pdf berhasil dibuka dan mengarah ke PDF 7 halaman:
+https://pramatek.co.id/storage/certificate_files/LNXTA1mNW9kKwmDHIxU89KWm474DOZPzyaBvieqc.pdf
+
+Isi yang dapat diekstrak:
+- Laboratorium Penguji PT. Pramatek Andal Analitika.
+- Akreditasi SNI ISO/IEC 17025:2017, nomor LP-1655-IDN.
+- Masa berlaku akreditasi yang tertulis: 30 April 2025 sampai 28 April 2030.
+- Amendemen ke-1 ditetapkan 27 Februari 2026.
+- Dokumen menyatakan amendemen menggantikan lampiran sertifikat akreditasi LP-1655-IDN dan Supl-1.
+- Catatan halaman terakhir membatasi penggandaan lampiran kecuali seluruhnya tanpa persetujuan tertulis KAN.
+
+Penting: PDF ini adalah amendemen lampiran ruang lingkup, bukan otomatis pengganti semua halaman sertifikat utama. Simpan sebagai dokumen lampiran/amendemen dengan relasi ke sertifikat induk. Periksa kebutuhan izin reproduksi sebelum menyalin/menampilkan ulang.
+
+### Ketidaksamaan daftar PJK3 ID–EN terkonfirmasi
+Halaman ID yang dibuka hari ini menampilkan “Tidak ada berkas” di kategori PJK3. Halaman EN yang dibuka pada pemeriksaan crawl terbaru menampilkan PDF SKP PJK3 2025 dan JPG pendamping. PDF EN dapat dibuka dan menyebut:
+- PT Pramatek Andal Analitika.
+- Penunjukan sebagai PJK3 bidang Lingkungan Kerja dan Bahan Berbahaya.
+- Ditetapkan 10 Juli 2025.
+- Masa penunjukan dua tahun sejak tanggal penetapan.
+
+Ini merupakan ketidaksamaan konten nyata pada daftar unduhan ID dan EN. Perlu konfirmasi apakah PDF tersebut harus ditampilkan pada ID dan apakah ada dokumen pembaruan. Jangan mengubah halaman sumber atau mengasumsikan status hukum hanya dari tanggal dokumen.
+
+### Identitas penerbit sertifikat ISO 9001
+Dua PDF pada halaman EN berhasil dibuka:
+- File tampilan KAN: sertifikat nomor ID006523 diterbitkan Bureau Veritas Indonesia, ISO 9001:2015, siklus mulai 18 Desember 2025, tanggal kedaluwarsa 17 Desember 2028.
+- File tampilan UKAS: sertifikat nomor ID006522 diterbitkan Bureau Veritas Certification Holding SAS - UK Branch, ISO 9001:2015, siklus mulai 18 Desember 2025, tanggal kedaluwarsa 17 Desember 2028.
+
+Nama file/label KAN dan UKAS tidak sesuai dengan penerbit yang terbaca pada isi PDF. Minta pemilik mengonfirmasi penamaan dan pengelompokan yang benar sebelum publikasi ulang.
+
+### Pengulangan struktur halaman Sertifikasi
+Pembukaan halaman ID hari ini menampilkan kelompok kategori dan daftar file berulang empat kali pada hasil ekstraksi. Halaman EN juga menunjukkan pola pengulangan. Ini masih merupakan fakta ekstraksi, bukan bukti bahwa empat blok tampil bersamaan. Screenshot dan pemeriksaan DOM/browser tetap diperlukan untuk mengetahui apakah berasal dari tab, accordion, carousel, atau markup responsif.
+
+Sumber langsung:
+- https://pramatek.co.id/certificate
+- https://pramatek.co.id/en/certificate
+- PDF amendemen KAN di atas
+- PDF PJK3 dan ISO 9001 yang ditautkan dari halaman EN.
