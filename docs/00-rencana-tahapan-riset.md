@@ -13,7 +13,7 @@ Dokumen ini menjadi sumber kebenaran untuk penomoran progres. Aktivitas, commit,
 | 1/5 | Inventarisasi situs dan navigasi | Selesai |
 | 2/5 | Audit konten dan fitur | Selesai |
 | 3/5 | Audit visual, aset, dan multilingual | Selesai (dengan gap terdokumentasi) |
-| 4/5 | Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja | Berjalan; 4.1/5–4.4/5 selesai |
+| 4/5 | Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja | **Selesai**; seluruh sub-tahap 4.1/5–4.5/5 ditutup |
 | 5/5 | Spesifikasi teknis Astro, validasi akhir, dan serah terima | Belum dimulai |
 
 ## Tahap 1/5 — Inventarisasi situs dan navigasi
@@ -75,11 +75,11 @@ Tahap 4/5 memiliki lima sub-tahap tetap dengan format **4.x/5**:
 | 4.2/5 | Pemeriksaan kompetitor nomor 1–5 (homepage + satu halaman layanan relevan) | Selesai |
 | 4.3/5 | Pemeriksaan kompetitor nomor 6–10 (homepage + satu halaman layanan relevan) | Selesai |
 | 4.4/5 | Matriks perbandingan Pramatek + 10 kompetitor menggunakan catatan yang telah dibuat | Selesai |
-| 4.5/5 | Sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5 | Berikutnya |
+| 4.5/5 | Sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5 | Selesai |
 
 Aturan: tidak mengulang persiapan 4.1/5; tidak membuka kembali situs yang sudah selesai kecuali ada koreksi material; tidak mengulang audit Tahap 1/5–3/5; tidak menambah target atau memperluas cakupan tanpa persetujuan. Detail dan kriteria selesai ada di docs/14-kontrol-riset-kompetitor.md.
 
-**Status aktif: 4.1/5, 4.2/5, 4.3/5, dan 4.4/5 selesai. Pekerjaan berikutnya hanya 4.5/5.**
+**Status: seluruh sub-tahap 4.1/5–4.5/5 selesai. Tahap 4/5 ditutup; pekerjaan berikutnya adalah Tahap 5/5 setelah dimulai sesuai arahan pengguna.**
 
 ## Tahap 5/5 — Spesifikasi teknis Astro, validasi akhir, dan serah terima
 
@@ -104,8 +104,8 @@ Status: **BELUM DIMULAI**.
 
 ## Jawaban status saat ini
 
-Progres utama: **Tahap 3/5 — selesai**.  
-Tahap aktif berikutnya: **Tahap 4/5 — riset kompetitor** (kontrol tersedia, pemeriksaan belum dimulai). Tahap 5/5 adalah spesifikasi teknis Astro, validasi akhir, dan serah terima. Implementasi Astro tetap menunggu penyelesaian riset dan persetujuan pengguna.
+Progres utama: **Tahap 1/5–4/5 selesai**.  
+Tahap berikutnya dalam roadmap: **Tahap 5/5 — spesifikasi teknis Astro, validasi akhir, dan serah terima**. Tahap 5/5 belum dimulai; implementasi situs tetap menunggu penyelesaian spesifikasi dan persetujuan pengguna.
 
 ## Pembaruan progres Tahap 3/5 (3 Desember 2026)
 
