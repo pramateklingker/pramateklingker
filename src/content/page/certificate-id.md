@@ -17,8 +17,5 @@ blocks:
 updatedDate: 2026-12-03T00:00:00Z
 locale: id
 translationPageId: 23
-featuredImage:
-  src: /images/placeholder-profile.svg
-  alt: Ilustrasi abstrak sertifikasi
 publishedDate: 2026-12-03T00:00:00Z
 ---
