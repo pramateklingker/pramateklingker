@@ -33,39 +33,6 @@ export async function getService(locale: Locale, slug: string): Promise<ContentD
   return services.find((doc) => doc.data.slug === slug);
 }
 
-export async function getArticles(locale: Locale): Promise<ContentDocument[]> {
-  const docs = await getAllDocuments();
-  const articles = docs.filter((doc) => doc.kind === 'article' && doc.data.locale === locale);
-
-  articles.sort((left, right) => {
-    const leftDate = String(left.data.publishedDate ?? '');
-    const rightDate = String(right.data.publishedDate ?? '');
-    if (leftDate !== rightDate) {
-      return rightDate.localeCompare(leftDate);
-    }
-    const leftId = Number(left.data.id ?? 0);
-    const rightId = Number(right.data.id ?? 0);
-    return leftId - rightId;
-  });
-
-  return articles;
-}
-
-export async function getArticle(locale: Locale, slug: string): Promise<ContentDocument | undefined> {
-  const articles = await getArticles(locale);
-  return articles.find((doc) => doc.data.slug === slug);
-}
-
-export async function getCategories(locale: Locale): Promise<ContentDocument[]> {
-  const docs = await getAllDocuments();
-  return docs.filter((doc) => doc.kind === 'category' && doc.data.locale === locale);
-}
-
-export async function getCategory(locale: Locale, slug: string): Promise<ContentDocument | undefined> {
-  const categories = await getCategories(locale);
-  return categories.find((doc) => doc.data.slug === slug);
-}
-
 export async function getMenu(locale: Locale, location: 'header' | 'footer'): Promise<ContentDocument | undefined> {
   const docs = await getAllDocuments();
   return docs.find(
