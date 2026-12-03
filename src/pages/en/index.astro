@@ -2,7 +2,6 @@
 import { getHomepage, getServices, getPages, getMenu } from '../../lib/content/load';
 import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { siteConfig } from '../../config/site';
 
 const locale = 'en' as const;
 const [homepage, services, pages, headerMenu, footerMenu] = await Promise.all([
@@ -36,9 +35,8 @@ const description = String(seo?.description || data?.description || '');
   {data ? (
     <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
   ) : (
-    <section class="empty-state">
-      <h1>PT Pramatek Andal Analitika</h1>
-      <p>Integrated Workplace OHS Testing, Environmental Laboratory, and Permitting Consulting.</p>
+    <section class="empty-state" role="status">
+      <p>Homepage content is not available yet.</p>
     </section>
   )}
 </SiteLayout>
