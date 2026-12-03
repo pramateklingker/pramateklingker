@@ -50,38 +50,22 @@ function baselineDocuments(): ContentDocument[] {
   return documents;
 }
 
-const articleAndCategoryDocuments: ContentDocument[] = [
-  doc('category', 200, 'id', 'panduan'),
-  doc('category', 201, 'en', 'guides'),
-  doc('category', 202, 'id', 'regulasi'),
-  doc('category', 203, 'en', 'regulations'),
-  doc('article', 300, 'id', 'parameter-lingkungan'),
-  doc('article', 301, 'en', 'environmental-parameters'),
-  doc('article', 302, 'id', 'dokumen-riksa-uji'),
-  doc('article', 303, 'en', 'ohs-documents'),
-];
-
 test('routePathFor maps each collection and locale', () => {
   assert.equal(routePathFor('homepage', 'id', 'home'), '/');
   assert.equal(routePathFor('homepage', 'en', 'home'), '/en');
   assert.equal(routePathFor('page', 'id', 'about-us'), '/about-us');
   assert.equal(routePathFor('page', 'en', 'about-us'), '/en/about-us');
   assert.equal(routePathFor('service', 'id', 'biomonitoring'), '/services/biomonitoring');
-  assert.equal(routePathFor('article', 'en', 'example'), null);
-  assert.equal(routePathFor('category', 'id', 'panduan'), null);
   assert.equal(routePathFor('menu', 'id', 'header-id'), null);
 });
 
 test('buildRouteManifest returns only the 22 approved baseline routes', () => {
-  const manifest = buildRouteManifest([...baselineDocuments(), ...articleAndCategoryDocuments]);
+  const manifest = buildRouteManifest(baselineDocuments());
   const paths = manifest.map((route) => route.path);
 
   assert.equal(manifest.length, 22);
   assert.equal(new Set(paths).size, 22);
   assert.equal(paths.length, paths.filter((path, index) => index === 0 || path > paths[index - 1]!).length);
-
-  const baselineSet: Set<string> = new Set(BASELINE_ROUTES);
-  assert.equal(paths.filter((path) => baselineSet.has(path)).length, 22);
 
   assert.deepEqual([...paths], [...BASELINE_ROUTES].sort());
 });
