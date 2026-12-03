@@ -1,6 +1,6 @@
 # ADR-001 — Scope Collection Konten Astro
 
-> **Status:** Pending approval — belum menjadi keputusan implementasi  
+> **Status:** Adopted — keputusan scope baseline proyek  
 > **Tanggal:** 4 Desember 2026  
 > **Konteks:** Audit frontend dan rekonsiliasi standar PRD dengan Technical Architecture proyek
 
@@ -46,9 +46,17 @@ Konsekuensi:
 - Tambahkan guard agar konten yang belum disetujui tidak menghasilkan route publik.
 - Tetapkan tenggat dan pemilik keputusan; jangan biarkan status transisi menjadi permanen.
 
-## Rekomendasi
+## Keputusan yang diadopsi
 
-Jangan mengubah collection atau menghapus konten pada tahap audit. Rekonsiliasi dokumen IA proyek, hasil riset intent, Content Contract PRD, dan file konten yang ada; lalu minta persetujuan pemilik proyek atas opsi yang dipilih. Setelah disetujui, perbarui Technical Architecture, route manifest, schema, validator, test, dan roadmap secara konsisten.
+**Opsi B — Batasi aplikasi ke empat collection baseline: homepage, menu, page, dan service.** Keputusan ini diambil pada pelaksanaan roadmap berdasarkan bukti IA proyek yang secara eksplisit tidak memasukkan blog/artikel/kategori dan menyatakan tidak membuat FAQ mandiri atau indeks layanan yang belum terkonfirmasi. Arahan terbaru pemilik proyek meminta pekerjaan dilanjutkan tanpa menunggu persetujuan tambahan.
+
+Batas penting:
+- PRD tetap menjadi standar teknis dan kontrak normatif; empat collection adalah subset yang dipilih proyek, bukan perubahan terhadap PRD.
+- Data article/category yang telah dibuat tidak dihapus. Data seed tersebut harus dipindahkan ke arsip dokumentasi dan tidak dimuat sebagai collection Astro atau route publik.
+- ID yang pernah dipakai pada data arsip tetap dianggap terpakai dan tidak boleh dialokasikan ulang.
+- Penambahan artikel/kategori pada masa depan memerlukan discovery IA dan keputusan scope baru, serta wajib mengikuti PRD.
+
+Implementasi perlu menyelaraskan content.config, ContentKind/schema, validator, route resolver, loader, tests, content ID registry, serta roadmap. Technical Architecture proyek tetap menetapkan empat collection baseline.
 
 ## Bukti yang sudah diperiksa
 
@@ -69,8 +77,8 @@ Jangan mengubah collection atau menghapus konten pada tahap audit. Rekonsiliasi 
 
 ## Gate penutupan
 
-- [ ] Pemilik proyek memilih opsi A, B, atau C.
-- [ ] IA dan intent map mendukung keputusan tersebut.
-- [ ] Technical Architecture dan route manifest diselaraskan.
-- [ ] Konten yang terdampak memiliki rencana migrasi/publikasi yang disetujui.
-- [ ] Schema, validator, test, dan dokumentasi implementasi konsisten.
+- [x] Opsi B dipilih berdasarkan IA proyek dan arahan untuk melanjutkan tanpa menunggu persetujuan tambahan.
+- [x] IA dan intent map mendukung empat collection baseline serta tidak memasukkan artikel/kategori.
+- [x] Technical Architecture proyek sudah menyebut empat collection; route manifest baseline tetap berisi 22 route homepage/page/service ID–EN.
+- [~] Seed article/category dipertahankan dan harus dipindahkan ke arsip non-runtime; ID arsip harus tetap dicatat.
+- [ ] Schema, validator, route resolver, loader, test, dan content ID registry diselaraskan dan diuji.
