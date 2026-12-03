@@ -246,8 +246,9 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [ ] Bangun pola picture/srcset responsif dan strategi ukuran media.
   - [ ] Verifikasi aset aktual, dimensi, lisensi, dan crop.
 - [~] **3.7 — Pengujian komponen**
-  - [x] Tambahkan test strict registry, block props, dan schema frontmatter aktif.
-  - [ ] Tambahkan test rendering Astro dan reference integrity.
+  - [x] Tambahkan test strict registry, block props, dan schema frontmatter aktif (44/44 unit test lulus).
+  - [x] Validasi content dan referensi block lintas dokumen; 26 dokumen, 22 route, 0 issue.
+  - [ ] Tambahkan test rendering Astro khusus untuk setiap block.
   - [ ] Jalankan keyboard/focus serta responsive browser test.
 - [~] **3.8 — Block registry dan renderer berbasis frontmatter**
   - [x] Audit block yang benar-benar digunakan oleh empat collection aktif.
@@ -262,7 +263,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Dokumentasikan project Block & Schema Registry serta adapter `serviceIds` yang spesifik proyek.
   - [x] Tambahkan pemeriksaan referensi service-list dan CTA ke dokumen target dengan locale yang sama.
   - [~] Block-level Schema.org belum diaktifkan untuk lima block ini; perluasan hanya dilakukan setelah pasangan type, mapping, dan test disetujui.
-  - [~] Unit test registry/schema telah ditambahkan; hasil CI dan render/browser test masih menunggu.
+  - [x] Unit test registry/schema, content validation, Astro check, dan production build lulus pada commit `8f4cca9d879d8b25d9419831f788e131817c5c54`.
+  - [ ] Render/browser test dan keyboard/visual QA masih menunggu.
 
 ### Keluaran wajib
 
@@ -282,7 +284,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
 - [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
-- [ ] Seluruh quality gates CI lulus pada commit implementasi akhir.
+- [x] Quality gates CI lulus pada commit `8f4cca9d879d8b25d9419831f788e131817c5c54` (run `47207101082`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
 - [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
@@ -635,6 +637,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — site shell dan navigation | `6500f82175eea677efbe91e5aeee77a1d738bddb`, `bd523c9e2b15bd714b713986396532324d62a627`, `4c574f5cef83d9ad4c5fd00214f4790a215132c1`, `ec21194548c87bfbc12fc169d8cb7c595f541703`, `8a42d0ff5037d4ab047a3b4203f38a2cf44818cc`, `36a99673132b5e6b9ba404071a77f365988027a4` | Menambahkan recursive menu item, header desktop/mobile, footer, SiteLayout, wiring homepage, dan CSS navigasi responsif | Source diverifikasi; CI menunggu |
 | 2026-12-04 | Tahap 3/8 — shared content typing | `2df4c06e1cd10c3c6c77c9d5e30145c0fdadc7ce`, `51c2a606ebef89af48dd18a3cf4de609046552b5`, `fdd2f183c7c28c0dd08c9899b46f11d180a8a6e0`, `c5c6deadfdf7bee052941da09067f23c9632091d` | Menyamakan tipe props navigasi/layout dengan model ContentDocument yang dipakai loader | Source dibaca ulang; CI queued |
 
+| 2026-12-04 | Tahap 3/8 — quality verification | `8f4cca9d879d8b25d9419831f788e131817c5c54` | Memperbaiki regression test setelah shell dipindahkan dari index ke layout/component; seluruh gate lulus: npm ci, npm test (44/44), validate (26 dokumen, 22 route, 0 issue), Astro check, dan build | [GitHub Actions run 47207101082](https://github.com/pramateklingker/pramateklingker/actions/runs/47207101082) sukses |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -644,7 +647,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Environment limitation | Checkout lokal pada sesi sebelumnya gagal karena DNS github.com tidak dapat di-resolve; workflow CI kini tersedia dan menjadi sumber eksekusi runtime | Jangan klaim lulus sampai workflow untuk commit implementasi terkini selesai |
 | 2026-12-04 | Scope decision | IA proyek secara eksplisit tidak memasukkan artikel/kategori; Technical Architecture menetapkan empat collection | Empat collection diadopsi sebagai subset scope proyek; PRD tetap menjadi kontrak teknis |
 | 2026-12-04 | Resolved | package manager dan lockfile tidak konsisten | npm@10.9.0 ditetapkan; package-lock diperbarui; pnpm-lock dihapus; npm ci lulus |
-| 2026-12-04 | Quality gate | Workflow frontend-quality.yml | Run `47203397552` pada HEAD `dbfc589` sukses untuk npm ci, test, validate, Astro check, dan build |
+| 2026-12-04 | Quality gate | Workflow frontend-quality.yml | Run `47207101082` pada commit `8f4cca9` sukses: npm ci, 44/44 tests, validate (26 dokumen/22 routes/0 issues), Astro check, dan build |
 
 ## 7. Format pembaruan progres
 
@@ -673,3 +676,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 1.6.1 | 2026-12-04 | Memperbaiki penerapan token root CSS setelah verifikasi source menemukan token belum terpasang pada blok :root; mencatat commit koreksi. |
 | 1.7.0 | 2026-12-04 | Memulai Tahap 3; membangun project block registry, strict frontmatter schemas, Astro renderer, cross-reference validation, tests, dan dokumentasi registry. |
 | 1.8.0 | 2026-12-04 | Menambahkan SiteLayout reusable, header/footer berbasis menu Markdown, navigasi desktop/mobile, dan memperbarui checklist Tahap 3. |
+| 1.9.0 | 2026-12-04 | Mencatat hasil quality gates Tahap 3: 44/44 test, validasi 26 dokumen/22 route tanpa issue, Astro check, dan build berhasil; menandai item CI yang telah terbukti. |
