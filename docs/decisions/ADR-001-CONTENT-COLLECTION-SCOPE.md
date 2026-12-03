@@ -80,5 +80,8 @@ Implementasi perlu menyelaraskan content.config, ContentKind/schema, validator, 
 - [x] Opsi B dipilih berdasarkan IA proyek dan arahan untuk melanjutkan tanpa menunggu persetujuan tambahan.
 - [x] IA dan intent map mendukung empat collection baseline serta tidak memasukkan artikel/kategori.
 - [x] Technical Architecture proyek sudah menyebut empat collection; route manifest baseline tetap berisi 22 route homepage/page/service ID–EN.
-- [~] Seed article/category dipertahankan dan harus dipindahkan ke arsip non-runtime; ID arsip harus tetap dicatat.
-- [ ] Schema, validator, route resolver, loader, test, dan content ID registry diselaraskan dan diuji.
+- [x] Delapan file seed article/category dipindahkan utuh ke docs/archive/CONTENT-SEEDS-NON-PUBLIC.md; file aktif di src/content/article dan src/content/category dihapus setelah arsip diverifikasi.
+- [x] content.config.ts, ContentKind aktif, validator, route resolver, loader, dan route tests diselaraskan ke empat collection proyek.
+- [x] Schema Article/Category dari PRD tetap tersedia sebagai ekspor kontrak, tetapi tidak diregistrasikan sebagai Astro collection.
+- [x] ID arsip 200–203 dan 300–303 dicatat sebagai reserved pada Content ID Registry.
+- [~] Hasil test, check, validator, dan build menunggu penyelesaian workflow CI.
