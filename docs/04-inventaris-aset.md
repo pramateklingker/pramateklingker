@@ -133,3 +133,33 @@ Status terbaru: seluruh **7/7 URL gambar hero layanan** sudah ditemukan. Dimensi
 ### Tindak lanjut metadata
 
 Gunakan browser/devtools atau akses file langsung untuk memeriksa `<head>`, stylesheet, font, favicon/manifest, dan metadata gambar. Untuk setiap aset, catat URL, format aktual, dimensi, byte, rasio aspek, alt text, sumber/izin penggunaan, dan kebutuhan crop desktop/mobile. Jangan menetapkan nilai berdasarkan perkiraan.
+
+
+## 9. Pasangan aset hero homepage Indonesia dan Inggris (3 Desember 2026)
+
+Pemeriksaan langsung terhadap tautan gambar di homepage EN mengonfirmasi bahwa masing-masing slide memiliki aset bahasa Inggris tersendiri. File EN bukan URL yang sama dengan file ID.
+
+| Peran slide | Aset ID | Aset EN |
+|---|---|---|
+| Sambutan | https://www.pramatek.co.id/storage/sliders/oSer80BxlOsWRntWbSmqHLTGuAkVMf0ji624cE92.webp | https://www.pramatek.co.id/storage/sliders/Nr9LuIVm4J8z0VRbFmfpemMyxlay2dHeG4Tao7Gz.webp |
+| Nilai layanan/pengujian | https://www.pramatek.co.id/storage/sliders/4ubCLmvKnOxRsDorm7Q58hBDhBhcHr51rpL9k8OD.webp | https://www.pramatek.co.id/storage/sliders/IETsE2RVP4DRN91AmUfal3DG8nUgrxyKi071P5da.webp |
+| Efisiensi biaya | https://www.pramatek.co.id/storage/sliders/nxCkf0GePZhf2KxAy9SkS7mQ9JvCTomZrw5QYaVF.webp | https://www.pramatek.co.id/storage/sliders/1CCQB831mQRY03Kg806hjEKBQXTvPwhG08oarC3k.webp |
+
+Isi teks yang terlihat tertanam di gambar:
+- ID: “Selamat Datang di Pramatek”, “Lebih Dari Sekedar ‘Pengujian’”, “Cost-Effective”.
+- EN: “Welcome to Pramatek”, “More Than Just ‘Testing’”, “Cost-Effective”.
+
+Konsekuensi inventaris: model konten hero harus menyimpan pasangan image ID dan image EN (atau path yang setara), bukan satu gambar bersama untuk kedua bahasa. Tetap sediakan teks heading/alt yang aksesibel pada markup halaman.
+
+## 10. Catatan inspeksi visual hero layanan
+
+Dari tujuh URL hero layanan yang tercatat di bagian 7, tiga dapat dibuka dan dilihat secara visual:
+- Laboratorium Lingkungan: personel bekerja di ruang laboratorium dengan instrumen pengujian.
+- Greenship Building Assessment: petugas melakukan pengukuran lapangan di area luar ruangan.
+- Biomonitoring: pengambilan/penanganan sampel dengan sarung tangan dan peralatan laboratorium.
+
+Empat URL lain belum dapat ditampilkan melalui alat pemeriksaan pada percobaan ini: Konsultasi & Perizinan Lingkungan, Riksa Uji K3, Pemantauan Kualitas Air Limbah, dan RoHS & SoC. Statusnya tetap URL ditemukan, visual belum diverifikasi.
+
+### Batas metadata aset
+
+Pemeriksaan gambar yang berhasil ditampilkan tidak menyediakan data yang dapat dipastikan tentang dimensi piksel, ukuran byte, metadata EXIF, varian mobile, atau hak penggunaan. Tidak ada angka metadata yang ditambahkan berdasarkan perkiraan.
