@@ -142,3 +142,10 @@ Temuan dicatat sebagai pengulangan pada hasil ekstraksi, bukan kesimpulan bahwa 
 Halaman Kontak EN berhasil diakses melalui host non-www. Empat field form dan struktur kontaknya sepadan dengan versi ID. Kedua halaman menautkan Google Maps embed yang sama untuk PT Pramatek Andal Analitika (koordinat yang ter-encode sekitar -6.2719008, 106.9486419). Temuan dan batas verifikasi dicatat pada docs/03, docs/04, dan docs/13.
 
 Form belum diuji pengiriman dan posisi pin belum diverifikasi secara visual. Status **Tahap 3/5 tetap berjalan**.
+
+
+## Pembaruan progres Tahap 3/5 — revalidasi ekstraksi halaman (3 Desember 2026)
+
+Homepage ID, homepage EN, Profil ID, dan Sertifikasi ID diperiksa ulang melalui ekstraksi halaman publik. Pola kelompok layanan berulang pada homepage kembali terlihat; halaman Sertifikasi ID menunjukkan empat rangkaian kategori/daftar berkas pada hasil ekstraksi. Halaman /about-us menampilkan konten profil, tetapi label judul dari alat pemeriksaan berbunyi “Kontak Kami”; statusnya dicatat sebagai anomali yang perlu verifikasi elemen title aktual, bukan kesimpulan kesalahan SEO. Snapshot homepage EN yang tersedia berusia sekitar lima bulan sehingga perlu revalidasi mutakhir.
+
+Catatan rinci ditambahkan pada docs/03 dan docs/13. Tidak ada checklist visual utama yang ditandai selesai dari pemeriksaan ekstraksi ini. Screenshot desktop/mobile, inspeksi CSS/font/warna/favicon, metadata aset, validasi interaksi, dan persetujuan hak penggunaan tetap terbuka. **Tahap 3/5 tetap SEDANG DIKERJAKAN.**
