@@ -199,3 +199,41 @@ Temuan tambahan dari pembukaan ulang halaman:
 - Perbedaan konten Greenship, Biomonitoring, K3, dan RoHS yang perlu review editorial telah ditambahkan ke dokumen multilingual.
 
 Status: audit parity teks tujuh layanan selesai pada tingkat ekstraksi. Audit visual screenshot, typography, warna, responsif, dan interaksi tetap terbuka.
+
+
+## 12. Inspeksi visual langsung aset hero (3 Desember 2026)
+
+Pada pemeriksaan lanjutan, alat penelusuran berhasil membuka tiga aset hero homepage Indonesia sebagai gambar:
+- Slide “Selamat Datang di Pramatek”: foto tim berdiskusi di depan laptop; teks judul dan uraian tertanam di dalam gambar.
+- Slide “Lebih Dari Sekedar ‘Pengujian’”: foto konsultasi/diskusi; judul dan uraian tertanam di dalam gambar.
+- Slide “Cost-Effective”: foto aktivitas laboratorium; judul dan uraian tertanam di dalam gambar.
+
+Versi Inggris menggunakan tiga file gambar berbeda, bukan sekadar gambar ID dengan teks HTML yang diterjemahkan:
+- “Welcome to Pramatek”.
+- “More Than Just ‘Testing’”.
+- “Cost-Effective”.
+
+Artinya, untuk reproduksi multilingual, hero perlu menyimpan pasangan aset ID/EN secara eksplisit. Jangan menukar bahasa hanya pada teks HTML jika teks utama memang menjadi bagian dari gambar. URL EN:
+- https://www.pramatek.co.id/storage/sliders/Nr9LuIVm4J8z0VRbFmfpemMyxlay2dHeG4Tao7Gz.webp
+- https://www.pramatek.co.id/storage/sliders/IETsE2RVP4DRN91AmUfal3DG8nUgrxyKi071P5da.webp
+- https://www.pramatek.co.id/storage/sliders/1CCQB831mQRY03Kg806hjEKBQXTvPwhG08oarC3k.webp
+
+URL ID telah dicatat pada docs/04-inventaris-aset.md.
+
+### Inspeksi visual hero layanan yang berhasil
+
+Dari tujuh URL hero layanan, tiga berhasil ditampilkan sebagai gambar:
+- Laboratorium Lingkungan: foto beberapa personel bekerja dengan instrumen laboratorium.
+- Greenship Building Assessment: petugas melakukan pengukuran/inspeksi lingkungan luar ruangan.
+- Biomonitoring: close-up tangan ber-sarung tangan menangani sampel/peralatan laboratorium.
+
+Empat aset lain (Konsultasi & Perizinan, Riksa Uji K3, Pemantauan Air Limbah, RoHS & SoC) belum berhasil ditampilkan melalui alat pemeriksaan. URL-nya tetap tercatat di inventaris aset, tetapi isi visualnya belum dikonfirmasi.
+
+### Implikasi visual dan konten
+
+- Banner hero menggunakan teks yang menyatu dengan gambar. Untuk aksesibilitas, teks HTML alternatif/heading yang setara tetap perlu disediakan; jangan mengandalkan gambar saja untuk menyampaikan pesan.
+- Versi ID dan EN memiliki file hero berbeda; model data perlu memiliki pasangan aset per bahasa.
+- Beberapa foto hero layanan memiliki ornamen gelombang biru/toska pada bagian bawah. Ini elemen desain yang terlihat pada aset yang berhasil dibuka, bukan hasil pengukuran CSS.
+- Dimensi piksel, ukuran byte, crop responsif, dan hak penggunaan aset masih belum diukur/diverifikasi.
+
+Sumber pemeriksaan: halaman beranda ID/EN dan URL gambar yang tertaut pada halaman publik. Pemeriksaan ini mengonfirmasi isi gambar yang dapat dibuka, bukan urutan tayang slider, autoplay, breakpoint, atau computed style.
