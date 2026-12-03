@@ -202,6 +202,8 @@ CTA “Lihat Selengkapnya” pada homepage ID dan EN telah diklik langsung. Kedu
 
 ## Penutupan Tahap 3/5 — 3 Desember 2026
 
+Catatan status terdahulu pada pembaruan bertanggal sebelumnya merekam progres saat itu dan kini **disupersesi oleh keputusan penutupan ini**. Status resmi terbaru ditetapkan pada tabel Ringkasan progres di bagian atas.
+
 **Status: SELESAI, dengan gap eksternal/teknis yang dicatat sebagai tindak lanjut dan bukan fakta yang diasumsikan.**
 
 Dasar penutupan terhadap kriteria dokumen kontrol:
