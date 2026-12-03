@@ -2,13 +2,13 @@
 id: 20
 slug: about-us
 title: Tentang Kami
-description: Profil organisasi Pramatek Andal Analitika.
-intro: Pramatek menyediakan layanan riska uji K3, laboratorium lingkungan, dan konsultasi perizinan lingkungan.
+description: Informasi profil organisasi menunggu verifikasi.
+intro: Informasi profil organisasi menunggu verifikasi dan persetujuan pemilik.
 schema:
   type: AboutPage
 seo:
   title: Tentang Kami
-  description: Profil organisasi.
+  description: Informasi profil organisasi menunggu verifikasi.
 blocks:
   - id: 1
     component: rich-text
