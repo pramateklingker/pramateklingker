@@ -61,3 +61,9 @@ test('every active registry identifier has an explicit Astro renderer branch', (
   }
   assert.ok(blockRenderer.includes('blockSchema.parse(block)'), 'renderer must validate block data before rendering');
 });
+
+test('hero schema accepts optional eyebrow for homepage art direction', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 1, component: 'hero', eyebrow: 'Website resmi', title: 'Pramatek',
+  }));
+});
