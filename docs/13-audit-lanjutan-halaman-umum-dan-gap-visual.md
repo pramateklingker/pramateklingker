@@ -238,3 +238,26 @@ Batas audit:
 - Form hanya terlihat memiliki field dan tombol; pengiriman, validasi, anti-spam, dan pesan sukses/gagal belum diuji.
 - Peta hanya diverifikasi dari target iframe dan nama tempat pada URL, bukan inspeksi visual pin atau navigasi rute.
 - Host www untuk URL kontak EN sempat tidak dapat dibaca oleh alat; host non-www berhasil dibuka.
+
+ 
+## 15. Revalidasi ekstraksi publik dan anomali judul halaman (3 Desember 2026)
+
+Empat URL dibuka ulang melalui pemeriksaan halaman publik:
+- Homepage ID: https://pramatek.co.id/
+- Homepage EN: https://pramatek.co.id/en
+- Profil ID: https://pramatek.co.id/about-us
+- Sertifikasi ID: https://pramatek.co.id/certificate
+
+### Hasil revalidasi
+1. Homepage ID kembali memperlihatkan dua kelompok konten tujuh layanan pada hasil ekstraksi: kelompok utama dan kelompok setelah CTA. Ini konsisten dengan catatan sebelumnya, bukan bukti dua kelompok tampil bersamaan di layar.
+2. Homepage EN memperlihatkan pola dua kelompok tujuh layanan yang sama. Namun snapshot yang disediakan alat pemeriksaan untuk URL ini memiliki usia crawl sekitar lima bulan. Tandai sebagai bukti snapshot lama; perlu buka ulang melalui browser/akses langsung untuk memastikan kondisi EN terkini.
+3. Halaman Sertifikasi ID menampilkan empat pengulangan kelompok kategori dan daftar file pada hasil ekstraksi (empat rangkaian kategori/daftar berkas). Ini memperinci temuan pola berulang sebelumnya, tetapi belum membuktikan empat panel terlihat bersamaan atau menentukan apakah penyebabnya tab, accordion, carousel, atau markup responsif.
+4. URL /about-us menampilkan isi Profil Perusahaan, Visi & Misi, Core Value, Mengapa Kami?, dan Komitmen. Akan tetapi judul halaman yang dikembalikan alat pemeriksaan adalah “Kontak Kami - PT Pramatek Andal Analitika”. Ini anomali pada label judul hasil pemeriksaan; belum dapat dipastikan apakah berasal dari elemen <title> aktual, metadata cache, atau pelabelan alat. Perlu verifikasi head HTML/browser sebelum menyatakan title SEO salah.
+
+### Tindak lanjut yang ditambahkan
+- [ ] Buka ulang homepage EN dan halaman EN terkait melalui browser/akses langsung dengan bukti tanggal pemeriksaan yang mutakhir.
+- [ ] Periksa elemen <title>, meta description, canonical, dan hreflang aktual pada halaman /about-us.
+- [ ] Ambil screenshot Sertifikasi ID/EN desktop dan mobile untuk memastikan jumlah panel yang benar-benar terlihat.
+- [ ] Jangan mengubah konten atau menghapus blok berulang sebelum penyebab tampilan dibuktikan.
+
+Batas audit tetap: pemeriksaan ini berupa ekstraksi halaman publik, bukan screenshot pixel-level, bukan pemeriksaan computed CSS, dan bukan uji interaksi browser.
