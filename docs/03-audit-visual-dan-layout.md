@@ -222,12 +222,12 @@ URL ID telah dicatat pada docs/04-inventaris-aset.md.
 
 ### Inspeksi visual hero layanan yang berhasil
 
-Dari tujuh URL hero layanan, tiga berhasil ditampilkan sebagai gambar:
+Dari tujuh URL hero layanan, seluruh tujuh berhasil ditampilkan sebagai gambar melalui tautan langsung pada masing-masing halaman:
 - Laboratorium Lingkungan: foto beberapa personel bekerja dengan instrumen laboratorium.
 - Greenship Building Assessment: petugas melakukan pengukuran/inspeksi lingkungan luar ruangan.
 - Biomonitoring: close-up tangan ber-sarung tangan menangani sampel/peralatan laboratorium.
 
-Empat aset lain (Konsultasi & Perizinan, Riksa Uji K3, Pemantauan Air Limbah, RoHS & SoC) belum berhasil ditampilkan melalui alat pemeriksaan. URL-nya tetap tercatat di inventaris aset, tetapi isi visualnya belum dikonfirmasi.
+Empat gambar yang sebelumnya belum terlihat kemudian berhasil dibuka dari tautan image langsung pada halaman: Konsultasi & Perizinan (konsultasi melalui laptop), Riksa Uji K3 (diskusi tim), Pemantauan Air Limbah (pengambilan sampel di instalasi), dan RoHS & SoC (pengujian instrumen laboratorium). Visual 7/7 hero layanan kini telah diperiksa.
 
 ### Implikasi visual dan konten
 
