@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — PR #4 telah di-merge; dokumen arsitektur konten layanan modular telah ditetapkan. Implementasi block baru dan quality gates setelah perubahan dokumentasi masih menunggu; QA browser, aset, dan data perusahaan tetap pending  
+> **Status keseluruhan:** In progress — PR #5 halaman layanan Konsultasi & Perizinan Lingkungan telah di-merge dan quality gates lulus. Implementasi block modular, terjemahan EN, persetujuan konten, QA browser, aset, dan data perusahaan tetap pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -739,6 +739,8 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.9.0 | 2026-12-04 | Memperhalus Page/Service templates dengan intro dan breadcrumb, menahan data kontak/profil yang belum disetujui, serta menambah regression tests. |
 | 3.0.0 | 2026-12-04 | Mencatat merge PR #4, memperbarui Service Authoring Guide agar sesuai registry aktif, dan menetapkan arsitektur modular block-driven untuk layanan; implementasi block baru masih pending. |
 | 3.1.0 | 2026-12-04 | Membuat halaman layanan Indonesia pertama dari hasil riset dengan block aktif `rich-text` dan `cta`, menghapus placeholder image, menambahkan CTA internal, dan memperbarui checklist Tahap 5/8; CI, terjemahan EN, persetujuan konten, dan browser QA masih pending. |
+| 3.2.0 | 2026-12-04 | Mencatat merge PR #5 ke main, hasil quality gates sukses pada PR run #161 dan push run #162, serta memperbarui status checklist dan commit implementasi. |
+| 3.1.0 | 2026-12-04 | Membuat halaman layanan Indonesia pertama dari hasil riset dengan block aktif `rich-text` dan `cta`, menghapus placeholder image, menambahkan CTA internal, dan memperbarui checklist Tahap 5/8; CI, terjemahan EN, persetujuan konten, dan browser QA masih pending. |
 
 ## 9. Pembaruan setelah PR #4 dan keputusan arsitektur layanan
 
@@ -792,16 +794,20 @@ Draft riset merupakan rancangan konten editorial berbasis sumber publik, bukan b
 - [x] Menjaga klaim tetap bersyarat: penapisan menentukan instrumen; konsultasi tidak menjamin persetujuan pemerintah; konsultan tidak diposisikan sebagai penerbit persetujuan.
 - [ ] Menyelaraskan konten versi Inggris ID 101 setelah terjemahan dan terminologi ditinjau.
 - [ ] Memvalidasi ruang lingkup layanan, proses, deliverable, dan seluruh klaim teknis dengan pemilik layanan.
-- [ ] Menjalankan CI untuk branch implementasi ini dan memeriksa hasil test, validator, Astro check, build, serta route smoke.
+- [x] CI PR #5 lulus pada [run #161](https://github.com/pramateklingker/pramateklingker/actions/runs/47231393433): unit tests, content validation, Astro/TypeScript checks, production build, dan route smoke seluruhnya sukses.
+- [x] CI pasca-merge ke `main` lulus pada [run #162](https://github.com/pramateklingker/pramateklingker/actions/runs/47231495925).
 - [ ] Melakukan browser visual QA pada halaman `/services/konsultasi-perizinan-lingkungan` desktop/tablet/mobile.
 
 ### 10.4 Catatan implementasi dan batas verifikasi
 
-Halaman memanfaatkan template Service yang sudah tersedia di `src/pages/services/[slug].astro`, termasuk breadcrumb, SiteLayout, metadata, dan BlockRenderer. Tidak ada perubahan pada template global atau registry block. Pada saat pembaruan ini, perubahan konten sudah dikomit di branch kerja; quality gates dan browser QA belum dinyatakan lulus.
+Halaman memanfaatkan template Service yang sudah tersedia di `src/pages/services/[slug].astro`, termasuk breadcrumb, SiteLayout, metadata, dan BlockRenderer. Tidak ada perubahan pada template global atau registry block. PR #5 telah di-merge ke `main` dengan squash merge commit `a3fc5e01dd83e7c60524aead661fc696d1c5da8c`. CI PR run #161 dan CI pasca-merge run #162 sukses. Browser visual QA belum dilakukan.
 
-### 10.3 Catatan commit
+### 10.5 Catatan commit
 
 | Tanggal | Commit | Perubahan | Status |
 |---|---|---|---|
 | 2026-12-04 | `2032cce1dd5f4a2e9b43aeaca238cd1c16adc2bc` | Draft riset dan YAML halaman Konsultasi & Perizinan Lingkungan | Tersimpan di docs; belum disetujui untuk publikasi |
 | 2026-12-04 | `f6abe44453c066864315e95c30ac7ca1b00a45d8` | Menambahkan tautan draft pada indeks dokumentasi | Commit berhasil |
+| 2026-12-04 | `5a5119eee1369b1fccac484c5a45fb28ba8b196f` | Mengisi konten halaman layanan Indonesia ID 100 | Digabung melalui PR #5 |
+| 2026-12-04 | `6c22b3a3dbe84a8422bbba2c8527fc7f258db6c7` | Memperbarui roadmap checklist untuk halaman layanan pertama | Digabung melalui PR #5 |
+| 2026-12-04 | `a3fc5e01dd83e7c60524aead661fc696d1c5da8c` | Squash merge PR #5 ke `main` | CI PR #161 dan post-merge #162 sukses |
