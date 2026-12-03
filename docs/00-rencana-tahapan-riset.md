@@ -49,7 +49,7 @@ Output utama: pembaruan docs/03, docs/04, docs/05, docs/11 dan daftar gap visual
 
 Kriteria selesai: seluruh 11 halaman utama ID dan halaman EN yang tersedia telah diperiksa sejauh dapat diakses; setiap aset penting memiliki URL atau status belum ditemukan; gap desktop/mobile dicatat tanpa menebak.
 
-Status: **SEDANG DIKERJAKAN**. Tujuh dari tujuh URL gambar hero layanan sudah ditemukan. Inspeksi screenshot desktop/mobile dan pengukuran dimensi/ukuran file masih terbuka.
+Status: **SEDANG DIKERJAKAN**. Seluruh 11 kelompok halaman utama memiliki pasangan URL ID–EN yang ditemukan, dan 7/7 URL gambar hero layanan sudah ditemukan. Inspeksi screenshot desktop/mobile serta pengukuran dimensi/ukuran file masih terbuka.
 
 ## Tahap 4/5 — Spesifikasi teknis Astro
 
