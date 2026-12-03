@@ -164,3 +164,26 @@ Contoh yang diperiksa langsung: Environmental Consulting & Licensing, Environmen
 ### Batas audit visual
 
 Struktur dan urutan konten di atas berasal dari ekstraksi halaman dan pembukaan gambar tertaut. Ini belum menjadi audit pixel-perfect. Screenshot desktop/mobile, ukuran font, warna, jarak, breakpoint, perilaku dropdown/slider, hover/focus, crop gambar, dan perbedaan layout responsif masih perlu diperiksa. Jangan menganggap urutan teks hasil ekstraksi sebagai ukuran/posisi visual final.
+
+## 9. Pemeriksaan ulang beranda ID/EN dan profil (3 Desember 2026)
+
+Pemeriksaan ulang ekstraksi halaman publik memberikan beberapa temuan tambahan:
+
+- Beranda ID dan EN sama-sama menampilkan navigasi layanan berisi tujuh item, pilihan bahasa, tiga gambar hero, gambar About Us, ringkasan profil, daftar tujuh layanan, CTA, footer, alamat, telepon, WhatsApp, email, dan empat gambar sertifikasi.
+- Ekstraksi teks menampilkan daftar tujuh layanan dua kali pada masing-masing homepage. Ini belum membuktikan bahwa pengunjung melihat duplikasi; kemungkinan perlu diperiksa apakah terdapat dua section atau markup berbeda untuk breakpoint.
+- Pada hasil ekstraksi, urutan gambar hero EN tercatat 3, 2, 1 sedangkan ID 1, 2, 3. Urutan DOM/ekstraksi belum tentu sama dengan urutan tayang slider; perlu cek browser.
+- Urutan empat gambar sertifikasi footer juga berbeda antara hasil ekstraksi ID dan EN.
+- Halaman profil ID memuat bagian Profil Perusahaan, Visi & Misi, Core Value, Mengapa Kami?, Komitmen, serta anchor/tautan Sertifikasi.
+- Pada bagian Komitmen profil ID, teks Ketidakberpihakan terlihat sama dengan uraian Kerahasiaan Informasi, sedangkan uraian objektivitas berada di bawah Tata Kelola yang Bertanggung Jawab. Tandai sebagai potensi kesalahan konten dan minta konfirmasi redaksi pemilik.
+
+Sumber pemeriksaan:
+- https://pramatek.co.id/
+- https://www.pramatek.co.id/en
+- https://pramatek.co.id/about-us
+- https://www.pramatek.co.id/en/about-us
+
+Batasan: halaman EN profil terkena bot verification saat pemeriksaan terakhir. Temuan ini tidak mengonfirmasi parity paragraf lengkap ID–EN.
+
+## 10. Status pemeriksaan visual terbaru
+
+Belum tersedia bukti screenshot viewport desktop/mobile yang bisa dianalisis. Karena itu seluruh detail pixel-level (warna, font, ukuran, jarak, breakpoint, crop, hover/focus, sticky header, kontrol slider, dan menu mobile) tetap berstatus belum terukur. Pemeriksaan favicon dan pengukuran file aset juga belum menghasilkan data yang dapat dipertanggungjawabkan. Lihat docs/11 dan docs/04 untuk status aset serta keterbatasan pengukuran.
