@@ -260,3 +260,21 @@ Perbandingan ini hanya menilai isi visual yang tampak. Tidak membuktikan kesamaa
 ## 15. Status favicon dan stylesheet setelah pemeriksaan ulang
 
 Kandidat favicon dan manifest diuji pada host www dan non-www, tetapi tidak berhasil dibuka melalui alat pemeriksaan. Status ikon situs tetap belum diketahui. CSS mentah, computed styles, font-family, dan palet warna belum dapat diekstrak dari tampilan halaman yang tersedia. Nilai warna/font tidak ditetapkan berdasarkan perkiraan.
+
+
+## 16. Pemeriksaan ulang pola pengulangan konten beranda dan Sertifikasi ID–EN (3 Desember 2026)
+
+Halaman publik dibuka ulang pada host ID dan EN. Hasil ekstraksi yang tersedia menunjukkan pola berikut:
+
+### Beranda
+- Homepage ID memuat daftar tujuh layanan sekali pada rentang bagian layanan utama, lalu kelompok tujuh item yang sama muncul kembali setelah CTA “Lihat Selengkapnya”.
+- Homepage EN menunjukkan pola yang sama: tujuh layanan pada bagian utama dan kelompok yang sama muncul kembali setelah CTA.
+- Urutan hero dalam hasil ekstraksi EN terbaca 3, 2, 1 sedangkan ID 1, 2, 3. Ini belum membuktikan urutan tayang slider.
+
+### Sertifikasi
+- Halaman Sertifikasi ID menampilkan kelompok empat kategori (ISO/IEC 17025, PJK3, Registrasi KLH, ISO 9001) berulang dalam hasil ekstraksi.
+- Halaman EN juga menampilkan kelompok kategori sertifikasi berulang, dengan urutan kategori berbeda dari versi ID.
+- Tautan navigasi kategori yang diikuti melalui alat pemeriksaan kembali menghasilkan URL halaman Sertifikasi yang sama dan konten penuh; alat ini tidak menampilkan perubahan state/scroll yang cukup untuk membuktikan perilaku tab atau accordion.
+
+### Batas interpretasi
+Pengulangan tersebut merupakan **fakta pada hasil ekstraksi konten/DOM yang tersedia**, bukan bukti bahwa semua blok terlihat sekaligus pada layar. Bisa berasal dari panel tersembunyi, template tab/accordion, elemen responsif ganda, atau struktur lain. Tanpa screenshot dan inspeksi browser, status visualnya tetap belum terkonfirmasi. Jangan menghapus atau menggandakan konten berdasarkan hasil ekstraksi semata.
