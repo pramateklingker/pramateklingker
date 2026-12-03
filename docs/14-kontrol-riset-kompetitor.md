@@ -144,6 +144,40 @@ Output Tahap 4/5:
 - Ringkasan gap/kekurangan Pramatek dan rekomendasi prioritas.
 - Daftar keterbatasan dan pertanyaan untuk pemilik.
 
-## 9. Langkah berikutnya
 
-Mulai pemeriksaan situs nomor 1 sampai 10 secara berurutan. Jangan membahas implementasi Astro pada Tahap 4/5.
+
+## Pembagian sub-tahap Tahap 4/5
+
+Tahap 4/5 dibagi menjadi **5 sub-tahap tetap**. Format resmi: **Tahap 4.x/5**. Penyebut 5 menunjukkan jumlah sub-tahap di dalam Tahap 4/5, bukan jumlah tahap utama proyek.
+
+| Sub-tahap | Pekerjaan | Batas output | Status |
+|---|---|---|---|
+| 4.1/5 | Penguncian metode, daftar 10 target, kriteria, dan format catatan | Dokumen kontrol docs/14; tidak mengaudit ulang situs | Selesai |
+| 4.2/5 | Audit kompetitor nomor 1–5 | Lima catatan situs; hanya homepage + satu halaman layanan relevan per situs | Berikutnya |
+| 4.3/5 | Audit kompetitor nomor 6–10 | Lima catatan situs; cakupan sama dengan 4.2/5 | Belum dimulai |
+| 4.4/5 | Perbandingan lintas 10 situs terhadap baseline Pramatek | Satu matriks komparasi; tidak mengulang penelusuran situs yang sudah dicatat | Belum dimulai |
+| 4.5/5 | Sintesis kekurangan, peluang, prioritas, dan penutupan Tahap 4/5 | Satu laporan kesimpulan berbasis matriks dan bukti; penetapan status selesai | Belum dimulai |
+
+### Aturan pelaksanaan sub-tahap
+
+- 4.1/5 sudah ditutup melalui dokumen kontrol ini. Tidak perlu membahas ulang tujuan, daftar target, kriteria, atau metodologi saat memulai 4.2/5.
+- 4.2/5 hanya menangani situs nomor 1–5. Setelah catatan kelima selesai, tutup sub-tahap dan lanjut ke 4.3/5.
+- 4.3/5 hanya menangani situs nomor 6–10. Jangan membuka kembali catatan 1–5 kecuali ada kesalahan faktual atau bukti baru yang material.
+- 4.4/5 menggunakan catatan kompetitor yang sudah selesai dan dokumen baseline Pramatek yang telah tersedia. Jangan melakukan audit ulang Tahap 1/5, 2/5, atau 3/5.
+- 4.5/5 menyusun kesimpulan final dari matriks. Tidak menambah situs atau memperluas objek riset.
+- Satu situs hanya memiliki satu catatan utama. Jika pemeriksaan tidak berhasil setelah dua upaya pada waktu berbeda, catat alasannya dan lanjut.
+- Setiap sub-tahap memiliki kriteria selesai yang dapat diperiksa. Jangan mengubah jumlah sub-tahap tanpa persetujuan pengguna.
+
+### Kriteria penutupan setiap sub-tahap
+
+- **4.1/5:** dokumen kontrol, 10 target, batas, kriteria, format, dan aturan anti-loop tercatat. Selesai.
+- **4.2/5:** lima target pertama memiliki catatan berbukti atau status tidak dapat diperiksa beserta alasannya.
+- **4.3/5:** lima target terakhir memiliki catatan berbukti atau status tidak dapat diperiksa beserta alasannya.
+- **4.4/5:** matriks Pramatek + 10 situs terisi; data yang tidak tersedia ditandai, bukan ditebak.
+- **4.5/5:** gap terkonfirmasi, peluang, prioritas, keterbatasan, dan simpulan tersusun; seluruh sumber ditautkan.
+
+**Status sub-tahap saat ini: 4.1/5 selesai. Berikutnya hanya 4.2/5 — pemeriksaan situs kompetitor nomor 1–5.**
+
+## 10. Langkah berikutnya
+
+Mulai hanya **Tahap 4.2/5 — audit situs kompetitor nomor 1–5**. Jangan mengulang persiapan Tahap 4.1/5, audit Tahap 1/5–3/5, atau membahas implementasi Astro.
