@@ -328,3 +328,8 @@ Batas: tidak ada screenshot atau inspeksi interaksi slider/CTA pada pemeriksaan 
 ## 20. Verifikasi URL aktual gambar Profil Perusahaan ID–EN (3 Desember 2026)
 
 Tautan gambar pada halaman Profil Perusahaan ID dan EN diikuti langsung. Kedua halaman menggunakan URL yang sama, https://pramatek.co.id/assets/image/about-us-image.webp. Aset adalah banner horizontal foto dua personel di depan identitas Pramatek dengan ornamen gelombang biru/toska. Label gambar pada ekstraksi adalah “Tentang Kami”. URL lama di direktori /storage/landing-page/about-us/ yang sebelumnya tercatat sebagai IMG-004 bukan URL yang ditautkan halaman pada pemeriksaan ini. URL aktual dan riwayat koreksi dicatat di docs/04.
+
+ 
+## 21. Konfirmasi penggunaan ulang logo header/footer ID–EN
+
+Pada halaman Profil Perusahaan ID dan EN, tautan gambar “Logo” di header dan “Footer Logo” di footer merujuk ke target yang sama, https://pramatek.co.id/assets/image/logo-web-2.png. Jadi inventaris tidak lagi menganggap URL footer sebagai aset hilang/terpisah. Variasi logo untuk latar gelap, ikon-only, atau mobile belum dibuktikan. Rincian dicatat pada docs/04.
