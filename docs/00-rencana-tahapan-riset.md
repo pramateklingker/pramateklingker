@@ -63,7 +63,7 @@ Output utama:
 
 Kriteria selesai: seluruh 10 target telah diperiksa atau diberi status tidak dapat diperiksa dengan alasan; homepage dan satu halaman layanan relevan diperiksa sejauh tersedia; matriks komparatif dan gap Pramatek didukung URL/bukti; batasan dan hal yang belum diketahui ditandai. Tidak ada audit ulang penuh Pramatek, perluasan ke halaman lain, atau pembahasan implementasi Astro pada tahap ini.
 
-Status: **BERJALAN; sub-tahap 4.1/5 sampai 4.4/5 selesai, 4.5/5 berikutnya**.
+Status: **SELESAI**. Seluruh sub-tahap 4.1/5–4.5/5 ditutup; sintesis akhir tersimpan pada docs/26.
 
 ### Pembagian sub-tahap Tahap 4/5
 
