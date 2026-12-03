@@ -333,3 +333,8 @@ Tautan gambar pada halaman Profil Perusahaan ID dan EN diikuti langsung. Kedua h
 ## 21. Konfirmasi penggunaan ulang logo header/footer ID–EN
 
 Pada halaman Profil Perusahaan ID dan EN, tautan gambar “Logo” di header dan “Footer Logo” di footer merujuk ke target yang sama, https://pramatek.co.id/assets/image/logo-web-2.png. Jadi inventaris tidak lagi menganggap URL footer sebagai aset hilang/terpisah. Variasi logo untuk latar gelap, ikon-only, atau mobile belum dibuktikan. Rincian dicatat pada docs/04.
+
+
+## 22. Target aktual CTA daftar layanan pada homepage (3 Desember 2026)
+
+Tautan CTA “Lihat Selengkapnya” pada homepage ID dan EN diklik langsung. Keduanya kembali ke URL homepage bahasa masing-masing (ID ke /, EN ke /en), bukan ke indeks layanan. Pada homepage EN, label CTA juga masih menggunakan teks Indonesia. Ini merupakan temuan fungsi navigasi baru, bukan sekadar label yang belum diterjemahkan. Target URL dan batas verifikasi dicatat pada docs/01.
