@@ -80,7 +80,7 @@ function renderMarkdown(content: string): string {
           <h2 id={`cta-title-${block.id}`}>{block.title}</h2>
           {block.description && <p class="cta-section__description">{block.description}</p>}
           {block.action && (
-            <a class="cta-button" href={block.action.url || getPageUrl(block.action.pageId)}>
+            <a class="cta-button" href={block.action.url || getPageUrl(block.action.pageId as number)}>
               {block.action.label}
             </a>
           )}
