@@ -113,3 +113,10 @@ Data legal perusahaan, alamat, nomor telepon, dan klaim sertifikasi harus dikonf
 
 ---
 Catatan: rekomendasi di dokumen ini adalah target kualitas untuk situs Astro, bukan klaim bahwa situs sumber saat ini sudah atau belum memenuhi praktik tersebut.
+
+ 
+## 7. Revalidasi label judul halaman publik (3 Desember 2026)
+
+Pembukaan langsung URL /about-us, /en/about-us, /contact-us, dan /en/contact-us mengembalikan label judul yang sama: “Kontak Kami - PT Pramatek Andal Analitika”. Isi kedua halaman profil adalah Company Profile, Vision & Mission, Core Values, Why Choose Us?, dan Commitments; isi kedua halaman kontak adalah formulir Contact Us.
+
+Ini adalah anomali judul yang terkonfirmasi pada hasil pembukaan halaman. Source HTML mentah belum diperiksa sehingga belum dapat dipastikan apakah nilai tersebut berasal langsung dari tag <title> atau metadata/lapisan crawl. Tindak lanjut: periksa tag title, meta description, canonical, hreflang, Open Graph, dan structured data untuk seluruh rute ID/EN. Jangan menyamakan judul hasil crawl dengan H1.
