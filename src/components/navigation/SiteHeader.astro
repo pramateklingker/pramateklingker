@@ -1,0 +1,43 @@
+---
+import MenuItem from './MenuItem.astro';
+
+interface MenuEntry {
+  label: string;
+  pageId?: number;
+  url?: string;
+  external?: boolean;
+  children?: MenuEntry[];
+}
+interface ContentEntry {
+  kind: 'homepage' | 'page' | 'service';
+  data: Record<string, any>;
+}
+interface Props {
+  items: MenuEntry[];
+  pages: ContentEntry[];
+  services: ContentEntry[];
+  homepages: ContentEntry[];
+  locale: 'id' | 'en';
+}
+const { items, pages, services, homepages, locale } = Astro.props as Props;
+const activePath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const menuProps = { pages, services, homepages, locale, activePath };
+---
+<header class="site-header">
+  <a class="site-brand" href={locale === 'en' ? '/en' : '/'} aria-label="PT Pramatek Andal Analitika — Beranda">
+    <span class="site-brand__name">PT Pramatek Andal Analitika</span>
+  </a>
+  <nav class="site-nav" aria-label={locale === 'en' ? 'Primary navigation' : 'Navigasi utama'}>
+    <ul class="site-nav__list">
+      {items.map((item) => <MenuItem item={item} {...menuProps} />)}
+    </ul>
+  </nav>
+  <details class="mobile-menu">
+    <summary>{locale === 'en' ? 'Menu' : 'Menu'}</summary>
+    <nav aria-label={locale === 'en' ? 'Mobile navigation' : 'Navigasi mobile'}>
+      <ul class="site-nav__list site-nav__list--mobile">
+        {items.map((item) => <MenuItem item={item} {...menuProps} />)}
+      </ul>
+    </nav>
+  </details>
+</header>
