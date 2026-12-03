@@ -304,3 +304,22 @@ Sumber pemeriksaan:
 - https://pramatek.co.id/certificate
 
 Batas interpretasi: pemeriksaan ini merupakan ekstraksi teks/struktur halaman, bukan screenshot atau inspeksi head/CSS browser. Status screenshot desktop/mobile, computed styles, urutan tayang slider, interaksi, dan metadata aset tetap belum terselesaikan.
+
+ 
+## 19. Revalidasi homepage ID–EN dan CTA (3 Desember 2026)
+
+Homepage ID dan EN berhasil dibuka ulang pada tanggal pemeriksaan ini.
+
+Temuan:
+- Homepage ID menampilkan tiga gambar hero pada hasil ekstraksi dalam urutan Image 1, Image 2, Image 3.
+- Homepage EN menampilkan tiga gambar hero dalam urutan Image 3, Image 2, Image 1. Ini hanya urutan ekstraksi halaman; urutan slide yang tampil ke pengunjung belum dipastikan.
+- Kedua homepage menampilkan kelompok tujuh layanan, CTA, lalu kelompok tujuh layanan yang sama kembali dalam hasil ekstraksi. Belum terbukti apakah kelompok kedua terlihat bersamaan, merupakan markup untuk breakpoint lain, atau panel tersembunyi.
+- CTA setelah kelompok layanan menggunakan teks “Lihat Selengkapnya” pada halaman ID dan EN; label pada halaman EN belum diterjemahkan dalam hasil ekstraksi.
+- Judul halaman hasil pembukaan berbeda dan sesuai bahasa: ID “Pramatek | Konsultan dan Laboratorium Lingkungan”; EN “Environmental Consulting & Laboratory | Pramatek”.
+- Footer kedua bahasa masih menampilkan copyright tahun 2024.
+
+Sumber:
+- https://pramatek.co.id/
+- https://pramatek.co.id/en
+
+Batas: tidak ada screenshot atau inspeksi interaksi slider/CTA pada pemeriksaan ini. Jangan menyimpulkan urutan visual hero atau pengulangan tampilan dari urutan ekstraksi saja.
