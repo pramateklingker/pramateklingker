@@ -72,8 +72,9 @@ Pemeriksaan statis repository pada 4 Desember 2026 telah menghasilkan baseline d
 - [x] Seluruh file route Astro aktual diperiksa dan dibandingkan dengan IA serta route manifest; hanya homepage ID memiliki file route.
 - [x] Audit source homepage, CSS, content model, SEO, test files, dan aset lokal telah didokumentasikan.
 - [~] Audit browser desktop/tablet/mobile, eksekusi test/type check/validator/build, serta pengukuran performa belum dapat dilakukan pada environment sesi ini; checkout lokal gagal karena DNS github.com tidak dapat di-resolve.
-- [x] Membandingkan PRD read-only dengan Technical Architecture proyek dan menemukan konflik scope collection; ADR-001 dibuat dengan status Pending approval.
-- [x] Memastikan belum ada workflow GitHub Actions pada tree main; CI belum menyediakan bukti test/build.
+- [x] Membandingkan PRD read-only dengan IA/Technical Architecture proyek; memilih subset empat collection sesuai IA dan mencatat keputusan pada ADR-001 (Adopted).
+- [x] Menambahkan workflow GitHub Actions untuk test, content validation, Astro check, dan production build.
+- [x] Menambahkan scripts/smoke-routes.ts untuk memeriksa seluruh 22 baseline route setelah build; smoke sengaja belum dijadikan gate CI sampai route Astro benar-benar diimplementasikan.
 - [x] Temuan, prioritas, acceptance criteria, risiko, dan urutan tindak lanjut tersedia di docs/FRONTEND-AUDIT.md.
 
 Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm run validate, npm run build, browser test, maupun audit aksesibilitas.
@@ -95,7 +96,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Memeriksa branch main, HEAD, status perlindungan branch, dan riwayat commit terbaru.
   - [x] Mencatat ketidaksesuaian package-lock.json dan pnpm-lock.yaml terhadap package.json; keduanya tidak mencantumkan @tailwindcss/vite dan tailwindcss pada root dependency importer.
   - [x] Memastikan package.json belum menetapkan field packageManager dan dua lockfile sama-sama berada di root.
-  - [~] Clean install tidak dapat dijalankan: checkout repository terhalang kegagalan DNS pada host github.com; pemilihan package manager juga menunggu keputusan yang sesuai deployment.
+  - [!] Sinkronisasi lockfile belum dilakukan karena tidak tersedia environment checkout lokal yang berhasil; workflow CI menggunakan npm install sementara, bukan npm ci. Ini belum memenuhi reproducible clean install.
+  - [~] Clean install lokal tidak dapat dijalankan pada sesi sebelumnya akibat kegagalan DNS. Untuk membuka validasi, npm dipilih sebagai package manager operasional berdasarkan npm scripts dan package-lock.json yang sudah ada; workflow CI kini menguji npm install. Lockfile masih harus diregenerasi dan pnpm-lock.yaml dihapus setelah hasil CI dan deployment dikonfirmasi.
 - [x] **1.2 — Audit halaman, route, dan IA**
   - [x] Memeriksa seluruh isi src/pages pada HEAD terkini; hanya index.astro tersedia.
   - [x] Membandingkan route aktual dengan IA dan src/config/route-manifest.ts.
@@ -124,8 +126,9 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Menyusun urutan tindak lanjut berdasarkan dependensi.
   - [x] Menerbitkan docs/FRONTEND-AUDIT.md sebagai hasil audit statis.
   - [x] Memeriksa PRD read-only: Content Contract/validator mendukung enam kind inti, sementara Technical Architecture proyek menyebut empat kind; ketidaksesuaian dicatat.
-  - [x] Membuat docs/decisions/ADR-001-CONTENT-COLLECTION-SCOPE.md dengan opsi dan gate persetujuan; tidak mengubah collection atau menghapus data.
-  - [x] Mencatat tidak adanya workflow GitHub Actions di .github/workflows pada tree main yang diperiksa.
+  - [x] Membuat docs/decisions/ADR-001-CONTENT-COLLECTION-SCOPE.md dan mengadopsi empat collection baseline sesuai IA; seed article/category tidak boleh diterbitkan dan harus diarsipkan tanpa menghapus ID.
+  - [x] Menambahkan .github/workflows/frontend-quality.yml untuk mengotomasi test, validator, Astro check, dan build.
+  - [x] Memperbaiki target script smoke:routes dengan menambahkan scripts/smoke-routes.ts; verifikasi 22 route masih menunggu implementasi dynamic routes.
 
 ### Keluaran wajib
 
@@ -142,9 +145,11 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [~] Aset lokal dan referensi eksternal terpetakan; metadata file dan hak penggunaan belum diverifikasi.
 - [x] Risiko, dependensi, prioritas, dan acceptance criteria diketahui.
 - [x] Audit statis serta prioritas tersimpan di docs/FRONTEND-AUDIT.md.
-- [ ] Runtime checks dan browser validation selesai; menjadi syarat penutupan Tahap 1/8.
-- [ ] Scope collection diputuskan pemilik proyek melalui ADR-001.
-- [ ] Package manager/lockfile diselaraskan dan CI menjalankan pemeriksaan pada commit yang dapat diakses.
+- [~] CI telah dibuat dan berjalan; hasil job pada HEAD terbaru masih perlu dipantau sampai selesai.
+- [ ] Browser validation desktop/tablet/mobile, keyboard, contrast, dan aksesibilitas selesai.
+- [x] Scope empat collection diputuskan dan dicatat pada ADR-001 berdasarkan IA.
+- [!] Package manager npm dipilih operasional, tetapi lockfile belum diregenerasi; pnpm lockfile belum diarsipkan/dihapus.
+- [ ] Smoke test seluruh 22 route lulus setelah route Astro diimplementasikan.
 
 ---
 
@@ -570,14 +575,14 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 
 | Tanggal | Tahap/subtahap | Commit SHA / tautan | Ringkasan | Verifikasi |
 |---|---|---|---|---|
-| 2026-12-04 | Roadmap | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Menambahkan roadmap dan checklist pelacakan | File diverifikasi pada branch main |\n| 2026-12-04 | Tahap 1/8 — audit | `0b1a00160efb005a7d6f176f70dd87a2b509784e` | Menerbitkan audit frontend statis | File audit dibaca ulang dari main |\n| 2026-12-04 | Tahap 1/8 — tracking | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Mengisi checklist awal berdasarkan bukti audit | Checklist diverifikasi pada main |\n| 2026-12-04 | ADR-001 | `57812260f27e8f26c1756d0df159c09bb27addf9` | Mencatat konflik scope collection dan opsi keputusan | ADR dibuat; status Pending approval |\n| 2026-12-04 | Audit lanjutan | `4af7d701668ab3d64574fba82f219f8f9bc8f8d6` | Menambahkan temuan PRD, lockfile, dan CI | Audit dibaca ulang dari main |
+| 2026-12-04 | Roadmap | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Menambahkan roadmap dan checklist pelacakan | File diverifikasi pada branch main |\n| 2026-12-04 | Tahap 1/8 — audit | `0b1a00160efb005a7d6f176f70dd87a2b509784e` | Menerbitkan audit frontend statis | File audit dibaca ulang dari main |\n| 2026-12-04 | Tahap 1/8 — tracking | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Mengisi checklist awal berdasarkan bukti audit | Checklist diverifikasi pada main |\n| 2026-12-04 | ADR-001 | `57812260f27e8f26c1756d0df159c09bb27addf9` | Mencatat konflik scope collection dan opsi keputusan | ADR dibuat; status Pending approval |\n| 2026-12-04 | Audit lanjutan | `4af7d701668ab3d64574fba82f219f8f9bc8f8d6` | Menambahkan temuan PRD, lockfile, dan CI | Audit dibaca ulang dari main |\n| 2026-12-04 | CI dan smoke route | `33962c9a0d471dbdf5e769bd94b2148a69486dfa` | Menambahkan workflow quality gates dan memperbaiki script smoke:routes yang hilang | File diverifikasi di main; workflow run dipantau |\n| 2026-12-04 | ADR-001 | `a76dd8b6e59cbc03b5a2b022b25686d1758130f4` | Mengadopsi empat collection baseline sesuai IA proyek | Status ADR Adopted; data seed belum dipindahkan ke arsip |
 
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
 |---|---|---|---|
 | 2026-12-04 | Keputusan | Palet Teal–Burgundy–Warm Cream dipertahankan sebagai dasar visual | Rujuk `docs/design/COLOR-SYSTEM.md`; tidak membuka ulang tanpa alasan |
-| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |\n| 2026-12-04 | Blocker | Checkout lokal gagal karena DNS tidak dapat me-resolve github.com; belum ada workflow CI pada repository | Test/build belum dapat dieksekusi atau dibuktikan; siapkan environment/CI sebelum gate runtime |\n| 2026-12-04 | Pending decision | Empat collection pada Technical Architecture proyek berkonflik dengan enam collection pada PRD dan src/content.config.ts | Jangan menghapus/menambah route publik sampai ADR-001 disetujui |\n| 2026-12-04 | Blocker | package.json, package-lock.json, dan pnpm-lock.yaml tidak konsisten | Tetapkan package manager berdasarkan deployment, regenerasi satu lockfile, lalu verifikasi clean install |
+| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |\n| 2026-12-04 | Blocker | Checkout lokal gagal karena DNS tidak dapat me-resolve github.com; belum ada workflow CI pada repository | Test/build belum dapat dieksekusi atau dibuktikan; siapkan environment/CI sebelum gate runtime |\n| 2026-12-04 | Scope decision | IA proyek secara eksplisit tidak memasukkan artikel/kategori; Technical Architecture menetapkan empat collection | Empat collection diadopsi sebagai subset scope proyek; PRD tetap menjadi kontrak teknis |\n| 2026-12-04 | Blocker | package.json, package-lock.json, dan pnpm-lock.yaml tidak konsisten | npm dipilih operasional; lockfile perlu diregenerasi dan pnpm lockfile dibersihkan setelah CI/deployment terverifikasi |\n| 2026-12-04 | Quality gate | Workflow frontend-quality.yml baru ditambahkan; run masih berjalan | Catat hasil CI setelah status completed; jangan menandai test/build lulus sebelum bukti tersedia |
 
 ## 7. Format pembaruan progres
 
@@ -596,4 +601,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |
+| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |\n| 1.2.0 | 2026-12-04 | Menambahkan workflow CI, route smoke script, mengadopsi empat collection sesuai IA, dan memperbarui blocker/checklist berdasarkan eksekusi aktual. |
