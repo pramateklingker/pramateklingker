@@ -338,3 +338,21 @@ Pada halaman Profil Perusahaan ID dan EN, tautan gambar “Logo” di header dan
 ## 22. Target aktual CTA daftar layanan pada homepage (3 Desember 2026)
 
 Tautan CTA “Lihat Selengkapnya” pada homepage ID dan EN diklik langsung. Keduanya kembali ke URL homepage bahasa masing-masing (ID ke /, EN ke /en), bukan ke indeks layanan. Pada homepage EN, label CTA juga masih menggunakan teks Indonesia. Ini merupakan temuan fungsi navigasi baru, bukan sekadar label yang belum diterjemahkan. Target URL dan batas verifikasi dicatat pada docs/01.
+
+
+## 21. Penutupan Tahap 3/5 — status dan batas audit (3 Desember 2026)
+
+**Tahap 3/5: SELESAI untuk ruang lingkup audit publik yang dapat diakses.** Seluruh 11 kelompok halaman ID (beranda, profil, sertifikasi, kontak, tujuh layanan) telah dipetakan; pasangan halaman EN yang tersedia telah diperiksa sejauh akses memungkinkan. Perbandingan konten tujuh layanan ID–EN selesai. URL aset utama yang ditemukan, pasangan aset hero, logo, banner profil, dan logo footer tercatat di docs/04; status aset yang belum teridentifikasi ditulis sebagai belum diketahui, bukan dianggap tidak ada.
+
+Penutupan ini mengikuti kriteria dokumen kontrol: gap desktop/mobile dicatat tanpa menebak. Ini **bukan** klaim bahwa inspeksi screenshot/pixel-level, CSS/computed styles, font, warna, favicon/manifest, metadata ukuran file, crop mobile, atau seluruh interaksi browser telah dilakukan.
+
+### Daftar tindak lanjut yang tetap terbuka
+- Screenshot desktop/mobile, termasuk halaman Sertifikasi dan minimal satu detail layanan.
+- Inspeksi browser/DevTools untuk dropdown, navigasi mobile, slider, kategori sertifikasi, state fokus/hover, urutan visual, title/canonical/hreflang, CSS, font, warna, dan ikon.
+- Metadata dimensi, byte, rasio, alt text, serta crop/varian mobile aset utama.
+- Pengujian form hanya dengan prosedur aman yang disetujui pemilik.
+- Konfirmasi hak penggunaan aset dan persetujuan redaksi/urutan konten ID–EN.
+
+Checklist rinci pada bagian sebelumnya tetap tidak dicentang apabila langkah teknis tersebut memang belum dilakukan. Checklist itu menjadi daftar verifikasi lanjutan, bukan alasan untuk mengulang inventarisasi halaman yang sudah selesai.
+
+Temuan spesifik, anomali, dan keterbatasan tetap berlaku sebagaimana dicatat pada bagian-bagian sebelumnya; jangan mengubah dugaan menjadi fakta atau menghapus temuan hanya karena tahap ditutup.
