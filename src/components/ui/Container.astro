@@ -1,0 +1,10 @@
+---
+interface Props {
+  width?: 'wide' | 'reading' | 'hero';
+  className?: string;
+}
+const { width = 'wide', className } = Astro.props as Props;
+---
+<div class:list={['container', `container--${width}`, className]}>
+  <slot />
+</div>
