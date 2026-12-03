@@ -103,9 +103,9 @@ Tujuh dari tujuh URL gambar spesifik layanan berhasil diekstrak dengan mengikuti
 
 | Layanan | URL sumber |
 |---|---|
-| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp |
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/SH5CYcMHp7WaxVECu5NBZyJE7AgrnmPFpsXZkGCK.webp |
 | Laboratorium Lingkungan | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp |
-| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/ZmHfAfTcp0rbquqL05bXagYgENcLTnRGgVCQUTMu.webp |
 | Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp |
 | Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp |
 | RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp |
@@ -153,12 +153,12 @@ Konsekuensi inventaris: model konten hero harus menyimpan pasangan image ID dan 
 
 ## 10. Catatan inspeksi visual hero layanan
 
-Dari tujuh URL hero layanan yang tercatat di bagian 7, tiga dapat dibuka dan dilihat secara visual:
+Dari tujuh URL hero layanan yang tercatat di bagian 7, seluruh tujuh dapat dibuka dan dilihat secara visual:
 - Laboratorium Lingkungan: personel bekerja di ruang laboratorium dengan instrumen pengujian.
 - Greenship Building Assessment: petugas melakukan pengukuran lapangan di area luar ruangan.
 - Biomonitoring: pengambilan/penanganan sampel dengan sarung tangan dan peralatan laboratorium.
 
-Empat URL lain belum dapat ditampilkan melalui alat pemeriksaan pada percobaan ini: Konsultasi & Perizinan Lingkungan, Riksa Uji K3, Pemantauan Kualitas Air Limbah, dan RoHS & SoC. Statusnya tetap URL ditemukan, visual belum diverifikasi.
+Pemeriksaan lanjutan melalui tautan gambar langsung di setiap halaman layanan berhasil membuka keempat aset yang sebelumnya belum terlihat: Konsultasi & Perizinan (foto konsultasi melalui laptop), Riksa Uji K3 (diskusi tim), Pemantauan Air Limbah (petugas mengambil sampel di instalasi), dan RoHS & SoC (petugas menggunakan instrumen pengujian). Dengan demikian, visual 7/7 hero layanan kini telah diperiksa.
 
 ### Batas metadata aset
 
@@ -183,3 +183,12 @@ Urutan tautan gambar footer:
 Gambar footer harus disimpan terpisah dari file sertifikat resmi yang dapat diunduh. Jangan menggunakan logo footer sebagai pengganti bukti dokumen sertifikasi atau sebagai sumber metadata masa berlaku.
 
 Catatan: pasangan ID/EN di atas terlihat sepadan secara visual, tetapi file sumbernya berbeda. Hak penggunaan ulang dan kebutuhan resolusi/format produksi masih perlu dikonfirmasi.
+
+
+## 12. Koreksi URL hero layanan setelah pemeriksaan tautan langsung (3 Desember 2026)
+
+Pemeriksaan ulang dengan membuka tautan image langsung pada halaman layanan menemukan dua target aktif yang berbeda dari pencatatan sebelumnya:
+- Konsultasi & Perizinan: sebelumnya tercatat IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp; tautan langsung halaman saat ini menunjuk SH5CYcMHp7WaxVECu5NBZyJE7AgrnmPFpsXZkGCK.webp.
+- Riksa Uji K3: sebelumnya tercatat mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp; tautan langsung halaman saat ini menunjuk ZmHfAfTcp0rbquqL05bXagYgENcLTnRGgVCQUTMu.webp.
+
+Tabel pada bagian 7 telah diperbarui menggunakan URL yang sekarang terverifikasi dari tautan gambar langsung halaman. Hash lama dipertahankan di catatan ini sebagai riwayat audit, bukan sebagai target aktif yang direkomendasikan. Penyebab perbedaan belum diketahui (dapat berupa perubahan aset pada situs atau perbedaan hasil ekstraksi sebelumnya); jangan menganggapnya sebagai file identik tanpa pemeriksaan lebih lanjut.
