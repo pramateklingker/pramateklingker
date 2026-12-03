@@ -221,21 +221,22 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ### Checklist pekerjaan
 
-- [~] **3.1 — Global layout**
-  - [x] Integrasikan global stylesheet dan token warna/nonwarna ke homepage yang ada.
-  - [ ] Ekstrak kerangka halaman ke Astro layout reusable.
-  - [ ] Tetapkan landmark semantic, skip link, dan metadata slot pada layout.
-- [ ] **3.2 — Header desktop**
-  - [ ] Bangun brand area dari konfigurasi/identitas yang sah.
-  - [ ] Render menu dari collection `menu`, bukan tautan hard-coded.
-  - [ ] Tetapkan active state, hover, focus, dan responsive behavior.
-- [ ] **3.3 — Navigasi mobile**
-  - [ ] Bangun menu mobile dengan kontrol keyboard yang dapat diakses.
-  - [ ] Kelola expanded state, focus, Escape, dan penutupan menu.
-  - [ ] Pastikan konten navigasi tetap tersedia tanpa JavaScript yang tidak perlu.
-- [ ] **3.4 — Footer**
-  - [ ] Render footer dari collection menu/footer dan konfigurasi organisasi.
-  - [ ] Verifikasi tautan, identitas, serta data kontak sebelum dipublikasikan.
+- [x] **3.1 — Global layout**
+  - [x] Ekstrak kerangka halaman ke `src/layouts/SiteLayout.astro`.
+  - [x] Integrasikan global stylesheet dan design tokens.
+  - [x] Tetapkan semantic header/main/footer landmark, skip link, dan metadata title/description.
+- [x] **3.2 — Header desktop**
+  - [x] Bangun brand area dan reusable recursive menu item renderer.
+  - [x] Render navigasi dari collection `menu`, bukan hard-coded daftar tautan.
+  - [x] Tetapkan active state, hover, focus, dan submenu untuk desktop.
+- [~] **3.3 — Navigasi mobile**
+  - [x] Gunakan native `details/summary` disclosure agar menu tetap bekerja tanpa JavaScript.
+  - [x] Sediakan nested menu dan focus state yang terlihat.
+  - [ ] Uji keyboard, Escape/close behavior, screen reader, dan viewport perangkat aktual.
+- [~] **3.4 — Footer**
+  - [x] Render tautan footer dari collection `menu` lokasi `footer`.
+  - [x] Gunakan tahun copyright dinamis.
+  - [ ] Pindahkan identitas dan informasi kontak footer ke konfigurasi organisasi yang telah diverifikasi.
 - [~] **3.5 — Komponen dasar**
   - [x] Terapkan primitive awal hero, service card/list, CTA, rich text, dan contact panel.
   - [ ] Ekstrak Button, Link, Card, SectionHeading, Divider, dan Container reusable.
@@ -248,7 +249,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Tambahkan test strict registry, block props, dan schema frontmatter aktif.
   - [ ] Tambahkan test rendering Astro dan reference integrity.
   - [ ] Jalankan keyboard/focus serta responsive browser test.
-- [x] **3.8 — Block registry dan renderer berbasis frontmatter**
+- [~] **3.8 — Block registry dan renderer berbasis frontmatter**
   - [x] Audit block yang benar-benar digunakan oleh empat collection aktif.
   - [x] Cocokkan identifier `hero`, `cta`, `contact-panel`, dan `service-list` dengan katalog PRD.
   - [x] Menandai `rich-text` secara eksplisit sebagai project extension yang dipertahankan untuk konten Page/Service lama.
@@ -268,18 +269,21 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - `src/components/blocks/BlockRenderer.astro`
 - `src/lib/blocks/registry.ts`
 - `src/lib/validation/content-schemas.ts`
+- `src/layouts/SiteLayout.astro`
+- `src/components/navigation/`
 - `docs/architecture/BLOCK-AND-SCHEMA-REGISTRY.md`
 - Test registry, strict props, schema, referensi, dan rendering.
 
 ### Gate Tahap 3
 
-- [ ] Komponen reusable tidak menyimpan konten spesifik halaman.
-- [ ] Header, footer, dan navigasi mobile menggunakan data menu yang sah.
+- [x] Kerangka Astro layout reusable tersedia dan homepage menggunakannya.
+- [x] Header/footer membaca collection menu; footer data organisasi masih menunggu verifikasi/config.
+- [ ] Navigasi mobile lolos keyboard, screen reader, dan responsive browser test.
 - [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
 - [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
 - [ ] Seluruh quality gates CI lulus pada commit implementasi akhir.
-- [ ] Tidak ada dependency tanpa justifikasi.
+- [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
 
@@ -627,13 +631,17 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — registry docs | `791e3b636cb0fd72cce15f12559eb5aad9afd955` | Mendokumentasikan Block Registry, Schema Registry, project extensions, dan batas dukungan Schema.org | Dokumen diterbitkan |
 | 2026-12-04 | Tahap 3/8 — hardening | `67cf65b3f16ed3ae5f2bf3fe86c62bf5133a1b9a`, `e4733b6b1d967a8629eb0b371c272a9d555cb013`, `bfc5dde28692edc29a4c487a2339bc2df4c61deb`, `7a0aa52fc9d2f25cbb01e759c1cd88041d3341b6`, `9373b82b649591be67ee92b3cfb56502f2e2035d` | Menangani locale links, strict CTA target, test registry, larangan DefinedTerm yang belum didukung, dan hero asset validation | Menunggu CI final |
 
+| 2026-12-04 | Tahap 3/8 — registry discriminated union fix | `1cfd41158b12708a97555795831b2ac7a9f007fa` | Memindahkan refinement CTA ke union-level agar seluruh discriminator tetap berupa Zod object | Source diperbaiki; menunggu CI |
+| 2026-12-04 | Tahap 3/8 — site shell dan navigation | `6500f82175eea677efbe91e5aeee77a1d738bddb`, `bd523c9e2b15bd714b713986396532324d62a627`, `4c574f5cef83d9ad4c5fd00214f4790a215132c1`, `ec21194548c87bfbc12fc169d8cb7c595f541703`, `8a42d0ff5037d4ab047a3b4203f38a2cf44818cc`, `36a99673132b5e6b9ba404071a77f365988027a4` | Menambahkan recursive menu item, header desktop/mobile, footer, SiteLayout, wiring homepage, dan CSS navigasi responsif | Source diverifikasi; CI menunggu |
+| 2026-12-04 | Tahap 3/8 — shared content typing | `2df4c06e1cd10c3c6c77c9d5e30145c0fdadc7ce`, `51c2a606ebef89af48dd18a3cf4de609046552b5`, `fdd2f183c7c28c0dd08c9899b46f11d180a8a6e0`, `c5c6deadfdf7bee052941da09067f23c9632091d` | Menyamakan tipe props navigasi/layout dengan model ContentDocument yang dipakai loader | Source dibaca ulang; CI queued |
+
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
 |---|---|---|---|
 | 2026-12-04 | Keputusan | Palet Teal–Burgundy–Warm Cream dipertahankan sebagai dasar visual | Rujuk `docs/design/COLOR-SYSTEM.md`; tidak membuka ulang tanpa alasan |
 | 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |
-| 2026-12-04 | Blocker | Checkout lokal gagal karena DNS tidak dapat me-resolve github.com; belum ada workflow CI pada repository | Test/build belum dapat dieksekusi atau dibuktikan; siapkan environment/CI sebelum gate runtime |
+| 2026-12-04 | Environment limitation | Checkout lokal pada sesi sebelumnya gagal karena DNS github.com tidak dapat di-resolve; workflow CI kini tersedia dan menjadi sumber eksekusi runtime | Jangan klaim lulus sampai workflow untuk commit implementasi terkini selesai |
 | 2026-12-04 | Scope decision | IA proyek secara eksplisit tidak memasukkan artikel/kategori; Technical Architecture menetapkan empat collection | Empat collection diadopsi sebagai subset scope proyek; PRD tetap menjadi kontrak teknis |
 | 2026-12-04 | Resolved | package manager dan lockfile tidak konsisten | npm@10.9.0 ditetapkan; package-lock diperbarui; pnpm-lock dihapus; npm ci lulus |
 | 2026-12-04 | Quality gate | Workflow frontend-quality.yml | Run `47203397552` pada HEAD `dbfc589` sukses untuk npm ci, test, validate, Astro check, dan build |
@@ -664,3 +672,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 1.6.0 | 2026-12-04 | Menambahkan art direction/design system dan token tipografi/layout; memperbarui checklist Tahap 2 serta menetapkan kapan block registry dan penerapan block dimulai. |
 | 1.6.1 | 2026-12-04 | Memperbaiki penerapan token root CSS setelah verifikasi source menemukan token belum terpasang pada blok :root; mencatat commit koreksi. |
 | 1.7.0 | 2026-12-04 | Memulai Tahap 3; membangun project block registry, strict frontmatter schemas, Astro renderer, cross-reference validation, tests, dan dokumentasi registry. |
+| 1.8.0 | 2026-12-04 | Menambahkan SiteLayout reusable, header/footer berbasis menu Markdown, navigasi desktop/mobile, dan memperbarui checklist Tahap 3. |
