@@ -6,7 +6,7 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 **Acuan penomoran resmi:** [Rencana Tahapan Riset — 5 Tahap](./00-rencana-tahapan-riset.md). Selalu gunakan format Tahap X/5. Nomor dokumen dan jumlah aktivitas bukan jumlah tahap.
 
-**Progres saat ini: Tahap 3/5 — Audit visual, aset, dan multilingual (sedang dikerjakan).** Tahap 1/5 dan 2/5 selesai; tahap 4/5 berupa draft dan menunggu hasil tahap 3; tahap 5/5 belum dimulai.
+**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja (dokumen kontrol tersedia; riset belum dimulai).** Tahap 1/5, 2/5, dan 3/5 selesai.
 
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
@@ -32,6 +32,7 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 11. [Pemetaan multilingual dan aset layanan](./11-pemetaan-multilingual-dan-aset-layanan.md)
 12. [Spesifikasi awal arsitektur Astro](./12-spesifikasi-awal-arsitektur-astro.md)
 13. [Audit lanjutan halaman umum dan gap visual](./13-audit-lanjutan-halaman-umum-dan-gap-visual.md)
+14. [Kontrol riset 10 situs kompetitor Riksa Uji Lingkungan Kerja](./14-kontrol-riset-kompetitor.md)
 
 ## Prinsip pencatatan
 
@@ -98,3 +99,8 @@ Halaman Profil Perusahaan ID dan EN dibuka ulang. Struktur bagian utama sepadan;
 ### Pembaruan audit sertifikasi (3 Desember 2026)
 
 Tautan unduhan sertifikasi ID–EN diperiksa langsung. Amendemen lampiran akreditasi LP-1655-IDN AMD-1 berhasil dibuka (7 halaman, ditetapkan 27 Februari 2026, masa berlaku tertulis 30 April 2025–28 April 2030); halaman ID dan EN berbeda pada daftar berkas PJK3; dan dua PDF ISO 9001 yang berlabel KAN/UKAS di halaman EN menyebut Bureau Veritas sebagai penerbit. Detail target dan batas interpretasi dicatat di docs/08, docs/09, dan docs/10. Tahap 3/5 tetap berjalan.
+
+
+### Revisi Tahap 4/5 — 3 Desember 2026
+
+Sesuai keputusan pengguna, Tahap 4/5 dialihkan dari spesifikasi teknis Astro menjadi riset komparatif homepage dan layanan pada 10 situs penyedia jasa Riksa Uji Lingkungan Kerja/higiene industri/pengujian K3. Dokumen kontrol, daftar target, kriteria pembandingan, output, dan aturan anti-loop tersedia pada docs/14-kontrol-riset-kompetitor.md. Tahap 5/5 kini mencakup spesifikasi teknis Astro, validasi akhir, dan serah terima. Belum ada pembahasan implementasi Astro.
