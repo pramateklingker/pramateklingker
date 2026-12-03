@@ -98,3 +98,12 @@ Pemeriksaan lanjutan halaman profil menemukan bahwa uraian Ketidakberpihakan pad
 Temuan dan checklist lanjutan dicatat pada docs/13-audit-lanjutan-halaman-umum-dan-gap-visual.md.
 
 Tahap 3/5 tetap **SEDANG DIKERJAKAN**, karena inspeksi screenshot desktop/mobile, pengukuran metadata gambar, pemeriksaan CSS/font/warna/favicon, dan validasi interaksi belum selesai.
+
+
+## Pembaruan progres Tahap 3/5 — inspeksi visual aset (3 Desember 2026)
+
+Tiga aset hero homepage ID dan tiga aset hero EN telah berhasil dibuka sebagai gambar. Konten banner terlihat memuat teks di dalam gambar, dan versi EN menggunakan tiga file berbeda yang memuat teks Inggris. URL pasangan dicatat di docs/04-inventaris-aset.md; kebutuhan pasangan aset per bahasa dicatat di docs/03 dan docs/13.
+
+Tiga dari tujuh gambar hero layanan juga berhasil diperiksa secara visual (Laboratorium Lingkungan, Greenship, Biomonitoring). Empat lainnya belum berhasil ditampilkan melalui alat pemeriksaan, meskipun URL-nya sudah ditemukan.
+
+Temuan baru ini memperjelas kebutuhan data Astro untuk pasangan gambar hero ID–EN, tetapi tidak mengubah status tahap. Tahap 3/5 masih **SEDANG DIKERJAKAN** karena screenshot viewport, CSS/font/warna/favicon, pengukuran aset, pemeriksaan interaksi, dan persetujuan hak penggunaan masih belum selesai.
