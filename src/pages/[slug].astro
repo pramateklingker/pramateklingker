@@ -39,8 +39,11 @@ const blocks = (page.data.blocks as unknown[]) || [];
   services={services}
   homepages={[]}
 >
-  <article class="mx-auto max-w-7xl px-5 py-10">
-    <h1 class="text-3xl font-extrabold text-slate-950 mb-6">{page.data.title}</h1>
+  <article class="page-template">
+    <header class="page-template__header">
+      <h1>{page.data.title}</h1>
+      {page.data.intro && <p class="page-template__intro">{page.data.intro}</p>}
+    </header>
     <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
   </article>
 </SiteLayout>
