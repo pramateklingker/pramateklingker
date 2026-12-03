@@ -248,10 +248,12 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [ ] Bangun pola picture/srcset responsif dan strategi ukuran media.
   - [ ] Verifikasi aset aktual, dimensi, lisensi, dan crop.
 - [~] **3.7 — Pengujian komponen**
-  - [x] Tambahkan test strict registry, block props, dan schema frontmatter aktif (44/44 unit test lulus).
+  - [x] Tambahkan test strict registry, block props, dan schema frontmatter aktif.
+  - [x] Tambahkan test bahwa setiap identifier registry memiliki cabang renderer Astro eksplisit.
+  - [x] Tambahkan regression test navigasi menu, mobile disclosure, Escape, dan focus restore.
   - [x] Validasi content dan referensi block lintas dokumen; 26 dokumen, 22 route, 0 issue.
-  - [ ] Tambahkan test rendering Astro khusus untuk setiap block.
-  - [ ] Jalankan keyboard/focus serta responsive browser test.
+  - [ ] Tambahkan browser test visual/rendered interaction untuk setiap block.
+  - [ ] Jalankan keyboard/focus, screen reader, dan responsive browser test.
 - [~] **3.8 — Block registry dan renderer berbasis frontmatter**
   - [x] Audit block yang benar-benar digunakan oleh empat collection aktif.
   - [x] Cocokkan identifier `hero`, `cta`, `contact-panel`, dan `service-list` dengan katalog PRD.
@@ -264,9 +266,9 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Batasi page-level Schema.org type per collection aktif; tipe `DefinedTerm` tidak diaktifkan sebelum semantic validator dan JSON-LD mapping tersedia.
   - [x] Dokumentasikan project Block & Schema Registry serta adapter `serviceIds` yang spesifik proyek.
   - [x] Tambahkan pemeriksaan referensi service-list dan CTA ke dokumen target dengan locale yang sama.
-  - [~] Block-level Schema.org belum diaktifkan untuk lima block ini; perluasan hanya dilakukan setelah pasangan type, mapping, dan test disetujui.
-  - [x] Unit test registry/schema, UI shell, navigasi, content validation, Astro check, serta production build lulus pada commit `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879`.
-  - [x] 47/47 unit test lulus; validasi 26 dokumen, 22 route, 0 issue.
+  - [x] Block-level Schema.org tidak diaktifkan untuk lima block ini karena belum ada pasangan type/mapping yang relevan; registry menolak schema yang tidak disetujui.
+  - [x] Unit test registry/schema, UI shell, navigasi, renderer mapping, content validation, Astro check, serta production build lulus pada commit `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255`.
+  - [x] 48/48 unit test lulus; validasi 26 dokumen, 22 route, 0 issue.
   - [ ] Render/browser test, screen reader, dan responsive visual QA masih menunggu.
 
 ### Keluaran wajib
@@ -287,7 +289,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
 - [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
-- [x] Quality gates CI lulus pada commit `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` (run `47207967914`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
+- [x] Quality gates CI lulus pada commit `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` (run `47208187592`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
 - [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
@@ -645,6 +647,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — UI regression test | `eac2528de2ab4fbc8bb344f750b703d3e4dafd91` | Memperbarui test agar mengikuti pemisahan homepage ke layout, navigasi, block renderer, dan UI primitives | [GitHub Actions run 47207592576](https://github.com/pramateklingker/pramateklingker/actions/runs/47207592576) sukses: 44/44 tests, 26 dokumen, 22 routes, 0 issues, Astro check, build |
 | 2026-12-04 | Tahap 3/8 — site config dan mobile accessibility | `261db35dcf480de2688ae58351ec80c52ae7f7bf`, `4d0faa39532bf353e1318be1b7db827df977e1fe`, `27405ad98e55d490f59fc7277ff900ca089e447c`, `f3cbbcd7005bb122c1774a19c6cc6c51f1ab63e6`, `e293abf23febf9693fa7081cb7353553307459c3` | Memusatkan nama brand/theme color, menghubungkan konfigurasi ke layout/header/footer, dan menambahkan Escape close dengan focus return | Source diverifikasi; test ditambahkan |
 | 2026-12-04 | Tahap 3/8 — navigation tests and CI | `81c9d6bd356bf7f8707dfef45f58606a45b9e1e2`, `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` | Menambahkan test recursive menu, mobile disclosure, Escape, focus restore, dan brand config | [GitHub Actions run 47207967914](https://github.com/pramateklingker/pramateklingker/actions/runs/47207967914) sukses: 47/47 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
+| 2026-12-04 | Tahap 3/8 — renderer coverage verification | `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` | Menambahkan regression test bahwa setiap block registry memiliki renderer Astro eksplisit dan renderer memvalidasi data sebelum render | [GitHub Actions run 47208187592](https://github.com/pramateklingker/pramateklingker/actions/runs/47208187592) sukses: 48/48 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -686,3 +689,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 1.9.0 | 2026-12-04 | Mencatat hasil quality gates Tahap 3: 44/44 test, validasi 26 dokumen/22 route tanpa issue, Astro check, dan build berhasil; menandai item CI yang telah terbukti. |
 | 2.0.0 | 2026-12-04 | Menambahkan komponen UI reusable yang dipakai renderer, memperbarui checklist 3.5, dan mencatat CI ulang yang lulus pada 44/44 test. |
 | 2.1.0 | 2026-12-04 | Memusatkan identitas brand, menambahkan Escape handling pada navigasi mobile, dan mencatat CI sukses dengan 47/47 test serta content validation tanpa issue. |
+| 2.2.0 | 2026-12-04 | Menambahkan pemeriksaan cakupan renderer untuk seluruh block aktif dan mencatat CI sukses 48/48 test; checklist Tahap 3 diperbarui. |
