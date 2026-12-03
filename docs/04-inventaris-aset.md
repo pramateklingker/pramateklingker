@@ -96,3 +96,21 @@ public/
 - Beranda: https://www.pramatek.co.id/
 - Sertifikat KAN: https://www.pramatek.co.id/storage/certificate_files/bWOaZDcLVFPkmQXd1NK16nOJzNHV09NogmAeyHkJ.pdf
 - Registrasi KLH: https://pramatek.co.id/public/assets/image/certificate/Sertifikat%20KLHK/Registrasi%20KLHK%202025.pdf
+
+## 7. Pembaruan aset hero halaman layanan (3 Desember 2026)
+
+Enam dari tujuh URL gambar spesifik layanan berhasil diekstrak dengan mengikuti tautan gambar pada halaman detail:
+
+| Layanan | URL sumber |
+|---|---|
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp |
+| Laboratorium Lingkungan | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp |
+| Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp |
+| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp |
+| RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp |
+| Biomonitoring | Belum berhasil diekstrak; halaman EN mengalami bot verification pada sesi pemeriksaan |
+
+URL gambar adalah aset aktual yang ditautkan halaman. Hak penggunaan, resolusi, ukuran file, dimensi, dan kebutuhan crop mobile belum diaudit. Foto generik yang tampak mirip atau berulang perlu dikonfirmasi pemilik sebelum digunakan.
+
+Sumber halaman: https://pramatek.co.id/services/pemantauan-kualitas-air-limbah, https://pramatek.co.id/services/rohs-soc-test, dan halaman EN masing-masing layanan.
