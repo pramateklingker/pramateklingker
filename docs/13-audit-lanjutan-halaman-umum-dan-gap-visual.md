@@ -280,3 +280,21 @@ Pemeriksaan ulang memperkuat temuan editorial sebelumnya:
 Label judul hasil pemeriksaan untuk kedua URL profil (ID dan EN) sama-sama berbunyi “Kontak Kami - PT Pramatek Andal Analitika”, sementara isi halaman jelas merupakan profil perusahaan. Catat sebagai anomali label judul pada hasil pemeriksaan. Elemen <title> aktual, canonical, meta description, dan hreflang belum diperiksa langsung sehingga status SEO tetap perlu verifikasi HTML/browser.
 
 Bukti halaman EN yang dibuka saat pemeriksaan ini bertanggal crawl hari ini; catatan snapshot lama pada homepage EN tidak boleh digeneralisasi ke halaman profil EN.
+
+ 
+## 17. Konfirmasi judul halaman Profil dan Kontak ID–EN (3 Desember 2026)
+
+Pembukaan langsung empat URL berikut menghasilkan label judul halaman yang sama, “Kontak Kami - PT Pramatek Andal Analitika”:
+- https://pramatek.co.id/about-us
+- https://pramatek.co.id/en/about-us
+- https://pramatek.co.id/contact-us
+- https://pramatek.co.id/en/contact-us
+
+Namun isi halaman /about-us dan /en/about-us adalah Company Profile, Vision & Mission, Core Values, Why Choose Us?, dan Commitments; sedangkan dua URL contact berisi formulir Contact Us. Dengan demikian, label judul yang dikembalikan untuk halaman profil sama dengan halaman kontak dan tidak mencerminkan isi halaman. Catat sebagai anomali judul halaman yang terkonfirmasi pada hasil pembukaan publik. Pemeriksaan source HTML mentah masih diperlukan untuk memastikan apakah kesalahan berada pada elemen <title>, metadata cache, atau lapisan penamaan crawl.
+
+### Temuan editorial profil ID yang terlihat langsung
+- Teks di bawah heading “Ketidakberpihakan” identik dengan teks “Kerahasiaan Informasi”.
+- Teks di bawah “Tata Kelola yang Bertanggung Jawab” menjelaskan objektivitas pengujian dan konsultasi, sementara pada halaman EN isi objektivitas berada di bawah “Impartiality”; “Responsible Governance” EN menjelaskan proses kerja yang konsisten, terstruktur, dan akuntabel.
+- Ada typo pada bagian “Mengapa Kami?”: “menentuakan” (seharusnya diperiksa dan disetujui redaksi pemilik).
+
+Halaman EN memperlihatkan uraian komitmen yang berbeda dan lebih konsisten dengan heading masing-masing. Jadikan sebagai bahan review editorial, bukan koreksi otomatis tanpa persetujuan pemilik.
