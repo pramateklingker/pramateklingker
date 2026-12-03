@@ -121,3 +121,15 @@ Halaman EN Biomonitoring sempat menampilkan bot verification pada host www, teta
 https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp
 
 Status terbaru: seluruh **7/7 URL gambar hero layanan** sudah ditemukan. Dimensi, ukuran file, varian mobile, dan izin penggunaan belum diperiksa.
+
+## 8. Status pemeriksaan metadata dan ikon situs (3 Desember 2026)
+
+- Logo web PNG, tiga slide homepage, satu visual About Us, empat gambar sertifikasi footer, dan tujuh hero layanan telah memiliki URL sumber yang dicatat.
+- Percobaan membuka URL umum `/favicon.ico` dan `/apple-touch-icon.png` pada host non-www tidak berhasil melalui alat pemeriksaan. Status favicon tetap **belum diketahui**; kegagalan membuka dua kandidat URL bukan bukti bahwa favicon tidak ada.
+- URL khusus footer logo belum berhasil diekstrak.
+- Font, palet warna CSS, ikon, serta file `@font-face` belum diidentifikasi.
+- Dimensi piksel, ukuran byte, rasio aspek, dan varian mobile belum diukur. Pengambilan file gambar langsung dari lingkungan pemeriksaan gagal sehingga tidak ada angka metadata yang dapat dicatat secara sahih.
+
+### Tindak lanjut metadata
+
+Gunakan browser/devtools atau akses file langsung untuk memeriksa `<head>`, stylesheet, font, favicon/manifest, dan metadata gambar. Untuk setiap aset, catat URL, format aktual, dimensi, byte, rasio aspek, alt text, sumber/izin penggunaan, dan kebutuhan crop desktop/mobile. Jangan menetapkan nilai berdasarkan perkiraan.
