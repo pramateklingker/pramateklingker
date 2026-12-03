@@ -88,3 +88,8 @@ Pemeriksaan ulang homepage ID/EN menunjukkan dua kelompok layanan pada hasil eks
 ### Pembaruan verifikasi halaman Kontak
 
 Halaman Kontak EN telah berhasil dibuka melalui host non-www. Struktur field kontak ID–EN sepadan dan kedua halaman memakai target iframe Google Maps yang sama. Alamat dan parameter peta dicatat pada docs/04 dan docs/13. Pengiriman form serta ketepatan posisi pin belum diuji; Tahap 3/5 tetap berjalan.
+
+ 
+### Pembaruan revalidasi Profil Perusahaan (3 Desember 2026)
+
+Halaman Profil Perusahaan ID dan EN dibuka ulang. Struktur bagian utama sepadan; anomali uraian Ketidakberpihakan/Impartiality dan Tata Kelola/Responsible Governance kembali dikonfirmasi untuk persetujuan redaksi pemilik. Label judul hasil pemeriksaan kedua halaman berbunyi “Kontak Kami”, tetapi elemen title HTML belum diverifikasi. Rincian dan batas interpretasi dicatat di docs/13. Tahap 3/5 tetap berjalan.
