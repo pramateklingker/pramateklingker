@@ -6,12 +6,12 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 **Acuan penomoran resmi:** [Rencana Tahapan Riset — 5 Tahap](./00-rencana-tahapan-riset.md). Selalu gunakan format Tahap X/5. Nomor dokumen dan jumlah aktivitas bukan jumlah tahap.
 
-**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja.** Sub-tahap 4.1/5 selesai; sub-tahap berikutnya 4.2/5 (kompetitor nomor 1–5).
+**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja.** Sub-tahap 4.1/5 dan 4.2/5 selesai; sub-tahap berikutnya 4.3/5 (kompetitor nomor 6–10).
 
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
 - Tahap 3/5: audit visual, aset, dan multilingual — selesai dengan gap eksternal/teknis terdokumentasi.
-- Tahap 4/5: riset 10 situs kompetitor — berjalan menurut sub-tahap tetap 4.1/5 sampai 4.5/5.
+- Tahap 4/5: riset 10 situs kompetitor — berjalan; 4.1/5 dan 4.2/5 selesai, 4.3/5 berikutnya.
 - Tahap 5/5: spesifikasi teknis Astro, validasi akhir, dan serah terima — belum dimulai.
 - Jangan mengulang audit Tahap 1/5–3/5. Gunakan dokumen baseline yang sudah ada dan catat hanya temuan komparatif baru.
 
@@ -33,6 +33,11 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 12. [Spesifikasi awal arsitektur Astro](./12-spesifikasi-awal-arsitektur-astro.md)
 13. [Audit lanjutan halaman umum dan gap visual](./13-audit-lanjutan-halaman-umum-dan-gap-visual.md)
 14. [Kontrol riset 10 situs kompetitor Riksa Uji Lingkungan Kerja](./14-kontrol-riset-kompetitor.md)
+15. [Kompetitor 01 — Amanah Presisi Utama](./15-kompetitor-01-amanah-presisi-utama.md)
+16. [Kompetitor 02 — RiksaUji.com](./16-kompetitor-02-riksauji-com.md)
+17. [Kompetitor 03 — RiksaUji.co.id](./17-kompetitor-03-riksauji-co-id.md)
+18. [Kompetitor 04 — Asteria Grup (status akses)](./18-kompetitor-04-asteria-grup.md)
+19. [Kompetitor 05 — Envirolab Nusantara](./19-kompetitor-05-envirolab.md)
 
 ## Prinsip pencatatan
 
@@ -116,3 +121,8 @@ Tahap 4/5 dibatasi menjadi lima sub-tahap tetap (4.x/5):
 - 4.5/5 — sintesis gap, peluang, prioritas, dan penutupan.
 
 Tidak mengulang audit Tahap 1/5–3/5, tidak mengulang situs yang sudah selesai, dan tidak memperluas cakupan tanpa persetujuan. Detailnya ada di docs/14-kontrol-riset-kompetitor.md.
+
+
+### Penutupan sub-tahap 4.2/5 — 3 Desember 2026
+
+Pemeriksaan kompetitor nomor 1–5 selesai dan dicatat satu dokumen per situs pada docs/15–docs/19. Empat situs berhasil diperiksa; Asteria Grup tidak dapat diakses melalui dua percobaan dan tetap dicatat sebagai target belum dapat diperiksa, tanpa penggantian sepihak. Berikutnya hanya 4.3/5 (kompetitor nomor 6–10).
