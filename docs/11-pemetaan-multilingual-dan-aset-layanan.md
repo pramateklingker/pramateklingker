@@ -306,3 +306,12 @@ Tiga pasangan menggunakan URL yang sama (Laboratorium, Biomonitoring, Greenship)
 Dua hash IRWq... dan mirS... yang sebelumnya sempat dianggap kandidat URL lama ternyata merupakan target gambar EN untuk Konsultasi dan Riksa Uji K3. Keduanya tetap bagian inventaris, bukan dihapus sebagai aset usang.
 
 Status: **7/7 pasangan URL hero layanan ID–EN ditemukan; 7/7 gambar ID dan 7/7 gambar EN berhasil dilihat**. Penilaian “sepadan” hanya berdasarkan tampilan foto, bukan pemeriksaan kesamaan byte. Dimensi, ukuran file, crop mobile, dan hak penggunaan masih perlu verifikasi.
+
+
+## 13. Status akhir pasangan multilingual pada penutupan Tahap 3/5 (3 Desember 2026)
+
+Inventaris 11 kelompok halaman utama ID dan pasangan EN yang tersedia telah diperiksa sejauh akses publik memungkinkan. Seluruh tujuh halaman detail layanan memiliki pasangan URL ID–EN; seluruh tujuh pasangan konten telah dibandingkan pada tingkat paragraf pengantar, heading, dan daftar ruang lingkup/parameter. Matriks pasangan hero layanan 7/7 ID dan 7/7 EN telah diperiksa secara visual dan URL-nya dicatat pada docs/04.
+
+Perbedaan yang tetap harus dipertahankan sebagai temuan: isi/penempatan komitmen profil, CTA EN yang masih berbahasa Indonesia, perbedaan urutan ekstraksi hero/footer, perbedaan dokumen sertifikasi, dan temuan lain yang telah dijelaskan di atas. Urutan ekstraksi bukan bukti urutan visual.
+
+**Tahap 3/5 dinyatakan SELESAI untuk inventarisasi dan perbandingan bilingual berbasis bukti publik.** Screenshot, crop mobile, metadata aset, persetujuan redaksi, serta pemeriksaan SEO/browser yang belum dilakukan tetap berstatus terbuka untuk tindak lanjut. Jangan mengulang perbandingan tujuh layanan kecuali ada bukti situs berubah.
