@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { blockRegistry, blockSchema, BLOCK_NAMES } from '../src/lib/blocks/registry.ts';
+
+const blockRenderer = readFileSync(new URL('../src/components/blocks/BlockRenderer.astro', import.meta.url), 'utf8');
 
 test('registry contains only active project blocks', () => {
   assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel']);
@@ -47,4 +50,14 @@ test('unknown block and unknown props are rejected', () => {
   assert.throws(() => blockSchema.parse({
     id: 3, component: 'cta', title: 'Hubungi', unregistered: 'value',
   }));
+});
+
+test('every active registry identifier has an explicit Astro renderer branch', () => {
+  for (const name of BLOCK_NAMES) {
+    assert.ok(
+      blockRenderer.includes(`block.component === '${name}'`),
+      `missing renderer branch for ${name}`,
+    );
+  }
+  assert.ok(blockRenderer.includes('blockSchema.parse(block)'), 'renderer must validate block data before rendering');
 });
