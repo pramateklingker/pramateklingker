@@ -267,8 +267,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Dokumentasikan project Block & Schema Registry serta adapter `serviceIds` yang spesifik proyek.
   - [x] Tambahkan pemeriksaan referensi service-list dan CTA ke dokumen target dengan locale yang sama.
   - [x] Block-level Schema.org tidak diaktifkan untuk lima block ini karena belum ada pasangan type/mapping yang relevan; registry menolak schema yang tidak disetujui.
-  - [x] Unit test registry/schema, UI shell, navigasi, renderer mapping, content validation, Astro check, serta production build lulus pada commit `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255`.
-  - [x] 48/48 unit test lulus; validasi 26 dokumen, 22 route, 0 issue.
+  - [x] Unit test registry/schema, UI shell, navigasi, renderer mapping, content validation, Astro check, serta production build lulus pada commit `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a`.
+  - [x] 50/50 unit test lulus; validasi 26 dokumen, 22 route, 0 issue.
   - [ ] Render/browser test, screen reader, dan responsive visual QA masih menunggu.
 
 ### Keluaran wajib
@@ -289,7 +289,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
 - [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
-- [x] Quality gates CI lulus pada commit `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` (run `47208187592`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
+- [x] Quality gates CI lulus pada commit `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a` (run `47209058900`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
 - [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
@@ -306,6 +306,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Membuat hero editorial dua kolom desktop dan satu kolom mobile.
   - [x] Menambahkan eyebrow "Website resmi / Official website" yang didukung konteks dokumen homepage.
   - [x] Menghapus logo placeholder dari hero; menggunakan komposisi geometris CSS sampai aset final diverifikasi.
+  - [x] Menggunakan aksen yang bersumber dari token palet kanonis, bukan nilai warna baru.
   - [ ] Meninjau copy final dan CTA dengan pemilik konten.
 - [ ] **4.2 — Pengenalan perusahaan**
   - [ ] Rancang section pengenalan dari sumber konten Page yang telah disetujui.
@@ -313,7 +314,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [~] **4.3 — Penyajian layanan**
   - [x] Menggunakan service-list yang mengambil data Service berdasarkan ID dan locale dari frontmatter.
   - [x] Menyajikan layanan sebagai card grid responsif dengan jalur ke halaman detail.
-  - [ ] Memperhalus pembeda visual dan deskripsi layanan setelah konten bisnis diverifikasi.
+  - [x] Memperhalus border accent, hover/focus state, spacing, dan reduced-motion behavior pada service card.
+  - [ ] Memperhalus pembeda dan deskripsi layanan setelah konten bisnis diverifikasi.
 - [ ] **4.4 — Kredibilitas**
   - [ ] Gunakan sertifikasi, pengalaman, proyek, atau testimoni hanya jika file/data asli diserahkan dan disetujui.
   - [ ] Jangan mengisi kekosongan bukti dengan statistik, logo, atau testimonial rekaan.
@@ -325,7 +327,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [ ] Tinjau label/tujuan CTA dengan pemilik konten.
 - [~] **4.7 — Responsive refinement**
   - [x] Menyediakan perubahan hero dari dua kolom ke satu kolom.
-  - [x] Menyediakan service grid adaptif dan CTA dengan ukuran fluid.
+  - [x] Menyediakan service grid adaptif, hero breakpoint, dan CTA panel dengan ukuran fluid.
+  - [x] Menghormati prefers-reduced-motion pada interaksi card.
   - [ ] Browser review desktop/tablet/mobile dan uji judul panjang masih menunggu.
 - [ ] **4.8 — Homepage acceptance**
   - [ ] Periksa visual akhir pada browser.
@@ -655,6 +658,8 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — navigation tests and CI | `81c9d6bd356bf7f8707dfef45f58606a45b9e1e2`, `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` | Menambahkan test recursive menu, mobile disclosure, Escape, focus restore, dan brand config | [GitHub Actions run 47207967914](https://github.com/pramateklingker/pramateklingker/actions/runs/47207967914) sukses: 47/47 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 | 2026-12-04 | Tahap 3/8 — renderer coverage verification | `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` | Menambahkan regression test bahwa setiap block registry memiliki renderer Astro eksplisit dan renderer memvalidasi data sebelum render | [GitHub Actions run 47208187592](https://github.com/pramateklingker/pramateklingker/actions/runs/47208187592) sukses: 48/48 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 | 2026-12-04 | Tahap 4/8 — homepage hero | `a22c057a146a0c7edb1b339a76fe38bf483362c5`, `e28a17fc33cb90f0490166136aad20e644ade04d`, `ab0aa5d371f43bd2d2ae9753bf00c56ed9618e22`, `4936024fe3bd63b16af70143f5cc7050393715ef`, `91216876fd35120171945e8c09c6c1029f629603`, `e730e890a1e6fac5dc6b9187faa7a617876ea26e`, `74a585e0734f95182ebc05a12a04d6e677917c55` | Menambahkan eyebrow hero, menghapus logo placeholder, menerapkan komposisi geometris editorial responsif, dan menjaga alt text bila image informatif dipakai | Source diterapkan; quality run menunggu |
+| 2026-12-04 | Tahap 4/8 — visual refinement | `998c5c0c1942546f9c6abb63ecd79f5137e6c79b`, `e4a39a8f373cfc47271ad6d75a349bb19012b49e` | Memperhalus service card dan CTA panel serta mengganti aksen hero menjadi color-mix dari token palet kanonis | CI pada commit berikutnya lulus |
+| 2026-12-04 | Tahap 4/8 — homepage regression checks | `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a` | Menambahkan test agar placeholder logo tidak kembali menjadi media hero homepage | [GitHub Actions run 47209058900](https://github.com/pramateklingker/pramateklingker/actions/runs/47209058900) sukses: 50/50 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -698,3 +703,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.1.0 | 2026-12-04 | Memusatkan identitas brand, menambahkan Escape handling pada navigasi mobile, dan mencatat CI sukses dengan 47/47 test serta content validation tanpa issue. |
 | 2.2.0 | 2026-12-04 | Menambahkan pemeriksaan cakupan renderer untuk seluruh block aktif dan mencatat CI sukses 48/48 test; checklist Tahap 3 diperbarui. |
 | 2.3.0 | 2026-12-04 | Memulai Tahap 4 dengan redesain hero editorial, menghapus placeholder logo, serta memperbarui checklist dan acceptance criteria homepage. |
+| 2.4.0 | 2026-12-04 | Menyempurnakan visual service card/CTA, menggunakan token palet pada aksen hero, dan mencatat CI 50/50 test lulus; checklist Tahap 4 diperbarui. |
