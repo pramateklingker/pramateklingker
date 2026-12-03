@@ -680,7 +680,7 @@ a:hover {
   overflow: hidden;
   padding: clamp(4rem, 8vw, 7rem) 0;
   background:
-    radial-gradient(circle at 82% 46%, rgb(106 176 175 / 13%), transparent 25rem),
+    radial-gradient(circle at 82% 46%, color-mix(in srgb, var(--color-teal) 13%, transparent), transparent 25rem),
     linear-gradient(135deg, var(--color-bg-canvas), var(--color-bg-surface));
   color: var(--color-text-primary);
   text-align: left;
@@ -743,7 +743,7 @@ a:hover {
   position: absolute;
   width: min(100%, 27rem);
   aspect-ratio: 1;
-  border: 1px solid rgb(142 21 35 / 28%);
+  border: 1px solid color-mix(in srgb, var(--color-burgundy) 28%, transparent);
   border-radius: 50%;
   transform: rotate(-18deg) scaleX(0.86);
 }
@@ -754,7 +754,7 @@ a:hover {
   aspect-ratio: 0.92;
   border-radius: 48% 52% 58% 42% / 42% 40% 60% 58%;
   background: var(--color-brand-primary);
-  box-shadow: 0 1.5rem 4rem rgb(38 50 56 / 12%);
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--color-deep-charcoal) 12%, transparent);
   transform: rotate(7deg);
 }
 
