@@ -8,10 +8,9 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 **Progres saat ini: Tahap 3/5 — Audit visual, aset, dan multilingual (sedang dikerjakan).** Tahap 1/5 dan 2/5 selesai; tahap 4/5 berupa draft dan menunggu hasil tahap 3; tahap 5/5 belum dimulai.
 
-- Aktivitas historis 1–9 telah dikelompokkan ke dalam lima tahap utama sesuai dokumen rencana.
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
-- Tahap 3/5: audit visual, aset, dan multilingual — sedang dikerjakan; 7/7 URL gambar hero layanan dan 11/11 pasangan rute utama ID–EN sudah teridentifikasi; inspeksi screenshot responsif dan pengukuran aset masih terbuka.
+- Tahap 3/5: audit visual, aset, dan multilingual — sedang dikerjakan; 7/7 URL gambar hero layanan dan 11/11 pasangan rute utama ID–EN sudah teridentifikasi; parity teks tujuh layanan telah dibandingkan; profil dan kontak telah diperiksa ulang.
 - Tahap 4/5: spesifikasi teknis Astro — draft tersedia, menunggu hasil tahap 3.
 - Tahap 5/5: validasi akhir dan penutupan riset — belum dimulai.
 - Temuan yang berasal dari pemeriksaan halaman dicatat bersama URL sumber. Hal yang belum dapat dipastikan ditandai sebagai perlu verifikasi.
@@ -32,6 +31,7 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 10. [Inventaris tautan unduhan sertifikasi dan dokumen](./10-inventaris-tautan-unduhan.md)
 11. [Pemetaan multilingual dan aset layanan](./11-pemetaan-multilingual-dan-aset-layanan.md)
 12. [Spesifikasi awal arsitektur Astro](./12-spesifikasi-awal-arsitektur-astro.md)
+13. [Audit lanjutan halaman umum dan gap visual](./13-audit-lanjutan-halaman-umum-dan-gap-visual.md)
 
 ## Prinsip pencatatan
 
@@ -49,9 +49,3 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 ## Batasan
 
 Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat diakses. Belum mencakup inspeksi browser pixel-perfect pada seluruh viewport, pengujian backend form, pengujian seluruh target unduhan, audit SEO teknis lengkap, atau pengujian performa.
-
-
-### Pembaruan 3 Desember 2026
-
-- Audit parity teks ID–EN untuk seluruh tujuh halaman detail layanan sudah dilakukan. Rincian dan isu editorial tercatat di [pemetaan multilingual dan aset layanan](./11-pemetaan-multilingual-dan-aset-layanan.md).
-- Tahap 3/5 tetap berjalan karena screenshot desktop/mobile, metadata aset, CSS/font/warna/favicon, dan interaksi belum terverifikasi.
