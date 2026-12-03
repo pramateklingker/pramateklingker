@@ -11,11 +11,9 @@ seo:
 blocks:
   - id: 1
     component: hero
+    eyebrow: Official website
     title: PT Pramatek Andal Analitika
     description: Environmental K3 Testing, Environmental Laboratory, and Integrated Consulting Services.
-    image:
-      src: /images/placeholder-logo.svg
-      alt: Abstract logo PT Pramatek Andal Analitika
   - id: 2
     component: service-list
     title: Our Main Services
