@@ -256,8 +256,9 @@ Assertions:
 - `routePathFor('article','en','example') === '/en/articles/example'`
 - `routePathFor('category','id','panduan') === '/articles/category/panduan'`
 - `routePathFor('menu','id','header-id') === null`
-- `buildRouteManifest` on a fixture with 26 baseline + 4 category + 4 article documents returns 32 routes and includes exactly one of each expected baseline path.
+- `buildRouteManifest` on a fixture with 26 baseline + 4 category + 4 article documents returns 30 document-backed routes and includes exactly one of each expected baseline path.
 - The manifest contains no `/services` or `/en/services`.
+- The two article listing routes (`/articles`, `/en/articles`) are derived pages with no content document and are therefore not part of the manifest.
 
 - [ ] **Step 2: Write failing link-resolution tests**
 
@@ -505,7 +506,7 @@ Each SVG is a simple abstract shape with `viewBox="0 0 1200 630"`, no external r
 - [ ] **Step 4: Run validation**
 
 Run: `npm run validate`
-Expected: `34 documents, 32 routes, 0 issues`.
+Expected: `34 documents, 30 document-backed routes, 0 issues`; the site adds 2 derived listing routes for 32 pages total.
 
 Run: `npm test`
 Expected: PASS.
@@ -820,7 +821,7 @@ Run `validateContent` to get the route manifest. For each route, assert the expe
 - `<link rel="canonical" href="http://localhost:4321`;
 - the prototype banner text.
 
-Also assert `dist/services/index.html` and `dist/en/services/index.html` do not exist, and print `32 routes checked`.
+Also assert `dist/services/index.html` and `dist/en/services/index.html` do not exist, and print `32 routes checked` (30 document-backed routes plus 2 article listings).
 
 - [ ] **Step 3: Run the full verification chain**
 
@@ -831,7 +832,7 @@ Run: `npm run check`
 Expected: PASS.
 
 Run: `npm run validate`
-Expected: `34 documents, 32 routes, 0 issues`.
+Expected: `34 documents, 30 document-backed routes, 0 issues`; the site adds 2 derived listing routes for 32 pages total.
 
 Run: `npm run build`
 Expected: PASS.
@@ -900,7 +901,7 @@ git commit -m "docs: record article scope and prototype readiness note"
 
 - [ ] `npm test` passes.
 - [ ] `npm run check` passes.
-- [ ] `npm run validate` reports 34 documents, 32 routes, 0 issues.
+- [ ] `npm run validate` reports 34 documents, 30 document-backed routes, 0 issues.
 - [ ] `npm run build` passes.
 - [ ] `npm run smoke:routes` reports 32 routes checked.
 - [ ] `dist/services/index.html` and `dist/en/services/index.html` do not exist.

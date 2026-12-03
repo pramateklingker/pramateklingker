@@ -10,12 +10,13 @@ export const slugSchema = z
   .min(1)
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug hanya boleh huruf kecil, angka, dan tanda hubung.');
 
-export const isoDateTimeSchema = z
-  .string()
-  .regex(
-    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/,
-    'Tanggal harus ISO 8601 UTC dengan akhiran Z, contoh 2026-12-03T00:00:00Z.',
-  );
+export const isoDateTimeSchema = z.union([
+  z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/),
+  z.date(),
+]).transform(val => {
+  if (typeof val === 'string') return val;
+  return val.toISOString();
+});
 
 export const imageSchema = z
   .object({
