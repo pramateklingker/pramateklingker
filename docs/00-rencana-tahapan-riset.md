@@ -181,3 +181,10 @@ Detail ditambahkan ke docs/07 dan docs/13. Status **Tahap 3/5 tetap SEDANG DIKER
 Homepage ID dan EN dibuka ulang. Kelompok tujuh layanan kembali muncul dua kali dalam hasil ekstraksi; CTA pada halaman EN masih menggunakan label “Lihat Selengkapnya”; urutan ekstraksi tiga gambar hero berbeda (ID 1–2–3, EN 3–2–1), tetapi urutan tayang slider belum dapat dipastikan. Judul homepage sesuai bahasa dan footer masih mencantumkan copyright 2024. Rincian dicatat pada docs/03 dan docs/13.
 
 Tahap 3/5 tetap **SEDANG DIKERJAKAN** karena screenshot desktop/mobile, DOM/interaksi, pengukuran aset, CSS/font/warna/favicon, serta hak penggunaan belum selesai.
+
+ 
+## Pembaruan progres Tahap 3/5 — validasi target gambar Profil Perusahaan (3 Desember 2026)
+
+Klik langsung pada gambar “Tentang Kami” di halaman Profil Perusahaan ID dan EN membuktikan kedua halaman menggunakan URL yang sama: https://pramatek.co.id/assets/image/about-us-image.webp. URL yang sebelumnya tercatat sebagai IMG-004 pada inventaris bukan target gambar yang ditautkan halaman saat pemeriksaan. Referensi aktif dan riwayat koreksi telah dicatat di docs/04; rincian visual dicatat di docs/03 dan docs/13.
+
+Pemeriksaan ini menutup satu ketidakpastian URL aset profil saja. Status Tahap 3/5 tetap **SEDANG DIKERJAKAN**; screenshot viewport, metadata byte/dimensi seluruh aset, CSS/font/favicon, dan uji interaksi tetap belum terverifikasi.
