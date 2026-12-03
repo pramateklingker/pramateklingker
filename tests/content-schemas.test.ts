@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { parseContent } from '../src/lib/validation/content-schemas.ts';
+import { articleSchema } from '../src/lib/validation/content-schemas.ts';
 import { menuItemSchema } from '../src/lib/validation/common.ts';
 
 const richTextBlock = {
@@ -28,25 +28,25 @@ const validArticle = {
 };
 
 test('valid article parses without throwing', () => {
-  assert.doesNotThrow(() => parseContent('article', validArticle));
+  assert.doesNotThrow(() => articleSchema.parse(validArticle));
 });
 
 test('article without blocks throws', () => {
   const { blocks: _blocks, ...withoutBlocks } = validArticle;
-  assert.throws(() => parseContent('article', withoutBlocks));
+  assert.throws(() => articleSchema.parse(withoutBlocks));
 });
 
 test('unknown top-level field throws', () => {
-  assert.throws(() => parseContent('article', { ...validArticle, foo: 'bar' }));
+  assert.throws(() => articleSchema.parse({ ...validArticle, foo: 'bar' }));
 });
 
 test('unknown locale throws', () => {
-  assert.throws(() => parseContent('article', { ...validArticle, locale: 'fr' }));
+  assert.throws(() => articleSchema.parse({ ...validArticle, locale: 'fr' }));
 });
 
 test('unknown block component throws', () => {
   assert.throws(() =>
-    parseContent('article', {
+    articleSchema.parse({
       ...validArticle,
       blocks: [{ id: 1, component: 'unknown' }],
     }),
@@ -87,6 +87,6 @@ test('menu item nested deeper than three levels throws', () => {
 
 test('ISO timestamp without Z throws', () => {
   assert.throws(() =>
-    parseContent('article', { ...validArticle, updatedDate: '2026-12-03T00:00:00' }),
+    articleSchema.parse({ ...validArticle, updatedDate: '2026-12-03T00:00:00' }),
   );
 });
