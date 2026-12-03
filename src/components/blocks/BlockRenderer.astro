@@ -1,0 +1,109 @@
+---
+import { marked } from 'marked';
+import { blockSchema } from '../../lib/blocks/registry';
+
+interface Props {
+  blocks: unknown[];
+  services: Array<{ data: Record<string, any> }>;
+  pages: Array<{ data: Record<string, any> }>;
+}
+
+const { blocks = [], services = [], pages = [] } = Astro.props as Props;
+const parsedBlocks = blocks.map((block) => blockSchema.parse(block));
+const serviceById = new Map(services.map((entry) => [Number(entry.data.id), entry]));
+const pageById = new Map(pages.map((entry) => [Number(entry.data.id), entry]));
+
+function getPageUrl(pageId: number): string {
+  const page = pageById.get(pageId);
+  if (!page) throw new Error(`CTA block references unknown page ID ${pageId}.`);
+  return `/${page.data.slug}`;
+}
+
+function getService(serviceId: number) {
+  const service = serviceById.get(serviceId);
+  if (!service) throw new Error(`Service-list block references unknown service ID ${serviceId}.`);
+  return service;
+}
+
+function renderMarkdown(content: string): string {
+  return marked.parse(content, { async: false }) as string;
+}
+---
+
+{parsedBlocks.map((block: any) => (
+  <>
+    {block.component === 'hero' && (
+      <section class="hero" aria-labelledby={`hero-title-${block.id}`}>
+        <div class="hero__inner">
+          <h1 id={`hero-title-${block.id}`}>{block.title}</h1>
+          {block.description && <p class="hero__description">{block.description}</p>}
+          {block.image && (
+            <div class="hero__media">
+              <img
+                src={block.image.src}
+                alt={block.image.alt}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {block.component === 'service-list' && (
+      <section class="content-section" aria-labelledby={`service-list-title-${block.id}`}>
+        <h2 class="section-title" id={`service-list-title-${block.id}`}>{block.title}</h2>
+        <div class="service-grid">
+          {block.serviceIds.map((serviceId: number) => {
+            const service = getService(serviceId);
+            return (
+              <article class="service-card">
+                <h3>{service.data.title}</h3>
+                <p>{service.data.description}</p>
+                <a class="service-card__link" href={`/services/${service.data.slug}`}>
+                  Selengkapnya <span aria-hidden="true">→</span>
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {block.component === 'cta' && (
+      <section class="cta-section" aria-labelledby={`cta-title-${block.id}`}>
+        <div class="cta-section__inner">
+          <h2 id={`cta-title-${block.id}`}>{block.title}</h2>
+          {block.description && <p class="cta-section__description">{block.description}</p>}
+          {block.action && (
+            <a class="cta-button" href={block.action.url || getPageUrl(block.action.pageId)}>
+              {block.action.label}
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+
+    {block.component === 'rich-text' && (
+      <section class="content-section rich-text" set:html={renderMarkdown(block.content)} />
+    )}
+
+    {block.component === 'contact-panel' && (
+      <section class="content-section contact-panel" aria-labelledby={`contact-title-${block.id}`}>
+        <h2 class="section-title" id={`contact-title-${block.id}`}>{block.title}</h2>
+        <ul class="contact-panel__list">
+          {(block.channels || []).map((channel: any) => (
+            <li>
+              <strong>{channel.label}</strong>
+              {channel.href
+                ? <a href={channel.href}>{channel.value}</a>
+                : <span>{channel.value}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </>
+))}
