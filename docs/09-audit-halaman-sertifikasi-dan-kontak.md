@@ -78,3 +78,19 @@ Informasi kontak:
 ## 4. Batasan
 
 Audit ini menggunakan teks dan tautan yang dapat diekstrak dari halaman. Ia belum menguji pengunduhan file, pengiriman form, tampilan pixel-perfect, validitas hukum sertifikat, atau status akreditasi melalui badan penerbit.
+
+## 5. Pembaruan pemeriksaan silang versi bahasa Inggris
+
+Halaman EN terverifikasi melalui tautan navigasi homepage:
+- Sertifikasi: https://www.pramatek.co.id/en/certificate
+- Kontak: https://www.pramatek.co.id/en/contact-us
+
+Halaman kontak EN menampilkan field Name, Email Address, Phone Number, Message, tombol Submit, alamat, iframe Google Maps, telepon, WhatsApp, dan email. Ini mengonfirmasi bahwa versi EN juga memiliki form kontak.
+
+Halaman Sertifikasi EN memiliki perbedaan isi dengan halaman ID: bagian PJK3 berisi PDF dan JPG, Registrasi KLH memiliki PDF gabungan selain lima JPG, dan daftar ISO 9001 menggunakan nama file yang sama tetapi isi PDF terbaca sebagai sertifikat Bureau Veritas bernomor ID006523 dan ID006522.
+
+Halaman ID masih menampilkan “Tidak ada berkas” untuk PJK3. Ini bukan sekadar file yatim di direktori publik; dokumen PJK3 sudah ditautkan pada halaman EN. Perbedaan ini perlu diputuskan pemilik konten.
+
+Rujukan metadata dokumen dan URL target EN ditambahkan ke docs/10-inventaris-tautan-unduhan.md.
+
+Sumber: https://www.pramatek.co.id/en/certificate dan https://www.pramatek.co.id/en/contact-us.
