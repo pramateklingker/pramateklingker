@@ -1,6 +1,6 @@
 # Kontrol Riset Kompetitor — Riksa Uji Lingkungan Kerja
 
-Status: **4.1/5 dan 4.2/5 selesai; 4.3/5 berikutnya**  
+Status: **4.1/5–4.4/5 selesai; 4.5/5 berikutnya**  
 Tanggal: 3 Desember 2026  
 Tahap induk: **Tahap 4/5**  
 Situs rujukan: https://pramatek.co.id/
@@ -155,8 +155,8 @@ Tahap 4/5 dibagi menjadi **5 sub-tahap tetap**. Format resmi: **Tahap 4.x/5**. P
 | 4.1/5 | Penguncian metode, daftar 10 target, kriteria, dan format catatan | Dokumen kontrol docs/14; tidak mengaudit ulang situs | Selesai |
 | 4.2/5 | Audit kompetitor nomor 1–5 | Lima catatan situs; hanya homepage + satu halaman layanan relevan per situs | Selesai |
 | 4.3/5 | Audit kompetitor nomor 6–10 | Lima catatan situs; cakupan sama dengan 4.2/5 | Selesai |
-| 4.4/5 | Perbandingan lintas 10 situs terhadap baseline Pramatek | Satu matriks komparasi; tidak mengulang penelusuran situs yang sudah dicatat | Belum dimulai |
-| 4.5/5 | Sintesis kekurangan, peluang, prioritas, dan penutupan Tahap 4/5 | Satu laporan kesimpulan berbasis matriks dan bukti; penetapan status selesai | Belum dimulai |
+| 4.4/5 | Perbandingan lintas 10 situs terhadap baseline Pramatek | Satu matriks komparasi; tidak mengulang penelusuran situs yang sudah dicatat | Selesai |
+| 4.5/5 | Sintesis kekurangan, peluang, prioritas, dan penutupan Tahap 4/5 | Satu laporan kesimpulan berbasis matriks dan bukti; penetapan status selesai | Berikutnya |
 
 ### Aturan pelaksanaan sub-tahap
 
@@ -176,11 +176,11 @@ Tahap 4/5 dibagi menjadi **5 sub-tahap tetap**. Format resmi: **Tahap 4.x/5**. P
 - **4.4/5:** matriks Pramatek + 10 situs terisi; data yang tidak tersedia ditandai, bukan ditebak.
 - **4.5/5:** gap terkonfirmasi, peluang, prioritas, keterbatasan, dan simpulan tersusun; seluruh sumber ditautkan.
 
-**Status sub-tahap saat ini: 4.1/5, 4.2/5, dan 4.3/5 selesai. Berikutnya hanya 4.4/5 — matriks perbandingan.**
+**Status sub-tahap saat ini: 4.1/5, 4.2/5, 4.3/5, dan 4.4/5 selesai. Berikutnya hanya 4.5/5 — sintesis dan penutupan Tahap 4/5.**
 
 ## 10. Langkah berikutnya
 
-Mulai hanya **Tahap 4.4/5 — matriks perbandingan Pramatek + 10 kompetitor**. Gunakan catatan docs/15–docs/24 dan baseline Pramatek yang sudah ada; jangan mengulang audit situs atau Tahap 1/5–3/5.
+Mulai hanya **Tahap 4.5/5 — sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5**. Gunakan matriks docs/25 dan catatan docs/15–docs/24; jangan mengulang audit situs atau Tahap 1/5–3/5.
 
 
 ## Pembaruan progres 4.2/5 — 3 Desember 2026
@@ -229,3 +229,12 @@ Catatan utama:
 Empat dari lima target 6–10 memiliki materi yang dapat ditelaah langsung/terindeks untuk cakupan yang ditetapkan; dua target (nomor 9 dan 10) adalah pembanding tidak langsung karena layanan lingkungan kerja tidak ditemukan. Tidak ada target diganti. Klaim akreditasi/penunjukan tetap diperlakukan sebagai klaim situs, bukan validasi regulator.
 
 **Sub-tahap berikutnya: 4.4/5 — matriks perbandingan Pramatek + 10 kompetitor.** Gunakan dokumen yang telah ada; jangan audit ulang situs.
+
+
+## Pembaruan progres 4.4/5 — 3 Desember 2026
+
+**Status: SELESAI.** Matriks perbandingan Pramatek dengan seluruh 10 target dibuat pada [docs/25-matriks-perbandingan-pramatek-10-kompetitor.md](./25-matriks-perbandingan-pramatek-10-kompetitor.md). Matriks mencakup klasifikasi langsung/tidak langsung/belum dapat diperiksa, posisi layanan, kedalaman parameter, proses/metode, output, regulasi, sinyal kepercayaan, CTA, dan skor kejelasan penyajian 0–3. Data yang tidak tersedia ditandai N/A atau belum terkonfirmasi; klaim legalitas/akreditasi tetap bukan hasil verifikasi independen.
+
+Temuan komparatif yang paling relevan: rincian parameter/metode, tahapan kerja, bentuk output, rujukan regulasi, dan CTA spesifik layanan merupakan area yang perlu disintesis pada 4.5/5. Tidak dilakukan audit ulang situs atau baseline Pramatek.
+
+**Sub-tahap berikutnya: 4.5/5 — sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5.**
