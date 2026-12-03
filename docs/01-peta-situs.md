@@ -89,3 +89,12 @@ Ketujuh halaman layanan memiliki pola umum:
 ## Batasan pemeriksaan
 
 Peta ini adalah inventarisasi halaman yang berhasil ditemukan melalui navigasi beranda dan pencarian indeks publik. Sitemap XML dan robots.txt tidak berhasil dibaca melalui alat pemeriksaan pada sesi ini. Halaman sertifikasi telah ditemukan pada URL /certificate. Halaman legal, artikel/blog, karier, landing page kampanye, dan endpoint lain belum dapat dinyatakan tidak ada.
+
+
+## Pemeriksaan target CTA “Lihat Selengkapnya” pada homepage ID–EN (3 Desember 2026)
+
+Tautan CTA setelah daftar layanan pada kedua homepage diikuti langsung:
+- Homepage ID, teks “Lihat Selengkapnya”: target kembali ke https://pramatek.co.id/ (homepage itu sendiri).
+- Homepage EN, teks “Lihat Selengkapnya”: target kembali ke https://pramatek.co.id/en (homepage itu sendiri).
+
+Dengan demikian CTA tersebut tidak mengarah ke halaman indeks layanan terpisah pada saat pemeriksaan. URL /services dan /en/services yang dicoba secara langsung tidak berhasil dibaca oleh alat pemeriksaan; jangan menyimpulkan bahwa halaman indeks pasti tidak ada hanya dari kegagalan akses tersebut. Namun target href CTA yang teramati secara langsung adalah self-link ke homepage masing-masing bahasa.
