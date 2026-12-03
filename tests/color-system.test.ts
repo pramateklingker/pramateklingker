@@ -8,7 +8,11 @@ const siteLayout = readFileSync(new URL('../src/layouts/SiteLayout.astro', impor
 const siteHeader = readFileSync(new URL('../src/components/navigation/SiteHeader.astro', import.meta.url), 'utf8');
 const siteFooter = readFileSync(new URL('../src/components/navigation/SiteFooter.astro', import.meta.url), 'utf8');
 const blockRenderer = readFileSync(new URL('../src/components/blocks/BlockRenderer.astro', import.meta.url), 'utf8');
-const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer].join('\n');
+const serviceCard = readFileSync(new URL('../src/components/ui/ServiceCard.astro', import.meta.url), 'utf8');
+const buttonLink = readFileSync(new URL('../src/components/ui/ButtonLink.astro', import.meta.url), 'utf8');
+const sectionHeading = readFileSync(new URL('../src/components/ui/SectionHeading.astro', import.meta.url), 'utf8');
+const container = readFileSync(new URL('../src/components/ui/Container.astro', import.meta.url), 'utf8');
+const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer, serviceCard, buttonLink, sectionHeading, container].join('\n');
 
 const canonicalColors = [
   '#FFEFD2',
