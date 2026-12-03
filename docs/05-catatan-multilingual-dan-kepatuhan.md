@@ -86,3 +86,12 @@ Sebelum implementasi:
 - Profil Inggris: https://www.pramatek.co.id/en/about-us
 - Sertifikat KAN: https://www.pramatek.co.id/storage/certificate_files/bWOaZDcLVFPkmQXd1NK16nOJzNHV09NogmAeyHkJ.pdf
 - Registrasi KLH: https://pramatek.co.id/public/assets/image/certificate/Sertifikat%20KLHK/Registrasi%20KLHK%202025.pdf
+
+
+## Status multilingual pada penutupan Tahap 3/5 (3 Desember 2026)
+
+Pola bahasa yang teramati: URL Indonesia berada di root dan versi Inggris menggunakan prefix /en/. Pasangan route yang ditemukan untuk 11 kelompok halaman utama dan tujuh detail layanan dicatat pada docs/01 dan docs/11. Perbandingan tujuh detail layanan selesai pada tingkat pengantar, heading, serta daftar ruang lingkup/parameter; perbedaan konten dan dokumen sertifikasi ID–EN tetap dipertahankan sebagai fakta sumber.
+
+Hal yang belum disahkan pemilik: redaksi Ketidakberpihakan/Tata Kelola pada profil, typo “menentuakan”, label CTA homepage EN yang masih “Lihat Selengkapnya”, urutan visual kategori/sertifikasi, perbedaan ketersediaan berkas PJK3, serta kebijakan fallback language switcher dan metadata hreflang/canonical aktual. Tidak ada terjemahan atau koreksi redaksi yang dilakukan sepihak.
+
+Status Tahap 3/5: **SELESAI untuk pemetaan bilingual yang dapat diverifikasi dari halaman publik**. Pengesahan isi dan verifikasi teknis metadata tetap menjadi tindak lanjut, bukan asumsi.
