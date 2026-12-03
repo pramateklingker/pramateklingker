@@ -109,3 +109,25 @@ Pemeriksaan ulang ekstraksi PDF yang ditautkan/tersedia publik menambahkan catat
 - [ ] Konfirmasi status PJK3 dan dokumen terbaru.
 - [ ] Konfirmasi nama badan sertifikasi yang benar untuk dua sertifikat ISO 9001.
 - [ ] Periksa hak reproduksi/penayangan sertifikat KAN sebelum menyalin ke situs baru.
+
+ 
+## 7. Verifikasi target unduhan terbaru melalui tautan halaman (3 Desember 2026)
+
+### Amendemen KAN
+Tautan LP 1655 IDN (L) AMD1_2026.pdf pada halaman ID berhasil diikuti ke:
+https://pramatek.co.id/storage/certificate_files/LNXTA1mNW9kKwmDHIxU89KWm474DOZPzyaBvieqc.pdf
+
+PDF 7 halaman memuat Amendemen ke-1 LP-1655-IDN, ditetapkan 27 Februari 2026. Masa berlaku akreditasi tertulis 30 April 2025 sampai 28 April 2030. Dokumen menyatakan menggantikan lampiran sertifikat LP-1655-IDN dan Supl-1. Ini adalah lampiran/amendemen ruang lingkup, bukan bukti bahwa semua dokumen sertifikat induk telah diganti. Lampiran membatasi penggandaan kecuali seluruhnya tanpa persetujuan tertulis KAN.
+
+### PJK3 ID–EN
+Halaman ID yang diperiksa langsung menampilkan “Tidak ada berkas” pada kategori PJK3. Halaman EN menautkan PDF SKP PJK3 2025 dan JPG halaman pendamping. PDF menyebut penunjukan PT Pramatek Andal Analitika sebagai PJK3 bidang Lingkungan Kerja dan Bahan Berbahaya, ditetapkan 10 Juli 2025, berlaku dua tahun sejak tanggal penetapan. Ketidaksamaan daftar unduhan ID–EN dikonfirmasi. Minta pemilik memastikan apakah dokumen harus ditambahkan ke daftar ID dan apakah tersedia versi lebih baru.
+
+### ISO 9001
+Dua target EN berhasil dibuka:
+- ID006523: isi dokumen menyebut Bureau Veritas Indonesia; ISO 9001:2015; siklus mulai 18 Desember 2025; expiry 17 Desember 2028.
+- ID006522: isi dokumen menyebut Bureau Veritas Certification Holding SAS - UK Branch; ISO 9001:2015; siklus mulai 18 Desember 2025; expiry 17 Desember 2028.
+
+Nama file tampilan memuat KAN dan UKAS, tetapi badan sertifikasi di isi PDF adalah Bureau Veritas/BVCH UK Branch. Minta pemilik menyetujui label kategori dan nama file yang ditampilkan.
+
+### Pengulangan hasil ekstraksi
+Halaman Sertifikasi ID dan EN menampilkan kelompok kategori/unduhan berulang beberapa kali dalam ekstraksi. Belum dapat disimpulkan bahwa blok tersebut terlihat bersamaan; perlu screenshot dan pemeriksaan DOM pada desktop/mobile.
