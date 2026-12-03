@@ -6,14 +6,14 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 **Acuan penomoran resmi:** [Rencana Tahapan Riset — 5 Tahap](./00-rencana-tahapan-riset.md). Selalu gunakan format Tahap X/5. Nomor dokumen dan jumlah aktivitas bukan jumlah tahap.
 
-**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja (dokumen kontrol tersedia; riset belum dimulai).** Tahap 1/5, 2/5, dan 3/5 selesai.
+**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja.** Sub-tahap 4.1/5 selesai; sub-tahap berikutnya 4.2/5 (kompetitor nomor 1–5).
 
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
-- Tahap 3/5: audit visual, aset, dan multilingual — sedang dikerjakan; 7/7 URL gambar hero layanan dan 11/11 pasangan rute utama ID–EN sudah teridentifikasi; parity teks tujuh layanan telah dibandingkan; profil dan kontak telah diperiksa ulang.
-- Tahap 4/5: spesifikasi teknis Astro — draft tersedia, menunggu hasil tahap 3.
-- Tahap 5/5: validasi akhir dan penutupan riset — belum dimulai.
-- Temuan yang berasal dari pemeriksaan halaman dicatat bersama URL sumber. Hal yang belum dapat dipastikan ditandai sebagai perlu verifikasi.
+- Tahap 3/5: audit visual, aset, dan multilingual — selesai dengan gap eksternal/teknis terdokumentasi.
+- Tahap 4/5: riset 10 situs kompetitor — berjalan menurut sub-tahap tetap 4.1/5 sampai 4.5/5.
+- Tahap 5/5: spesifikasi teknis Astro, validasi akhir, dan serah terima — belum dimulai.
+- Jangan mengulang audit Tahap 1/5–3/5. Gunakan dokumen baseline yang sudah ada dan catat hanya temuan komparatif baru.
 
 ## Dokumen
 
