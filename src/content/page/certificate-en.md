@@ -17,8 +17,5 @@ blocks:
 updatedDate: 2026-12-03T00:00:00Z
 locale: en
 translationPageId: 22
-featuredImage:
-  src: /images/placeholder-profile.svg
-  alt: Abstract certificate illustration
 publishedDate: 2026-12-03T00:00:00Z
 ---
