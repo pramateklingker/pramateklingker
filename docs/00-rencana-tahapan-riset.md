@@ -14,7 +14,7 @@ Dokumen ini menjadi sumber kebenaran untuk penomoran progres. Aktivitas, commit,
 | 2/5 | Audit konten dan fitur | Selesai |
 | 3/5 | Audit visual, aset, dan multilingual | Selesai (dengan gap terdokumentasi) |
 | 4/5 | Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja | **Selesai**; seluruh sub-tahap 4.1/5–4.5/5 ditutup |
-| 5/5 | Spesifikasi teknis Astro, validasi akhir, dan serah terima | Belum dimulai |
+| 5/5 | Spesifikasi teknis Astro, validasi akhir, dan serah terima | **Berjalan**; 5.1/5 draft tersedia, menunggu review pemilik |
 
 ## Tahap 1/5 — Inventarisasi situs dan navigasi
 
@@ -92,7 +92,7 @@ Cakupan:
 
 Kriteria selesai: keputusan teknis yang dapat diturunkan dari riset terdokumentasi; keputusan yang membutuhkan pemilik diberi label pending; gap penting memiliki aksi tindak lanjut; dokumen final dapat digunakan sebagai brief implementasi.
 
-Status: **BELUM DIMULAI**.
+Status: **BERJALAN**. Sub-tahap 5.1/5 telah dimulai dan menghasilkan draft Project Brief. Lihat [Kontrol Tahap 5/5](./27-kontrol-tahap-5.md) untuk urutan kerja, gate, dan blocker.
 
 ## Aturan penomoran progres
 
@@ -105,7 +105,7 @@ Status: **BELUM DIMULAI**.
 ## Jawaban status saat ini
 
 Progres utama: **Tahap 1/5–4/5 selesai**.  
-Tahap berikutnya dalam roadmap: **Tahap 5/5 — spesifikasi teknis Astro, validasi akhir, dan serah terima**. Tahap 5/5 belum dimulai; implementasi situs tetap menunggu penyelesaian spesifikasi dan persetujuan pengguna.
+Tahap aktif: **Tahap 5/5 — spesifikasi teknis Astro, validasi akhir, dan serah terima**. Sub-tahap 5.1/5 sedang berjalan; implementasi situs tetap menunggu penyelesaian spesifikasi dan persetujuan pengguna.
 
 ## Pembaruan progres Tahap 3/5 (3 Desember 2026)
 
@@ -268,3 +268,8 @@ Sub-tahap 4.4/5 kemudian diselesaikan melalui matriks docs/25; status progres te
 Sub-tahap **4.4/5 selesai**. Matriks Pramatek + 10 target telah dibuat pada docs/25. Matriks memuat klasifikasi relevansi, kedalaman cakupan/parameter, proses/metode, output, regulasi, sinyal kepercayaan, CTA, dan skor kejelasan penyajian; data yang tidak tersedia ditandai dan tidak ditebak. Temuan utama yang diteruskan ke 4.5/5 adalah transparansi parameter/metode, tahapan layanan, deliverable, rujukan regulasi, dan CTA spesifik layanan. Tidak ada audit ulang.
 
 Sub-tahap berikutnya hanya **4.5/5 — sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5**.
+
+
+## Pembaruan Tahap 5/5 — 3 Desember 2026
+
+Tahap 5/5 dimulai. Baseline riset Tahap 1/5–4/5, instruksi repository, template proyek PRD v0.3, dan Project Initialization Workflow diperiksa. Sub-tahap 5.1/5 menghasilkan [draft Project Brief](./architecture/PROJECT-BRIEF.md) yang memisahkan fakta situs publik, tujuan/indikator usulan, hipotesis pengguna, cakupan, konversi, dan pertanyaan pemilik. Brief belum disetujui; keputusan bisnis dan approver masih menunggu konfirmasi. Tidak ada kode Astro dibuat. Rincian tahap dan gate: [docs/27-kontrol-tahap-5.md](./27-kontrol-tahap-5.md).
