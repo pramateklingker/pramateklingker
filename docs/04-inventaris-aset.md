@@ -251,3 +251,12 @@ Pada halaman Profil Perusahaan ID dan EN, gambar yang diberi label “Logo” di
 https://pramatek.co.id/assets/image/logo-web-2.png
 
 Dengan demikian, IMG-006 bukan aset footer terpisah yang belum diketahui; halaman memakai file logo-web-2.png yang sama untuk header dan footer. Catatan ini berlaku untuk kedua halaman profil yang diperiksa. Variasi logo lain (misalnya simbol saja, versi putih/monokrom, atau logo responsif) belum teridentifikasi dan tidak diasumsikan tidak ada.
+
+
+## 17. Status inventaris aset pada penutupan Tahap 3/5 (3 Desember 2026)
+
+Inventaris URL aset penting yang dapat ditemukan telah dicatat pada bagian-bagian sebelumnya, termasuk logo web, tiga slide hero homepage ID/EN, banner Profil Perusahaan, tujuh hero layanan beserta pasangan ID–EN, serta empat marka sertifikasi footer per bahasa. Koreksi target banner profil dan logo header/footer juga sudah dimasukkan.
+
+Status yang **belum diketahui/belum terukur** dan tidak boleh diasumsikan tidak ada: favicon/manifest dan path aktualnya; font serta file font; palet warna dan computed CSS; ikon/library ikon; dimensi piksel, ukuran byte, rasio aspek, metadata, alt text aktual, srcset/sizes, crop atau varian mobile; serta izin penggunaan ulang. Pengukuran tidak dapat disahkan dari ekstraksi teks atau tampilan gambar saja. Untuk setiap aset yang tidak ditemukan, pertahankan label status ini sampai ada pemeriksaan HTML/CSS, browser/DevTools, atau file sumber.
+
+**Kesimpulan Tahap 3/5:** kewajiban inventaris URL atau status belum diketahui telah dipenuhi sejauh bukti publik yang tersedia. Daftar verifikasi teknis dan hak penggunaan diteruskan sebagai tindak lanjut Tahap 5/5/persetujuan pemilik; tidak ada nilai metadata yang ditebak.
