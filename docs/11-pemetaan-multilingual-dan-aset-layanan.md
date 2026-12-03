@@ -165,3 +165,123 @@ Sumber pembandingan:
 - https://pramatek.co.id/en/services/environmental-laboratory
 
 Catatan: pemeriksaan ini membandingkan teks dan hierarki yang diekstrak dari halaman publik, bukan layout visual atau keabsahan ruang lingkup layanan.
+
+
+## 11. Perbandingan parity lima layanan lainnya (3 Desember 2026)
+
+Pemeriksaan langsung terhadap halaman ID dan EN menemukan isi yang secara umum sepadan untuk kelima layanan di bawah ini. Kesepadanan ini merujuk pada struktur dan butir konten yang terlihat, bukan validasi teknis/legal ruang lingkup.
+
+### 11.1 Pemantauan Kualitas Air Limbah
+
+Pasangan:
+- ID: https://pramatek.co.id/services/pemantauan-kualitas-air-limbah
+- EN: https://pramatek.co.id/en/services/wastewater-quality-monitoring
+
+Kedua versi memiliki paragraf pengantar dengan makna sama dan enam ruang lingkup yang sepadan:
+1. Pengambilan sampel sesuai standar teknis.
+2. Pengujian parameter fisika, kimia, dan mikrobiologi.
+3. Evaluasi tren kualitas.
+4. Rekomendasi pengendalian/peningkatan kualitas.
+5. Laporan pemantauan.
+6. Dukungan pelaporan DLH / Environmental Agency dan implementasi RKL-RPL / UKL-UPL.
+
+Tidak ditemukan perbedaan substantif pada daftar enam butir yang diekstrak.
+
+### 11.2 Riksa Uji K3 Lingkungan Kerja
+
+Pasangan:
+- ID: https://pramatek.co.id/services/riksa-uji-k3-lingkungan-kerja
+- EN: https://pramatek.co.id/en/services/occupational-health-safety-ohs-workplace-environmental-testing
+
+Kedua versi memuat kategori dan item yang sepadan:
+- Faktor fisik: kebisingan/noise, getaran/vibration, suhu/temperature, pencahayaan/lighting, ventilasi/ventilation.
+- Faktor kimia: gas/gases, senyawa organik/organic compounds, partikulat/particulates, bau/odors.
+- Faktor biologi: bakteri/bacteria, jamur/fungi.
+- Lainnya: higiene sanitasi, kualitas udara dalam ruangan, dan pengurusan SUKET ke Disnaker.
+
+Catatan editorial:
+- Halaman ID menampilkan heading "Uji Faktor Faktor Kimia" (kata Faktor berulang); EN menggunakan "Chemical Factor Testing".
+- Istilah "SUKET" dan "Disnaker" dipertahankan dalam terjemahan Inggris dengan penjelasan local Manpower Office. Pastikan terminologi resmi yang dikehendaki pemilik.
+- Paragraf ID menyebut penerbitan Surat Keterangan (SUKET) dari Disnaker; EN menyebut official certificate (SUKET) oleh local Manpower Office. Makna sepadan, namun "official certificate" adalah pilihan penerjemahan yang perlu disetujui.
+
+### 11.3 Biomonitoring
+
+Pasangan:
+- ID: https://pramatek.co.id/services/biomonitoring
+- EN: https://pramatek.co.id/en/services/biomonitoring
+
+Kedua versi memuat dua kelompok parameter dan masing-masing lima item:
+- Organik: Benzene, Toluene, Xylene, Aseton/Acetone, Methyl Isobutil/Isobutyl Ketone (MIBK).
+- Logam: Timbal/Lead (Pb), Merkuri/Mercury (Hg), Cadmium (Cd), Chromium Hexavalen/Hexavalent Chromium (Cr6+), Arsenik/Arsenic (As).
+
+Catatan editorial:
+- Versi ID menulis "Methyl Isobutil Keton", sementara EN "Methyl Isobutyl Ketone (MIBK)". Perlu standardisasi ejaan istilah kimia.
+- Versi ID menggunakan "Cadmium" dan "Chromium Hexavalen" dalam daftar bahasa Indonesia; konfirmasi apakah nomenklatur Indonesia/Inggris akan distandardisasi.
+- Paragraf pengantar EN menambahkan klaim "accurate and reliable results" yang tidak dinyatakan secara eksplisit pada paragraf ID. Minta persetujuan pemilik apakah klaim tambahan ini memang dimaksudkan.
+
+### 11.4 Greenship Building Assessment
+
+Pasangan:
+- ID: https://pramatek.co.id/services/greenship-building-assessment
+- EN: https://pramatek.co.id/en/services/greenship-building-assessment
+
+Struktur kedua versi sama:
+- Water Quality Testing: Clean Water, Recyclable/Recycled Water, Potable Water.
+- Indoor Health & Comfort: enam butir yang mencakup CO2/CO, polutan fisik-kimia-biologi, kenyamanan termal, visual, dan akustik.
+
+Catatan editorial/struktur:
+- ID menampilkan "Recyclable water"; EN menampilkan "Recycled water". Istilah ini tidak selalu bermakna sama; perlu dipastikan apakah yang dimaksud air daur ulang (recycled water).
+- Kedua versi menampilkan butir CO2 dan CO monitoring secara terpisah selain butir yang telah menyebut CO2/CO. Ini mungkin pengulangan konten, tetapi perlu konfirmasi apakah dua butir tersebut memang ruang lingkup berbeda.
+- Butir "Physical, Chemical & Biological from indoor/outdoor pollutant" diterjemahkan lebih jelas pada EN menjadi parameter dari polutan indoor dan outdoor. Minta pemilik mengesahkan rumusan teknis.
+
+### 11.5 RoHS & SoC Test
+
+Pasangan:
+- ID: https://pramatek.co.id/services/rohs-soc-test
+- EN: https://pramatek.co.id/en/services/rohs-soc-testing
+
+Kedua halaman memiliki pengantar yang sepadan dan daftar 15 parameter dengan urutan sama:
+1. Lead (Pb)
+2. Cadmium (Cd)
+3. Hexavalent Chromium (Cr6+)
+4. Mercury (Hg)
+5. Polybrominated Biphenyls (PBB)
+6. Polybrominated Diphenyl Ethers (PBDE)
+7. Decabromo Diphenyl Ether / Decabromodiphenyl Ether (Deca-BDE)
+8. Hexabromocyclododecane (HBCD)
+9. Perfluorooctanesulfonic Acid (PFOS)
+10. Dimethyl Fumarate (DMF)
+11. Asbestos
+12. Bis(2-Ethylhexyl) Phthalate (DEHP)
+13. Butyl Benzyl Phthalate (BBP)
+14. Dibutyl Phthalate (DBP)
+15. Diisobutyl Phthalate (DIBP)
+
+Catatan editorial:
+- Ada variasi penulisan "Decabromo Diphenyl Ether" (ID) dan "Decabromodiphenyl Ether" (EN). Perlu standardisasi nomenklatur.
+- Paragraf EN menggunakan "hazardous substance control requirements"; versi ID menyebut persyaratan pengendalian bahan berbahaya. Makna sepadan.
+
+### Ringkasan parity tujuh layanan
+
+Setelah pemeriksaan dua pasang layanan sebelumnya dan lima pasang di bagian ini, seluruh tujuh layanan memiliki konten ID–EN yang telah dibandingkan pada tingkat paragraf pengantar, heading, dan daftar ruang lingkup/parameter.
+
+Temuan editorial yang perlu dibawa ke daftar pertanyaan pemilik:
+- Konsultasi & Perizinan: hierarki RKL-RPL/AMDAL dan terminologi Inggris.
+- Laboratorium: typo "Domestil" pada versi ID.
+- Pemantauan Air Limbah: tidak ada perbedaan substantif pada enam butir.
+- Riksa Uji K3: typo heading "Faktor Faktor Kimia" dan persetujuan istilah SUKET/Disnaker dalam EN.
+- Biomonitoring: ejaan Methyl Isobutil/Isobutyl dan klaim tambahan "accurate and reliable results" pada EN.
+- Greenship: "Recyclable" vs "Recycled water", serta kemungkinan duplikasi CO2/CO.
+- RoHS & SoC: standardisasi ejaan Deca-BDE.
+
+Sumber halaman untuk lima pasangan:
+- https://pramatek.co.id/services/pemantauan-kualitas-air-limbah
+- https://pramatek.co.id/en/services/wastewater-quality-monitoring
+- https://pramatek.co.id/services/riksa-uji-k3-lingkungan-kerja
+- https://pramatek.co.id/en/services/occupational-health-safety-ohs-workplace-environmental-testing
+- https://pramatek.co.id/services/biomonitoring
+- https://pramatek.co.id/en/services/biomonitoring
+- https://pramatek.co.id/services/greenship-building-assessment
+- https://pramatek.co.id/en/services/greenship-building-assessment
+- https://pramatek.co.id/services/rohs-soc-test
+- https://pramatek.co.id/en/services/rohs-soc-testing
