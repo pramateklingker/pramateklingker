@@ -12,7 +12,7 @@ Situs publik yang diperiksa menampilkan halaman beranda, halaman profil perusaha
 |---|---|---|
 | Beranda | https://pramatek.co.id/ | Terbaca |
 | Tentang Kami / Profil Perusahaan | https://pramatek.co.id/about-us | Terbaca |
-| Kontak Kami | https://pramatek.co.id/contact-us | Terbaca |
+| Kontak Kami | https://pramatek.co.id/contact-us | Terbaca |\n| Sertifikasi | https://www.pramatek.co.id/certificate | Tautan ditemukan dari menu; isi halaman belum berhasil diperiksa |
 | Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/services/konsultasi-perizinan-lingkungan | Terbaca |
 | Laboratorium Lingkungan | https://pramatek.co.id/services/laboratorium-lingkungan | Terbaca |
 | Pemantauan Kualitas Air Limbah | https://pramatek.co.id/services/pemantauan-kualitas-air-limbah | Terbaca |
@@ -21,7 +21,7 @@ Situs publik yang diperiksa menampilkan halaman beranda, halaman profil perusaha
 | Greenship Building Assessment | https://pramatek.co.id/services/greenship-building-assessment | Terbaca |
 | RoHS & SoC Test | https://pramatek.co.id/services/rohs-soc-test | Terbaca |
 
-Jumlah halaman utama yang teridentifikasi: **10** (1 beranda + 1 profil + 1 kontak + 7 layanan).
+Jumlah halaman utama yang teridentifikasi: **11** (1 beranda + 1 profil + 1 sertifikasi + 1 kontak + 7 layanan).
 
 ## Navigasi global yang teramati
 
@@ -88,4 +88,4 @@ Ketujuh halaman layanan memiliki pola umum:
 
 ## Batasan pemeriksaan
 
-Peta ini adalah inventarisasi halaman yang berhasil ditemukan melalui navigasi beranda dan pencarian indeks publik. Sitemap XML dan robots.txt tidak berhasil dibaca melalui alat pemeriksaan pada sesi ini. Halaman legal, artikel/blog, karier, landing page kampanye, dan endpoint lain belum dapat dinyatakan tidak ada.
+Peta ini adalah inventarisasi halaman yang berhasil ditemukan melalui navigasi beranda dan pencarian indeks publik. Sitemap XML dan robots.txt tidak berhasil dibaca melalui alat pemeriksaan pada sesi ini. Halaman sertifikasi telah ditemukan pada URL /certificate. Halaman legal, artikel/blog, karier, landing page kampanye, dan endpoint lain belum dapat dinyatakan tidak ada.
