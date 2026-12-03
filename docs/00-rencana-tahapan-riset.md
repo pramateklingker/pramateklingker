@@ -1,7 +1,7 @@
 # Rencana Tahapan Riset Situs Pramatek
 
-Status dokumen: acuan resmi penomoran tahap riset.
-Tanggal pembaruan: 3 Desember 2026.
+Status dokumen: acuan resmi penomoran tahap riset.  
+Tanggal pembaruan: 3 Desember 2026.  
 Jumlah tahap utama: **5 tahap**.
 
 Dokumen ini menjadi sumber kebenaran untuk penomoran progres. Aktivitas, commit, dan nomor dokumen bukan jumlah tahap utama.
@@ -49,7 +49,7 @@ Output utama: pembaruan docs/03, docs/04, docs/05, docs/11 dan daftar gap visual
 
 Kriteria selesai: seluruh 11 halaman utama ID dan halaman EN yang tersedia telah diperiksa sejauh dapat diakses; setiap aset penting memiliki URL atau status belum ditemukan; gap desktop/mobile dicatat tanpa menebak.
 
-Status: **SEDANG DIKERJAKAN**. Seluruh 11 kelompok halaman utama memiliki pasangan URL ID–EN yang ditemukan, dan 7/7 URL gambar hero layanan sudah ditemukan. Inspeksi screenshot desktop/mobile serta pengukuran dimensi/ukuran file masih terbuka.
+Status: **SEDANG DIKERJAKAN**. Seluruh 11 kelompok halaman utama memiliki pasangan URL ID–EN yang ditemukan, dan 7/7 URL gambar hero layanan sudah ditemukan. Parity teks tujuh layanan sudah dibandingkan; halaman profil dan kontak juga telah diperiksa ulang. Screenshot desktop/mobile, CSS/font/warna/favicon, pengukuran aset, dan validasi interaksi masih terbuka.
 
 ## Tahap 4/5 — Spesifikasi teknis Astro
 
@@ -80,17 +80,21 @@ Status: **BELUM DIMULAI**.
 
 - Selalu gunakan format **Tahap X/5** untuk tahap utama.
 - Subpekerjaan menggunakan format **Tahap 3/5 — Subtahap 3.1**, bukan mengubah total tahap.
-- Nomor file docs/01 sampai docs/12, nomor commit, dan jumlah aktivitas tidak pernah disebut sebagai jumlah tahap utama.
+- Nomor file docs/01 sampai docs/13, nomor commit, dan jumlah aktivitas tidak pernah disebut sebagai jumlah tahap utama.
 - Tahap hanya dinyatakan selesai jika kriteria selesai pada dokumen ini terpenuhi.
 - Jangan mulai implementasi website Astro sebelum tahap 5/5 selesai dan pengguna menyetujui spesifikasi.
 
 ## Jawaban status saat ini
 
-Progres utama: **Tahap 3/5 — sedang dikerjakan**.
+Progres utama: **Tahap 3/5 — sedang dikerjakan**.  
 Sisa: tahap aktif 3/5, lalu 4/5 dan 5/5. Dengan demikian ada tiga tahap yang belum selesai jika tahap aktif ikut dihitung; setelah tahap 3 selesai, tersisa dua tahap utama.
 
 ## Pembaruan progres Tahap 3/5 (3 Desember 2026)
 
 Perbandingan konten ID–EN untuk **seluruh tujuh halaman detail layanan** telah dilakukan pada tingkat paragraf pengantar, heading, dan daftar ruang lingkup/parameter. Temuan editorial dan perbedaan istilah dicatat di docs/11-pemetaan-multilingual-dan-aset-layanan.md.
 
-Tahap 3/5 tetap **SEDANG DIKERJAKAN**, karena inspeksi screenshot desktop/mobile, pengukuran metadata gambar, pemeriksaan CSS/font/warna/favicon, dan validasi interaksi belum selesai. Keberhasilan audit parity teks tidak dianggap sebagai penyelesaian audit visual.
+Pemeriksaan lanjutan halaman profil menemukan bahwa uraian Ketidakberpihakan pada versi ID sama dengan uraian Kerahasiaan Informasi, sedangkan versi EN memiliki uraian Impartiality yang menjelaskan objektivitas proses. Perbedaan ini dicatat sebagai gap editorial yang perlu disahkan pemilik. Halaman kontak ID dan EN memiliki struktur field yang sepadan, tetapi backend form belum diuji. Perbandingan homepage juga mengonfirmasi perbedaan urutan gambar hero dan aset footer pada hasil ekstraksi; urutan visual aktual belum diverifikasi.
+
+Temuan dan checklist lanjutan dicatat pada docs/13-audit-lanjutan-halaman-umum-dan-gap-visual.md.
+
+Tahap 3/5 tetap **SEDANG DIKERJAKAN**, karena inspeksi screenshot desktop/mobile, pengukuran metadata gambar, pemeriksaan CSS/font/warna/favicon, dan validasi interaksi belum selesai.
