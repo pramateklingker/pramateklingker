@@ -261,3 +261,22 @@ Empat URL dibuka ulang melalui pemeriksaan halaman publik:
 - [ ] Jangan mengubah konten atau menghapus blok berulang sebelum penyebab tampilan dibuktikan.
 
 Batas audit tetap: pemeriksaan ini berupa ekstraksi halaman publik, bukan screenshot pixel-level, bukan pemeriksaan computed CSS, dan bukan uji interaksi browser.
+
+
+## 16. Revalidasi halaman Profil Perusahaan EN dan label judul (3 Desember 2026)
+
+URL EN berhasil dibuka kembali pada pemeriksaan bertanggal hari ini:
+- ID: https://pramatek.co.id/about-us
+- EN: https://pramatek.co.id/en/about-us
+
+Isi EN memuat bagian Company Profile, Vision & Mission, Core Values, Why Choose Us?, dan Our Commitments. Struktur bagian utama sepadan dengan halaman ID.
+
+Pemeriksaan ulang memperkuat temuan editorial sebelumnya:
+- Uraian Ketidakberpihakan pada halaman ID sama persis dengan uraian Kerahasiaan Informasi.
+- Uraian Impartiality pada halaman EN menjelaskan objektivitas proses pengujian dan konsultasi.
+- Uraian Responsible Governance pada EN menjelaskan proses kerja konsisten, terstruktur, dan akuntabel; sedangkan pada ID uraian objektivitas justru ditempatkan di bawah heading Tata Kelola yang Bertanggung Jawab.
+- Ini adalah perbedaan penempatan/makna redaksi yang harus dikonfirmasi pemilik, bukan dasar untuk mengubah konten tanpa persetujuan.
+
+Label judul hasil pemeriksaan untuk kedua URL profil (ID dan EN) sama-sama berbunyi “Kontak Kami - PT Pramatek Andal Analitika”, sementara isi halaman jelas merupakan profil perusahaan. Catat sebagai anomali label judul pada hasil pemeriksaan. Elemen <title> aktual, canonical, meta description, dan hreflang belum diperiksa langsung sehingga status SEO tetap perlu verifikasi HTML/browser.
+
+Bukti halaman EN yang dibuka saat pemeriksaan ini bertanggal crawl hari ini; catatan snapshot lama pada homepage EN tidak boleh digeneralisasi ke halaman profil EN.
