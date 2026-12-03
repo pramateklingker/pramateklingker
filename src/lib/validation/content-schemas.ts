@@ -11,7 +11,8 @@ import {
   slugSchema,
 } from './common';
 
-export type ContentKind = 'homepage' | 'menu' | 'page' | 'service';
+export type ContentKind = 'homepage' | 'menu' | 'page' | 'service' | 'article' | 'category';
+export type ActiveContentKind = 'homepage' | 'menu' | 'page' | 'service';
 
 const baseIdentity = {
   id: positiveIntSchema,
@@ -114,14 +115,14 @@ export const categorySchema = z
   })
   .strict();
 
-export const contentSchemas: Record<ContentKind, z.ZodTypeAny> = {
+export const contentSchemas: Record<ActiveContentKind, z.ZodTypeAny> = {
   homepage: homepageSchema,
   menu: menuSchema,
   page: pageSchema,
   service: serviceSchema,
 };
 
-export function parseContent(kind: ContentKind, data: unknown) {
+export function parseContent(kind: ActiveContentKind, data: unknown) {
   const schema = contentSchemas[kind];
   return schema.parse(data);
 }
