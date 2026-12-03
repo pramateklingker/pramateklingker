@@ -323,3 +323,8 @@ Tindak lanjut:
 ## 19. Koreksi aset gambar Profil Perusahaan (3 Desember 2026)
 
 Klik gambar “Tentang Kami” dari halaman ID dan EN mengarah ke URL identik: https://pramatek.co.id/assets/image/about-us-image.webp. Gambar menampilkan dua personel di depan signage Pramatek dan ornamen gelombang biru/toska. URL sebelumnya yang tercatat pada inventaris lama (/storage/landing-page/about-us/...) tidak menjadi target gambar aktual pada kedua halaman saat pemeriksaan. Detail dan koreksi referensi aset dicatat di docs/04. Tidak ada pasangan aset terpisah per bahasa untuk banner profil.
+
+
+## 20. Verifikasi fungsi CTA layanan homepage ID–EN (3 Desember 2026)
+
+Tautan “Lihat Selengkapnya” di homepage ID diklik dan kembali ke https://pramatek.co.id/. Tautan dengan label sama di homepage EN diklik dan kembali ke https://pramatek.co.id/en. Artinya kedua CTA saat ini merupakan self-link ke homepage, bukan navigasi ke halaman indeks layanan. Ini perlu masuk daftar konfirmasi/perbaikan pemilik. Percobaan membuka /services dan /en/services secara langsung tidak berhasil melalui alat pemeriksaan, sehingga status keberadaan route indeks tersebut tetap belum dipastikan. Temuan ini didasarkan pada target href yang diikuti, bukan dugaan dari teks CTA.
