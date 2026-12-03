@@ -327,6 +327,22 @@ export async function validateContent(
 
     const blocks = (doc.data.blocks as Array<any>) ?? [];
     for (const block of blocks) {
+      if (block.component === 'hero' && typeof block.image?.src === 'string' && block.image.src.startsWith('/')) {
+        const assetPath = path.join(publicDir, block.image.src);
+        try {
+          await fs.access(assetPath);
+        } catch {
+          issues.push({
+            gate: 'QG-09',
+            file: doc.filePath,
+            field: 'blocks.hero.image.src',
+            value: block.image.src,
+            message: `Hero image "${block.image.src}" tidak ditemukan di public/.`,
+            action: 'Sediakan file image yang dirujuk atau hapus image dari block.',
+          });
+        }
+      }
+
       if (block.component === 'image' && typeof block.src === 'string' && block.src.startsWith('/')) {
         const assetPath = path.join(publicDir, block.src);
         try {
