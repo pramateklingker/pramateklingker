@@ -49,3 +49,9 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 ## Batasan
 
 Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat diakses. Belum mencakup inspeksi browser pixel-perfect pada seluruh viewport, pengujian backend form, pengujian seluruh target unduhan, audit SEO teknis lengkap, atau pengujian performa.
+
+
+### Pembaruan 3 Desember 2026
+
+- Audit parity teks ID–EN untuk seluruh tujuh halaman detail layanan sudah dilakukan. Rincian dan isu editorial tercatat di [pemetaan multilingual dan aset layanan](./11-pemetaan-multilingual-dan-aset-layanan.md).
+- Tahap 3/5 tetap berjalan karena screenshot desktop/mobile, metadata aset, CSS/font/warna/favicon, dan interaksi belum terverifikasi.
