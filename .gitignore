@@ -148,6 +148,9 @@ vite.config.ts.timestamp-*
 # Astro generated types
 .astro/
 
+# Superpowers plan workspace (git-ignored scratch: ledger, briefs, review packages)
+.superpowers/
+
 # Turbo Repo (https://turborepo.dev/)
 .turbo
 

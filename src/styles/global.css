@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  /* Foundation */
+  --color-warm-cream: #FFEFD2;
+  --color-deep-charcoal: #263238;
+  --color-pure-white: #FFFFFF;
+  --color-soft-border: #E8E3DB;
+
+  /* Brand */
+  --color-teal: #6AB0AF;
+  --color-burgundy: #8E1523;
+  --color-terracotta: #CE4F2F;
+  --color-deep-sage: #547C78;
+
+  /* Accent */
+  --color-sand-orange: #E29B6A;
+  --color-soft-rose: #F3B6B6;
+  --color-soft-coral: #F5A89A;
+  --color-pastel-yellow: #FFF2A5;
+  --color-warm-sand: #D8C3A5;
+
+  /* Semantic */
+  --color-bg-canvas: var(--color-warm-cream);
+  --color-bg-surface: var(--color-pure-white);
+  --color-text-primary: var(--color-deep-charcoal);
+  --color-text-inverse: var(--color-pure-white);
+  --color-brand-primary: var(--color-teal);
+  --color-brand-primary-strong: var(--color-deep-sage);
+  --color-brand-character: var(--color-burgundy);
+  --color-border-default: var(--color-soft-border);
+}
+
+:root {
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
