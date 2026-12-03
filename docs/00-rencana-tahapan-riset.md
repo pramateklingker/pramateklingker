@@ -167,3 +167,10 @@ Tautan unduhan halaman Sertifikasi ID dan EN diikuti langsung ke target aktual. 
 - Hasil ekstraksi halaman Sertifikasi ID dan EN menampilkan kelompok kategori/unduhan berulang. Screenshot/DOM masih diperlukan untuk memastikan sumber pengulangan.
 
 Rincian dan target file dicatat di docs/08, docs/09, dan docs/10. Status **Tahap 3/5 tetap SEDANG DIKERJAKAN**. Pemeriksaan screenshot desktop/mobile, CSS/font/warna/favicon, metadata aset, interaksi, hak penggunaan, dan persetujuan pemilik belum selesai. Tidak ada implementasi Astro.
+
+ 
+## Pembaruan progres Tahap 3/5 — judul halaman dan redaksi profil (3 Desember 2026)
+
+Pembukaan langsung /about-us, /en/about-us, /contact-us, dan /en/contact-us mengembalikan judul “Kontak Kami - PT Pramatek Andal Analitika” untuk keempat URL, walaupun halaman profil berisi konten Company Profile. Ini mengonfirmasi anomali judul pada hasil pembukaan publik; pemeriksaan source HTML masih diperlukan untuk mengidentifikasi lapisan yang menghasilkan nilai tersebut. Pada halaman profil ID juga terlihat typo “menentuakan” dan pengulangan uraian Kerahasiaan Informasi pada Ketidakberpihakan; versi EN menempatkan uraian Impartiality dan Responsible Governance secara berbeda. Semua dicatat untuk review pemilik, bukan dikoreksi sepihak.
+
+Detail ditambahkan ke docs/07 dan docs/13. Status **Tahap 3/5 tetap SEDANG DIKERJAKAN**.
