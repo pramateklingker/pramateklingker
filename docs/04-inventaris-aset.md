@@ -209,3 +209,14 @@ Pemeriksaan langsung tautan gambar pada seluruh tujuh halaman ID dan tujuh halam
 | RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp | https://pramatek.co.id/storage/services/YC2l1iG3fQpftrkoMqazqPq1R48kepbNaPu5tQXo.webp | Adegan pengujian instrumen tampak sepadan |
 
 Status: **7/7 pasangan URL ditemukan dan visual 7/7 ID serta 7/7 EN telah diperiksa**. “Tampak sepadan” adalah penilaian visual manusia terhadap adegan, bukan bukti file identik secara byte. Dimensi, ukuran file, crop mobile, dan hak penggunaan masih belum diverifikasi.
+
+
+## 14. Percobaan favicon dan web manifest lintas host (3 Desember 2026)
+
+Percobaan membuka kandidat berikut melalui alat pemeriksaan tidak menghasilkan file yang dapat dibaca:
+- https://pramatek.co.id/favicon.ico
+- https://www.pramatek.co.id/favicon.ico
+- https://pramatek.co.id/site.webmanifest
+- https://www.pramatek.co.id/site.webmanifest
+
+Status favicon/manifest tetap **belum diketahui**. Hasil gagal akses pada kandidat path umum tidak membuktikan bahwa file tidak tersedia; ikon dapat memakai nama/path lain atau disediakan melalui metadata halaman. Perlu inspeksi elemen link di bagian head melalui browser/DevTools atau sumber HTML mentah.
