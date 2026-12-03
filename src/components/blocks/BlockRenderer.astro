@@ -65,7 +65,7 @@ function renderMarkdown(content: string): string {
                 <h3>{service.data.title}</h3>
                 <p>{service.data.description}</p>
                 <a class="service-card__link" href={`${localePrefix}/services/${service.data.slug}`}>
-                  Selengkapnya <span aria-hidden="true">→</span>
+                  {locale === 'en' ? 'Learn more' : 'Selengkapnya'} <span aria-hidden="true">→</span>
                 </a>
               </article>
             );
