@@ -83,10 +83,7 @@ test('buildRouteManifest returns only the 22 approved baseline routes', () => {
   const baselineSet: Set<string> = new Set(BASELINE_ROUTES);
   assert.equal(paths.filter((path) => baselineSet.has(path)).length, 22);
 
-  for (const extra of paths.filter((path) => !baselineSet.has(path))) {
-    assert.match(extra, /^\/(en\/)?articles\/(category\/)?[a-z0-9-]+$/);
-  }
-});
+  assert.deepEqual([...paths], [...BASELINE_ROUTES].sort());});
 
 test('buildRouteManifest excludes menus and service index routes', () => {
   const manifest = buildRouteManifest([...baselineDocuments(), ...articleAndCategoryDocuments]);
