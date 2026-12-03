@@ -114,3 +114,10 @@ Temuan baru ini memperjelas kebutuhan data Astro untuk pasangan gambar hero ID�
 Empat logo/marka sertifikasi pada footer versi ID dan empat aset pada footer versi EN berhasil dibuka. Aset ID dan EN memakai URL berbeda, tetapi secara visual merupakan marka yang sepadan. Urutan tautan gambar juga berbeda antar bahasa. Inventaris pasangan URL dan pemisahan antara logo footer dengan dokumen sertifikat resmi dicatat di docs/04-inventaris-aset.md serta audit visual docs/03 dan docs/13.
 
 Status tahap tidak berubah: **Tahap 3/5 masih berjalan**. Urutan posisi visual, screenshot responsif, CSS/font/warna/favicon, metadata file, dan persetujuan hak penggunaan tetap menjadi gap.
+
+
+## Pembaruan progres Tahap 3/5 — pemetaan hero layanan bilingual (3 Desember 2026)
+
+Pemeriksaan langsung pada tujuh halaman layanan ID dan tujuh halaman EN berhasil memetakan 7/7 pasangan URL gambar hero. Tiga pasangan memakai URL yang sama lintas bahasa; empat pasangan memakai URL berbeda dengan foto/adegan yang tampak sepadan. Dua URL yang semula dicurigai sebagai target lama ternyata merupakan aset EN untuk Konsultasi dan Riksa Uji K3. Matriks dan riwayat atribusi dicatat di docs/04 dan docs/11.
+
+Dengan ini, inventaris URL dan inspeksi visual hero layanan ID–EN selesai. Tahap 3/5 tetap **SEDANG DIKERJAKAN** karena screenshot desktop/mobile, pemeriksaan CSS/font/warna/favicon, pengukuran metadata aset, crop responsif, interaksi, dan persetujuan hak penggunaan belum tuntas.
