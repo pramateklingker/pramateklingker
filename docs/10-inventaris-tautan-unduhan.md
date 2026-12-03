@@ -1,0 +1,80 @@
+# Inventaris Tautan Unduhan Sertifikasi dan Dokumen
+
+Tanggal audit: 3 Desember 2026
+Sumber daftar: https://pramatek.co.id/certificate
+
+## Metode
+
+Halaman Sertifikasi dibuka dan seluruh sembilan target tautan Unduh yang berbeda diikuti. URL di bawah merupakan target aktual dari tombol pada halaman. Pemeriksaan ini memastikan file dapat dibuka, bukan legalitas atau izin reproduksi.
+
+## Daftar unduhan aktual
+
+| ID | Kelompok | Nama file tampilan | URL target aktual | Format |
+|---|---|---|---|---|
+| D-001 | ISO/IEC 17025 | Sertifikat KAN.jpg | https://pramatek.co.id/storage/certificate_files/A42f6aib4VG7wW4m5CObgTZLBlOp5VDaTBsPyNT6.jpg | JPG |
+| D-002 | ISO/IEC 17025 | LP 1655 IDN (L) AMD1_2026.pdf | https://pramatek.co.id/storage/certificate_files/LNXTA1mNW9kKwmDHIxU89KWm474DOZPzyaBvieqc.pdf | PDF, 7 halaman |
+| D-003 | Registrasi Laboratorium Lingkungan | Registrasi KLHK 2025_page-0001.jpg | https://pramatek.co.id/storage/certificate_files/xFlb78qEPf2PblN7ZxH4hYRzFsxzH9OfsBY3rHnr.jpg | JPG |
+| D-004 | Registrasi Laboratorium Lingkungan | Registrasi KLHK 2025_page-0002.jpg | https://pramatek.co.id/storage/certificate_files/XMg1lfAcdI6mmHIwhCL1K4kVj0XYqzhm9HBzsNsx.jpg | JPG |
+| D-005 | Registrasi Laboratorium Lingkungan | Registrasi KLHK 2025_page-0003.jpg | https://pramatek.co.id/storage/certificate_files/kQ6S3PkwQYV5JGVnvrQbETWovYYP12HH66c5yRBY.jpg | JPG |
+| D-006 | Registrasi Laboratorium Lingkungan | Registrasi KLHK 2025_page-0004.jpg | https://pramatek.co.id/storage/certificate_files/QI5IwNkb9duzO0TI4HHJlPOlTrVdkFc6LtEVf29a.jpg | JPG |
+| D-007 | Registrasi Laboratorium Lingkungan | Registrasi KLHK 2025_page-0005.jpg | https://pramatek.co.id/storage/certificate_files/lDBHAgf8iSluyjl4XsB8M3rI37O9eLijhiCAKxKe.jpg | JPG |
+| D-008 | ISO 9001:2015 | SERTIFIKAT_ISO_9001_2015_KAN_PRAMATEK.pdf | https://pramatek.co.id/storage/certificate_files/17nN5KuLn3YDYE68dzy9qcn8jE1EB2gN1vF8IzdQ.pdf | PDF, 1 halaman |
+| D-009 | ISO 9001:2015 | SERTIFIKAT_ISO_9001_2015_UKAS_PRAMATEK.pdf | https://pramatek.co.id/storage/certificate_files/dasOPUkximsYocC4iEB2okMmRr6bEvhmGxIIKvwd.pdf | PDF, 1 halaman |
+
+Jumlah tautan unduhan unik pada daftar: 9.
+
+## Metadata yang berhasil dibaca
+
+### D-001 — Sertifikat akreditasi KAN
+- Nomor LP-1655-IDN; pemegang PT Pramatek Andal Analitika.
+- Standar SNI ISO/IEC 17025:2017.
+- Ditetapkan 22 Juni 2022; berlaku hingga 21 Juni 2027.
+- Terdapat catatan larangan reproduksi sebagian tanpa izin tertulis KAN.
+
+### D-002 — Amendemen pertama lampiran akreditasi
+- PDF tujuh halaman; amendemen ke-1 ditetapkan 27 Februari 2026.
+- Dokumen menyatakan menggantikan lampiran sertifikat akreditasi LP-1655-IDN dan Supl-1.
+- Halaman awal mencantumkan masa berlaku 30 April 2025 sampai 28 April 2030. Jangan menafsirkan tanggal ini sebagai masa berlaku sertifikat pokok tanpa konfirmasi KAN.
+- Ruang lingkup mencakup antara lain air, udara ambien, udara lingkungan kerja, emisi, darah, dan tanah.
+
+### D-003 sampai D-007 — Registrasi Laboratorium Lingkungan
+- Lima file JPG membentuk satu dokumen berhalaman, bukan lima sertifikat berbeda.
+- Surat utama bertanggal 24 April 2025 dan ditujukan kepada Direktur PT Pramatek Andal Analitika.
+- Nomor registrasi pada lampiran: 00216/LPJ/LABLING-1/LRK/KLH.
+- Masa berakhir pada lampiran: 21 Juni 2027.
+- Lampiran berisi ruang lingkup parameter, termasuk air limbah, air sungai, udara ambien, emisi, dan kebisingan.
+
+### D-008 dan D-009 — ISO 9001:2015
+- Kedua target berhasil dibuka sebagai PDF satu halaman.
+- Metadata rinci seperti nomor sertifikat, penerbit, ruang lingkup, dan tanggal berlaku belum ditranskripsi penuh.
+- Jangan menganggap keduanya duplikat; verifikasi penerbit dan cakupan masing-masing.
+
+## Anomali dan tindak lanjut
+
+1. Kelompok Penunjukan PJK3 pada halaman Sertifikasi menampilkan Tidak ada berkas.
+2. PDF SKP PJK3 2025 ditemukan pada URL publik terpisah: https://pramatek.co.id/public/assets/image/certificate/Sertifikat%20PJK3/SKP%20PJK3%20Pramatek%202025.pdf
+3. HTML hasil ekstraksi mengulang kelompok sertifikat beberapa kali, tetapi target tautannya sama. Kemungkinan tabs/slider atau duplikasi DOM; perlu inspeksi browser.
+4. Nama file yang terlihat di halaman berbeda dari nama file hash pada URL storage.
+5. Registrasi KLH berupa lima gambar halaman. Tanyakan apakah ada PDF gabungan resmi.
+
+## Rekomendasi data Astro
+
+Setiap dokumen sebaiknya memiliki ID stabil, kategori, judul, nama file unduhan, URL sumber, path lokal bila diizinkan, MIME type, bahasa, penerbit, nomor, tanggal terbit, masa berlaku, jumlah halaman, urutan, dan status verifikasi. Status berlaku harus disetujui pemilik dan tidak ditentukan hanya dari file yang dapat diunduh.
+
+## Pertanyaan untuk pemilik
+
+- Apakah sembilan file tersebut final dan boleh ditampilkan publik?
+- Apakah ISO 9001 KAN dan UKAS keduanya masih berlaku dan ingin ditampilkan?
+- Apakah tersedia PDF gabungan resmi Registrasi KLH?
+- Apakah SKP PJK3 2025 perlu ditautkan di halaman Sertifikasi? Adakah dokumen terbaru?
+- Apakah file akan disalin ke hosting Astro atau tetap di domain lama?
+
+## Sumber
+
+- https://pramatek.co.id/certificate
+- Semua target aktual pada tabel.
+- https://pramatek.co.id/public/assets/image/certificate/Sertifikat%20PJK3/SKP%20PJK3%20Pramatek%202025.pdf
+
+## Batasan
+
+Audit ini memvalidasi target tautan dan keterbukaan file. Bukan validasi hukum, status terkini ke badan penerbit, atau izin reproduksi.
