@@ -92,7 +92,7 @@ Cakupan:
 
 Kriteria selesai: keputusan teknis yang dapat diturunkan dari riset terdokumentasi; keputusan yang membutuhkan pemilik diberi label pending; gap penting memiliki aksi tindak lanjut; dokumen final dapat digunakan sebagai brief implementasi.
 
-Status: **BERJALAN**. Sub-tahap 5.1/5 telah dimulai dan menghasilkan draft Project Brief. Lihat [Kontrol Tahap 5/5](./27-kontrol-tahap-5.md) untuk urutan kerja, gate, dan blocker.
+Status: **BERJALAN**. Draft 5.1/5–5.4/5 telah tersedia; 5.5/5 menghasilkan draft Implementation Readiness Review berstatus **NOT READY**. Lihat [Kontrol Tahap 5/5](./27-kontrol-tahap-5.md) dan [paket spesifikasi](./README.md) untuk keluaran dan blocker.
 
 ## Aturan penomoran progres
 
@@ -273,3 +273,8 @@ Sub-tahap berikutnya hanya **4.5/5 — sintesis gap, peluang, prioritas, keterba
 ## Pembaruan Tahap 5/5 — 3 Desember 2026
 
 Tahap 5/5 dimulai. Baseline riset Tahap 1/5–4/5, instruksi repository, template proyek PRD v0.3, dan Project Initialization Workflow diperiksa. Sub-tahap 5.1/5 menghasilkan [draft Project Brief](./architecture/PROJECT-BRIEF.md) yang memisahkan fakta situs publik, tujuan/indikator usulan, hipotesis pengguna, cakupan, konversi, dan pertanyaan pemilik. Brief belum disetujui; keputusan bisnis dan approver masih menunggu konfirmasi. Tidak ada kode Astro dibuat. Rincian tahap dan gate: [docs/27-kontrol-tahap-5.md](./27-kontrol-tahap-5.md).
+
+
+## Pembaruan Tahap 5/5 — 3 Desember 2026
+
+Tahap 5/5 telah menghasilkan draft Project Brief (5.1/5), Information Architecture dan Content Model serta ID Registry (5.2/5), Content Governance, Technical Architecture dan ADR-001 (5.3/5), PRD serta Requirements Traceability Matrix (5.4/5). Sub-tahap 5.5/5 sedang berjalan dengan [Implementation Readiness Review](./architecture/IMPLEMENTATION-READINESS-REVIEW.md) berstatus **NOT READY**. Belum ada kode Astro yang dibuat. Persetujuan pemilik, keputusan domain/hosting/form, pengesahan klaim layanan dan sertifikasi, hak aset, serta finalisasi contract/registry menjadi blocker. Rincian progres: [Kontrol Tahap 5/5](./27-kontrol-tahap-5.md).
