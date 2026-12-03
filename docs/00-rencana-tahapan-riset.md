@@ -156,3 +156,14 @@ Catatan rinci ditambahkan pada docs/03 dan docs/13. Tidak ada checklist visual u
 Halaman Profil Perusahaan EN berhasil dibuka kembali dan dibandingkan dengan ID. Struktur utama sepadan; perbedaan redaksi/penempatan uraian Impartiality dan Responsible Governance dikonfirmasi kembali sebagai pertanyaan persetujuan pemilik. Label judul hasil pemeriksaan untuk kedua URL profil menampilkan “Kontak Kami”, tetapi elemen title HTML aktual belum diperiksa sehingga belum boleh disebut kesalahan SEO terkonfirmasi. Rincian dicatat pada docs/13.
 
 Tahap 3/5 tetap **SEDANG DIKERJAKAN**. Tidak ada gap screenshot, CSS, metadata aset, interaksi, maupun hak penggunaan yang ditutup oleh pemeriksaan ekstraksi ini.
+
+ 
+## Pembaruan progres Tahap 3/5 — verifikasi unduhan sertifikasi ID–EN (3 Desember 2026)
+
+Tautan unduhan halaman Sertifikasi ID dan EN diikuti langsung ke target aktual. Hasil baru:
+- File LP 1655 IDN (L) AMD1_2026.pdf berhasil dibuka: PDF amendemen lampiran 7 halaman, Amendemen ke-1 ditetapkan 27 Februari 2026, masa berlaku akreditasi tertulis 30 April 2025–28 April 2030, dan menyebut menggantikan lampiran sertifikat LP-1655-IDN dan Supl-1. Dokumen ini harus dibedakan dari sertifikat induk dan ketentuan reproduksi KAN dicatat.
+- Ketidaksamaan PJK3 ID–EN dikonfirmasi melalui halaman: ID menampilkan “Tidak ada berkas”, EN menyediakan PDF SKP PJK3 2025 dan JPG pendamping.
+- Dua PDF ISO 9001 yang nama tampilannya menyebut KAN/UKAS dibuka. Isi keduanya menyebut penerbit Bureau Veritas (Indonesia dan UK Branch), sertifikat ID006523 dan ID006522, expiry 17 Desember 2028.
+- Hasil ekstraksi halaman Sertifikasi ID dan EN menampilkan kelompok kategori/unduhan berulang. Screenshot/DOM masih diperlukan untuk memastikan sumber pengulangan.
+
+Rincian dan target file dicatat di docs/08, docs/09, dan docs/10. Status **Tahap 3/5 tetap SEDANG DIKERJAKAN**. Pemeriksaan screenshot desktop/mobile, CSS/font/warna/favicon, metadata aset, interaksi, hak penggunaan, dan persetujuan pemilik belum selesai. Tidak ada implementasi Astro.
