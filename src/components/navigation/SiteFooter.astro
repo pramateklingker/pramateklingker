@@ -25,29 +25,14 @@ const { items, pages, services, homepages, locale, serviceTitle } = Astro.props 
 const activePath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const year = new Date().getFullYear();
 
-let footerTagline = locale === 'en'
-  ? `${siteConfig.name} provides integrated environmental and OHS services.`
-  : `${siteConfig.name} menyediakan layanan jasa lingkungan dan K3 terpadu.`;
-
-if (serviceTitle) {
-  footerTagline = locale === 'en'
-    ? `${siteConfig.name} provides ${serviceTitle} services.`
-    : `${siteConfig.name} menyediakan jasa ${serviceTitle}.`;
-} else if (services.length > 0) {
-  const serviceLabels = services.map((s) => s.data.title);
-  const list = serviceLabels.length === 1
-    ? serviceLabels[0]
-    : serviceLabels.slice(0, -1).join(', ') + (locale === 'en' ? ', and ' : ' dan ') + serviceLabels.at(-1);
-
-  footerTagline = locale === 'en'
-    ? `${siteConfig.name} provides services for ${list}.`
-    : `${siteConfig.name} menyediakan jasa ${list}.`;
-}
+const serviceContext = serviceTitle
+  ? (locale === 'en' ? `Service page: ${serviceTitle}` : `Halaman layanan: ${serviceTitle}`)
+  : null;
 ---
 <footer class="site-footer">
   <div class="site-footer__inner">
     <p class="site-footer__brand">{siteConfig.name}</p>
-    <p class="mt-4 text-sm leading-7 text-slate-400">{footerTagline}</p>
+    {serviceContext && <p class="mt-4 text-sm leading-7 text-slate-400">{serviceContext}</p>}
     <nav aria-label={locale === 'en' ? 'Footer navigation' : 'Navigasi footer'}>
       <ul class="site-footer__links">
         {items.map((item) => (
