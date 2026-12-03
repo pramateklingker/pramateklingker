@@ -6,9 +6,11 @@ interface Props {
   blocks: unknown[];
   services: Array<{ data: Record<string, any> }>;
   pages: Array<{ data: Record<string, any> }>;
+  locale: 'id' | 'en';
 }
 
-const { blocks = [], services = [], pages = [] } = Astro.props as Props;
+const { blocks = [], services = [], pages = [], locale } = Astro.props as Props;
+const localePrefix = locale === 'en' ? '/en' : '';
 const parsedBlocks = blocks.map((block) => blockSchema.parse(block));
 const serviceById = new Map(services.map((entry) => [Number(entry.data.id), entry]));
 const pageById = new Map(pages.map((entry) => [Number(entry.data.id), entry]));
@@ -16,7 +18,7 @@ const pageById = new Map(pages.map((entry) => [Number(entry.data.id), entry]));
 function getPageUrl(pageId: number): string {
   const page = pageById.get(pageId);
   if (!page) throw new Error(`CTA block references unknown page ID ${pageId}.`);
-  return `/${page.data.slug}`;
+  return `${localePrefix}/${page.data.slug}`;
 }
 
 function getService(serviceId: number) {
@@ -62,7 +64,7 @@ function renderMarkdown(content: string): string {
               <article class="service-card">
                 <h3>{service.data.title}</h3>
                 <p>{service.data.description}</p>
-                <a class="service-card__link" href={`/services/${service.data.slug}`}>
+                <a class="service-card__link" href={`${localePrefix}/services/${service.data.slug}`}>
                   Selengkapnya <span aria-hidden="true">→</span>
                 </a>
               </article>
