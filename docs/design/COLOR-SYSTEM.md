@@ -1,8 +1,8 @@
 # Color System & Visual Color Standard — Pramateklingker
 
 > **ID dokumen:** DS-COLOR-001  
-> **Versi:** 1.0.0  
-> **Status:** Arah warna disetujui pemilik proyek; standar terdokumentasi untuk menjadi acuan desain. Implementasi dan validasi visual pada antarmuka belum dilakukan.  
+> **Versi:** 1.0.1  
+> **Status:** Arah warna disetujui pemilik proyek; token sistem dan penerapan awal homepage prototipe telah diimplementasikan. Validasi visual menyeluruh dan audit aksesibilitas antarmuka belum dilakukan.  
 > **Tanggal keputusan:** 3 Desember 2026  
 > **Pemilik keputusan:** Pemilik proyek Pramateklingker  
 > **Bahasa:** Indonesia
@@ -38,7 +38,7 @@ Dokumen ini **tidak**:
 - menyatakan situs telah memenuhi WCAG sebelum pengujian antarmuka aktual dilakukan;
 - mengubah atau menggantikan PRD Astro.
 
-Detail implementasi harus mengikuti PRD Astro dan dokumen arsitektur proyek yang relevan. Nilai token dalam dokumen ini merupakan kontrak desain; contoh CSS hanya ilustrasi pemetaan, bukan instruksi untuk mulai mengubah source code pada tahap ini.
+Detail implementasi harus mengikuti PRD Astro dan dokumen arsitektur proyek yang relevan. Nilai token dalam dokumen ini merupakan kontrak desain. Implementasi prototipe awal berada di `src/styles/global.css` dan `src/pages/index.astro`; penerapan tersebut tidak menyatakan situs siap produksi atau telah lulus audit visual dan aksesibilitas.
 
 ## 3. Sumber keputusan dan hierarki
 
@@ -433,7 +433,7 @@ Setiap perubahan harus mencatat tanggal, versi, ringkasan, alasan, dan status pe
 | Screenshot desktop/mobile | Belum tersedia untuk sistem warna baru | Siapkan pada tahap desain visual |
 | Lokasi dan format token teknis | Belum ditetapkan | Ikuti Technical Architecture PRD saat implementasi |
 
-## 15. Referensi
+## 15. Status implementasi prototipe\n\nPembaruan ini mencatat penerapan awal tanpa mengubah keputusan warna kanonis pada Bagian 5–9.\n\n### 15.1 Sudah diterapkan\n\n- Token foundation, brand, aksen, dan semantic color tersedia di `src/styles/global.css`.\n- Homepage prototipe menggunakan kelas presentasi bersama dan semantic tokens; warna UI tidak lagi ditulis sebagai HEX atau inline style di `src/pages/index.astro`.\n- Header, navigasi, hero, kartu layanan, CTA, footer, skip link, serta adaptasi mobile memiliki aturan styling terpusat.\n- Pengujian regresi palet ditambahkan di `tests/color-system.test.ts`.\n\n### 15.2 Belum diverifikasi\n\n- Rendering aktual dan screenshot desktop/mobile di browser.\n- Pemeriksaan kontras seluruh pasangan warna pada ukuran dan weight teks final.\n- State interaktif seluruh komponen (hover, focus, pressed, disabled, error, success, warning).\n- Audit keyboard, zoom, forced-colors, dan pemeriksaan aksesibilitas browser.\n- Penerapan dan konsistensi visual pada template halaman selain homepage prototipe.\n\nPenambahan token dan test tidak menjadi bukti bahwa seluruh checklist Bagian 12 telah lulus. QG-10 tetap belum dinyatakan lulus. Prototipe tetap bukan implementasi produksi dan status Implementation Readiness Review tidak berubah.\n\n## 16. Referensi
 
 - [Color Hunt — Palet Warm](https://colorhunt.co/palette/ffefd26ab0aff5a89afff2a5)
 - [Color Hunt — Palet Earth/Red](https://colorhunt.co/palette/8e1523ce4f2fe29b6af3b6b6)
@@ -448,4 +448,4 @@ Setiap perubahan harus mencatat tanggal, versi, ringkasan, alasan, dan status pe
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 1.0.0 | 3 Desember 2026 | Dokumen standar warna pertama; menggabungkan dua palet Color Hunt, menetapkan palet induk, semantic tokens, aturan penggunaan, kontras, dan tata kelola. |
+| 1.0.0 | 3 Desember 2026 | Dokumen standar warna pertama; menggabungkan dua palet Color Hunt, menetapkan palet induk, semantic tokens, aturan penggunaan, kontras, dan tata kelola. |\n| 1.0.1 | 4 Desember 2026 | Mencatat penerapan token dan styling homepage prototipe serta batas validasi yang masih terbuka; tidak mengubah nilai warna kanonis. |
