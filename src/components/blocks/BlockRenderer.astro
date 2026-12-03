@@ -1,6 +1,10 @@
 ---
 import { marked } from 'marked';
 import { blockSchema } from '../../lib/blocks/registry';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ServiceCard from '../ui/ServiceCard.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
 
 interface Props {
   blocks: unknown[];
@@ -36,7 +40,8 @@ function renderMarkdown(content: string): string {
   <>
     {block.component === 'hero' && (
       <section class="hero" aria-labelledby={`hero-title-${block.id}`}>
-        <div class="hero__inner">
+        <Container width="hero">
+          <div class="hero__inner">
           <h1 id={`hero-title-${block.id}`}>{block.title}</h1>
           {block.description && <p class="hero__description">{block.description}</p>}
           {block.image && (
@@ -50,52 +55,62 @@ function renderMarkdown(content: string): string {
               />
             </div>
           )}
-        </div>
+          </div>
+        </Container>
       </section>
     )}
 
     {block.component === 'service-list' && (
-      <section class="content-section" aria-labelledby={`service-list-title-${block.id}`}>
-        <h2 class="section-title" id={`service-list-title-${block.id}`}>{block.title}</h2>
-        <div class="service-grid">
-          {block.serviceIds.map((serviceId: number) => {
-            const service = getService(serviceId);
-            return (
-              <article class="service-card">
-                <h3>{service.data.title}</h3>
-                <p>{service.data.description}</p>
-                <a class="service-card__link" href={`${localePrefix}/services/${service.data.slug}`}>
-                  {locale === 'en' ? 'Learn more' : 'Selengkapnya'} <span aria-hidden="true">→</span>
-                </a>
-              </article>
-            );
-          })}
-        </div>
+      <section class="content-section">
+        <Container width="wide">
+          <SectionHeading id={`service-list-title-${block.id}`} title={block.title} />
+          <div class="service-grid">
+            {block.serviceIds.map((serviceId: number) => {
+              const service = getService(serviceId);
+              return (
+                <ServiceCard
+                  title={service.data.title}
+                  description={service.data.description}
+                  href={`${localePrefix}/services/${service.data.slug}`}
+                  actionLabel={locale === 'en' ? 'Learn more' : 'Selengkapnya'}
+                />
+              );
+            })}
+          </div>
+        </Container>
       </section>
     )}
 
     {block.component === 'cta' && (
-      <section class="cta-section" aria-labelledby={`cta-title-${block.id}`}>
-        <div class="cta-section__inner">
-          <h2 id={`cta-title-${block.id}`}>{block.title}</h2>
-          {block.description && <p class="cta-section__description">{block.description}</p>}
-          {block.action && (
-            <a class="cta-button" href={block.action.url || getPageUrl(block.action.pageId as number)}>
-              {block.action.label}
-            </a>
-          )}
-        </div>
+      <section class="cta-section">
+        <Container width="reading">
+          <div class="cta-section__inner">
+            <SectionHeading id={`cta-title-${block.id}`} title={block.title} description={block.description} />
+            {block.action && (
+              <ButtonLink
+                href={block.action.url || getPageUrl(block.action.pageId as number)}
+                label={block.action.label}
+                external={Boolean(block.action.url?.startsWith('http'))}
+              />
+            )}
+          </div>
+        </Container>
       </section>
     )}
 
     {block.component === 'rich-text' && (
-      <section class="content-section rich-text" set:html={renderMarkdown(block.content)} />
+      <section class="content-section">
+        <Container width="reading">
+          <div class="rich-text" set:html={renderMarkdown(block.content)} />
+        </Container>
+      </section>
     )}
 
     {block.component === 'contact-panel' && (
-      <section class="content-section contact-panel" aria-labelledby={`contact-title-${block.id}`}>
-        <h2 class="section-title" id={`contact-title-${block.id}`}>{block.title}</h2>
-        <ul class="contact-panel__list">
+      <section class="content-section contact-panel">
+        <Container width="wide">
+          <SectionHeading id={`contact-title-${block.id}`} title={block.title} />
+          <ul class="contact-panel__list">
           {(block.channels || []).map((channel: any) => (
             <li>
               <strong>{channel.label}</strong>
@@ -104,7 +119,8 @@ function renderMarkdown(content: string): string {
                 : <span>{channel.value}</span>}
             </li>
           ))}
-        </ul>
+          </ul>
+        </Container>
       </section>
     )}
   </>
