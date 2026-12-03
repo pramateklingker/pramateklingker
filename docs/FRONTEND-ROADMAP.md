@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — Tahap 1/8  
+> **Status keseluruhan:** In progress — audit statis Tahap 1/8 terdokumentasi; runtime/browser validation pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -63,17 +63,18 @@ Sebuah tahap hanya boleh berstatus **Approved** setelah seluruh sub-tahap yang b
 
 ### 3.1 Status awal berdasarkan pekerjaan yang sudah tercatat
 
-Pemeriksaan repository dan homepage telah dilakukan pada pekerjaan sebelumnya. Homepage dan sistem warna juga telah menerima implementasi awal. Namun, itu **belum** sama dengan audit frontend menyeluruh atau redesain profesional.
+Pemeriksaan statis repository pada 4 Desember 2026 telah menghasilkan baseline dan temuan formal di docs/FRONTEND-AUDIT.md. Audit browser dan runtime belum dapat dijalankan pada environment sesi ini.
 
 - [x] Sistem palet warna master telah ditetapkan dan didokumentasikan.
 - [x] Token warna dan pemakaian awal palet telah diterapkan pada prototipe homepage.
 - [x] Pemeriksaan statis awal atas konsistensi palet/homepage pernah dilakukan.
-- [~] Struktur proyek, stack, dan homepage telah diperiksa pada baseline sebelumnya; inventaris dan audit formal masih perlu diselesaikan.
-- [ ] Audit menyeluruh semua route, konten, aset, UX, aksesibilitas, SEO, dan performa belum selesai.
-- [ ] Audit visual browser desktop/tablet/mobile belum dilakukan.
-- [ ] Test suite, type check, validator proyek, dan production build belum dibuktikan berjalan pada baseline sebelumnya.
+- [x] Struktur repository, stack, konfigurasi, scripts, dependency, lockfile, dan branch/HEAD telah diinventarisasi secara statis.
+- [x] Seluruh file route Astro aktual diperiksa dan dibandingkan dengan IA serta route manifest; hanya homepage ID memiliki file route.
+- [x] Audit source homepage, CSS, content model, SEO, test files, dan aset lokal telah didokumentasikan.
+- [~] Audit browser desktop/tablet/mobile, eksekusi test/type check/validator/build, serta pengukuran performa belum dapat dilakukan pada environment sesi ini.
+- [x] Temuan, prioritas, acceptance criteria, risiko, dan urutan tindak lanjut tersedia di docs/FRONTEND-AUDIT.md.
 
-Catatan: pemeriksaan statis awal yang pernah dilaporkan bukan hasil `npm test`, `npm run check`, validator konten, production build, browser test, maupun audit aksesibilitas. Jangan menyamakan jenis bukti tersebut.
+Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm run validate, npm run build, browser test, maupun audit aksesibilitas.
 
 ---
 
@@ -86,36 +87,39 @@ Catatan: pemeriksaan statis awal yang pernah dilaporkan bukan hasil `npm test`, 
 
 ### Checklist pekerjaan
 
-- [~] **1.1 — Audit repository dan stack**
+- [x] **1.1 — Audit repository dan stack**
   - [x] Memeriksa instruksi repository dan standar PRD yang menjadi acuan.
-  - [x] Memeriksa baseline implementasi Astro, stylesheet global, dan homepage pada pekerjaan sebelumnya.
-  - [ ] Inventarisasi lengkap struktur direktori, konfigurasi, scripts, dependency, dan versi aktual.
-  - [ ] Periksa branch, HEAD, status perubahan, serta riwayat commit terbaru sebelum pekerjaan implementasi berikutnya.
-- [~] **1.2 — Audit halaman, route, dan IA**
-  - [x] Pemeriksaan sebelumnya menemukan `src/pages/index.astro` sebagai halaman yang tersedia saat itu.
-  - [ ] Periksa ulang seluruh route dan file halaman pada HEAD terkini.
-  - [ ] Cocokkan route dan navigasi dengan IA/sitemap proyek.
-  - [ ] Daftarkan template yang benar-benar diperlukan dan halaman yang belum tersedia.
-- [x] **1.3 — Audit awal homepage dan implementasi visual**
-  - [x] Mengidentifikasi bahwa homepage masih merupakan prototipe sederhana.
-  - [x] Meninjau penerapan awal palet warna dan stylesheet global.
-  - [ ] Audit terperinci komposisi, hierarki visual, ritme section, tipografi, CTA, dan konsistensi komponen.
-- [ ] **1.4 — Audit aset**
-  - [ ] Inventaris logo, foto, ilustrasi, ikon, font, dan aset lain.
-  - [ ] Periksa lisensi, sumber, kualitas, dimensi, format, dan relevansi aset.
-  - [ ] Identifikasi kebutuhan aset yang belum tersedia; jangan mengarang foto/bukti perusahaan.
-- [ ] **1.5 — Audit kualitas pengalaman dan teknis**
-  - [ ] Audit responsive layout pada desktop, tablet, dan mobile.
-  - [ ] Audit navigasi, keterbacaan, hierarchy, usability, dan conversion path.
-  - [ ] Audit aksesibilitas awal: semantic HTML, keyboard, focus, contrast, alt text, reduced motion.
-  - [ ] Audit metadata/SEO dan struktur heading.
-  - [ ] Ambil baseline performa jika environment/browser tersedia.
-  - [ ] Catat keterbatasan alat dan bukti yang belum dapat diperoleh.
-- [ ] **1.6 — Prioritas dan rencana eksekusi**
-  - [ ] Kelompokkan temuan menjadi blocker, critical, high, medium, dan low.
-  - [ ] Catat dampak pengguna, dependensi, perkiraan kompleksitas, dan acceptance criteria.
-  - [ ] Susun urutan implementasi dan unit commit.
-  - [ ] Terbitkan `docs/FRONTEND-AUDIT.md` sebagai hasil audit.
+  - [x] Menginventarisasi struktur direktori, konfigurasi Astro/Tailwind/TypeScript, scripts, dependency, versi deklaratif, dan lockfile.
+  - [x] Memeriksa branch main, HEAD, status perlindungan branch, dan riwayat commit terbaru.
+  - [x] Mencatat ketidaksesuaian package-lock.json terhadap package.json serta keberadaan dua lockfile.
+  - [~] Eksekusi clean install dan verifikasi versi terpasang menunggu environment proyek.
+- [x] **1.2 — Audit halaman, route, dan IA**
+  - [x] Memeriksa seluruh isi src/pages pada HEAD terkini; hanya index.astro tersedia.
+  - [x] Membandingkan route aktual dengan IA dan src/config/route-manifest.ts.
+  - [x] Menginventarisasi 34 file konten pada enam collection serta memetakan gap route/template.
+  - [x] Mencatat dampak: route halaman umum, layanan, artikel/kategori, dan homepage EN belum tersedia sebagai route Astro aktual.
+- [x] **1.3 — Audit homepage dan implementasi visual (source-level)**
+  - [x] Meninjau komposisi hero, navigasi, kartu layanan, CTA, footer, heading, dan metadata.
+  - [x] Meninjau pemisahan tanggung jawab halaman, layout, komponen, block renderer, dan CSS.
+  - [x] Mencatat gap visual/UX dan praktik aksesibilitas yang sudah ada.
+  - [~] Inspeksi pixel-level dan interaksi browser masih menunggu screenshot serta environment browser.
+- [~] **1.4 — Audit aset**
+  - [x] Memeriksa seluruh aset lokal di public/images; empat file placeholder memiliki blob identik.
+  - [x] Mencocokkan aset lokal dengan inventaris URL sumber eksternal di docs/04-inventaris-aset.md.
+  - [x] Mengidentifikasi kekosongan logo final, foto, hero, sertifikasi, favicon, font, dan ikon lokal.
+  - [ ] Verifikasi lisensi/hak penggunaan, dimensi, byte, rasio, crop, dan persetujuan pemilik.
+- [~] **1.5 — Audit kualitas pengalaman dan teknis**
+  - [x] Audit source-level semantic HTML, skip link, focus-visible, reduced motion, alt text, struktur heading, dan metadata homepage.
+  - [x] Mencatat gap navigasi mobile, state aktif, canonical/hreflang/OG, optimasi gambar, dan JSON-LD.
+  - [ ] Uji responsive layout desktop/tablet/mobile melalui browser.
+  - [ ] Uji keyboard, screen reader, contrast, dan accessibility automation.
+  - [ ] Jalankan baseline performa/Lighthouse/Core Web Vitals setelah build tersedia.
+  - [x] Mencatat batasan alat dan bukti yang belum dapat diperoleh.
+- [x] **1.6 — Prioritas dan rencana eksekusi**
+  - [x] Mengelompokkan temuan P0, P1, dan P2.
+  - [x] Mencatat dampak dan acceptance criteria setiap temuan.
+  - [x] Menyusun urutan tindak lanjut berdasarkan dependensi.
+  - [x] Menerbitkan docs/FRONTEND-AUDIT.md sebagai hasil audit statis.
 
 ### Keluaran wajib
 
@@ -126,12 +130,13 @@ Catatan: pemeriksaan statis awal yang pernah dilaporkan bukan hasil `npm test`, 
 
 ### Gate Tahap 1
 
-- [ ] Struktur dan stack aktual terinventarisasi.
-- [ ] Semua route/halaman yang ada telah diperiksa.
-- [ ] Gap visual dan UX memiliki bukti/referensi.
-- [ ] Aset dan kekurangannya terpetakan.
-- [ ] Risiko dan dependensi diketahui.
-- [ ] Audit serta prioritas disimpan di repository dan siap ditinjau.
+- [x] Struktur dan stack aktual terinventarisasi secara statis.
+- [x] Semua file route Astro yang ada telah diperiksa dan dibandingkan dengan IA.
+- [~] Gap visual dan UX source-level terdokumentasi; bukti screenshot/browser masih terbuka.
+- [~] Aset lokal dan referensi eksternal terpetakan; metadata file dan hak penggunaan belum diverifikasi.
+- [x] Risiko, dependensi, prioritas, dan acceptance criteria diketahui.
+- [x] Audit statis serta prioritas tersimpan di docs/FRONTEND-AUDIT.md.
+- [ ] Runtime checks dan browser validation selesai; menjadi syarat penutupan Tahap 1/8.
 
 ---
 
