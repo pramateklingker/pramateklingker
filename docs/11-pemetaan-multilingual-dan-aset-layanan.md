@@ -80,3 +80,46 @@ Pertahankan path lama jika memungkinkan: / untuk ID home, /en/ untuk EN home, /a
 ## 8. Batasan
 
 Belum dilakukan crawling menyeluruh, ekstraksi semua atribut HTML, verifikasi language switcher, atau screenshot desktop/mobile. URL dan aset yang belum ditemukan tetap ditandai terbuka.
+## 9. Pembaruan verifikasi rute Inggris dan gambar layanan (3 Desember 2026)
+
+Audit tautan pada menu Our Services di halaman layanan Inggris menemukan dua halaman detail EN yang sebelumnya belum terpetakan:
+
+- Wastewater Quality Monitoring: https://pramatek.co.id/en/services/wastewater-quality-monitoring
+- RoHS & SoC Testing: https://pramatek.co.id/en/services/rohs-soc-testing
+
+Kedua URL dibuka dari tautan menu situs, bukan hasil tebakan slug. Halaman Wastewater menjelaskan sampling, uji fisika/kimia/mikrobiologi, evaluasi tren, rekomendasi teknis, laporan, serta dukungan pelaporan DLH dan RKL-RPL/UKL-UPL. Halaman RoHS & SoC memuat 15 parameter uji, antara lain Pb, Cd, Cr6+, Hg, PBB, PBDE, Deca-BDE, HBCD, PFOS, DMF, asbestos, DEHP, BBP, DBP, dan DIBP.
+
+Sumber: https://pramatek.co.id/en/services/wastewater-quality-monitoring dan https://pramatek.co.id/en/services/rohs-soc-testing
+
+### URL gambar hero layanan yang berhasil diekstrak
+
+Gambar berikut dibuka melalui tautan gambar pada halaman detail layanan. URL adalah aset aktual dari domain sumber:
+
+| Layanan | URL gambar aktual | Status |
+|---|---|---|
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp | Ditemukan; visual konsultasi/meeting |
+| Laboratorium Lingkungan | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp | Ditemukan; visual aktivitas laboratorium |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp | Ditemukan; visual konsultasi/pekerjaan terkait layanan |
+| Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp | Ditemukan; visual pengukuran lingkungan luar |
+| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp | Ditemukan; visual sampling/pemeriksaan instalasi |
+| RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp | Ditemukan; visual pengujian laboratorium |
+| Biomonitoring | Belum berhasil diekstrak | Halaman terindeks, tetapi pembukaan halaman terhalang verifikasi bot pada sesi audit; jangan menebak URL |
+
+Catatan urutan: nama gambar ditetapkan berdasarkan halaman yang menautkan gambar, bukan semata-mata isi foto. Beberapa foto terlihat generik atau berpotensi dipakai ulang; minta pemilik mengonfirmasi kecocokan visual sebelum dipakai kembali.
+
+### Status multilingual setelah pemeriksaan
+
+Semua tujuh layanan kini memiliki URL detail EN yang ditemukan melalui navigasi halaman/menu atau hasil indeks yang dapat diverifikasi. Pasangan yang baru dipastikan: Wastewater Quality Monitoring dan RoHS & SoC Testing. Biomonitoring memiliki URL EN https://www.pramatek.co.id/en/services/biomonitoring, tetapi pemeriksaan visual halaman terhambat bot verification.
+
+Halaman EN untuk Sertifikasi dan Kontak masih belum dipastikan. Jangan buat pasangan URL hanya dengan menambahkan prefix /en.
+
+### Sumber tambahan
+
+- https://pramatek.co.id/en/services/wastewater-quality-monitoring
+- https://pramatek.co.id/en/services/rohs-soc-testing
+- https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp
+- https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp
+- https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp
+- https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp
+- https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp
+- https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp
