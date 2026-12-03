@@ -187,8 +187,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Menambahkan token tipografi, spacing, layout, radius, dan elevation pada `src/styles/global.css`.
   - [x] Mempertahankan semantic color tokens yang sudah ada dan melarang hard-coded color baru.
   - [ ] Menguji kontras pada seluruh rendered state ketika komponen dan halaman sudah tersedia.
-- [~] **2.6 — Art direction media**  - [x] Menetapkan arah fotografi dokumenter/autentik, ilustrasi teknis, ikon, rasio, dan alt text.
-  - [ ] Memverifikasi aset aktual, lisensi, crop, dan persetujuan pemilik; tidak menggunakan placeholder sebagai aset final.
+- [~] **2.6 — Art direction media**
+  - [x] Menetapkan arah fotografi dokumenter/autentik, ilustrasi teknis, ikon, rasio, dan alt text.  - [ ] Memverifikasi aset aktual, lisensi, crop, dan persetujuan pemilik; tidak menggunakan placeholder sebagai aset final.
 - [x] **2.7 — Spesifikasi dan dokumentasi**
   - [x] Membuat `docs/design/ART-DIRECTION-DESIGN-SYSTEM.md`.
   - [x] Mencatat keputusan awal, batasan, acceptance criteria, dan hubungan ke PRD.
@@ -376,9 +376,9 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [~] **5.4 — Detail layanan**
   - [x] Bangun dynamic route ID/EN berdasarkan `getStaticPaths()` dan koleksi Service.
   - [x] Render judul, intro, dan blocks dari frontmatter melalui BlockRenderer.
-  - [x] Gunakan SiteLayout bersama serta konteks footer yang netral pada halaman layanan.  - [ ] Verifikasi seluruh halaman layanan hasil build, relasi CTA, dan detail konten.
-- [~] **5.5 — Kontak**
-  - [x] Pertahankan route Contact ID/EN sebagai Page template berbasis frontmatter.
+  - [x] Gunakan SiteLayout bersama serta konteks footer yang netral pada halaman layanan.
+  - [ ] Verifikasi seluruh halaman layanan hasil build, relasi CTA, dan detail konten.
+- [~] **5.5 — Kontak**  - [x] Pertahankan route Contact ID/EN sebagai Page template berbasis frontmatter.
   - [x] Menahan alamat, nomor telepon, dan email yang belum diverifikasi; konten menampilkan status menunggu owner verification.
   - [ ] Tampilkan kanal kontak yang disahkan pemilik.
   - [ ] Verifikasi tujuan pengiriman, backend, anti-spam, dan mekanisme privasi sebelum mengaktifkan form.
@@ -565,10 +565,10 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - Laporan QA dan serah terima.
 - Bukti test/build/browser/accessibility/performance sesuai pemeriksaan yang benar-benar dilakukan.
 - Daftar known issues dan keputusan yang masih menunggu.
+
 ### Gate Tahap 8
 
-- [ ] Seluruh template yang berlaku telah diuji pada desktop/tablet/mobile.
-- [ ] Tidak ada blocker atau critical issue yang belum ditangani/diterima secara eksplisit.
+- [ ] Seluruh template yang berlaku telah diuji pada desktop/tablet/mobile.- [ ] Tidak ada blocker atau critical issue yang belum ditangani/diterima secara eksplisit.
 - [ ] Test, validator, dan production build yang relevan berhasil atau kegagalannya terdokumentasi.
 - [ ] Hasil accessibility dan performance memiliki bukti.
 - [ ] Known issues dan batas verifikasi dinyatakan.
@@ -756,4 +756,3 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2026-12-04 | `a2cdc4ce9d172b658637edffc4d59cfd29095583` | Merge PR #4 — Service Authoring Guide | Merge terkonfirmasi; CI pasca-merge belum dikonfirmasi |
 | 2026-12-04 | `6e994c2f61b5ebbb9c91444834bbb2ce959ca940` | Menambahkan Service Block-Driven Content Architecture | Commit berhasil; CI belum diperiksa |
 | 2026-12-04 | `ea5a1c4ec3dec65f14414151123a5b6f2c24ae22` | Menyelaraskan Service Authoring Guide dengan registry aktual | Commit berhasil; CI belum diperiksa |
-
