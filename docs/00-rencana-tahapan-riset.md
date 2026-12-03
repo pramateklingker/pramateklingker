@@ -193,3 +193,8 @@ Pemeriksaan ini menutup satu ketidakpastian URL aset profil saja. Status Tahap 3
 ## Pembaruan progres Tahap 3/5 — identifikasi logo footer (3 Desember 2026)
 
 Tautan gambar logo pada header dan footer halaman Profil Perusahaan ID dan EN diikuti. Keduanya merujuk ke file yang sama: https://pramatek.co.id/assets/image/logo-web-2.png. Status IMG-006 yang sebelumnya “URL belum diketahui” diperbarui menjadi URL terverifikasi di docs/04. Belum ada bukti tentang variasi logo lain untuk latar gelap atau tampilan mobile. Tahap 3/5 tetap berjalan.
+
+
+## Pembaruan progres Tahap 3/5 — validasi target CTA layanan (3 Desember 2026)
+
+CTA “Lihat Selengkapnya” pada homepage ID dan EN telah diklik langsung. Kedua tautan ternyata kembali ke homepage bahasa masing-masing, bukan menuju indeks layanan. Pada versi EN, labelnya juga masih berbahasa Indonesia. Temuan target href dan keterbatasan verifikasi route /services dicatat di docs/01, docs/03, dan docs/13. Ini menambahkan satu temuan fungsi navigasi yang konkret; tidak mengubah status Tahap 3/5.
