@@ -24,7 +24,6 @@ const homepageSchemaObject = z.object({ type: z.literal('WebPage') }).strict();
 const menuSchemaObject = z.object({ type: z.literal('SiteNavigationElement') }).strict();
 const pageSchemaObject = z.object({
   type: z.enum(['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage']),
-  mainEntity: z.object({ type: z.literal('DefinedTerm') }).strict().optional(),
 }).strict();
 const serviceSchemaObject = z.object({ type: z.literal('Service') }).strict();
 
