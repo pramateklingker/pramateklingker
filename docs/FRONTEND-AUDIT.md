@@ -330,3 +330,48 @@ Tahap 1/8 tetap **In progress**, bukan Approved. Output audit statis sudah terse
 - [Site Map](01-peta-situs.md)
 - [Canonical Color System](design/COLOR-SYSTEM.md)\n- [ADR-001 — Scope Collection Konten Astro](decisions/ADR-001-CONTENT-COLLECTION-SCOPE.md)
 - [Astro PRD (read-only)](https://github.com/skyforgged/prd-situs-astro)
+
+
+## 17. Tindak lanjut setelah audit baseline
+
+Bagian ini mempertahankan hasil audit awal sebagai snapshot, sekaligus mencatat tindakan korektif yang telah dikerjakan setelah temuan diterbitkan.
+
+### 17.1 Perubahan yang sudah diterapkan
+
+| Temuan awal | Tindakan korektif | Status |
+|---|---|---|
+| FE-05 — Dua lockfile dan lockfile tidak sinkron | npm ditetapkan sebagai package manager tunggal; package.json menetapkan npm@10.9.0; package-lock diregenerasi lewat CI; pnpm-lock.yaml dihapus; workflow memakai npm ci | Resolved |
+| FE-06 — Target smoke:routes tidak ada | scripts/smoke-routes.ts dibuat dan memeriksa 22 baseline route pada output dist | Implemented; belum lulus karena route Astro selain homepage memang belum dibangun |
+| FE-15 — Scope collection tidak selaras dengan IA | ADR-001 mengadopsi empat collection; konfigurasi Astro, ActiveContentKind, validator, route resolver, loader, dan tests diselaraskan | Resolved untuk scope baseline |
+| FE-16 — Tidak ada CI | .github/workflows/frontend-quality.yml dibuat untuk npm ci, test, validate, Astro check, dan build | Implemented and passing |
+
+### 17.2 Keputusan scope konten yang diterapkan
+
+IA proyek secara eksplisit tidak memasukkan blog/artikel/kategori pada baseline. Implementasi kini hanya mendaftarkan empat collection aktif: homepage, menu, page, service. Schema Article dan Category tetap dipertahankan sebagai ekspor kontrak PRD, tetapi tidak menjadi collection aktif. Delapan seed article/category dipindahkan ke docs/archive/CONTENT-SEEDS-NON-PUBLIC.md dan tidak lagi berada di src/content aktif. ID 200–203 dan 300–303 dicatat sebagai reserved pada Content ID Registry.
+
+### 17.3 Bukti quality gates
+
+GitHub Actions run **47203397552** pada commit `dbfc589ae5d20846bf5a16efecb8520480710ef7` berstatus **success**.
+
+| Pemeriksaan | Hasil |
+|---|---|
+| npm ci --no-audit --no-fund | Lulus |
+| npm test | 34/34 test lulus |
+| npm run validate | 26 dokumen, 22 document-backed routes, 0 issues |
+| npm run check | Lulus |
+| npm run build | Lulus |
+
+Catatan: npm ci telah dijalankan setelah package-lock disinkronkan dan pnpm-lock dihapus. Hasil ini membuktikan instalasi bersih, test, validasi konten, pemeriksaan Astro/TypeScript, dan production build pada runner GitHub Actions.
+
+### 17.4 Temuan yang masih terbuka
+
+- FE-01: route manifest berisi 22 route yang dibutuhkan IA, tetapi file route Astro yang merendernya belum dibuat; build saat ini hanya membuktikan homepage yang ada dapat dibangun.
+- FE-03: aset lokal masih placeholder; file final dan izin penggunaan belum dikonfirmasi.
+- FE-04: data kontak contoh masih memerlukan pengesahan pemilik.
+- FE-08: site URL masih localhost; domain canonical produksi belum ditetapkan.
+- FE-09: SEO multilingual, canonical, hreflang, Open Graph, dan JSON-LD belum terintegrasi ke seluruh route.
+- FE-10: pipeline optimasi gambar belum diterapkan.
+- FE-11: audit browser, viewport, keyboard, screen reader, contrast, dan performa belum dilakukan.
+- Smoke route 22 halaman belum dapat lulus sebelum dynamic routes/templates diimplementasikan. Jangan menurunkan expected route untuk membuat smoke test hijau; implementasikan route sesuai IA pada tahap fondasi/template.
+
+Tahap 1/8 tetap In progress sampai audit visual/browser serta pemeriksaan aset dan data perusahaan memperoleh bukti yang memadai.
