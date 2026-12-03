@@ -13,7 +13,7 @@ Dokumen ini menjadi sumber kebenaran untuk penomoran progres. Aktivitas, commit,
 | 1/5 | Inventarisasi situs dan navigasi | Selesai |
 | 2/5 | Audit konten dan fitur | Selesai |
 | 3/5 | Audit visual, aset, dan multilingual | Selesai (dengan gap terdokumentasi) |
-| 4/5 | Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja | Berjalan; 4.1/5 dan 4.2/5 selesai |
+| 4/5 | Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja | Berjalan; 4.1/5–4.4/5 selesai |
 | 5/5 | Spesifikasi teknis Astro, validasi akhir, dan serah terima | Belum dimulai |
 
 ## Tahap 1/5 — Inventarisasi situs dan navigasi
@@ -73,13 +73,13 @@ Tahap 4/5 memiliki lima sub-tahap tetap dengan format **4.x/5**:
 |---|---|---|
 | 4.1/5 | Penguncian dokumen kontrol, daftar target, metode, dan batas riset | Selesai |
 | 4.2/5 | Pemeriksaan kompetitor nomor 1–5 (homepage + satu halaman layanan relevan) | Selesai |
-| 4.3/5 | Pemeriksaan kompetitor nomor 6–10 (homepage + satu halaman layanan relevan) | Berikutnya |
-| 4.4/5 | Matriks perbandingan Pramatek + 10 kompetitor menggunakan catatan yang telah dibuat | Berikutnya |
-| 4.5/5 | Sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5 | Belum dimulai |
+| 4.3/5 | Pemeriksaan kompetitor nomor 6–10 (homepage + satu halaman layanan relevan) | Selesai |
+| 4.4/5 | Matriks perbandingan Pramatek + 10 kompetitor menggunakan catatan yang telah dibuat | Selesai |
+| 4.5/5 | Sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5 | Berikutnya |
 
 Aturan: tidak mengulang persiapan 4.1/5; tidak membuka kembali situs yang sudah selesai kecuali ada koreksi material; tidak mengulang audit Tahap 1/5–3/5; tidak menambah target atau memperluas cakupan tanpa persetujuan. Detail dan kriteria selesai ada di docs/14-kontrol-riset-kompetitor.md.
 
-**Status aktif: 4.1/5, 4.2/5, dan 4.3/5 selesai. Pekerjaan berikutnya hanya 4.4/5.**
+**Status aktif: 4.1/5, 4.2/5, 4.3/5, dan 4.4/5 selesai. Pekerjaan berikutnya hanya 4.5/5.**
 
 ## Tahap 5/5 — Spesifikasi teknis Astro, validasi akhir, dan serah terima
 
@@ -261,3 +261,10 @@ Sub-tahap berikutnya adalah **4.3/5 — kompetitor nomor 6–10**. Tidak mengula
 Sub-tahap 4.3/5 selesai. Lima catatan kompetitor nomor 6–10 tersedia pada docs/20 sampai docs/24. Medialab, Delta Jaya Globalindo, dan WAL Inspeksi Sejahtera memiliki materi layanan lingkungan kerja yang relevan; Riksa Jaya Swastika dan Sinergi Mekatrotama dicatat sebagai pembanding tidak langsung karena layanan lingkungan kerja tidak ditemukan pada halaman yang diperiksa.
 
 Tahap berikutnya **4.4/5 — matriks perbandingan Pramatek + 10 kompetitor**. Sintesis harus menggunakan catatan yang sudah dibuat dan baseline Pramatek; jangan mengulang pemeriksaan situs.
+
+
+## Pembaruan progres 4.4/5 — 3 Desember 2026
+
+Sub-tahap **4.4/5 selesai**. Matriks Pramatek + 10 target telah dibuat pada docs/25. Matriks memuat klasifikasi relevansi, kedalaman cakupan/parameter, proses/metode, output, regulasi, sinyal kepercayaan, CTA, dan skor kejelasan penyajian; data yang tidak tersedia ditandai dan tidak ditebak. Temuan utama yang diteruskan ke 4.5/5 adalah transparansi parameter/metode, tahapan layanan, deliverable, rujukan regulasi, dan CTA spesifik layanan. Tidak ada audit ulang.
+
+Sub-tahap berikutnya hanya **4.5/5 — sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5**.
