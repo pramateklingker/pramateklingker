@@ -371,3 +371,57 @@ a:hover {
     gap: 0.65rem 1rem;
   }
 }
+
+/* Reusable block foundations */
+.rich-text {
+  width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-content-reading));
+  margin-inline: auto;
+  padding-block: var(--space-12);
+  font-size: var(--font-size-base);
+}
+
+.rich-text > :first-child {
+  margin-top: 0;
+}
+
+.rich-text > :last-child {
+  margin-bottom: 0;
+}
+
+.rich-text h2,
+.rich-text h3 {
+  margin-block: var(--space-8) var(--space-3);
+  line-height: var(--line-height-heading);
+}
+
+.rich-text p,
+.rich-text ul,
+.rich-text ol {
+  margin-block: var(--space-4);
+}
+
+.rich-text li + li {
+  margin-top: var(--space-2);
+}
+
+.contact-panel__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-panel__list li {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+}
+
+.contact-panel__list strong {
+  color: var(--color-brand-character);
+}
