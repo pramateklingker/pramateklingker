@@ -308,6 +308,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Menghapus logo placeholder dari hero; menggunakan komposisi geometris CSS sampai aset final diverifikasi.
   - [x] Menggunakan aksen yang bersumber dari token palet kanonis, bukan nilai warna baru.
   - [ ] Meninjau copy final dan CTA dengan pemilik konten.
+  - [x] Mencatat seluruh kebutuhan copy/aset yang belum tersedia di `docs/CONTENT-OWNER-INPUTS.md`.
 - [ ] **4.2 — Pengenalan perusahaan**
   - [ ] Rancang section pengenalan dari sumber konten Page yang telah disetujui.
   - [ ] Jangan menggandakan intro halaman Tentang Kami atau menambah klaim baru.
@@ -346,6 +347,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [x] Urutan section dan data tetap berasal dari frontmatter.
 - [x] Tidak ada gambar placeholder logo yang ditampilkan sebagai aset hero final.
 - [x] Semua CTA dan service links dibentuk dari ID/slug konten dan locale yang benar.
+- [x] Mencatat input pemilik yang dibutuhkan untuk pengenalan, layanan, kredibilitas, proses, kontak, media, dan domain pada `docs/CONTENT-OWNER-INPUTS.md`.
 - [ ] Pengenalan perusahaan dan credibility proof hanya ditambahkan setelah sumber disetujui.
 - [ ] Tampilan desktop/tablet/mobile diperiksa pada browser.
 - [ ] Homepage acceptance dan visual evidence selesai.
@@ -660,6 +662,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 4/8 — homepage hero | `a22c057a146a0c7edb1b339a76fe38bf483362c5`, `e28a17fc33cb90f0490166136aad20e644ade04d`, `ab0aa5d371f43bd2d2ae9753bf00c56ed9618e22`, `4936024fe3bd63b16af70143f5cc7050393715ef`, `91216876fd35120171945e8c09c6c1029f629603`, `e730e890a1e6fac5dc6b9187faa7a617876ea26e`, `74a585e0734f95182ebc05a12a04d6e677917c55` | Menambahkan eyebrow hero, menghapus logo placeholder, menerapkan komposisi geometris editorial responsif, dan menjaga alt text bila image informatif dipakai | Source diterapkan; quality run menunggu |
 | 2026-12-04 | Tahap 4/8 — visual refinement | `998c5c0c1942546f9c6abb63ecd79f5137e6c79b`, `e4a39a8f373cfc47271ad6d75a349bb19012b49e` | Memperhalus service card dan CTA panel serta mengganti aksen hero menjadi color-mix dari token palet kanonis | CI pada commit berikutnya lulus |
 | 2026-12-04 | Tahap 4/8 — homepage regression checks | `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a` | Menambahkan test agar placeholder logo tidak kembali menjadi media hero homepage | [GitHub Actions run 47209058900](https://github.com/pramateklingker/pramateklingker/actions/runs/47209058900) sukses: 50/50 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
+| 2026-12-04 | Tahap 4/8 — owner content handoff | `e32f0c18bc3535a1d4bfd57316ff5b7c87eeadbc` | Membuat checklist copy, service facts, legal identity, contact data, credentials, media rights, translation, dan production domain yang harus disahkan pemilik | Tidak mengarang informasi perusahaan; bagian yang belum bersumber tetap belum ditampilkan |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -704,3 +707,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.2.0 | 2026-12-04 | Menambahkan pemeriksaan cakupan renderer untuk seluruh block aktif dan mencatat CI sukses 48/48 test; checklist Tahap 3 diperbarui. |
 | 2.3.0 | 2026-12-04 | Memulai Tahap 4 dengan redesain hero editorial, menghapus placeholder logo, serta memperbarui checklist dan acceptance criteria homepage. |
 | 2.4.0 | 2026-12-04 | Menyempurnakan visual service card/CTA, menggunakan token palet pada aksen hero, dan mencatat CI 50/50 test lulus; checklist Tahap 4 diperbarui. |
+| 2.5.0 | 2026-12-04 | Membuat checklist input pemilik konten/aset agar homepage, kredibilitas, layanan, kontak, dan SEO tidak diisi dengan informasi yang tidak terverifikasi. |
