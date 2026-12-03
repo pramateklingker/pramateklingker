@@ -23,7 +23,7 @@
     "@astrojs/check": "^0.9.12",
     "@types/node": "^26.6.11",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
+    "typescript": "^5.7.3",
     "@astrojs/compiler-binding": "0.5.2",
     "@rolldown/binding-linux-x64-gnu": "1.2.14",
     "rolldown": "1.2.14",
