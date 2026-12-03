@@ -14,7 +14,7 @@ URL di bawah berasal dari tautan aset yang tertanam pada beranda. Nama file bers
 | IMG-003 | Slide hero 3 | WebP | https://www.pramatek.co.id/storage/sliders/nxCkf0GePZhf2KxAy9SkS7mQ9JvCTomZrw5QYaVF.webp |
 | IMG-004 | Visual bagian About Us (referensi inventaris lama; bukan URL aktif yang ditautkan halaman saat validasi 3 Desember 2026) | WebP | https://www.pramatek.co.id/storage/landing-page/about-us/m03AVK6OCvCQCnWz7bKrworlsXV27KKvIGbE5Tiq.webp |
 | IMG-005 | Logo web | PNG | https://www.pramatek.co.id/assets/image/logo-web-2.png |
-| IMG-006 | Footer logo | belum dipastikan | Referensi gambar terdeteksi sebagai “Footer Logo”; URL belum berhasil diekstrak |
+| IMG-006 | Footer logo (sumber sama dengan logo web/header) | PNG | https://pramatek.co.id/assets/image/logo-web-2.png |
 
 ## 2. Aset sertifikasi pada footer
 
@@ -243,3 +243,11 @@ Bukti halaman:
 - https://pramatek.co.id/en/about-us
 
 Status bahasa: satu aset yang sama dipakai pada ID dan EN, tidak ada pasangan gambar terpisah untuk banner Profil Perusahaan pada pemeriksaan ini.
+
+
+## 17. Konfirmasi sumber logo footer
+
+Pada halaman Profil Perusahaan ID dan EN, gambar yang diberi label “Logo” di header dan “Footer Logo” di footer merujuk ke tautan gambar yang sama. Target aktual setelah tautan diikuti adalah:
+https://pramatek.co.id/assets/image/logo-web-2.png
+
+Dengan demikian, IMG-006 bukan aset footer terpisah yang belum diketahui; halaman memakai file logo-web-2.png yang sama untuk header dan footer. Catatan ini berlaku untuk kedua halaman profil yang diperiksa. Variasi logo lain (misalnya simbol saja, versi putih/monokrom, atau logo responsif) belum teridentifikasi dan tidak diasumsikan tidak ada.
