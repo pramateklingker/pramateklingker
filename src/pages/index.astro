@@ -1,5 +1,11 @@
 ---
+import { getHomepage } from '../lib/content/load';
 import '../styles/global.css';
+
+const homepage = await getHomepage('id');
+const data = homepage?.data as Record<string, unknown> | undefined;
+const blocks = (data?.blocks as Array<any>) || [];
+const seo = data?.seo as Record<string, unknown> | undefined;
 ---
 
 <!doctype html>
@@ -7,12 +13,46 @@ import '../styles/global.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Prototipe Pramatek</title>
+    <title>{seo?.title || data?.title || 'PT Pramatek Andal Analitika'}</title>
+    <meta name="description" content={seo?.description || data?.description || ''} />
   </head>
   <body>
-    <a href="#main">Lewati ke konten utama</a>
+    <a href="#main" class="sr-only">Lewati ke konten utama</a>
     <main id="main">
-      <h1>Prototipe Pramatek</h1>
+      {data ? (
+        <div class="site-container">
+          {blocks.map((block: any) => (
+            <section class={`block block-${block.component}`} style="padding: 2rem 1rem; border-bottom: 1px solid #e2e8f0;">
+              <h2>{block.title}</h2>
+              {block.description && <p style="color: #475569; margin-top: 0.5rem;">{block.description}</p>}
+              {block.image && (
+                <figure style="margin-top: 1rem;">
+                  <img src={block.image.src} alt={block.image.alt} style="max-height: 200px; object-fit: contain;" />
+                </figure>
+              )}
+              {block.component === 'service-grid' && block.serviceIds && (
+                <ul style="margin-top: 1rem; display: grid; gap: 0.5rem; list-style: disc; padding-left: 1.5rem;">
+                  {block.serviceIds.map((id: number) => (
+                    <li>Layanan ID: {id}</li>
+                  ))}
+                </ul>
+              )}
+              {block.component === 'cta' && block.action && (
+                <div style="margin-top: 1.5rem;">
+                  <a href={block.action.url || `#`} style="display: inline-block; background: var(--brand-deepblue, #0f172a); color: #fff; padding: 0.75rem 1.5rem; border-radius: 0.375rem; text-decoration: none; font-weight: 600;">
+                    {block.action.label}
+                  </a>
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+      ) : (
+        <div style="padding: 4rem; text-align: center;">
+          <h1>PT Pramatek Andal Analitika</h1>
+          <p>Layanan Riksa Uji K3, Laboratorium Lingkungan, dan Konsultasi Perizinan Terpadu.</p>
+        </div>
+      )}
     </main>
   </body>
 </html>
