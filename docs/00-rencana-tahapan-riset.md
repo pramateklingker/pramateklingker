@@ -174,3 +174,10 @@ Rincian dan target file dicatat di docs/08, docs/09, dan docs/10. Status **Tahap
 Pembukaan langsung /about-us, /en/about-us, /contact-us, dan /en/contact-us mengembalikan judul “Kontak Kami - PT Pramatek Andal Analitika” untuk keempat URL, walaupun halaman profil berisi konten Company Profile. Ini mengonfirmasi anomali judul pada hasil pembukaan publik; pemeriksaan source HTML masih diperlukan untuk mengidentifikasi lapisan yang menghasilkan nilai tersebut. Pada halaman profil ID juga terlihat typo “menentuakan” dan pengulangan uraian Kerahasiaan Informasi pada Ketidakberpihakan; versi EN menempatkan uraian Impartiality dan Responsible Governance secara berbeda. Semua dicatat untuk review pemilik, bukan dikoreksi sepihak.
 
 Detail ditambahkan ke docs/07 dan docs/13. Status **Tahap 3/5 tetap SEDANG DIKERJAKAN**.
+
+ 
+## Pembaruan progres Tahap 3/5 — revalidasi homepage ID–EN (3 Desember 2026)
+
+Homepage ID dan EN dibuka ulang. Kelompok tujuh layanan kembali muncul dua kali dalam hasil ekstraksi; CTA pada halaman EN masih menggunakan label “Lihat Selengkapnya”; urutan ekstraksi tiga gambar hero berbeda (ID 1–2–3, EN 3–2–1), tetapi urutan tayang slider belum dapat dipastikan. Judul homepage sesuai bahasa dan footer masih mencantumkan copyright 2024. Rincian dicatat pada docs/03 dan docs/13.
+
+Tahap 3/5 tetap **SEDANG DIKERJAKAN** karena screenshot desktop/mobile, DOM/interaksi, pengukuran aset, CSS/font/warna/favicon, serta hak penggunaan belum selesai.
