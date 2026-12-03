@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — dynamic route templates telah ditambahkan; verifikasi CI pasca-upgrade Astro dan QA browser, aset, serta data perusahaan masih pending  
+> **Status keseluruhan:** In progress — quality gates lulus pada Node 22.23.4/npm 10.9.9 (54/54 tests, 26 dokumen, 22 route, 0 issue, Astro check, build, route smoke); QA browser, aset, dan data perusahaan masih pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -97,7 +97,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Menginventarisasi struktur direktori, konfigurasi Astro/Tailwind/TypeScript, scripts, dependency, versi deklaratif, dan lockfile.
   - [x] Memeriksa branch main, HEAD, status perlindungan branch, dan riwayat commit terbaru.
   - [x] Mengidentifikasi ketidaksesuaian awal package-lock.json dan pnpm-lock.yaml terhadap package.json (temuan historis audit; telah diselesaikan pada tindak lanjut). Ini belum memenuhi reproducible clean install.
-  - [x] npm ditetapkan sebagai satu-satunya package manager melalui package.json `packageManager: npm@10.9.0`.
+  - [x] npm ditetapkan sebagai satu-satunya package manager melalui package.json `packageManager: npm@10.9.9`.
   - [x] package-lock.json diregenerasi melalui npm install di CI; @tailwindcss/vite dan tailwindcss kini tercatat.
   - [x] pnpm-lock.yaml dihapus setelah lock npm tervalidasi.
   - [x] Clean install reproducible diverifikasi menggunakan `npm ci --no-audit --no-fund` pada GitHub Actions.
@@ -156,7 +156,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Browser validation desktop/tablet/mobile, keyboard, contrast, dan aksesibilitas selesai.
 - [x] Scope empat collection diputuskan dan dicatat pada ADR-001 berdasarkan IA; implementasi collection dan validator sudah diselaraskan.
 - [x] Package manager npm, package-lock, dan workflow npm ci sudah diselaraskan.
-- [~] Smoke test seluruh 22 route sudah dimasukkan ke workflow CI setelah dynamic routes tersedia; hasil eksekusi pasca-upgrade Astro masih menunggu verifikasi.
+- [x] Smoke test seluruh 22 baseline route lulus setelah build pada GitHub Actions run `47224940097`.
 
 ---
 
@@ -640,7 +640,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | npm lockfile sync | `e9e6336ff443e09bc39803e6a04d91551359791e` | Meregenerasi package-lock.json melalui CI | Root dependencies Tailwind tercatat; lockfile terverifikasi |
 | 2026-12-04 | npm clean install | `dbfc589ae5d20846bf5a16efecb8520480710ef7` | Menetapkan npm@10.9.0, menghapus pnpm lock, dan mengubah CI ke npm ci | Workflow quality run sukses |
 | 2026-12-04 | Audit follow-up | `f56c337a1aa60b2132bf96e94b79b8f4ce483ff5` | Mencatat status pasca implementasi dan bukti CI | Audit follow-up tersedia |
-| 2026-12-04 | Technical Architecture | `e2b0575ac127339fa2deb5f4ff6326780c4fb088` | Memutakhirkan package manager dan Node CI baseline | Architecture mencatat npm 10.9.0 dan Node 22.12.0 |
+| 2026-12-04 | Technical Architecture | `e2b0575ac127339fa2deb5f4ff6326780c4fb088` | Memutakhirkan package manager dan Node CI baseline | Architecture mencatat npm 10.9.9 dan Node 22.12.0 |
 | 2026-12-04 | ADR-001 | `46ac7601ce998b835da48dc73ca973607be84b2a` | Mengadopsi empat collection dan mencatat implementasi/arsip | Status Adopted; delapan seed dipindahkan ke arsip, ID dipertahankan |
 
 | 2026-12-04 | Tahap 2/8 — art direction | `c66bce2cbe07ecaf116be83590bc1300157f1963` dan `2fe3c4f85ac5edbec256c1c7fbe2249a42c1cdc9` | Menetapkan art direction, design system, dan token nonwarna | Dokumen dan CSS diverifikasi; quality workflow menunggu hasil commit terakhir |
@@ -666,7 +666,8 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Toolchain follow-up | `27fbe34a445069aabab8b8d847d848fbc288630c` | Menyamakan Node CI dengan minimum Astro 7.4.13 (22.23.4) | Workflow diperbarui; verifikasi ulang menunggu |
 | 2026-12-04 | Tahap 5/8 — route template baseline | `0c4f1924423c14e1248ced206328dd8d4ac841a5`, `5e85f9868f03842f999512368a00a1c41396eb4a`, `921a7649c67476b7ed67d3014737384b84d8d7e2`, `5eebdf408fb52dbb096c841c752bbd2788e62f9d` | Menambahkan Page dan Service dynamic routes ID/EN; memperbaiki nested main landmark menjadi article di bawah main SiteLayout | Source inspection; CI/build/smoke test menunggu |
 | 2026-12-04 | Tahap 3/5 — factual content guard | `cfd8faece17c80a4238dcac7a44b8851e68385cf`, `089609b7c7ecf15091e18e07fc81227a8375b43c` | Menghapus klaim kemampuan fallback homepage EN yang belum disahkan dan membuat footer hanya menampilkan konteks halaman layanan secara netral | Source inspection; regression tests ditambahkan |
-| 2026-12-04 | Quality gate hardening | `1fee2f5fd5d2089468504bcbc24f9bc194c5277b`, `3fabcd168a06006496c335677718d31f9c715fb4` | Menambahkan route smoke test ke CI dan regression tests untuk landmarks serta factual fallback copy | CI baru belum terkonfirmasi; pemeriksaan final wajib menunggu hasil |
+| 2026-12-04 | Quality gate hardening | `1fee2f5fd5d2089468504bcbc24f9bc194c5277b`, `3fabcd168a06006496c335677718d31f9c715fb4` | Menambahkan route smoke test ke CI dan regression tests untuk landmarks serta factual fallback copy | [GitHub Actions run 47224940097](https://github.com/pramateklingker/pramateklingker/actions/runs/47224940097) sukses: Node 22.23.4, npm 10.9.9, 54/54 tests, 26 dokumen, 22 route, 0 issue, Astro check, build, dan seluruh 22 route smoke test |
+| 2026-12-04 | PR #3 — toolchain and roadmap verification | `038b6204ed3a2e25fce245f52215380f128137ce`, `962277d90a7f746813077334a3d62a4a522b6a78` | Memperbarui roadmap dan Technical Architecture setelah hasil CI, serta menyelaraskan deklarasi packageManager ke npm 10.9.9 yang benar-benar dipakai Node 22.23.4 | [PR #3](https://github.com/pramateklingker/pramateklingker/pull/3); run `47224940097` lulus; run ulang pada perubahan metadata menunggu |
 
 | 2026-12-04 | Tahap 3/8 — renderer coverage verification | `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` | Menambahkan regression test bahwa setiap block registry memiliki renderer Astro eksplisit dan renderer memvalidasi data sebelum render | [GitHub Actions run 47208187592](https://github.com/pramateklingker/pramateklingker/actions/runs/47208187592) sukses: 48/48 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 | 2026-12-04 | Tahap 4/8 — homepage hero | `a22c057a146a0c7edb1b339a76fe38bf483362c5`, `e28a17fc33cb90f0490166136aad20e644ade04d`, `ab0aa5d371f43bd2d2ae9753bf00c56ed9618e22`, `4936024fe3bd63b16af70143f5cc7050393715ef`, `91216876fd35120171945e8c09c6c1029f629603`, `e730e890a1e6fac5dc6b9187faa7a617876ea26e`, `74a585e0734f95182ebc05a12a04d6e677917c55` | Menambahkan eyebrow hero, menghapus logo placeholder, menerapkan komposisi geometris editorial responsif, dan menjaga alt text bila image informatif dipakai | Source diterapkan; quality run menunggu |
@@ -721,3 +722,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.5.0 | 2026-12-04 | Membuat checklist input pemilik konten/aset agar homepage, kredibilitas, layanan, kontak, dan SEO tidak diisi dengan informasi yang tidak terverifikasi. |
 | 2.6.0 | 2026-12-04 | Mencatat CI sukses untuk roadmap dan content-owner inputs; 50/50 test, 26 dokumen, 22 route, 0 issue, Astro check, dan build. |
 | 2.7.0 | 2026-12-04 | Mencatat merge PR #2, upgrade Astro, dynamic route templates awal, koreksi Node CI, perbaikan landmark/factual copy, dan penambahan smoke test 22 route. |
+| 2.8.0 | 2026-12-04 | Mencatat hasil quality gate pasca-merge PR #2, menyelaraskan Node/npm baseline, dan memutakhirkan progres Tahap 5/8. |
