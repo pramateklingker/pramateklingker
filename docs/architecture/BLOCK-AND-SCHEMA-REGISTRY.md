@@ -85,6 +85,8 @@ The content validator additionally verifies:
 | Block identifier, strict props schemas, renderer mapping, allowed block schema types | `src/lib/blocks/registry.ts` |
 | Active document schemas and page-level Schema.org type constraints | `src/lib/validation/content-schemas.ts` |
 | Cross-document reference checks | `src/lib/validation/validate.ts` |
+| Shared page shell | `src/layouts/SiteLayout.astro` |
+| Menu rendering from content | `src/components/navigation/MenuItem.astro`, `SiteHeader.astro`, `SiteFooter.astro` |
 | Astro block renderer | `src/components/blocks/BlockRenderer.astro` |
 | Homepage source documents | `src/content/homepage/home-id.md`, `home-en.md` |
 | Registry/schema tests | `tests/blocks.test.ts`, `tests/content-schemas.test.ts` |
