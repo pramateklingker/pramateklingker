@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — PR #5 halaman layanan Konsultasi & Perizinan Lingkungan telah di-merge dan quality gates lulus. Implementasi block modular, terjemahan EN, persetujuan konten, QA browser, aset, dan data perusahaan tetap pending  
+> **Status keseluruhan:** In progress — halaman layanan Konsultasi & Perizinan Lingkungan ID/EN telah tersedia di `main`; quality gates halaman ID pasca-merge telah lulus. Persetujuan konten, QA browser, aset, dan data perusahaan tetap pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -740,6 +740,7 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 3.0.0 | 2026-12-04 | Mencatat merge PR #4, memperbarui Service Authoring Guide agar sesuai registry aktif, dan menetapkan arsitektur modular block-driven untuk layanan; implementasi block baru masih pending. |
 | 3.1.0 | 2026-12-04 | Membuat halaman layanan Indonesia pertama dari hasil riset dengan block aktif `rich-text` dan `cta`, menghapus placeholder image, menambahkan CTA internal, dan memperbarui checklist Tahap 5/8; CI, terjemahan EN, persetujuan konten, dan browser QA masih pending. |
 | 3.2.0 | 2026-12-04 | Mencatat merge PR #5 ke main, hasil quality gates sukses pada PR run #161 dan push run #162, serta memperbarui status checklist dan commit implementasi. |
+| 3.3.0 | 2026-12-04 | Menambahkan terjemahan lengkap halaman Environmental Consulting & Licensing (Service ID 101) langsung ke main, menyelaraskan checklist dan catatan verifikasi bilingual. |
 
 ## 9. Pembaruan setelah PR #4 dan keputusan arsitektur layanan
 
@@ -778,7 +779,8 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 - [ ] Memvalidasi ruang lingkup layanan, alur operasional, deliverable, tenaga ahli, dan klaim teknis bersama pemilik layanan.
 - [ ] Review legal atas terminologi dan rujukan peraturan yang berlaku saat publikasi.
 - [ ] Implementasikan block `content-section`, `howto`, dan `faq` pada Zod registry, renderer Astro, styling, dan tests sebelum migrasi konten ke runtime.
-- [~] Implementasi halaman Indonesia dimulai pada 4 Desember 2026 menggunakan block aktif `rich-text` dan `cta`; versi EN belum diselaraskan dan konten tetap memerlukan verifikasi pemilik.
+- [x] Halaman Indonesia ID 100 dan versi Inggris EN 101 telah diisi menggunakan block aktif `rich-text` dan `cta`; kedua dokumen mempertahankan pasangan translation ID dan CTA internal.
+- [ ] Memvalidasi terjemahan terminologi teknis, ruang lingkup layanan, proses, deliverable, dan seluruh klaim dengan pemilik layanan.
 
 ### 10.2 Batas status
 
@@ -791,7 +793,8 @@ Draft riset merupakan rancangan konten editorial berbasis sumber publik, bukan b
 - [x] Menyusun intro, SEO title/description, uraian AMDAL, UKL-UPL, SPPL, DELH/DPLH, instrumen teknis, proses konsultasi, informasi awal, dan FAQ sebagai Markdown dalam block `rich-text`.
 - [x] Menambahkan CTA menuju halaman kontak internal ID 24 (`/contact-us`) melalui kontrak `pageId`.
 - [x] Menjaga klaim tetap bersyarat: penapisan menentukan instrumen; konsultasi tidak menjamin persetujuan pemerintah; konsultan tidak diposisikan sebagai penerbit persetujuan.
-- [ ] Menyelaraskan konten versi Inggris ID 101 setelah terjemahan dan terminologi ditinjau.
+- [x] Menyelaraskan konten versi Inggris ID 101 pada `src/content/service/environmental-consulting-licensing-en.md`, mempertahankan slug EN, translationServiceId 100, relatedServiceIds, CTA pageId 24, dan menghapus placeholder image.
+- [ ] Review terminologi terjemahan dan klaim teknis bersama pemilik layanan.
 - [ ] Memvalidasi ruang lingkup layanan, proses, deliverable, dan seluruh klaim teknis dengan pemilik layanan.
 - [x] CI PR #5 lulus pada [run #161](https://github.com/pramateklingker/pramateklingker/actions/runs/47231393433): unit tests, content validation, Astro/TypeScript checks, production build, dan route smoke seluruhnya sukses.
 - [x] CI pasca-merge ke `main` lulus pada [run #162](https://github.com/pramateklingker/pramateklingker/actions/runs/47231495925).
@@ -799,7 +802,7 @@ Draft riset merupakan rancangan konten editorial berbasis sumber publik, bukan b
 
 ### 10.4 Catatan implementasi dan batas verifikasi
 
-Halaman memanfaatkan template Service yang sudah tersedia di `src/pages/services/[slug].astro`, termasuk breadcrumb, SiteLayout, metadata, dan BlockRenderer. Tidak ada perubahan pada template global atau registry block. PR #5 telah di-merge ke `main` dengan squash merge commit `a3fc5e01dd83e7c60524aead661fc696d1c5da8c`. CI PR run #161 dan CI pasca-merge run #162 sukses. Browser visual QA belum dilakukan.
+Halaman ID/EN memanfaatkan template Service yang sudah tersedia di `src/pages/services/[slug].astro` dan `src/pages/en/services/[slug].astro`, termasuk breadcrumb, SiteLayout, metadata, dan BlockRenderer. Versi Inggris diperbarui langsung di `main` dengan commit `66a2bfd79ad0bf124650eff7663552139ce12a04`. CI pasca-merge halaman ID pada run #162 sukses; CI untuk commit terjemahan EN masih menunggu. Browser visual QA belum dilakukan.
 
 ### 10.5 Catatan commit
 
@@ -810,3 +813,6 @@ Halaman memanfaatkan template Service yang sudah tersedia di `src/pages/services
 | 2026-12-04 | `5a5119eee1369b1fccac484c5a45fb28ba8b196f` | Mengisi konten halaman layanan Indonesia ID 100 | Digabung melalui PR #5 |
 | 2026-12-04 | `6c22b3a3dbe84a8422bbba2c8527fc7f258db6c7` | Memperbarui roadmap checklist untuk halaman layanan pertama | Digabung melalui PR #5 |
 | 2026-12-04 | `a3fc5e01dd83e7c60524aead661fc696d1c5da8c` | Squash merge PR #5 ke `main` | CI PR #161 dan post-merge #162 sukses |
+
+
+| 2026-12-04 | Tahap 5/8 — English service content | `66a2bfd79ad0bf124650eff7663552139ce12a04` | Mengisi halaman EN dengan terjemahan lengkap dan terminologi AMDAL/UKL-UPL/SPPL, DELH/DPLH, PERTEK, RINTEK, ANDALALIN, SLO; mempertahankan relasi terjemahan/CTA dan menghapus placeholder image | Commit langsung ke `main`; CI untuk commit ini menunggu |
