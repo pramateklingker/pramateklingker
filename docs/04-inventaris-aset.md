@@ -12,7 +12,7 @@ URL di bawah berasal dari tautan aset yang tertanam pada beranda. Nama file bers
 | IMG-001 | Slide hero 1 | WebP | https://www.pramatek.co.id/storage/sliders/oSer80BxlOsWRntWbSmqHLTGuAkVMf0ji624cE92.webp |
 | IMG-002 | Slide hero 2 | WebP | https://www.pramatek.co.id/storage/sliders/4ubCLmvKnOxRsDorm7Q58hBDhBhcHr51rpL9k8OD.webp |
 | IMG-003 | Slide hero 3 | WebP | https://www.pramatek.co.id/storage/sliders/nxCkf0GePZhf2KxAy9SkS7mQ9JvCTomZrw5QYaVF.webp |
-| IMG-004 | Visual bagian About Us | WebP | https://www.pramatek.co.id/storage/landing-page/about-us/m03AVK6OCvCQCnWz7bKrworlsXV27KKvIGbE5Tiq.webp |
+| IMG-004 | Visual bagian About Us (referensi inventaris lama; bukan URL aktif yang ditautkan halaman saat validasi 3 Desember 2026) | WebP | https://www.pramatek.co.id/storage/landing-page/about-us/m03AVK6OCvCQCnWz7bKrworlsXV27KKvIGbE5Tiq.webp |
 | IMG-005 | Logo web | PNG | https://www.pramatek.co.id/assets/image/logo-web-2.png |
 | IMG-006 | Footer logo | belum dipastikan | Referensi gambar terdeteksi sebagai “Footer Logo”; URL belum berhasil diekstrak |
 
@@ -229,3 +229,17 @@ Kedua halaman Kontak ID dan EN menautkan iframe Google Maps ke lokasi bernama PT
 Alamat teks yang ditampilkan: Jl. Dr. Ratna No. 108 A, Jatikramat, Jatiasih, Kota Bekasi 17421, Jawa Barat, Indonesia.
 
 URL embed yang teramati sama pada kedua halaman; target peta bukan dua lokasi berbeda. Koordinat berasal dari parameter URL iframe, belum diverifikasi dengan pengukuran lapangan.
+
+
+## 16. Koreksi sumber aset visual Profil Perusahaan setelah klik gambar aktual (3 Desember 2026)
+
+Tautan gambar yang benar-benar terpasang pada halaman /about-us dan /en/about-us telah diikuti langsung. Kedua halaman menggunakan URL yang sama:
+https://pramatek.co.id/assets/image/about-us-image.webp
+
+Aset tersebut berupa banner horizontal foto dua personel Pramatek di depan identitas merek, dengan ornamen gelombang biru/toska di sisi bawah. Label gambar pada ekstraksi halaman adalah “Tentang Kami”. Ini merupakan URL aktual yang digunakan kedua halaman saat pemeriksaan, dan menggantikan URL pada baris IMG-004 sebagai referensi aset aktif. URL lama di /storage/landing-page/about-us/ tetap dipertahankan sebagai jejak inventaris terdahulu, tetapi tidak lagi boleh dianggap URL aktif halaman tanpa verifikasi ulang.
+
+Bukti halaman:
+- https://pramatek.co.id/about-us
+- https://pramatek.co.id/en/about-us
+
+Status bahasa: satu aset yang sama dipakai pada ID dan EN, tidak ada pasangan gambar terpisah untuk banner Profil Perusahaan pada pemeriksaan ini.
