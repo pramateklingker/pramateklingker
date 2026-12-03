@@ -121,10 +121,10 @@ Sesuai keputusan pengguna, Tahap 4/5 dialihkan dari spesifikasi teknis Astro men
 
 Tahap 4/5 dibatasi menjadi lima sub-tahap tetap (4.x/5):
 - 4.1/5 — penguncian kontrol riset: selesai.
-- 4.2/5 — audit homepage dan satu halaman layanan kompetitor nomor 1–5: berikutnya.
-- 4.3/5 — audit homepage dan satu halaman layanan kompetitor nomor 6–10.
-- 4.4/5 — matriks perbandingan Pramatek dengan 10 kompetitor.
-- 4.5/5 — sintesis gap, peluang, prioritas, dan penutupan.
+- 4.2/5 — audit homepage dan satu halaman layanan kompetitor nomor 1–5: selesai.
+- 4.3/5 — audit homepage dan satu halaman layanan kompetitor nomor 6–10: selesai.
+- 4.4/5 — matriks perbandingan Pramatek dengan 10 kompetitor: selesai.
+- 4.5/5 — sintesis gap, peluang, prioritas, dan penutupan: berikutnya.
 
 Tidak mengulang audit Tahap 1/5–3/5, tidak mengulang situs yang sudah selesai, dan tidak memperluas cakupan tanpa persetujuan. Detailnya ada di docs/14-kontrol-riset-kompetitor.md.
 
