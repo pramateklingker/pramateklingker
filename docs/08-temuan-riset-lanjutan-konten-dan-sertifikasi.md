@@ -98,3 +98,29 @@ https://pramatek.co.id/contact-us
 ## 7. Batasan
 
 Temuan ini berasal dari halaman publik dan ekstraksi dokumen yang terindeks. Tidak ada autentikasi ke sistem internal, pemeriksaan legal dari instansi penerbit, pengujian backend form, ataupun konfirmasi dari pemilik perusahaan. Status dokumen dan klaim legal wajib diverifikasi sebelum publikasi.
+
+ 
+## 8. Pemeriksaan silang isi dokumen resmi yang terindeks (3 Desember 2026)
+
+Pemeriksaan ulang terhadap ekstraksi PDF publik menghasilkan beberapa anomali yang perlu diprioritaskan untuk konfirmasi pemilik dan pemeriksaan visual dokumen asli.
+
+### Registrasi Laboratorium Lingkungan 2025
+- Surat bertanggal 24 April 2025 ditujukan kepada Direktur PT Pramatek Andal Analitika.
+- Pada butir 2, teks hasil ekstraksi menyebut “Direktur PT. Jababeka Infrastruktur” sebagai pemohon yang disetujui. Ini tidak konsisten dengan penerima surat dan konteks dokumen.
+- Pada lampiran halaman 3, nama laboratorium hasil ekstraksi terbaca “PT. Pramatek Andai Analitika”, berbeda dari nama badan usaha yang benar di bagian surat.
+- Nomor registrasi pada hasil ekstraksi halaman lampiran terbaca dengan variasi karakter dibanding halaman surat. Jangan menormalisasi nomor dari OCR.
+- Masa berlaku yang tertulis pada surat/lampiran sampai 21 Juni 2027.
+
+Ini merupakan anomali pada teks dokumen yang dipublikasikan/hasil ekstraksinya, bukan kesimpulan mengenai validitas dokumen atau status registrasi. Minta pemilik mengonfirmasi salinan PDF final dan, bila perlu, meminta klarifikasi/pembetulan dari penerbit. Jangan menyalin potongan kalimat atau ejaan bermasalah ke konten situs baru.
+
+### Sertifikat akreditasi KAN
+PDF sertifikat LP-1655-IDN yang terindeks mencantumkan PT Pramatek Andal Analitika, SNI ISO/IEC 17025:2017, ditetapkan 22 Juni 2022 dan berlaku hingga 21 Juni 2027. Sertifikat juga memuat ketentuan reproduksi yang membatasi reproduksi sebagian tanpa izin tertulis KAN. Periksa versi dokumen terbaru yang ditautkan halaman Sertifikasi (LP 1655 IDN (L) AMD1_2026.pdf); pencarian nama file persis belum menemukan salinan yang dapat dibaca dalam pemeriksaan ini. Jangan mengganti dokumen baru dengan PDF lama tanpa verifikasi.
+
+### Penunjukan PJK3 2025
+PDF yang terindeks menyatakan penunjukan PT Pramatek Andal Analitika sebagai PJK3 bidang Lingkungan Kerja dan Bahan Berbahaya, ditetapkan 10 Juli 2025, berlaku dua tahun sejak tanggal penetapan. Tanggal akhir perkiraan berdasarkan klausul dua tahun adalah Juli 2027, tetapi status terkini tetap perlu dikonfirmasi kepada pemilik/penerbit sebelum klaim publik.
+
+### Tindak lanjut prioritas
+1. Minta pemilik memeriksa teks “Jababeka Infrastruktur” dan “Pramatek Andai Analitika” pada PDF Registrasi KLH.
+2. Minta salinan/konfirmasi versi final LP-1655-IDN AMD1_2026 dan izin penggunaan sesuai ketentuan KAN.
+3. Cocokkan dokumen PJK3 yang ditautkan di EN dengan kategori PJK3 ID yang saat ini menyatakan tidak ada berkas.
+4. Verifikasi isi dan penerbit dua PDF ISO 9001; nama file halaman tidak boleh menjadi dasar penyebutan lembaga sertifikasi.
