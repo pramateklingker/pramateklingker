@@ -188,7 +188,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Mempertahankan semantic color tokens yang sudah ada dan melarang hard-coded color baru.
   - [ ] Menguji kontras pada seluruh rendered state ketika komponen dan halaman sudah tersedia.
 - [~] **2.6 — Art direction media**
-  - [x] Menetapkan arah fotografi dokumenter/autentik, ilustrasi teknis, ikon, rasio, dan alt text.  - [ ] Memverifikasi aset aktual, lisensi, crop, dan persetujuan pemilik; tidak menggunakan placeholder sebagai aset final.
+  - [x] Menetapkan arah fotografi dokumenter/autentik, ilustrasi teknis, ikon, rasio, dan alt text.
+  - [ ] Memverifikasi aset aktual, lisensi, crop, dan persetujuan pemilik; tidak menggunakan placeholder sebagai aset final.
 - [x] **2.7 — Spesifikasi dan dokumentasi**
   - [x] Membuat `docs/design/ART-DIRECTION-DESIGN-SYSTEM.md`.
   - [x] Mencatat keputusan awal, batasan, acceptance criteria, dan hubungan ke PRD.
@@ -378,7 +379,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Render judul, intro, dan blocks dari frontmatter melalui BlockRenderer.
   - [x] Gunakan SiteLayout bersama serta konteks footer yang netral pada halaman layanan.
   - [ ] Verifikasi seluruh halaman layanan hasil build, relasi CTA, dan detail konten.
-- [~] **5.5 — Kontak**  - [x] Pertahankan route Contact ID/EN sebagai Page template berbasis frontmatter.
+- [~] **5.5 — Kontak**
+  - [x] Pertahankan route Contact ID/EN sebagai Page template berbasis frontmatter.
   - [x] Menahan alamat, nomor telepon, dan email yang belum diverifikasi; konten menampilkan status menunggu owner verification.
   - [ ] Tampilkan kanal kontak yang disahkan pemilik.
   - [ ] Verifikasi tujuan pengiriman, backend, anti-spam, dan mekanisme privasi sebelum mengaktifkan form.
@@ -568,7 +570,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ### Gate Tahap 8
 
-- [ ] Seluruh template yang berlaku telah diuji pada desktop/tablet/mobile.- [ ] Tidak ada blocker atau critical issue yang belum ditangani/diterima secara eksplisit.
+- [ ] Seluruh template yang berlaku telah diuji pada desktop/tablet/mobile.
+- [ ] Tidak ada blocker atau critical issue yang belum ditangani/diterima secara eksplisit.
 - [ ] Test, validator, dan production build yang relevan berhasil atau kegagalannya terdokumentasi.
 - [ ] Hasil accessibility dan performance memiliki bukti.
 - [ ] Known issues dan batas verifikasi dinyatakan.
