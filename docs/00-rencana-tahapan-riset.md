@@ -74,12 +74,12 @@ Tahap 4/5 memiliki lima sub-tahap tetap dengan format **4.x/5**:
 | 4.1/5 | Penguncian dokumen kontrol, daftar target, metode, dan batas riset | Selesai |
 | 4.2/5 | Pemeriksaan kompetitor nomor 1–5 (homepage + satu halaman layanan relevan) | Selesai |
 | 4.3/5 | Pemeriksaan kompetitor nomor 6–10 (homepage + satu halaman layanan relevan) | Berikutnya |
-| 4.4/5 | Matriks perbandingan Pramatek + 10 kompetitor menggunakan catatan yang telah dibuat | Belum dimulai |
+| 4.4/5 | Matriks perbandingan Pramatek + 10 kompetitor menggunakan catatan yang telah dibuat | Berikutnya |
 | 4.5/5 | Sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5 | Belum dimulai |
 
 Aturan: tidak mengulang persiapan 4.1/5; tidak membuka kembali situs yang sudah selesai kecuali ada koreksi material; tidak mengulang audit Tahap 1/5–3/5; tidak menambah target atau memperluas cakupan tanpa persetujuan. Detail dan kriteria selesai ada di docs/14-kontrol-riset-kompetitor.md.
 
-**Status aktif: 4.1/5 dan 4.2/5 selesai. Pekerjaan berikutnya hanya 4.3/5.**
+**Status aktif: 4.1/5, 4.2/5, dan 4.3/5 selesai. Pekerjaan berikutnya hanya 4.4/5.**
 
 ## Tahap 5/5 — Spesifikasi teknis Astro, validasi akhir, dan serah terima
 
@@ -254,3 +254,10 @@ Tahap 4/5 dikunci menjadi lima sub-tahap (4.1/5 sampai 4.5/5) untuk mencegah pel
 Sub-tahap 4.2/5 selesai. Lima catatan kompetitor nomor 1–5 tersedia pada docs/15 sampai docs/19. Empat situs dapat diperiksa; target nomor 4 (Asteria Grup) tidak dapat diakses melalui dua percobaan dan dicatat tanpa mengganti target. Status dan bukti ringkas ada di docs/14-kontrol-riset-kompetitor.md.
 
 Sub-tahap berikutnya adalah **4.3/5 — kompetitor nomor 6–10**. Tidak mengulang audit situs nomor 1–5 atau Tahap 1/5–3/5.
+
+
+## Pembaruan progres Tahap 4.3/5 — 3 Desember 2026
+
+Sub-tahap 4.3/5 selesai. Lima catatan kompetitor nomor 6–10 tersedia pada docs/20 sampai docs/24. Medialab, Delta Jaya Globalindo, dan WAL Inspeksi Sejahtera memiliki materi layanan lingkungan kerja yang relevan; Riksa Jaya Swastika dan Sinergi Mekatrotama dicatat sebagai pembanding tidak langsung karena layanan lingkungan kerja tidak ditemukan pada halaman yang diperiksa.
+
+Tahap berikutnya **4.4/5 — matriks perbandingan Pramatek + 10 kompetitor**. Sintesis harus menggunakan catatan yang sudah dibuat dan baseline Pramatek; jangan mengulang pemeriksaan situs.
