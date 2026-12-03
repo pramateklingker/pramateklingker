@@ -131,3 +131,13 @@ Nama file yang memuat kata KAN/UKAS tidak sesuai dengan badan sertifikasi yang t
 Jumlah sembilan tautan pada bagian 1 adalah tautan yang terdaftar di halaman ID. Halaman EN memiliki kumpulan target tambahan/berbeda. Jangan menyatukan jumlah tautan mentah sebagai jumlah sertifikat unik karena beberapa file merupakan representasi berbeda dari dokumen yang sama.
 
 Sumber: https://www.pramatek.co.id/en/certificate dan https://pramatek.co.id/certificate.
+ 
+## 7. Revalidasi isi dan konsistensi dokumen (3 Desember 2026)
+
+Pemeriksaan isi dokumen terindeks mengungkap:
+- PDF Registrasi KLH 2025 mengandung teks “PT. Jababeka Infrastruktur” pada butir 2 meski surat ditujukan kepada PT Pramatek Andal Analitika; lampiran halaman 3 mengekstrak nama “PT. Pramatek Andai Analitika”. Nomor registrasi juga perlu dicocokkan dari tampilan visual. Catat sebagai anomali yang perlu konfirmasi, bukan kesimpulan keabsahan.
+- PDF akreditasi KAN LP-1655-IDN yang lama menyebut berlaku sampai 21 Juni 2027 dan membatasi reproduksi sebagian tanpa izin tertulis. Halaman ID mencantumkan dokumen berbeda bernama LP 1655 IDN (L) AMD1_2026.pdf; file baru belum berhasil ditemukan/dibaca melalui pencarian persis. Jangan gunakan URL PDF lama sebagai substitusi otomatis.
+- PDF SKP PJK3 2025 yang dapat diekstrak menyebut tanggal penetapan 10 Juli 2025 dan masa dua tahun sejak penetapan. Konfirmasi status dan versi terbaru kepada pemilik.
+- Dokumen ISO 9001 yang nama file tampilan mengandung KAN/UKAS teridentifikasi dari isi PDF sebagai sertifikat Bureau Veritas (ID006523 dan ID006522) pada pemeriksaan sebelumnya. Verifikasi label penerbit dengan pemilik sebelum membuat kartu dokumen.
+
+Status: metadata dan tautan dokumen telah diinventarisasi, tetapi pemeriksaan legal, salinan final, hak reproduksi, dan persetujuan pemilik tetap terbuka.
