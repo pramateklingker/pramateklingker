@@ -104,7 +104,7 @@ Tahap 3/5 tetap **SEDANG DIKERJAKAN**, karena inspeksi screenshot desktop/mobile
 
 Tiga aset hero homepage ID dan tiga aset hero EN telah berhasil dibuka sebagai gambar. Konten banner terlihat memuat teks di dalam gambar, dan versi EN menggunakan tiga file berbeda yang memuat teks Inggris. URL pasangan dicatat di docs/04-inventaris-aset.md; kebutuhan pasangan aset per bahasa dicatat di docs/03 dan docs/13.
 
-Tiga dari tujuh gambar hero layanan juga berhasil diperiksa secara visual (Laboratorium Lingkungan, Greenship, Biomonitoring). Empat lainnya belum berhasil ditampilkan melalui alat pemeriksaan, meskipun URL-nya sudah ditemukan.
+Seluruh tujuh gambar hero layanan berhasil diperiksa secara visual melalui tautan langsung pada masing-masing halaman. Pemeriksaan ulang juga menemukan dua target URL yang berbeda dari pencatatan awal (Konsultasi & Perizinan dan Riksa Uji K3); URL aktif diperbarui di docs/04 dan riwayat perbedaannya perlu dipertahankan.
 
 Temuan baru ini memperjelas kebutuhan data Astro untuk pasangan gambar hero ID–EN, tetapi tidak mengubah status tahap. Tahap 3/5 masih **SEDANG DIKERJAKAN** karena screenshot viewport, CSS/font/warna/favicon, pengukuran aset, pemeriksaan interaksi, dan persetujuan hak penggunaan masih belum selesai.
 
