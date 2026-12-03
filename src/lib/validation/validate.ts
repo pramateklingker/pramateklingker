@@ -229,7 +229,51 @@ export async function validateContent(
     }
   }
 
-  // QG-06: block verification (handled by schema + extra checks if needed)
+  // QG-06: block reference integrity
+  for (const doc of documents) {
+    const blocks = (doc.data.blocks as Array<Record<string, any>>) ?? [];
+    for (const block of blocks) {
+      if (block.component === 'service-list') {
+        for (const serviceId of block.serviceIds as number[]) {
+          const target = documents.find(
+            (candidate) =>
+              candidate.kind === 'service' &&
+              candidate.data.id === serviceId &&
+              candidate.data.locale === doc.data.locale,
+          );
+          if (!target) {
+            issues.push({
+              gate: 'QG-06',
+              file: doc.filePath,
+              field: 'blocks.serviceIds',
+              value: serviceId,
+              message: `Service-list block references missing service ID ${serviceId} for locale ${String(doc.data.locale)}.`,
+              action: 'Gunakan ID service yang tersedia pada locale dokumen ini.',
+            });
+          }
+        }
+      }
+
+      if (block.component === 'cta' && typeof block.action?.pageId === 'number') {
+        const target = documents.find(
+          (candidate) =>
+            (candidate.kind === 'page' || candidate.kind === 'homepage') &&
+            candidate.data.id === block.action.pageId &&
+            candidate.data.locale === doc.data.locale,
+        );
+        if (!target) {
+          issues.push({
+            gate: 'QG-06',
+            file: doc.filePath,
+            field: 'blocks.action.pageId',
+            value: block.action.pageId,
+            message: `CTA block references missing page ID ${block.action.pageId} for locale ${String(doc.data.locale)}.`,
+            action: 'Gunakan ID homepage/page yang tersedia pada locale dokumen ini.',
+          });
+        }
+      }
+    }
+  }
 
   // QG-07: SEO resolution check
   let routes: RouteEntry[] = [];
