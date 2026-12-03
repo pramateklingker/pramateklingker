@@ -4,19 +4,21 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 ## Status riset
 
-- Tahap 1: inventarisasi halaman publik dan struktur navigasi.
-- Tahap 2: audit struktur visual, aset publik, multilingual, dan catatan kepatuhan.
-- Tahap 3: audit rinci halaman layanan.
-- Tahap 4: audit awal SEO dan kebutuhan teknis.
-- Tahap 5: riset lanjutan konten, profil, dan dokumen sertifikasi.
-- Tahap 6: audit halaman Sertifikasi dan Kontak.
-- Tahap 7: inventarisasi target unduhan sertifikat dan metadata dokumen.
-- Tahap 8: pemetaan URL Indonesia–Inggris dan audit awal aset layanan.
-- Tahap 9: rancangan awal arsitektur Astro dan daftar konfirmasi pemilik.
-- Berikutnya: inspeksi visual/responsivitas, verifikasi seluruh aset layanan, dan konfirmasi pemilik sebelum implementasi.
+**Acuan penomoran resmi:** [Rencana Tahapan Riset — 5 Tahap](./00-rencana-tahapan-riset.md). Selalu gunakan format Tahap X/5. Nomor dokumen dan jumlah aktivitas bukan jumlah tahap.
+
+**Progres saat ini: Tahap 3/5 — Audit visual, aset, dan multilingual (sedang dikerjakan).** Tahap 1/5 dan 2/5 selesai; tahap 4/5 berupa draft dan menunggu hasil tahap 3; tahap 5/5 belum dimulai.
+
+- Aktivitas historis 1–9 telah dikelompokkan ke dalam lima tahap utama sesuai dokumen rencana.
+- Tahap 1/5: inventarisasi situs dan navigasi — selesai.
+- Tahap 2/5: audit konten dan fitur — selesai.
+- Tahap 3/5: audit visual, aset, dan multilingual — sedang dikerjakan.
+- Tahap 4/5: spesifikasi teknis Astro — draft tersedia, menunggu hasil tahap 3.
+- Tahap 5/5: validasi akhir dan penutupan riset — belum dimulai.
 - Temuan yang berasal dari pemeriksaan halaman dicatat bersama URL sumber. Hal yang belum dapat dipastikan ditandai sebagai perlu verifikasi.
 
 ## Dokumen
+
+0. [Rencana tahapan riset (5 tahap)](./00-rencana-tahapan-riset.md)
 
 1. [Peta situs dan navigasi](./01-peta-situs.md)
 2. [Inventaris konten halaman](./02-inventaris-konten.md)
