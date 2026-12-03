@@ -4,6 +4,11 @@ import { readFileSync } from 'node:fs';
 
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 const homepage = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
+const siteLayout = readFileSync(new URL('../src/layouts/SiteLayout.astro', import.meta.url), 'utf8');
+const siteHeader = readFileSync(new URL('../src/components/navigation/SiteHeader.astro', import.meta.url), 'utf8');
+const siteFooter = readFileSync(new URL('../src/components/navigation/SiteFooter.astro', import.meta.url), 'utf8');
+const blockRenderer = readFileSync(new URL('../src/components/blocks/BlockRenderer.astro', import.meta.url), 'utf8');
+const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer].join('\n');
 
 const canonicalColors = [
   '#FFEFD2',
@@ -56,7 +61,7 @@ test('global styles expose the required semantic color tokens', () => {
   }
 });
 
-test('homepage uses shared presentation classes instead of inline color styles', () => {
+test('homepage uses shared presentation components and no inline color styles', () => {
   assert.doesNotMatch(homepage, /\bstyle\s*=/i);
   assert.doesNotMatch(homepage, /#[\da-f]{3,8}\b/i);
 
@@ -69,9 +74,12 @@ test('homepage uses shared presentation classes instead of inline color styles',
     'site-footer',
     'skip-link',
   ]) {
-    assert.ok(homepage.includes(`class="${className}"`), `homepage is missing ${className}`);
+    assert.ok(renderedShell.includes(`class="${className}"`), `rendered shell is missing ${className}`);
     assert.ok(globalStyles.includes(`.${className}`), `styles are missing .${className}`);
   }
+
+  assert.ok(siteHeader.includes('items.map'), 'header must render the menu collection');
+  assert.ok(siteFooter.includes('items.map'), 'footer must render the footer menu collection');
 });
 
 test('global styles include mobile and reduced-motion adaptations', () => {
