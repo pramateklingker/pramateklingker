@@ -328,3 +328,23 @@ Klik gambar “Tentang Kami” dari halaman ID dan EN mengarah ke URL identik: h
 ## 20. Verifikasi fungsi CTA layanan homepage ID–EN (3 Desember 2026)
 
 Tautan “Lihat Selengkapnya” di homepage ID diklik dan kembali ke https://pramatek.co.id/. Tautan dengan label sama di homepage EN diklik dan kembali ke https://pramatek.co.id/en. Artinya kedua CTA saat ini merupakan self-link ke homepage, bukan navigasi ke halaman indeks layanan. Ini perlu masuk daftar konfirmasi/perbaikan pemilik. Percobaan membuka /services dan /en/services secara langsung tidak berhasil melalui alat pemeriksaan, sehingga status keberadaan route indeks tersebut tetap belum dipastikan. Temuan ini didasarkan pada target href yang diikuti, bukan dugaan dari teks CTA.
+
+
+## 21. Keputusan penutupan Tahap 3/5 — 3 Desember 2026
+
+**Status: SELESAI untuk audit publik yang dapat diakses; gap verifikasi eksternal/teknis tetap terbuka dan diturunkan sebagai tindak lanjut.**
+
+Dasar keputusan:
+- Peta 11 kelompok halaman utama ID tersedia pada docs/01; halaman EN yang tersedia telah dipasangkan dan diperiksa sejauh akses memungkinkan.
+- Pola navigasi, template halaman umum, tujuh halaman layanan, homepage, profil, sertifikasi, dan kontak telah dicatat.
+- Tujuh pasangan halaman detail layanan ID–EN telah dibandingkan. Aset hero layanan 7/7 pada masing-masing bahasa telah dilihat; aset utama lain yang ditemukan beserta URL-nya tercatat pada docs/04.
+- Setiap gap visual/teknis yang belum dapat dibuktikan ditulis eksplisit sebagai belum diketahui/belum terukur/menunggu persetujuan pemilik. Tidak ada kesimpulan visual pixel-level yang dibuat tanpa screenshot.
+
+### Gap yang diteruskan
+1. Screenshot desktop/mobile dan verifikasi crop/varian responsif.
+2. Browser/DevTools: CSS, computed styles, font, warna, ikon, favicon/manifest, dropdown, hamburger, slider, kategori sertifikasi, urutan visual, dan metadata SEO aktual.
+3. Metadata file aset: dimensi, byte, rasio, alt text, srcset/sizes, dan hak penggunaan.
+4. Pengujian form dengan prosedur aman dan persetujuan pemilik.
+5. Pengesahan redaksi, terjemahan, urutan konten, dan dokumen sertifikasi oleh pemilik.
+
+Gap di atas tidak ditandai selesai karena memang belum diuji/disetujui. Checklist yang belum dicentang adalah daftar kerja tindak lanjut, bukan pekerjaan inventarisasi halaman yang perlu diulang. Tahap 4/5 tetap terpisah dan belum difinalisasi; implementasi Astro tidak dimulai.
