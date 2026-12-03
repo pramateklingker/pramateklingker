@@ -237,3 +237,14 @@ Empat aset lain (Konsultasi & Perizinan, Riksa Uji K3, Pemantauan Air Limbah, Ro
 - Dimensi piksel, ukuran byte, crop responsif, dan hak penggunaan aset masih belum diukur/diverifikasi.
 
 Sumber pemeriksaan: halaman beranda ID/EN dan URL gambar yang tertaut pada halaman publik. Pemeriksaan ini mengonfirmasi isi gambar yang dapat dibuka, bukan urutan tayang slider, autoplay, breakpoint, atau computed style.
+
+
+## 13. Pemeriksaan langsung logo sertifikasi footer ID–EN (3 Desember 2026)
+
+Empat aset footer pada versi ID dan empat aset pada versi EN berhasil dibuka sebagai gambar. Secara visual, aset tersebut berupa marka KAN/ISO/IEC 17025, logo ISO 9001:2015, identitas Registrasi Laboratorium Lingkungan/KLH, dan simbol PJK3. File EN berbeda URL dari file ID meskipun masing-masing menampilkan marka yang sepadan.
+
+Urutan aset yang diekstrak dari homepage:
+- ID: KAN/ISO/IEC 17025, ISO 9001, KLH, PJK3.
+- EN: KAN/ISO/IEC 17025, PJK3, KLH, ISO 9001.
+
+URL pasangan dan pemetaan lengkap dicatat di docs/04-inventaris-aset.md. Perlu dibedakan antara logo/marka footer dan PDF/berkas sertifikat resmi pada halaman Sertifikasi. Urutan ekstraksi ini belum membuktikan urutan posisi visual final di browser.
