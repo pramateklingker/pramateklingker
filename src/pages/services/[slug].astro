@@ -2,6 +2,7 @@
 import { getServices, getPages, getMenu } from '../../lib/content/load';
 import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
 import { siteConfig } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -23,6 +24,7 @@ const [services, pages, headerMenu, footerMenu] = await Promise.all([
 
 const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
 const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
+const serviceMenuGroup = headerItems.find((item) => item.children?.some((child: any) => child.pageId === service.data.id));
 const seo = service.data.seo as Record<string, unknown> | undefined;
 const title = String(seo?.title || service.data.title || siteConfig.name);
 const description = String(seo?.description || service.data.description || '');
@@ -40,10 +42,16 @@ const blocks = (service.data.blocks as unknown[]) || [];
   homepages={[]}
   serviceTitle={String(service.data.title)}
 >
-  <article class="mx-auto max-w-7xl px-5 py-10">
-    <header class="mb-8">
-      <h1 class="text-3xl font-extrabold text-slate-950 mb-3">{service.data.title}</h1>
-      <p class="text-lg text-slate-600">{service.data.intro}</p>
+  <Breadcrumb locale={locale} items={[
+    { label: 'Beranda', href: '/' },
+    { label: serviceMenuGroup?.label ?? 'Layanan Kami' },
+    { label: service.data.title },
+  ]} />
+  <article class="service-page">
+    <header class="service-page__header">
+      <p class="service-page__eyebrow">Layanan</p>
+      <h1>{service.data.title}</h1>
+      {service.data.intro && <p class="service-page__intro">{service.data.intro}</p>}
     </header>
     <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
   </article>
