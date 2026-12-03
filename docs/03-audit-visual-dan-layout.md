@@ -287,3 +287,20 @@ Halaman Kontak EN berhasil diakses pada host non-www, dan strukturnya sepadan de
 Kedua halaman menautkan iframe Google Maps yang sama, dengan label tempat PT Pramatek Andal Analitika dan koordinat URL sekitar -6.2719008, 106.9486419. Ini mengonfirmasi konsistensi target embed ID–EN, tetapi tidak mengonfirmasi tampilan peta, ketepatan pin, maupun perilaku responsif iframe.
 
 Form belum diuji pengirimannya. Lihat docs/13 untuk rincian dan batas audit.
+
+ 
+## 18. Revalidasi ekstraksi halaman publik (3 Desember 2026)
+
+Halaman homepage ID, homepage EN, profil ID, dan Sertifikasi ID dibuka ulang melalui pemeriksaan halaman publik. Hasil yang terlihat konsisten dengan temuan sebelumnya:
+- Homepage ID kembali menampilkan dua kelompok konten tujuh layanan pada hasil ekstraksi (bagian utama dan kelompok setelah CTA).
+- Homepage EN juga menampilkan dua kelompok tujuh layanan pada hasil ekstraksi. Snapshot EN yang tersedia bertanggal crawl sekitar lima bulan sebelum pemeriksaan ini; karena itu tidak diperlakukan sebagai bukti kondisi EN terkini.
+- Halaman Sertifikasi ID memperlihatkan empat kelompok struktur kategori/daftar berkas yang berulang dalam hasil ekstraksi (rentang pertama sampai keempat). Ini memperjelas pola ekstraksi, tetapi tidak membuktikan bahwa empat kelompok tampil bersamaan secara visual.
+- Halaman /about-us menampilkan isi profil perusahaan, tetapi judul halaman yang diberikan alat pemeriksaan berbunyi “Kontak Kami - PT Pramatek Andal Analitika”. Ketidaksesuaian label judul dan isi ini perlu diperiksa melalui elemen <title> aktual pada HTML/browser; jangan langsung menyimpulkan bahwa title SEO situs memang salah.
+
+Sumber pemeriksaan:
+- https://pramatek.co.id/
+- https://pramatek.co.id/en
+- https://pramatek.co.id/about-us
+- https://pramatek.co.id/certificate
+
+Batas interpretasi: pemeriksaan ini merupakan ekstraksi teks/struktur halaman, bukan screenshot atau inspeksi head/CSS browser. Status screenshot desktop/mobile, computed styles, urutan tayang slider, interaksi, dan metadata aset tetap belum terselesaikan.
