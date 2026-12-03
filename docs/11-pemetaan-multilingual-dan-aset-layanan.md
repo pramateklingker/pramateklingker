@@ -130,3 +130,34 @@ Pada percobaan awal, host www menampilkan bot verification. Halaman yang sama be
 https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp
 
 Kesimpulan terbaru: **7 dari 7 gambar hero layanan telah ditemukan**. Pemeriksaan screenshot desktop/mobile, dimensi file, ukuran file, serta crop responsif masih belum selesai.
+## 10. Halaman EN Sertifikasi dan Kontak
+
+Navigasi homepage EN menunjukkan tautan langsung berikut:
+
+- Company profile: https://www.pramatek.co.id/en/about-us
+- Certification: https://www.pramatek.co.id/en/certificate
+- Contact: https://www.pramatek.co.id/en/contact-us
+
+Halaman EN Contact terverifikasi memiliki form dengan Name, Email Address, Phone Number, Message, tombol Submit, alamat, iframe Google Maps, telepon, WhatsApp, dan email.
+
+Halaman EN Certification memuat empat kelompok: ISO 9001:2015, Environmental Laboratory Registration, PJK3 Appointment, dan ISO/IEC 17025:2017. Daftar dokumen berbeda dari halaman ID. Lihat docs/10 untuk target tautan dan rekonsiliasi metadata.
+
+### Matriks status pasangan halaman
+
+| Halaman | ID | EN |
+|---|---|---|
+| Beranda | https://pramatek.co.id/ | https://www.pramatek.co.id/en | Tersedia |
+| Profil | https://pramatek.co.id/about-us | https://www.pramatek.co.id/en/about-us | Tersedia |
+| Sertifikasi | https://pramatek.co.id/certificate | https://www.pramatek.co.id/en/certificate | Tersedia; konten dokumen berbeda |
+| Kontak | https://pramatek.co.id/contact-us | https://www.pramatek.co.id/en/contact-us | Tersedia |
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/services/konsultasi-perizinan-lingkungan | https://pramatek.co.id/en/services/environmental-consulting-licensing | Tersedia |
+| Laboratorium Lingkungan | https://pramatek.co.id/services/laboratorium-lingkungan | https://pramatek.co.id/en/services/environmental-laboratory | Tersedia |
+| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/services/pemantauan-kualitas-air-limbah | https://pramatek.co.id/en/services/wastewater-quality-monitoring | Tersedia |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/services/riksa-uji-k3-lingkungan-kerja | https://pramatek.co.id/en/services/occupational-health-safety-ohs-workplace-environmental-testing | Tersedia |
+| Biomonitoring | https://pramatek.co.id/services/biomonitoring | https://pramatek.co.id/en/services/biomonitoring | Tersedia |
+| Greenship Building Assessment | https://pramatek.co.id/services/greenship-building-assessment | https://pramatek.co.id/en/services/greenship-building-assessment | Tersedia |
+| RoHS & SoC | https://pramatek.co.id/services/rohs-soc-test | https://pramatek.co.id/en/services/rohs-soc-testing | Tersedia |
+
+Semua sebelas kelompok halaman utama sekarang memiliki rute ID dan EN yang ditemukan. Ini mengonfirmasi keberadaan URL, bukan kesamaan isi atau parity seluruh konten.
+
+Sumber: homepage EN dan navigasi halaman: https://www.pramatek.co.id/en, https://www.pramatek.co.id/en/certificate, https://www.pramatek.co.id/en/contact-us.
