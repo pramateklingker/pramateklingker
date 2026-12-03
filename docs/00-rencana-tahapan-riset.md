@@ -107,3 +107,10 @@ Tiga aset hero homepage ID dan tiga aset hero EN telah berhasil dibuka sebagai g
 Tiga dari tujuh gambar hero layanan juga berhasil diperiksa secara visual (Laboratorium Lingkungan, Greenship, Biomonitoring). Empat lainnya belum berhasil ditampilkan melalui alat pemeriksaan, meskipun URL-nya sudah ditemukan.
 
 Temuan baru ini memperjelas kebutuhan data Astro untuk pasangan gambar hero ID–EN, tetapi tidak mengubah status tahap. Tahap 3/5 masih **SEDANG DIKERJAKAN** karena screenshot viewport, CSS/font/warna/favicon, pengukuran aset, pemeriksaan interaksi, dan persetujuan hak penggunaan masih belum selesai.
+
+
+## Pembaruan progres Tahap 3/5 — logo footer sertifikasi (3 Desember 2026)
+
+Empat logo/marka sertifikasi pada footer versi ID dan empat aset pada footer versi EN berhasil dibuka. Aset ID dan EN memakai URL berbeda, tetapi secara visual merupakan marka yang sepadan. Urutan tautan gambar juga berbeda antar bahasa. Inventaris pasangan URL dan pemisahan antara logo footer dengan dokumen sertifikat resmi dicatat di docs/04-inventaris-aset.md serta audit visual docs/03 dan docs/13.
+
+Status tahap tidak berubah: **Tahap 3/5 masih berjalan**. Urutan posisi visual, screenshot responsif, CSS/font/warna/favicon, metadata file, dan persetujuan hak penggunaan tetap menjadi gap.
