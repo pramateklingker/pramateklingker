@@ -2,13 +2,13 @@
 id: 21
 slug: about-us
 title: About Us
-description: Pramatek Andal Analitika organization profile.
-intro: Pramatek provides environmental K3 testing, environmental laboratory, and environmental consulting services.
+description: Organization profile pending verification.
+intro: The organization profile is pending owner verification and approval.
 schema:
   type: AboutPage
 seo:
   title: About Us
-  description: Organization profile.
+  description: Organization profile pending verification.
 blocks:
   - id: 1
     component: rich-text
