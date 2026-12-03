@@ -289,7 +289,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
 - [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
-- [x] Quality gates CI lulus pada commit `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a` (run `47209058900`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
+- [x] Quality gates CI lulus pada commit `a7f841bac1759ee3a7efe7ee33dbeb4633ecc8b5` (run `47209381039`); 50/50 tests, 26 dokumen, 22 route, 0 issue, Astro check, dan build.
 - [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
@@ -663,6 +663,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 4/8 — visual refinement | `998c5c0c1942546f9c6abb63ecd79f5137e6c79b`, `e4a39a8f373cfc47271ad6d75a349bb19012b49e` | Memperhalus service card dan CTA panel serta mengganti aksen hero menjadi color-mix dari token palet kanonis | CI pada commit berikutnya lulus |
 | 2026-12-04 | Tahap 4/8 — homepage regression checks | `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a` | Menambahkan test agar placeholder logo tidak kembali menjadi media hero homepage | [GitHub Actions run 47209058900](https://github.com/pramateklingker/pramateklingker/actions/runs/47209058900) sukses: 50/50 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 | 2026-12-04 | Tahap 4/8 — owner content handoff | `e32f0c18bc3535a1d4bfd57316ff5b7c87eeadbc` | Membuat checklist copy, service facts, legal identity, contact data, credentials, media rights, translation, dan production domain yang harus disahkan pemilik | Tidak mengarang informasi perusahaan; bagian yang belum bersumber tetap belum ditampilkan |
+| 2026-12-04 | Tahap 4/8 — content handoff CI | `a7f841bac1759ee3a7efe7ee33dbeb4633ecc8b5` | Memverifikasi dokumen input pemilik dan roadmap setelah homepage hero/service visual diterapkan | [GitHub Actions run 47209381039](https://github.com/pramateklingker/pramateklingker/actions/runs/47209381039) sukses |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -708,3 +709,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.3.0 | 2026-12-04 | Memulai Tahap 4 dengan redesain hero editorial, menghapus placeholder logo, serta memperbarui checklist dan acceptance criteria homepage. |
 | 2.4.0 | 2026-12-04 | Menyempurnakan visual service card/CTA, menggunakan token palet pada aksen hero, dan mencatat CI 50/50 test lulus; checklist Tahap 4 diperbarui. |
 | 2.5.0 | 2026-12-04 | Membuat checklist input pemilik konten/aset agar homepage, kredibilitas, layanan, kontak, dan SEO tidak diisi dengan informasi yang tidak terverifikasi. |
+| 2.6.0 | 2026-12-04 | Mencatat CI sukses untuk roadmap dan content-owner inputs; 50/50 test, 26 dokumen, 22 route, 0 issue, Astro check, dan build. |
