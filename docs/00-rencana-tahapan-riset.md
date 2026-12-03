@@ -65,6 +65,22 @@ Kriteria selesai: seluruh 10 target telah diperiksa atau diberi status tidak dap
 
 Status: **DOKUMEN KONTROL TERSEDIA; RISET KOMPETITOR BELUM DIMULAI**.
 
+### Pembagian sub-tahap Tahap 4/5
+
+Tahap 4/5 memiliki lima sub-tahap tetap dengan format **4.x/5**:
+
+| Sub-tahap | Cakupan | Status |
+|---|---|---|
+| 4.1/5 | Penguncian dokumen kontrol, daftar target, metode, dan batas riset | Selesai |
+| 4.2/5 | Pemeriksaan kompetitor nomor 1–5 (homepage + satu halaman layanan relevan) | Berikutnya |
+| 4.3/5 | Pemeriksaan kompetitor nomor 6–10 (homepage + satu halaman layanan relevan) | Belum dimulai |
+| 4.4/5 | Matriks perbandingan Pramatek + 10 kompetitor menggunakan catatan yang telah dibuat | Belum dimulai |
+| 4.5/5 | Sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5 | Belum dimulai |
+
+Aturan: tidak mengulang persiapan 4.1/5; tidak membuka kembali situs yang sudah selesai kecuali ada koreksi material; tidak mengulang audit Tahap 1/5–3/5; tidak menambah target atau memperluas cakupan tanpa persetujuan. Detail dan kriteria selesai ada di docs/14-kontrol-riset-kompetitor.md.
+
+**Status aktif: 4.1/5 selesai. Pekerjaan berikutnya hanya 4.2/5.**
+
 ## Tahap 5/5 — Spesifikasi teknis Astro, validasi akhir, dan serah terima
 
 Cakupan:
@@ -81,7 +97,7 @@ Status: **BELUM DIMULAI**.
 ## Aturan penomoran progres
 
 - Selalu gunakan format **Tahap X/5** untuk tahap utama.
-- Subpekerjaan menggunakan format **Tahap 3/5 — Subtahap 3.1**, bukan mengubah total tahap.
+- Subpekerjaan Tahap 4/5 menggunakan format **4.x/5**; angka setelah titik menunjukkan urutan sub-tahap, penyebut menunjukkan jumlah sub-tahap yang ditetapkan untuk tahap tersebut.
 - Nomor file docs/01 sampai docs/13, nomor commit, dan jumlah aktivitas tidak pernah disebut sebagai jumlah tahap utama.
 - Tahap hanya dinyatakan selesai jika kriteria selesai pada dokumen ini terpenuhi.
 - Jangan mulai implementasi website Astro sebelum tahap 5/5 selesai dan pengguna menyetujui spesifikasi.
@@ -226,3 +242,8 @@ Tahap 3/5 ditutup sebagai **audit visual, aset, dan multilingual berdasarkan buk
 Atas keputusan pengguna, cakupan Tahap 4/5 yang sebelumnya direncanakan sebagai spesifikasi teknis Astro **diganti** menjadi riset komparatif 10 situs kompetitor Riksa Uji Lingkungan Kerja. Acuan pelaksanaan adalah docs/14-kontrol-riset-kompetitor.md. Pembahasan teknik/implementasi Astro ditunda; spesifikasi teknis dipindahkan ke Tahap 5/5 bersama validasi akhir dan serah terima.
 
 Daftar target, batas cakupan, matriks, metode penilaian, aturan anti-loop, dan kriteria penutupan diatur di dokumen kontrol tersebut. Status Tahap 4/5 saat revisi: dokumen kontrol dibuat; riset komparatif belum dimulai.
+
+
+## Pembaruan sub-tahap Tahap 4/5 — 3 Desember 2026
+
+Tahap 4/5 dikunci menjadi lima sub-tahap (4.1/5 sampai 4.5/5) untuk mencegah pelebaran dan pengulangan. 4.1/5 (persiapan dan dokumen kontrol) selesai. Sub-tahap berikutnya adalah 4.2/5, khusus pemeriksaan kompetitor nomor 1–5. Rincian pembagian, batas, dan kriteria selesai dicatat di docs/14-kontrol-riset-kompetitor.md.
