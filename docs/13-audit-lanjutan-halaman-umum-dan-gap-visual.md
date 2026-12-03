@@ -215,3 +215,26 @@ Percobaan mengikuti tautan navigasi kategori pada halaman ID kembali menghasilka
 - [ ] Ulangi pemeriksaan pada mobile.
 - [ ] Cocokkan urutan visual kategori dengan urutan yang dimaksud pemilik.
 - [ ] Jangan menafsirkan pengulangan DOM sebagai duplikasi visual tanpa bukti browser.
+
+
+## 14. Verifikasi ulang halaman Kontak ID–EN dan tujuan peta tertanam (3 Desember 2026)
+
+Halaman kontak EN berhasil dibuka melalui host non-www:
+- ID: https://pramatek.co.id/contact-us
+- EN: https://pramatek.co.id/en/contact-us
+
+Kedua versi memperlihatkan struktur yang sepadan:
+- Visual pengenal kontak.
+- Heading dan pengantar form.
+- Empat field: nama, email, telepon, pesan.
+- Tombol Kirim/Submit.
+- Alamat kantor, peta Google Maps, telepon, WhatsApp, email, footer, dan logo sertifikasi.
+
+URL iframe Google Maps yang tertaut pada kedua halaman mengarah ke lokasi bernama **PT Pramatek Andal Analitika** dengan koordinat yang ter-encode pada URL: sekitar latitude -6.2719008 dan longitude 106.9486419. Place ID yang tampak pada URL: 0x2e698d0cf89040a7:0x79ac8d9c8a2c530b. Ini mengonfirmasi bahwa kedua halaman menggunakan target peta yang sama; bukan verifikasi independen terhadap akurasi pin di lapangan.
+
+Alamat teks yang ditampilkan pada kedua halaman: Jl. Dr. Ratna No. 108 A, Jatikramat, Jatiasih, Kota Bekasi 17421, Jawa Barat, Indonesia.
+
+Batas audit:
+- Form hanya terlihat memiliki field dan tombol; pengiriman, validasi, anti-spam, dan pesan sukses/gagal belum diuji.
+- Peta hanya diverifikasi dari target iframe dan nama tempat pada URL, bukan inspeksi visual pin atau navigasi rute.
+- Host www untuk URL kontak EN sempat tidak dapat dibaca oleh alat; host non-www berhasil dibuka.
