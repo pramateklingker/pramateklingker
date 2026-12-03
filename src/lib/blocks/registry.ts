@@ -49,18 +49,7 @@ const ctaSchema = z.object({
     pageId: positiveIntSchema.optional(),
     url: z.string().trim().min(1).optional(),
   }).strict().optional(),
-}).strict().superRefine((block, ctx) => {
-  if (!block.action) return;
-  const hasPageId = block.action.pageId !== undefined;
-  const hasUrl = block.action.url !== undefined;
-  if (hasPageId === hasUrl) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ['action'],
-      message: 'CTA action harus memiliki tepat satu target: pageId atau url.',
-    });
-  }
-});
+}).strict();
 
 const richTextSchema = z.object({
   id: idField,
@@ -100,13 +89,26 @@ export const blockSchema = z.discriminatedUnion('component', [
   richTextSchema,
   contactPanelSchema,
 ]).superRefine((block, ctx) => {
-  if (!block.schema) return;
-  const allowed = blockRegistry[block.component as BlockName].allowedSchemaTypes;
-  if (!allowed.includes(block.schema.type)) {
-    ctx.addIssue({
-      code: z.ZodIssueCode.custom,
-      path: ['schema', 'type'],
-      message: `Schema.org type "${block.schema.type}" tidak diizinkan untuk block "${block.component}".`,
-    });
+  if (block.component === 'cta' && block.action) {
+    const hasPageId = block.action.pageId !== undefined;
+    const hasUrl = block.action.url !== undefined;
+    if (hasPageId === hasUrl) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['action'],
+        message: 'CTA action harus memiliki tepat satu target: pageId atau url.',
+      });
+    }
+  }
+
+  if (block.schema) {
+    const allowed = blockRegistry[block.component as BlockName].allowedSchemaTypes;
+    if (!allowed.includes(block.schema.type)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['schema', 'type'],
+        message: `Schema.org type "${block.schema.type}" tidak diizinkan untuk block "${block.component}".`,
+      });
+    }
   }
 });
