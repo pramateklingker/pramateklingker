@@ -13,8 +13,8 @@ Dokumen ini menjadi sumber kebenaran untuk penomoran progres. Aktivitas, commit,
 | 1/5 | Inventarisasi situs dan navigasi | Selesai |
 | 2/5 | Audit konten dan fitur | Selesai |
 | 3/5 | Audit visual, aset, dan multilingual | Selesai (dengan gap terdokumentasi) |
-| 4/5 | Spesifikasi teknis Astro | Draft tersedia; menunggu hasil tahap 3 |
-| 5/5 | Validasi akhir dan penutupan riset | Belum dimulai |
+| 4/5 | Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja | Dokumen kontrol tersedia; riset komparatif belum dimulai |
+| 5/5 | Spesifikasi teknis Astro, validasi akhir, dan serah terima | Belum dimulai |
 
 ## Tahap 1/5 — Inventarisasi situs dan navigasi
 
@@ -51,28 +51,30 @@ Kriteria selesai: seluruh 11 halaman utama ID dan halaman EN yang tersedia telah
 
 Status: **SELESAI untuk audit publik yang dapat diakses, dengan gap teknis/eksternal terdokumentasi**. Seluruh 11 kelompok halaman utama ID dan halaman EN yang tersedia telah diperiksa sejauh akses memungkinkan; 7/7 pasangan halaman layanan dibandingkan dan 7/7 pasangan hero layanan ditemukan serta diperiksa visual. Screenshot desktop/mobile, CSS/font/warna/favicon, pengukuran aset, validasi interaksi, hak penggunaan, dan persetujuan pemilik tetap terbuka sebagai tindak lanjut.
 
-## Tahap 4/5 — Spesifikasi teknis Astro
+## Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja
 
-Cakupan: menetapkan usulan routing, struktur data, komponen, layout, SEO, multilingual, pengelolaan dokumen, form, integrasi, hosting, deployment, redirect, dan kebutuhan nonfungsional.
+Cakupan: membandingkan homepage dan halaman layanan Riksa Uji Lingkungan Kerja/higiene industri/pengujian K3 dari 10 situs target. Fokus pada layanan, parameter, ruang lingkup, proses, output, bukti kepercayaan yang ditampilkan, struktur homepage, CTA, kontak, dan hubungan homepage ke halaman layanan.
 
-Output utama: penyempurnaan docs/07 dan docs/12 serta spesifikasi teknis final.
+Output utama:
+- docs/14-kontrol-riset-kompetitor.md sebagai dokumen kendali.
+- 10 catatan ringkas (satu per situs).
+- Satu matriks perbandingan Pramatek + 10 situs.
+- Ringkasan gap/kekurangan Pramatek, peluang peningkatan, dan prioritas berbasis bukti.
 
-Kriteria selesai: semua keputusan teknis yang dapat diturunkan dari hasil riset sudah terdokumentasi; keputusan yang membutuhkan pemilik diberi label pending, tidak diasumsikan.
+Kriteria selesai: seluruh 10 target telah diperiksa atau diberi status tidak dapat diperiksa dengan alasan; homepage dan satu halaman layanan relevan diperiksa sejauh tersedia; matriks komparatif dan gap Pramatek didukung URL/bukti; batasan dan hal yang belum diketahui ditandai. Tidak ada audit ulang penuh Pramatek, perluasan ke halaman lain, atau pembahasan implementasi Astro pada tahap ini.
 
-Status: **DRAFT TERSEDIA**, finalisasi menunggu hasil audit visual dan aset tahap 3.
+Status: **DOKUMEN KONTROL TERSEDIA; RISET KOMPETITOR BELUM DIMULAI**.
 
-## Tahap 5/5 — Validasi akhir dan penutupan riset
+## Tahap 5/5 — Spesifikasi teknis Astro, validasi akhir, dan serah terima
 
 Cakupan:
-1. Cross-check konsistensi URL, konten, aset, sertifikat, bahasa, dan rekomendasi teknis.
-2. Tandai konflik dan ketidakpastian yang belum dapat diselesaikan dari sumber publik.
-3. Susun daftar keputusan/konfirmasi pemilik situs.
-4. Terbitkan spesifikasi final sebagai dasar implementasi Astro.
-5. Buat ringkasan serah terima dan nyatakan secara eksplisit bahwa fase riset selesai.
+1. Menyusun spesifikasi routing, struktur data, komponen, layout, SEO, multilingual, pengelolaan dokumen, form, integrasi, hosting, deployment, redirect, dan kebutuhan nonfungsional berdasarkan seluruh hasil Tahap 1–4.
+2. Cross-check konsistensi URL, konten, aset, sertifikasi, bahasa, temuan kompetitor, dan rekomendasi teknis.
+3. Tandai konflik dan ketidakpastian yang belum dapat diselesaikan dari sumber publik.
+4. Susun daftar keputusan/konfirmasi pemilik situs.
+5. Terbitkan spesifikasi final, checklist kesiapan implementasi, dan ringkasan serah terima.
 
-Output utama: dokumen final spesifikasi dan checklist kesiapan implementasi.
-
-Kriteria selesai: tidak ada temuan yang disamarkan sebagai fakta, seluruh gap penting diberi pemilik/aksi tindak lanjut, dan dokumen final dapat digunakan sebagai brief implementasi.
+Kriteria selesai: keputusan teknis yang dapat diturunkan dari riset terdokumentasi; keputusan yang membutuhkan pemilik diberi label pending; gap penting memiliki aksi tindak lanjut; dokumen final dapat digunakan sebagai brief implementasi.
 
 Status: **BELUM DIMULAI**.
 
@@ -87,7 +89,7 @@ Status: **BELUM DIMULAI**.
 ## Jawaban status saat ini
 
 Progres utama: **Tahap 3/5 — selesai**.  
-Sisa: Tahap 4/5 dan Tahap 5/5. Implementasi Astro tetap menunggu penyelesaian riset dan persetujuan pengguna.
+Tahap aktif berikutnya: **Tahap 4/5 — riset kompetitor** (kontrol tersedia, pemeriksaan belum dimulai). Tahap 5/5 adalah spesifikasi teknis Astro, validasi akhir, dan serah terima. Implementasi Astro tetap menunggu penyelesaian riset dan persetujuan pengguna.
 
 ## Pembaruan progres Tahap 3/5 (3 Desember 2026)
 
@@ -217,3 +219,10 @@ Dasar penutupan terhadap kriteria dokumen kontrol:
 Screenshot desktop/mobile dan inspeksi pixel-level; computed CSS, font, warna, ikon, favicon/manifest; pengukuran dimensi/byte/rasio dan crop responsif; perilaku dropdown, hamburger, slider, kategori sertifikasi; pengiriman form; validasi title/canonical/hreflang dari HTML mentah; hak penggunaan aset; dan persetujuan redaksi/urutan konten dari pemilik. Semua tetap berstatus belum diverifikasi atau menunggu pemilik, dan wajib dipertahankan sebagai risiko/tindak lanjut pada Tahap 5/5.
 
 Tahap 3/5 ditutup sebagai **audit visual, aset, dan multilingual berdasarkan bukti publik yang dapat diakses**, bukan sebagai sertifikasi bahwa seluruh detail visual/interaksi atau hak penggunaan telah diuji. Tahap 4/5 tidak dimulai atau difinalisasi oleh pembaruan ini; implementasi Astro tetap tidak dimulai.
+
+
+## Revisi Tahap 4/5 — 3 Desember 2026
+
+Atas keputusan pengguna, cakupan Tahap 4/5 yang sebelumnya direncanakan sebagai spesifikasi teknis Astro **diganti** menjadi riset komparatif 10 situs kompetitor Riksa Uji Lingkungan Kerja. Acuan pelaksanaan adalah docs/14-kontrol-riset-kompetitor.md. Pembahasan teknik/implementasi Astro ditunda; spesifikasi teknis dipindahkan ke Tahap 5/5 bersama validasi akhir dan serah terima.
+
+Daftar target, batas cakupan, matriks, metode penilaian, aturan anti-loop, dan kriteria penutupan diatur di dokumen kontrol tersebut. Status Tahap 4/5 saat revisi: dokumen kontrol dibuat; riset komparatif belum dimulai.
