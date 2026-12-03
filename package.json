@@ -1,6 +1,7 @@
 {
   "name": "pramatek-astro-prototype",
   "private": true,
+  "packageManager": "npm@10.9.0",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
