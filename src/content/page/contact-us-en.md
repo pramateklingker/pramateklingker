@@ -2,13 +2,13 @@
 id: 25
 slug: contact-us
 title: Contact Us
-description: Pramatek Andal Analitika contact information.
+description: Official contact details pending verification.
 intro: Official contact details will be published after owner verification.
 schema:
   type: ContactPage
 seo:
   title: Contact
-  description: Contact.
+  description: Official contact details pending verification.
 blocks:
   - id: 1
     component: rich-text
