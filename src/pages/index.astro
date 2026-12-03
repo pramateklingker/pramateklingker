@@ -2,6 +2,7 @@
 import { getHomepage, getServices, getPages, getMenu } from '../lib/content/load';
 import BlockRenderer from '../components/blocks/BlockRenderer.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteConfig } from '../config/site';
 
 const locale = 'id' as const;
 const [homepage, services, pages, headerMenu, footerMenu] = await Promise.all([
@@ -18,7 +19,7 @@ const seo = data?.seo as Record<string, unknown> | undefined;
 const homepages = homepage ? [homepage] : [];
 const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
 const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
-const title = String(seo?.title || data?.title || 'PT Pramatek Andal Analitika');
+const title = String(seo?.title || data?.title || siteConfig.name);
 const description = String(seo?.description || data?.description || '');
 ---
 
