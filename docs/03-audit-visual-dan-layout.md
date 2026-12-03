@@ -255,3 +255,8 @@ URL pasangan dan pemetaan lengkap dicatat di docs/04-inventaris-aset.md. Perlu d
 Seluruh tujuh gambar hero layanan pada halaman ID dan seluruh tujuh gambar hero layanan pada halaman EN telah dibuka melalui tautan gambar langsung. Tiga layanan menggunakan URL yang sama lintas bahasa (Laboratorium, Biomonitoring, Greenship); empat layanan menggunakan URL berbeda tetapi adegan foto terlihat sepadan (Konsultasi, Pemantauan Air Limbah, Riksa Uji K3, RoHS & SoC). Matriks URL pasangan lengkap ada di docs/04-inventaris-aset.md.
 
 Perbandingan ini hanya menilai isi visual yang tampak. Tidak membuktikan kesamaan file byte, resolusi, crop responsif, lisensi, atau izin pemakaian.
+
+
+## 15. Status favicon dan stylesheet setelah pemeriksaan ulang
+
+Kandidat favicon dan manifest diuji pada host www dan non-www, tetapi tidak berhasil dibuka melalui alat pemeriksaan. Status ikon situs tetap belum diketahui. CSS mentah, computed styles, font-family, dan palet warna belum dapat diekstrak dari tampilan halaman yang tersedia. Nilai warna/font tidak ditetapkan berdasarkan perkiraan.
