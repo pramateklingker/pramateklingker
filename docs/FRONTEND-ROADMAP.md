@@ -53,7 +53,7 @@ Sebuah tahap hanya boleh berstatus **Approved** setelah seluruh sub-tahap yang b
 | Tahap | Nama | Status |
 |---|---|---|
 | 1/8 | Audit frontend dan penetapan baseline | **In progress** |
-| 2/8 | Art direction dan sistem desain profesional | Not started |
+| 2/8 | Art direction dan sistem desain profesional | **In progress** |
 | 3/8 | Fondasi UI dan komponen global | Not started |
 | 4/8 | Redesain homepage | Not started |
 | 5/8 | Pembangunan template halaman | Not started |
@@ -162,52 +162,53 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ## Tahap 2/8 — Art direction dan sistem desain profesional
 
-**Status:** Not started  
+**Status:** In progress  
 **Tujuan:** menghasilkan bahasa visual yang khas dan konsisten untuk seluruh situs.
 
 ### Checklist pekerjaan
 
-- [ ] **2.1 — Art direction**
-  - [ ] Tetapkan karakter visual, positioning visual, dan prinsip desain.
-  - [ ] Tentukan tingkat formalitas, keramahan, ketegasan, dan karakter brand.
-  - [ ] Susun referensi visual dengan alasan pemilihan, bukan menyalin kompetitor.
-- [ ] **2.2 — Tipografi**
-  - [ ] Evaluasi pasangan font heading dan body yang mendukung karakter brand.
-  - [ ] Tentukan sumber font, lisensi, strategi self-hosting, dan fallback.
-  - [ ] Tentukan skala tipografi, line-height, letter-spacing, dan measure.
-- [ ] **2.3 — Layout dan grid**
-  - [ ] Tentukan max-width container dan lebar konten.
-  - [ ] Tentukan grid, gutter, spacing scale, dan breakpoint.
-  - [ ] Evaluasi CSS Grid, Flexbox, `clamp()`, dan container queries sesuai kebutuhan.
-- [ ] **2.4 — Visual primitives**
-  - [ ] Tetapkan radius, border, shadow/elevation, divider, dan overlay.
-  - [ ] Tetapkan aturan bentuk tombol, kartu, media, dan section.
-- [ ] **2.5 — Semantic design tokens**
-  - [ ] Pertahankan warna kanonis dari `COLOR-SYSTEM.md`.
-  - [ ] Audit dan lengkapi token semantic untuk surface, text, border, brand, state, dan focus.
-  - [ ] Tetapkan aturan pemakaian warna dan kombinasi yang perlu diuji kontrasnya.
-  - [ ] Hindari hard-coded warna di komponen jika token tersedia.
-- [ ] **2.6 — Art direction media**
-  - [ ] Tentukan gaya fotografi/ilustrasi yang relevan dengan identitas perusahaan.
-  - [ ] Tetapkan rasio gambar dan treatment media per konteks.
-  - [ ] Tetapkan pedoman ikon dan ilustrasi.
-- [ ] **2.7 — Spesifikasi dan dokumentasi**
-  - [ ] Buat spesifikasi design system dan contoh penerapan.
-  - [ ] Catat keputusan, alternatif yang ditolak, alasan, dan hal yang masih menunggu aset/persetujuan.
+- [x] **2.1 — Art direction**
+  - [x] Menetapkan karakter visual warm technical editorial: profesional, hangat, presisi, dan mudah didekati.
+  - [x] Menetapkan prinsip komposisi, hierarchy, whitespace, variasi section, dan evidence-led presentation.
+  - [x] Menetapkan referensi pendekatan editorial corporate, technical service, warm minimalism, dan evidence-led tanpa menyalin kompetitor.
+- [~] **2.2 — Tipografi**
+  - [x] Menetapkan system UI sans-serif sebagai baseline tanpa dependency/font eksternal.
+  - [x] Menetapkan type scale, bobot, line-height, dan aturan measure.
+  - [ ] Memilih font brand final setelah sumber dan lisensi dapat diverifikasi; tidak memblokir baseline system stack.
+- [x] **2.3 — Layout dan grid**
+  - [x] Menetapkan container wide, reading width, hero copy width, dan gutter fluid.
+  - [x] Menetapkan grid responsif, spacing scale berbasis 4px, dan breakpoint kerja.
+  - [x] Menetapkan penggunaan CSS Grid, Flexbox, clamp(), minmax(), dan wrapping sesuai kebutuhan.
+- [x] **2.4 — Visual primitives**
+  - [x] Menetapkan radius kontrol/card/panel, border, elevation, divider, overlay, button, dan card.
+  - [x] Menetapkan target sentuh minimum 44px sebagai aturan komponen.
+- [x] **2.5 — Semantic design tokens**
+  - [x] Mempertahankan palet kanonis dari `docs/design/COLOR-SYSTEM.md`.
+  - [x] Menambahkan token tipografi, spacing, layout, radius, dan elevation pada `src/styles/global.css`.
+  - [x] Mempertahankan semantic color tokens yang sudah ada dan melarang hard-coded color baru.
+  - [ ] Menguji kontras pada seluruh rendered state ketika komponen dan halaman sudah tersedia.
+- [~] **2.6 — Art direction media**
+  - [x] Menetapkan arah fotografi dokumenter/autentik, ilustrasi teknis, ikon, rasio, dan alt text.
+  - [ ] Memverifikasi aset aktual, lisensi, crop, dan persetujuan pemilik; tidak menggunakan placeholder sebagai aset final.
+- [x] **2.7 — Spesifikasi dan dokumentasi**
+  - [x] Membuat `docs/design/ART-DIRECTION-DESIGN-SYSTEM.md`.
+  - [x] Mencatat keputusan awal, batasan, acceptance criteria, dan hubungan ke PRD.
+  - [x] Menetapkan hubungan sistem desain dengan block/frontmatter PRD tanpa mengasumsikan component atau props baru.
 
 ### Keluaran wajib
 
-- Dokumen art direction/design system di `docs/`.
-- Token dan aturan desain yang siap diterapkan.
-- Referensi visual dan spesifikasi responsif.
+- `docs/design/ART-DIRECTION-DESIGN-SYSTEM.md`
+- Token tipografi, layout, spacing, radius, dan elevation pada `src/styles/global.css`.
+- Pedoman visual, media, responsive behavior, dan penerapan lintas halaman.
 
 ### Gate Tahap 2
 
-- [ ] Identitas visual konsisten dengan palet yang telah disepakati.
-- [ ] Tipografi dan layout memiliki aturan jelas.
-- [ ] Token tidak menduplikasi atau bertentangan dengan sumber warna kanonis.
-- [ ] Semua keputusan desain penting terdokumentasi.
-- [ ] Spesifikasi dapat diterapkan lintas halaman.
+- [x] Identitas visual konsisten dengan palet kanonis.
+- [x] Tipografi baseline, skala, layout, grid, dan spacing memiliki aturan jelas.
+- [x] Token nonwarna tersedia dan tidak menduplikasi warna kanonis.
+- [x] Keputusan desain penting terdokumentasi dan dapat diterapkan lintas halaman.
+- [~] Font brand final dan aset berlisensi belum tersedia; system stack dan arah media menjadi baseline sementara.
+- [ ] Contrast check serta responsive visual review pada rendered UI selesai.
 
 ---
 
@@ -215,6 +216,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 **Status:** Not started  
 **Tujuan:** membuat komponen presentasi reusable dan aksesibel sebagai fondasi halaman.
+
+**Urutan implementasi block:** pekerjaan block dimulai pada Tahap 3/8 (registry, strict props schema, renderer, schema pairing, dan test). Penerapan block dalam komposisi homepage dimulai Tahap 4/8. Block tambahan untuk template halaman lain dikerjakan pada Tahap 5/8. Semua konten dan urutan section tetap bersumber dari Markdown/frontmatter sesuai PRD.
 
 ### Checklist pekerjaan
 
@@ -247,10 +250,21 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [ ] Uji keyboard/focus dan responsive behavior.
   - [ ] Tambahkan test regresi untuk perilaku penting.
 
+### 3.8 — Block registry dan renderer berbasis frontmatter
+
+- [ ] Audit seluruh block yang benar-benar dibutuhkan oleh empat collection aktif dan IA.
+- [ ] Cocokkan nama component dengan kontrak PRD dan dokumentasikan keputusan adopsi/penyempitan pada registry proyek.
+- [ ] Definisikan strict props schema per block (required/optional, tipe, nested props, dan validasi).
+- [ ] Petakan setiap key `component` ke Astro renderer eksplisit.
+- [ ] Definisikan pasangan block–Schema.org yang diizinkan; schema block opsional dan hanya digunakan jika relevan dengan konten yang terlihat.
+- [ ] Tolak component/props yang tidak dikenal; jangan gunakan silent fallback.
+- [ ] Pertahankan urutan block sesuai array frontmatter dan ID block unik di dalam dokumen.
+- [ ] Tambahkan test registry, props, schema pairing, dan rendering setiap block yang diadopsi.
+
 ### Keluaran wajib
 
 - Komponen dan layout global pada `src/components/` dan `src/layouts/` sesuai arsitektur proyek.
-- Dokumentasi komponen dan test relevan.
+- Project block registry, block renderer, dokumentasi komponen, dan test relevan.
 
 ### Gate Tahap 3
 
@@ -584,7 +598,7 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 |---|---|---|---|---|
 | 2026-12-04 | Roadmap | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Menambahkan roadmap dan checklist pelacakan | File diverifikasi pada branch main |\n| 2026-12-04 | Tahap 1/8 — audit | `0b1a00160efb005a7d6f176f70dd87a2b509784e` | Menerbitkan audit frontend statis | File audit dibaca ulang dari main |\n| 2026-12-04 | Tahap 1/8 — tracking | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Mengisi checklist awal berdasarkan bukti audit | Checklist diverifikasi pada main |\n| 2026-12-04 | ADR-001 | `57812260f27e8f26c1756d0df159c09bb27addf9` | Mencatat konflik scope collection dan opsi keputusan | ADR dibuat; status Pending approval |\n| 2026-12-04 | Audit lanjutan | `4af7d701668ab3d64574fba82f219f8f9bc8f8d6` | Menambahkan temuan PRD, lockfile, dan CI | Audit dibaca ulang dari main |\n| 2026-12-04 | CI dan smoke route | `33962c9a0d471dbdf5e769bd94b2148a69486dfa` | Menambahkan workflow quality gates dan memperbaiki script smoke:routes yang hilang | File diverifikasi di main; workflow run dipantau |\n| 2026-12-04 | Scope implementation | `142ff3c7033097cc594baaad6be47a5bcada8cd4` | Membatasi collection aktif ke empat jenis dan menguji route manifest 22 path | Source/test berubah; hasil CI menunggu |\n| 2026-12-04 | Archive and ID registry | `273ec1f04eeda7b7d70d038fe1249e7d048809b3` | Mengarsipkan seed non-publik dan mencatat ID aktif/arsip | Delapan seed dipertahankan di docs/archive; registry path diverifikasi |\n| 2026-12-04 | npm lockfile sync | `e9e6336ff443e09bc39803e6a04d91551359791e` | Meregenerasi package-lock.json melalui CI | Root dependencies Tailwind tercatat; lockfile terverifikasi |\n| 2026-12-04 | npm clean install | `dbfc589ae5d20846bf5a16efecb8520480710ef7` | Menetapkan npm@10.9.0, menghapus pnpm lock, dan mengubah CI ke npm ci | Workflow quality run sukses |\n| 2026-12-04 | Audit follow-up | `f56c337a1aa60b2132bf96e94b79b8f4ce483ff5` | Mencatat status pasca implementasi dan bukti CI | Audit follow-up tersedia |\n| 2026-12-04 | Technical Architecture | `e2b0575ac127339fa2deb5f4ff6326780c4fb088` | Memutakhirkan package manager dan Node CI baseline | Architecture mencatat npm 10.9.0 dan Node 22.12.0 |\n| 2026-12-04 | ADR-001 | `46ac7601ce998b835da48dc73ca973607be84b2a` | Mengadopsi empat collection dan mencatat implementasi/arsip | Status Adopted; delapan seed dipindahkan ke arsip, ID dipertahankan |
 
-### 6.2 Log keputusan dan blocker
+| 2026-12-04 | Tahap 2/8 — art direction | `c66bce2cbe07ecaf116be83590bc1300157f1963` dan `2fe3c4f85ac5edbec256c1c7fbe2249a42c1cdc9` | Menetapkan art direction, design system, dan token nonwarna | Dokumen dan CSS diverifikasi; quality workflow menunggu hasil commit terakhir |\n\n### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
 |---|---|---|---|
@@ -608,4 +622,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |\n| 1.2.0 | 2026-12-04 | Menambahkan workflow CI, route smoke script, mengadopsi empat collection sesuai IA, dan memperbarui blocker/checklist berdasarkan eksekusi aktual. |\n| 1.3.0 | 2026-12-04 | Menerapkan scope empat collection pada konfigurasi Astro, validator, route resolver, loader, dan tests; mengarsipkan seed article/category serta memperbarui registry ID. |\n| 1.4.0 | 2026-12-04 | Menetapkan npm tunggal, meregenerasi package-lock melalui CI, menghapus pnpm-lock, beralih ke npm ci, dan membuktikan seluruh quality gates lulus pada GitHub Actions. |\n| 1.5.0 | 2026-12-04 | Memperbarui status roadmap dari hasil CI aktual, memperbaiki checklist historis yang sudah resolved, dan mencatat tindak lanjut audit serta technical architecture. |
+| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |\n| 1.2.0 | 2026-12-04 | Menambahkan workflow CI, route smoke script, mengadopsi empat collection sesuai IA, dan memperbarui blocker/checklist berdasarkan eksekusi aktual. |\n| 1.3.0 | 2026-12-04 | Menerapkan scope empat collection pada konfigurasi Astro, validator, route resolver, loader, dan tests; mengarsipkan seed article/category serta memperbarui registry ID. |\n| 1.4.0 | 2026-12-04 | Menetapkan npm tunggal, meregenerasi package-lock melalui CI, menghapus pnpm-lock, beralih ke npm ci, dan membuktikan seluruh quality gates lulus pada GitHub Actions. |\n| 1.5.0 | 2026-12-04 | Memperbarui status roadmap dari hasil CI aktual, memperbaiki checklist historis yang sudah resolved, dan mencatat tindak lanjut audit serta technical architecture. |\n| 1.6.0 | 2026-12-04 | Menambahkan art direction/design system dan token tipografi/layout; memperbarui checklist Tahap 2 serta menetapkan kapan block registry dan penerapan block dimulai. |
