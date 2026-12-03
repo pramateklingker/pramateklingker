@@ -78,3 +78,8 @@ Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat
 ### Pembaruan status favicon dan metadata visual
 
 Kandidat favicon dan web manifest pada host www serta non-www belum dapat dibaca; statusnya tetap belum diketahui. CSS/font/warna belum terukur. Tahap 3/5 masih berlangsung dan tidak ada nilai visual yang ditebak.
+
+
+### Pembaruan audit pola pengulangan konten (3 Desember 2026)
+
+Pemeriksaan ulang homepage ID/EN menunjukkan dua kelompok layanan pada hasil ekstraksi. Halaman Sertifikasi ID/EN juga menampilkan kelompok kategori dan daftar dokumen berulang. Ini dicatat sebagai pengulangan pada struktur yang diekstrak, bukan bukti duplikasi visual. Perlu screenshot desktop/mobile dan uji interaksi kategori untuk memastikan perilaku sebenarnya. Tahap 3/5 tetap berjalan.
