@@ -141,3 +141,25 @@ Pemeriksaan isi dokumen terindeks mengungkap:
 - Dokumen ISO 9001 yang nama file tampilan mengandung KAN/UKAS teridentifikasi dari isi PDF sebagai sertifikat Bureau Veritas (ID006523 dan ID006522) pada pemeriksaan sebelumnya. Verifikasi label penerbit dengan pemilik sebelum membuat kartu dokumen.
 
 Status: metadata dan tautan dokumen telah diinventarisasi, tetapi pemeriksaan legal, salinan final, hak reproduksi, dan persetujuan pemilik tetap terbuka.
+
+ 
+## 8. Target unduhan yang berhasil diverifikasi langsung (3 Desember 2026)
+
+### Amendemen lampiran akreditasi
+Nama pada halaman ID: LP 1655 IDN (L) AMD1_2026.pdf  
+Target aktual: https://pramatek.co.id/storage/certificate_files/LNXTA1mNW9kKwmDHIxU89KWm474DOZPzyaBvieqc.pdf  
+Tipe: PDF, 7 halaman.  
+Nomor akreditasi: LP-1655-IDN.  
+Amendemen ke-1 ditetapkan 27 Februari 2026. Masa berlaku akreditasi tertulis 30 April 2025 sampai 28 April 2030. Dokumen menyebut menggantikan lampiran sertifikat akreditasi LP-1655-IDN dan Supl-1. Ini lampiran/amendemen ruang lingkup, bukan otomatis sertifikat induk baru. Ada ketentuan reproduksi KAN yang perlu diperhatikan.
+
+### PJK3 pada halaman EN
+Nama file: SKP PJK3 Pramatek 2025.pdf  
+Target aktual: https://pramatek.co.id/storage/certificate_files/9JvDbobeWiIFFaahGE5fbVS2dTBy26oLoA88zjvg.pdf  
+Tipe: PDF, 1 halaman pada tautan EN.  
+Isi: penunjukan PT Pramatek Andal Analitika sebagai PJK3 bidang Lingkungan Kerja dan Bahan Berbahaya, ditetapkan 10 Juli 2025, berlaku dua tahun sejak penetapan. Halaman ID yang diperiksa pada hari yang sama menampilkan “Tidak ada berkas” untuk kategori PJK3, sedangkan EN menampilkan PDF dan JPG pendamping.
+
+### ISO 9001 pada halaman EN
+- Nama tampilan file KAN: target https://pramatek.co.id/storage/certificate_files/YJRHPXvOR7DIPwaO1lAEWCVsBGpOBUOi9tkeiddM.pdf. Isi: Bureau Veritas Indonesia, sertifikat ID006523, ISO 9001:2015, expiry 17 Desember 2028.
+- Nama tampilan file UKAS: target https://pramatek.co.id/storage/certificate_files/DHioKFQVr0jsHBwW2WYV9taLfSAVfuQVumW2etwL.pdf. Isi: Bureau Veritas Certification Holding SAS - UK Branch, sertifikat ID006522, ISO 9001:2015, expiry 17 Desember 2028.
+
+Label nama file KAN/UKAS tidak boleh dijadikan dasar identifikasi penerbit; isi PDF menyebut Bureau Veritas. Konfirmasi pemilik diperlukan sebelum menamai ulang kategori/dokumen.
