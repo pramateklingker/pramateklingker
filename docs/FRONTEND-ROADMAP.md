@@ -239,8 +239,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [ ] Pindahkan identitas dan informasi kontak footer ke konfigurasi organisasi yang telah diverifikasi.
 - [~] **3.5 — Komponen dasar**
   - [x] Terapkan primitive awal hero, service card/list, CTA, rich text, dan contact panel.
-  - [ ] Ekstrak Button, Link, Card, SectionHeading, Divider, dan Container reusable.
-  - [ ] Tambahkan breadcrumb serta form field hanya pada halaman yang membutuhkannya.
+  - [x] Ekstrak Container, SectionHeading, ServiceCard, dan ButtonLink sebagai komponen reusable serta gunakan pada BlockRenderer.
+  - [ ] Tambahkan Divider/Breadcrumb dan form field hanya pada halaman yang membutuhkannya.
 - [~] **3.6 — Komponen media**
   - [x] Terapkan media hero dengan alt text, eager loading, dan decoding eksplisit.
   - [ ] Bangun pola picture/srcset responsif dan strategi ukuran media.
@@ -263,7 +263,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Dokumentasikan project Block & Schema Registry serta adapter `serviceIds` yang spesifik proyek.
   - [x] Tambahkan pemeriksaan referensi service-list dan CTA ke dokumen target dengan locale yang sama.
   - [~] Block-level Schema.org belum diaktifkan untuk lima block ini; perluasan hanya dilakukan setelah pasangan type, mapping, dan test disetujui.
-  - [x] Unit test registry/schema, content validation, Astro check, dan production build lulus pada commit `8f4cca9d879d8b25d9419831f788e131817c5c54`.
+  - [x] Unit test registry/schema dan UI shell, content validation, Astro check, serta production build lulus pada commit `eac2528de2ab4fbc8bb344f750b703d3e4dafd91`.
   - [ ] Render/browser test dan keyboard/visual QA masih menunggu.
 
 ### Keluaran wajib
@@ -284,7 +284,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
 - [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
-- [x] Quality gates CI lulus pada commit `8f4cca9d879d8b25d9419831f788e131817c5c54` (run `47207101082`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
+- [x] Quality gates CI lulus pada commit `eac2528de2ab4fbc8bb344f750b703d3e4dafd91` (run `47207592576`); perubahan dokumentasi setelah commit tersebut tetap memicu pemeriksaan ulang.
 - [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
@@ -638,6 +638,8 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — shared content typing | `2df4c06e1cd10c3c6c77c9d5e30145c0fdadc7ce`, `51c2a606ebef89af48dd18a3cf4de609046552b5`, `fdd2f183c7c28c0dd08c9899b46f11d180a8a6e0`, `c5c6deadfdf7bee052941da09067f23c9632091d` | Menyamakan tipe props navigasi/layout dengan model ContentDocument yang dipakai loader | Source dibaca ulang; CI queued |
 
 | 2026-12-04 | Tahap 3/8 — quality verification | `8f4cca9d879d8b25d9419831f788e131817c5c54` | Memperbaiki regression test setelah shell dipindahkan dari index ke layout/component; seluruh gate lulus: npm ci, npm test (44/44), validate (26 dokumen, 22 route, 0 issue), Astro check, dan build | [GitHub Actions run 47207101082](https://github.com/pramateklingker/pramateklingker/actions/runs/47207101082) sukses |
+| 2026-12-04 | Tahap 3/8 — reusable UI primitives | `08189961683fd13f8c2bf12d569198eaa8c42545`, `8f6b406119cacf6e3396c858c404ae8fd02ef4c1`, `d84737666ae66ee7948e7ec7b57672216a3498ea`, `fea9608cfca03ac30831aebae77af124eb1112ba`, `ada20128692aed9606ba477815c3b9590d100da7`, `3806fd0a1b3d928e296bccd7cb482ac5eec044ec`, `585c245814985bcdc2099d96ceac563ea05ceaf4` | Menambahkan Container, SectionHeading, ServiceCard, ButtonLink, mengintegrasikan ke BlockRenderer, dan menjaga kontras CTA | Source terverifikasi; CI berikutnya lulus |
+| 2026-12-04 | Tahap 3/8 — UI regression test | `eac2528de2ab4fbc8bb344f750b703d3e4dafd91` | Memperbarui test agar mengikuti pemisahan homepage ke layout, navigasi, block renderer, dan UI primitives | [GitHub Actions run 47207592576](https://github.com/pramateklingker/pramateklingker/actions/runs/47207592576) sukses: 44/44 tests, 26 dokumen, 22 routes, 0 issues, Astro check, build |
 ### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
@@ -677,3 +679,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 1.7.0 | 2026-12-04 | Memulai Tahap 3; membangun project block registry, strict frontmatter schemas, Astro renderer, cross-reference validation, tests, dan dokumentasi registry. |
 | 1.8.0 | 2026-12-04 | Menambahkan SiteLayout reusable, header/footer berbasis menu Markdown, navigasi desktop/mobile, dan memperbarui checklist Tahap 3. |
 | 1.9.0 | 2026-12-04 | Mencatat hasil quality gates Tahap 3: 44/44 test, validasi 26 dokumen/22 route tanpa issue, Astro check, dan build berhasil; menandai item CI yang telah terbukti. |
+| 2.0.0 | 2026-12-04 | Menambahkan komponen UI reusable yang dipakai renderer, memperbarui checklist 3.5, dan mencatat CI ulang yang lulus pada 44/44 test. |
