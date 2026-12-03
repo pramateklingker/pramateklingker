@@ -24,7 +24,7 @@ const getPageUrl = (pageId?: number) => {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo?.title || data?.title || 'PT Pramatek Andal Analitika'}</title>
-    <meta name="description" content={seo?.description || data?.description || ''} />
+    <meta name="description" content={String(seo?.description || data?.description || '')} />
   </head>
   <body>
     <a href="#main" class="skip-link">Lewati ke konten utama</a>
