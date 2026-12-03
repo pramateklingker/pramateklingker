@@ -285,3 +285,24 @@ Sumber halaman untuk lima pasangan:
 - https://pramatek.co.id/en/services/greenship-building-assessment
 - https://pramatek.co.id/services/rohs-soc-test
 - https://pramatek.co.id/en/services/rohs-soc-testing
+
+
+## 12. Pasangan aset hero layanan ID–EN (3 Desember 2026)
+
+Tautan gambar pada masing-masing halaman ID dan EN diperiksa langsung. Matriks pasangan URL:
+
+| Layanan | URL hero ID | URL hero EN |
+|---|---|---|
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/SH5CYcMHp7WaxVECu5NBZyJE7AgrnmPFpsXZkGCK.webp | https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp |
+| Laboratorium Lingkungan | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp |
+| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp | https://pramatek.co.id/storage/services/3ifiZf6xwSRsahfrWJsiIoOebFgC9QI2EsFwgYpK.webp |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/ZmHfAfTcp0rbquqL05bXagYgENcLTnRGgVCQUTMu.webp | https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp |
+| Biomonitoring | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp |
+| Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp |
+| RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp | https://pramatek.co.id/storage/services/YC2l1iG3fQpftrkoMqazqPq1R48kepbNaPu5tQXo.webp |
+
+Tiga pasangan menggunakan URL yang sama (Laboratorium, Biomonitoring, Greenship). Empat pasangan memakai URL berbeda tetapi adegan foto tampak sepadan (Konsultasi, Pemantauan Air Limbah, Riksa Uji K3, RoHS & SoC).
+
+Dua hash IRWq... dan mirS... yang sebelumnya sempat dianggap kandidat URL lama ternyata merupakan target gambar EN untuk Konsultasi dan Riksa Uji K3. Keduanya tetap bagian inventaris, bukan dihapus sebagai aset usang.
+
+Status: **7/7 pasangan URL hero layanan ID–EN ditemukan; 7/7 gambar ID dan 7/7 gambar EN berhasil dilihat**. Penilaian “sepadan” hanya berdasarkan tampilan foto, bukan pemeriksaan kesamaan byte. Dimensi, ukuran file, crop mobile, dan hak penggunaan masih perlu verifikasi.
