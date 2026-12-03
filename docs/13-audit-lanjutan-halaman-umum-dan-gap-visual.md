@@ -318,3 +318,8 @@ Tindak lanjut:
 - [ ] Verifikasi urutan slide sebenarnya pada browser, termasuk autoplay dan kontrol.
 - [ ] Konfirmasi apakah copyright 2024 memang dipertahankan.
 
+
+ 
+## 19. Koreksi aset gambar Profil Perusahaan (3 Desember 2026)
+
+Klik gambar “Tentang Kami” dari halaman ID dan EN mengarah ke URL identik: https://pramatek.co.id/assets/image/about-us-image.webp. Gambar menampilkan dua personel di depan signage Pramatek dan ornamen gelombang biru/toska. URL sebelumnya yang tercatat pada inventaris lama (/storage/landing-page/about-us/...) tidak menjadi target gambar aktual pada kedua halaman saat pemeriksaan. Detail dan koreksi referensi aset dicatat di docs/04. Tidak ada pasangan aset terpisah per bahasa untuk banner profil.
