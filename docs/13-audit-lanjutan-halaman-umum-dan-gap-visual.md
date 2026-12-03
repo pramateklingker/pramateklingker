@@ -1,0 +1,130 @@
+# Audit Lanjutan Halaman Umum dan Gap Visual
+
+Tanggal pemeriksaan: 3 Desember 2026  
+Tahap: **Tahap 3/5 — Audit visual, aset, dan multilingual**  
+Branch: `main`
+
+Dokumen ini melengkapi audit pada `docs/03-audit-visual-dan-layout.md` dan `docs/11-pemetaan-multilingual-dan-aset-layanan.md`. Pemeriksaan dilakukan melalui halaman publik yang dapat dibuka dan ekstraksi struktur/teks; bukan inspeksi screenshot atau browser DevTools.
+
+## 1. Profil perusahaan — perbandingan ID dan EN
+
+Sumber:
+- ID: https://pramatek.co.id/about-us
+- EN: https://www.pramatek.co.id/en/about-us
+
+Kedua halaman memuat bagian utama yang sepadan:
+- Profil Perusahaan / Company Profile
+- Visi & Misi / Vision & Mission
+- Core Value(s)
+- Mengapa Kami? / Why Choose Us?
+- Komitmen / Our Commitments
+
+Versi ID memuat empat nilai inti: Integrity & Akurasi, Kepatuhan Regulasi, Keberlanjutan, Kolaborasi & Pembelajaran. Versi EN memuat padanan: Integrity & Accuracy, Regulatory Compliance, Sustainability, Collaboration & Continuous Learning.
+
+### Perbedaan yang perlu ditindaklanjuti
+
+Pada halaman ID, uraian di bawah **Ketidakberpihakan** sama dengan uraian **Kerahasiaan Informasi**: keduanya menyebut perlindungan data dan dokumen klien serta penggunaan sesuai tujuan yang disetujui.
+
+Pada halaman EN, uraian **Impartiality** berbeda: menjelaskan objektivitas proses pengujian dan konsultasi agar hasil akurat, transparan, dan dapat dipercaya. Uraian **Responsible Governance** pada EN menjelaskan proses kerja yang konsisten, terstruktur, dan akuntabel.
+
+Dengan demikian, terdapat indikasi kuat bahwa teks komitmen ID tidak sepadan dengan pembagian makna pada EN, dan kemungkinan terjadi salah-tempat/salin-tempel pada konten ID. Ini bukan izin untuk mengubah teks secara otomatis. **Minta pemilik mengesahkan redaksi final setiap komitmen dalam kedua bahasa.**
+
+Halaman EN juga memuat lima komitmen: Information Confidentiality, Impartiality, Responsible Governance, OHS & Environmental Commitment, Ethics & Anti-Bribery. Halaman ID memuat lima heading padanan yang sama.
+
+Temuan lain:
+- Paragraf “Why Choose Us?” dan “Our Commitments” memiliki struktur yang sepadan secara umum.
+- Ada typo yang tampak pada ekstraksi ID, “menentuakan” dalam uraian Analisis Komprehensif; konfirmasi koreksi editorial sebelum publikasi.
+- Nama bagian “Core Value” (ID) dan “Core Values” (EN) berbeda bentuk tunggal/jamak; bukan isu substantif, tetapi dapat diseragamkan.
+
+## 2. Halaman kontak — parity ID dan EN
+
+Sumber:
+- ID: https://pramatek.co.id/contact-us
+- EN: https://pramatek.co.id/en/contact-us
+
+Kedua halaman menunjukkan struktur dan field yang sepadan:
+1. Visual pengenal halaman kontak.
+2. Judul: “Hubungi kami” / “Contact Us”.
+3. Kalimat pengantar form.
+4. Nama / Name.
+5. Alamat Email / Email Address.
+6. Nomor telepon / Phone Number.
+7. Pesan / Message.
+8. Tombol Kirim / Submit.
+9. Alamat kantor.
+10. Embed Google Maps.
+11. Nomor telepon, WhatsApp, email.
+12. Footer dan aset sertifikasi.
+
+Kalimat pengantar EN menyatakan bahwa tim akan menanggapi inquiry sesegera mungkin; maknanya sepadan dengan versi ID.
+
+Tidak ada bukti dari ekstraksi halaman bahwa form benar-benar mengirim pesan. Backend, validasi, anti-spam, pesan sukses/gagal, dan penyimpanan data belum diuji. Jangan menganggap tombol Submit/Kirim berfungsi hanya karena terlihat.
+
+Urutan aset sertifikasi pada footer yang diekstrak berbeda antar bahasa:
+- ID: ISO/IEC 17025, ISO 9001, Registrasi Laboratorium Lingkungan, PJK3.
+- EN: ISO/IEC 17025, PJK3, Registrasi Laboratorium Lingkungan, ISO 9001.
+
+Perbedaan urutan juga tampak pada homepage. Karena metode yang digunakan mengekstrak urutan DOM/link, belum dipastikan apakah urutan tersebut sama dengan urutan visual di browser.
+
+## 3. Beranda ID dan EN — pengamatan ulang
+
+Sumber:
+- ID: https://pramatek.co.id/
+- EN: https://www.pramatek.co.id/en
+
+Temuan yang dapat diamati:
+- Kedua versi memiliki kelompok navigasi tujuh layanan, logo, pilihan bahasa, tiga gambar hero, gambar About Us, ringkasan profil, tujuh layanan, CTA, footer, informasi kontak, dan empat gambar sertifikasi.
+- Ekstraksi halaman ID mencatat tiga gambar hero dalam urutan 1, 2, 3; ekstraksi EN mencatat 3, 2, 1.
+- Kedua halaman menampilkan ulang kelompok tujuh layanan pada bagian lebih bawah di hasil ekstraksi teks.
+
+Batas interpretasi:
+- Urutan image dalam DOM/ekstraksi tidak membuktikan urutan tayang slider. Perlu inspeksi browser untuk memastikan slide awal, autoplay, navigasi, dan transisi.
+- Pengulangan kelompok layanan dalam hasil ekstraksi tidak membuktikan bahwa pengunjung melihat duplikasi; bisa jadi section terpisah atau markup responsif.
+- Urutan aset footer juga perlu diverifikasi secara visual.
+
+## 4. Pemeriksaan metadata visual — status
+
+Belum ada data terukur untuk:
+- CSS stylesheet dan computed styles.
+- Font family, font weight, dan sumber font (`@font-face`, Google Fonts, atau lainnya).
+- Palet warna HEX/RGB.
+- Ikon dan library ikon.
+- Favicon, web manifest, dan apple touch icon.
+- Dimensi piksel, ukuran byte, rasio aspek, `srcset`/`sizes`, dan varian gambar mobile.
+- Screenshot desktop dan mobile.
+- Breakpoint, sticky header, dropdown, menu hamburger, slider controls, hover/focus, dan reduced motion.
+
+URL kandidat `/favicon.ico` dan `/apple-touch-icon.png` yang sebelumnya dicoba tidak berhasil dibuka melalui alat pemeriksaan. Status favicon tetap **belum diketahui**; kegagalan pada dua URL kandidat bukan bukti favicon tidak tersedia.
+
+Akses halaman publik melalui ekstraksi teks tidak memberikan stylesheet mentah atau computed style. Karena itu tidak ada nilai warna/font yang akan ditebak dari logo atau tampilan yang tidak terlihat.
+
+## 5. Checklist gap yang masih terbuka pada Tahap 3/5
+
+- [ ] Ambil screenshot homepage desktop (mis. 1440px) dan mobile (mis. 390px).
+- [ ] Ambil screenshot halaman profil, sertifikasi, kontak, dan minimal satu halaman detail layanan pada desktop/mobile.
+- [ ] Periksa CSS, computed styles, font, palet warna, ikon, favicon, manifest.
+- [ ] Periksa interaksi dropdown desktop dengan mouse/keyboard.
+- [ ] Periksa navigasi mobile/hamburger.
+- [ ] Periksa hero slider: slide awal, autoplay, dots/panah, swipe, transisi, teks.
+- [ ] Ukur dimensi, byte, rasio, format aktual, alt text, dan crop semua aset utama.
+- [ ] Verifikasi urutan visual slide hero dan empat sertifikasi footer pada ID/EN.
+- [ ] Minta persetujuan redaksi komitmen profil ID–EN, termasuk uraian Ketidakberpihakan dan Tata Kelola.
+- [ ] Minta persetujuan redaksi typo “menentuakan” pada profil ID.
+- [ ] Uji form kontak dengan prosedur aman yang disetujui pemilik, atau dapatkan spesifikasi backend dari pemilik.
+- [ ] Konfirmasi hak penggunaan ulang logo, foto, ikon, dan dokumen sertifikasi.
+
+## 6. Ringkasan status
+
+| Area | Status |
+|---|---|
+| Pasangan URL 11 kelompok halaman utama | Ditemukan |
+| Parity teks tujuh halaman detail layanan | Dibandingkan |
+| Profil ID–EN | Struktur utama sepadan; gap redaksi komitmen ditemukan |
+| Kontak ID–EN | Struktur dan field sepadan; backend belum diuji |
+| Homepage ID–EN | Struktur utama sepadan; urutan hero/footer perlu verifikasi visual |
+| CSS/font/warna/ikon/favicon | Belum terukur |
+| Screenshot desktop/mobile | Belum tersedia |
+| Metadata ukuran aset | Belum terukur |
+| Hak penggunaan aset | Perlu persetujuan pemilik |
+
+Tahap 3/5 tetap **SEDANG DIKERJAKAN**. Tidak ada temuan visual pixel-level yang diklaim tanpa screenshot atau inspeksi browser yang dapat diverifikasi.
