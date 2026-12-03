@@ -41,10 +41,17 @@ Mengubah hasil riset Tahap 1/5–4/5 menjadi paket spesifikasi proyek yang dapat
 Status: **In progress — draft tersedia, menunggu konfirmasi pemilik pada keputusan bisnis yang tidak dapat disimpulkan dari situs publik.**
 
 ### 5.2/5 — Intent, model konten & IA
-Belum dimulai.
+- [x] Intent map dan keputusan gabung/pisah disusun.
+- [x] Route manifest 22 path ID–EN ditulis berdasarkan URL yang telah ditemukan.
+- [x] Navigasi, footer, breadcrumb, internal linking, indexability awal, dan kebijakan redirect dicatat.
+- [x] Collection inti, sumber kebenaran, matriks relasi, serta kandidat extension ditetapkan.
+- [x] Registry ID global disiapkan tanpa mengarang/mengalokasikan ID sebelum authoring.
+- [ ] Persetujuan owner atas menu, pasangan bahasa, canonical host, trailing slash, dan fallback.
+
+Status: **Selesai sebagai draft arsitektur; keputusan owner dan alokasi ID tetap menjadi gate authoring/validasi.**
 
 ### 5.3/5 — Editorial & technical architecture
-Belum dimulai.
+**Berjalan berikutnya.** Keluaran: content governance, kontrak editorial/field extension, arsitektur teknis Astro dan daftar ADR.
 
 ### 5.4/5 — PRD, acceptance & traceability
 Belum dimulai.
@@ -67,3 +74,4 @@ Belum dimulai.
 
 - 2026-12-03: Tahap 5/5 dibuka setelah Tahap 4/5 ditutup. 5.1/5 dimulai; baseline dan template PRD diperiksa.
 - 2026-12-03: Draft Project Brief dibuat sebagai keluaran awal 5.1/5. Belum ada persetujuan pemilik; tidak ada implementasi kode.
+\n- 2026-12-03: Sub-tahap 5.2/5 menghasilkan intent map, 22-route manifest ID–EN, navigasi/internal linking, model empat collection inti, matriks relasi, dan registry ID kosong. Draft lengkap; persetujuan owner serta alokasi ID belum dilakukan. Berikutnya 5.3/5.\n
