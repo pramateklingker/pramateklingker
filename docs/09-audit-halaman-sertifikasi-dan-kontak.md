@@ -94,3 +94,18 @@ Halaman ID masih menampilkan “Tidak ada berkas” untuk PJK3. Ini bukan sekada
 Rujukan metadata dokumen dan URL target EN ditambahkan ke docs/10-inventaris-tautan-unduhan.md.
 
 Sumber: https://www.pramatek.co.id/en/certificate dan https://www.pramatek.co.id/en/contact-us.
+ 
+## 6. Revalidasi konten legal dokumen (3 Desember 2026)
+
+Pemeriksaan ulang ekstraksi PDF yang ditautkan/tersedia publik menambahkan catatan penting:
+- Registrasi KLH 2025: surat ditujukan kepada PT Pramatek Andal Analitika, tetapi butir 2 menyebut “PT. Jababeka Infrastruktur”; lampiran halaman 3 mengekstrak nama laboratorium sebagai “PT. Pramatek Andai Analitika”. Nomor registrasi juga perlu dicocokkan visual karena hasil ekstraksi menunjukkan variasi karakter. Tandai sebagai anomali dokumen untuk konfirmasi pemilik/penerbit, bukan kesimpulan legal.
+- Sertifikat KAN LP-1655-IDN yang lama mencantumkan masa berlaku hingga 21 Juni 2027. Sertifikat tersebut menyatakan reproduksi sebagian tidak diperbolehkan tanpa izin tertulis KAN. Halaman ID juga mencantumkan file baru bernama LP 1655 IDN (L) AMD1_2026.pdf, tetapi pencarian persis pada pemeriksaan ini belum menemukan salinan yang dapat dibaca. Jangan memakai versi lama sebagai pengganti sebelum versi AMD1 diperiksa.
+- SKP PJK3 yang terindeks ditetapkan 10 Juli 2025 dan berlaku dua tahun sejak penetapan. Status terbaru perlu dikonfirmasi sebelum menampilkan label “berlaku”.
+- Dokumen ISO 9001 dengan nama file yang menyebut KAN/UKAS sebelumnya telah diekstrak sebagai sertifikat Bureau Veritas bernomor ID006523 dan ID006522. Nama file tampilan tidak boleh dipakai untuk menyimpulkan penerbit sertifikat; minta pemilik memverifikasi dokumen final.
+
+### Tindak lanjut
+- [ ] Konfirmasi dan/atau koreksi resmi PDF Registrasi KLH kepada pemilik/penerbit.
+- [ ] Dapatkan dan periksa visual PDF AMD1_2026 yang benar.
+- [ ] Konfirmasi status PJK3 dan dokumen terbaru.
+- [ ] Konfirmasi nama badan sertifikasi yang benar untuk dua sertifikat ISO 9001.
+- [ ] Periksa hak reproduksi/penayangan sertifikat KAN sebelum menyalin ke situs baru.
