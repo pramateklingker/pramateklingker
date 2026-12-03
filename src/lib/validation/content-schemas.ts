@@ -11,7 +11,7 @@ import {
   slugSchema,
 } from './common';
 
-export type ContentKind = 'homepage' | 'menu' | 'page' | 'service' | 'article' | 'category';
+export type ContentKind = 'homepage' | 'menu' | 'page' | 'service';
 
 const baseIdentity = {
   id: positiveIntSchema,
@@ -119,8 +119,6 @@ export const contentSchemas: Record<ContentKind, z.ZodTypeAny> = {
   menu: menuSchema,
   page: pageSchema,
   service: serviceSchema,
-  article: articleSchema,
-  category: categorySchema,
 };
 
 export function parseContent(kind: ContentKind, data: unknown) {
