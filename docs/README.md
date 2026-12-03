@@ -73,3 +73,8 @@ Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat
 - Tiga pasangan memakai URL sama; empat pasangan memakai URL berbeda dengan foto/adegan yang tampak sepadan.
 - Koreksi atribusi URL dan matriks pasangan tercatat di docs/04 dan docs/11.
 - Tahap 3/5 masih berjalan karena audit screenshot responsif, CSS/font/warna/favicon, metadata file, interaksi, dan hak penggunaan belum tuntas.
+
+
+### Pembaruan status favicon dan metadata visual
+
+Kandidat favicon dan web manifest pada host www serta non-www belum dapat dibaca; statusnya tetap belum diketahui. CSS/font/warna belum terukur. Tahap 3/5 masih berlangsung dan tidak ada nilai visual yang ditebak.
