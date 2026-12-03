@@ -740,7 +740,6 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 3.0.0 | 2026-12-04 | Mencatat merge PR #4, memperbarui Service Authoring Guide agar sesuai registry aktif, dan menetapkan arsitektur modular block-driven untuk layanan; implementasi block baru masih pending. |
 | 3.1.0 | 2026-12-04 | Membuat halaman layanan Indonesia pertama dari hasil riset dengan block aktif `rich-text` dan `cta`, menghapus placeholder image, menambahkan CTA internal, dan memperbarui checklist Tahap 5/8; CI, terjemahan EN, persetujuan konten, dan browser QA masih pending. |
 | 3.2.0 | 2026-12-04 | Mencatat merge PR #5 ke main, hasil quality gates sukses pada PR run #161 dan push run #162, serta memperbarui status checklist dan commit implementasi. |
-| 3.1.0 | 2026-12-04 | Membuat halaman layanan Indonesia pertama dari hasil riset dengan block aktif `rich-text` dan `cta`, menghapus placeholder image, menambahkan CTA internal, dan memperbarui checklist Tahap 5/8; CI, terjemahan EN, persetujuan konten, dan browser QA masih pending. |
 
 ## 9. Pembaruan setelah PR #4 dan keputusan arsitektur layanan
 
