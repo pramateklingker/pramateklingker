@@ -1,27 +1,11 @@
-import { getCollection } from 'astro:content';
 import type { Locale } from '../validation/common';
-import type { ContentKind } from '../validation/content-schemas';
 import type { ContentDocument, RouteEntry } from './types';
 import { buildRouteManifest } from './routes';
-
-const KINDS: ContentKind[] = ['homepage', 'menu', 'page', 'service', 'article', 'category'];
+import { validateContent } from '../validation/validate';
 
 export async function getAllDocuments(): Promise<ContentDocument[]> {
-  const documents: ContentDocument[] = [];
-
-  for (const kind of KINDS) {
-    const entries = await getCollection(kind);
-    for (const entry of entries) {
-      documents.push({
-        kind,
-        filePath: entry.filePath ?? `${kind}/${entry.id}.md`,
-        data: entry.data as Record<string, unknown>,
-        body: entry.body ?? '',
-      });
-    }
-  }
-
-  return documents;
+  const result = await validateContent(process.cwd());
+  return result.documents;
 }
 
 export async function getHomepage(locale: Locale): Promise<ContentDocument | undefined> {
