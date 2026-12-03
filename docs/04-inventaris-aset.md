@@ -163,3 +163,23 @@ Empat URL lain belum dapat ditampilkan melalui alat pemeriksaan pada percobaan i
 ### Batas metadata aset
 
 Pemeriksaan gambar yang berhasil ditampilkan tidak menyediakan data yang dapat dipastikan tentang dimensi piksel, ukuran byte, metadata EXIF, varian mobile, atau hak penggunaan. Tidak ada angka metadata yang ditambahkan berdasarkan perkiraan.
+
+
+## 11. Pasangan aset logo sertifikasi footer ID–EN (3 Desember 2026)
+
+Keempat gambar footer ID dan EN berhasil dibuka. Secara visual, aset tersebut merupakan logo/marka identifikasi, bukan salinan lengkap sertifikat PDF.
+
+| Label/identitas | Aset footer ID | Aset footer EN |
+|---|---|---|
+| Akreditasi KAN / ISO/IEC 17025 | https://pramatek.co.id/storage/certificates/GiQ2bo4iuqnA3dMOMn0bbnhKsm1r8RRt4kvNgTf0.webp | https://www.pramatek.co.id/storage/certificates/KyWRM1ckvG34dwzCqlKipjwqYStOO43c0mn2oOjY.webp |
+| ISO 9001:2015 | https://pramatek.co.id/storage/certificates/y2y1n0iwwrlF6avdKN0puSD7XnxqtQoDCuUiHPQF.webp | https://www.pramatek.co.id/storage/certificates/QPcdoo7dM6QZThCVwaNjDWx0p3THyxIPznZvm5sw.webp |
+| Registrasi Laboratorium Lingkungan / KLH | https://pramatek.co.id/storage/certificates/G8uJdyRwnSflerJFdZgVJ30834s9w3ILFbcfSN6o.webp | https://www.pramatek.co.id/storage/certificates/yMxMU26gtxLL64jAixX6cvjA0d91DnXlkUlqMoc9.webp |
+| Penunjukan PJK3 | https://pramatek.co.id/storage/certificates/e76UV1lDhd9O4mPzj9eWEPJmzWeZ0vCU5ZP2qBfe.webp | https://www.pramatek.co.id/storage/certificates/uwfyYjhUtWkgFGF7xpSdljYf160Iud2BwmYKnjqw.webp |
+
+Urutan tautan gambar footer:
+- ID: KAN/ISO/IEC 17025, ISO 9001, Registrasi KLH, PJK3.
+- EN: KAN/ISO/IEC 17025, PJK3, Registrasi KLH, ISO 9001.
+
+Gambar footer harus disimpan terpisah dari file sertifikat resmi yang dapat diunduh. Jangan menggunakan logo footer sebagai pengganti bukti dokumen sertifikasi atau sebagai sumber metadata masa berlaku.
+
+Catatan: pasangan ID/EN di atas terlihat sepadan secara visual, tetapi file sumbernya berbeda. Hak penggunaan ulang dan kebutuhan resolusi/format produksi masih perlu dikonfirmasi.
