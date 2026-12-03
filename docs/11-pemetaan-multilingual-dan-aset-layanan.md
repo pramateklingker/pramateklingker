@@ -103,7 +103,7 @@ Gambar berikut dibuka melalui tautan gambar pada halaman detail layanan. URL ada
 | Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp | Ditemukan; visual pengukuran lingkungan luar |
 | Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp | Ditemukan; visual sampling/pemeriksaan instalasi |
 | RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp | Ditemukan; visual pengujian laboratorium |
-| Biomonitoring | Belum berhasil diekstrak | Halaman terindeks, tetapi pembukaan halaman terhalang verifikasi bot pada sesi audit; jangan menebak URL |
+| Biomonitoring | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp | Ditemukan setelah halaman EN dibuka melalui host non-www |
 
 Catatan urutan: nama gambar ditetapkan berdasarkan halaman yang menautkan gambar, bukan semata-mata isi foto. Beberapa foto terlihat generik atau berpotensi dipakai ulang; minta pemilik mengonfirmasi kecocokan visual sebelum dipakai kembali.
 
@@ -123,3 +123,10 @@ Halaman EN untuk Sertifikasi dan Kontak masih belum dipastikan. Jangan buat pasa
 - https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp
 - https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp
 - https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp
+### Koreksi status Biomonitoring
+
+Pada percobaan awal, host www menampilkan bot verification. Halaman yang sama berhasil dibuka melalui host non-www: https://pramatek.co.id/en/services/biomonitoring. Tautan gambar hero aktual:
+
+https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp
+
+Kesimpulan terbaru: **7 dari 7 gambar hero layanan telah ditemukan**. Pemeriksaan screenshot desktop/mobile, dimensi file, ukuran file, serta crop responsif masih belum selesai.
