@@ -47,14 +47,14 @@ function renderMarkdown(content: string): string {
               <h1 id={`hero-title-${block.id}`}>{block.title}</h1>
               {block.description && <p class="hero__description">{block.description}</p>}
             </div>
-            <div class="hero__visual" aria-hidden="true">
+            <div class="hero__visual" aria-hidden={block.image ? undefined : "true"}>
               <div class="hero__visual-orbit"></div>
               <div class="hero__visual-panel"></div>
               <span class="hero__visual-dot"></span>
               {block.image && (
                 <img
                   src={block.image.src}
-                  alt=""
+                  alt={block.image.alt}
                   loading="eager"
                   fetchpriority="high"
                   decoding="async"
