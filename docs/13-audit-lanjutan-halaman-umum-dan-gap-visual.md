@@ -162,7 +162,9 @@ Status visual hero layanan: **7/7 diperiksa**. URL aktif dan riwayat koreksi has
 - [ ] Dapatkan screenshot desktop/mobile dan computed styles.
 - [ ] Dapatkan metadata dimensi/ukuran byte melalui browser atau file asli.
 - [ ] Konfirmasi izin penggunaan ulang aset hero dan foto layanan.
-- [ ] Coba akses empat gambar hero layanan yang belum dapat dilihat melalui sumber/browser lain.
+- [x] Periksa visual 7/7 hero layanan dari tautan langsung halaman ID.
+- [x] Periksa visual 7/7 hero layanan dari tautan langsung halaman EN.
+- [ ] Bandingkan crop/varian gambar layanan pada viewport mobile.
 
 Status Tahap 3/5 tetap berjalan. Pemeriksaan visual aset yang berhasil dibuka tidak menyelesaikan inspeksi responsif, CSS, font, warna, interaksi, atau hak penggunaan.
 
@@ -177,3 +179,10 @@ Urutan tautan gambar:
 
 Kesimpulan yang aman: daftar aset dan perbedaan urutan link terverifikasi; posisi visual final masih perlu screenshot. Logo footer bukan dokumen sertifikat lengkap. Inventaris URL pasangan disimpan pada docs/04-inventaris-aset.md.
 
+
+
+## 11. Pasangan gambar hero layanan ID–EN
+
+Tautan gambar langsung dari seluruh halaman layanan ID dan EN telah diperiksa. Tujuh pasangan URL ditemukan. Tiga layanan menggunakan URL sama lintas bahasa (Laboratorium, Biomonitoring, Greenship); empat lainnya menggunakan URL berbeda dengan foto/adegan yang tampak sepadan (Konsultasi, Pemantauan Air Limbah, Riksa Uji K3, RoHS & SoC). Matriks URL lengkap ada di docs/04-inventaris-aset.md.
+
+Dua hash yang sebelumnya sempat dicatat sebagai kandidat URL lama (IRWq... dan mirS...) ternyata merupakan target EN untuk Konsultasi dan Riksa Uji K3. Jangan menghapus keduanya dari inventaris; simpan sebagai aset bahasa Inggris.
