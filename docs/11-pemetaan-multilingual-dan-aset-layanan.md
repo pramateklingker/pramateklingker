@@ -1,43 +1,79 @@
 # Pemetaan URL Multilingual dan Audit Aset Layanan
 
-Tanggal: 3 Desember 2026
+Tanggal pembaruan: 3 Desember 2026  
+Branch: `main`
 
-## 1. Pemetaan halaman Indonesia–Inggris
+## 1. Matriks pasangan halaman Indonesia–Inggris
+
+Seluruh 11 kelompok halaman utama memiliki URL ID dan EN yang ditemukan melalui navigasi situs atau pembukaan halaman. Keberadaan URL **tidak otomatis membuktikan kesetaraan isi**.
 
 | Halaman | URL Indonesia | URL Inggris | Status |
 |---|---|---|---|
 | Beranda | https://pramatek.co.id/ | https://www.pramatek.co.id/en | Kedua versi ditemukan |
-| Profil | https://pramatek.co.id/about-us | https://www.pramatek.co.id/en/about-us | Kedua versi ditemukan |
-| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/services/konsultasi-perizinan-lingkungan | https://pramatek.co.id/en/services/environmental-consulting-licensing | Pasangan semantik; perlu cek switcher |
-| Laboratorium Lingkungan | https://pramatek.co.id/services/laboratorium-lingkungan | https://pramatek.co.id/en/services/environmental-laboratory | Pasangan semantik; perlu cek switcher |
-| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/services/pemantauan-kualitas-air-limbah | Belum ditemukan URL detail | Terbuka |
-| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/services/riksa-uji-k3-lingkungan-kerja | https://pramatek.co.id/en/services/occupational-health-safety-ohs-workplace-environmental-testing | EN ditemukan; pasangan perlu konfirmasi |
-| Biomonitoring | https://pramatek.co.id/services/biomonitoring | https://www.pramatek.co.id/en/services/biomonitoring | EN ditemukan; pasangan perlu konfirmasi |
-| Greenship Building Assessment | https://pramatek.co.id/services/greenship-building-assessment | https://pramatek.co.id/en/services/greenship-building-assessment | Kedua versi teridentifikasi |
-| RoHS & SoC Test | https://pramatek.co.id/services/rohs-soc-test | Belum ditemukan URL detail | Terbuka |
-| Sertifikasi | https://pramatek.co.id/certificate | Belum ditemukan URL EN | Terbuka |
-| Kontak | https://pramatek.co.id/contact-us | Belum ditemukan URL EN | Terbuka |
+| Profil | https://pramatek.co.id/about-us | https://www.pramatek.co.id/en/about-us | Kedua URL ditemukan; halaman EN terkena bot verification pada pemeriksaan terakhir |
+| Sertifikasi | https://pramatek.co.id/certificate | https://www.pramatek.co.id/en/certificate | Kedua URL ditemukan; daftar dokumen berbeda |
+| Kontak | https://pramatek.co.id/contact-us | https://www.pramatek.co.id/en/contact-us | Kedua URL ditemukan; struktur form/kontak teramati |
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/services/konsultasi-perizinan-lingkungan | https://pramatek.co.id/en/services/environmental-consulting-licensing | Kedua URL ditemukan |
+| Laboratorium Lingkungan | https://pramatek.co.id/services/laboratorium-lingkungan | https://pramatek.co.id/en/services/environmental-laboratory | Kedua URL ditemukan |
+| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/services/pemantauan-kualitas-air-limbah | https://pramatek.co.id/en/services/wastewater-quality-monitoring | Kedua URL ditemukan melalui menu EN |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/services/riksa-uji-k3-lingkungan-kerja | https://pramatek.co.id/en/services/occupational-health-safety-ohs-workplace-environmental-testing | Kedua URL ditemukan |
+| Biomonitoring | https://pramatek.co.id/services/biomonitoring | https://pramatek.co.id/en/services/biomonitoring | Kedua URL ditemukan; akses EN pernah terhambat bot verification di host www dan berhasil melalui host non-www |
+| Greenship Building Assessment | https://pramatek.co.id/services/greenship-building-assessment | https://pramatek.co.id/en/services/greenship-building-assessment | Kedua URL ditemukan |
+| RoHS & SoC Test | https://pramatek.co.id/services/rohs-soc-test | https://pramatek.co.id/en/services/rohs-soc-testing | Kedua URL ditemukan melalui menu EN |
 
-Catatan: pasangan layanan tertentu merupakan pencocokan berdasarkan judul/isi dan slug, bukan konfirmasi melalui language switcher. Perbedaan host www dan non-www muncul pada indeks publik; Astro sebaiknya menetapkan satu host kanonis.
+Menu homepage EN menampilkan pilihan Indonesia dan English, serta tautan About Us, Certification, tujuh layanan, dan Contact. Sumber: https://www.pramatek.co.id/en.
 
-## 2. Perbedaan konten yang terlihat
+## 2. Temuan parity konten
 
-- Homepage ID dan EN sama-sama menampilkan tujuh layanan dan alur konsultasi, perencanaan, sampling, pengujian, interpretasi, dan pelaporan.
-- Profil ID memuat uraian pada bagian Ketidakberpihakan yang tampak mengulang Kerahasiaan Informasi. Uraian objektivitas justru muncul pada Tata Kelola yang Bertanggung Jawab. Versi EN membedakan Information Confidentiality, Impartiality, dan Responsible Governance. Minta redaksi final kepada pemilik.
-- Homepage EN menamai layanan sebagai Environmental Consulting & Licensing, Environmental Laboratory, Wastewater Quality Monitoring, OHS Workplace Environmental Testing, Biomonitoring, Greenship Building Assessment, dan RoHS & SoC Testing.
+### Beranda
 
-## 3. Konten layanan EN yang ditemukan
+- Beranda ID dan EN menampilkan tujuh layanan yang sama, dengan nama layanan diterjemahkan.
+- Keduanya menampilkan ringkasan profil, daftar layanan, CTA, dan footer.
+- Hasil ekstraksi teks menampilkan kelompok tujuh layanan lebih dari sekali pada kedua bahasa. Ini bisa berasal dari dua section atau struktur DOM responsif; belum boleh disimpulkan sebagai duplikasi visual tanpa screenshot.
+- Tiga aset hero ditemukan pada kedua versi. Urutan sumber gambar dalam ekstraksi EN berbeda dari ID; belum dipastikan apakah urutan slide, urutan DOM, atau efek slider.
+- Footer menampilkan empat gambar sertifikasi, tetapi urutan label di versi EN berbeda dari ID.
 
-- Environmental Consulting & Licensing: AMDAL, RKL-RPL, UKL-UPL, SPPL, DELH, DPLH, ANDALALIN, persetujuan teknis air limbah/emisi, rincian teknis limbah B3, dan pemantauan.
-- Environmental Laboratory: kualitas udara, air, tanah, lumpur, dan biota.
-- OHS Workplace Environmental Testing: faktor fisika, kimia, biologi, higiene sanitasi, kualitas udara dalam ruang, dan pengurusan SUKET.
-- Biomonitoring: parameter organik benzena, toluena, xilena, aseton, MIBK; serta logam Pb, Hg, Cd, Cr6+, As.
-- Greenship Building Assessment: kualitas air dan indoor health & comfort.
-- Detail EN untuk wastewater dan RoHS & SoC belum ditemukan pada pemeriksaan ini.
+### Profil perusahaan
 
-## 4. Aset yang URL-nya sudah diketahui
+Pada halaman ID yang dibuka, bagian Komitmen menampilkan:
+- Kerahasiaan Informasi: uraian kerahasiaan data klien.
+- Ketidakberpihakan: uraian yang sama/serupa dengan Kerahasiaan Informasi.
+- Tata Kelola yang Bertanggung Jawab: uraian objektivitas pengujian dan konsultasi.
 
-| ID | Fungsi | URL |
+Ini merupakan indikasi kemungkinan salah penempatan teks atau konten duplikat. Minta redaksi final kepada pemilik; jangan mengoreksi terjemahan atau memindahkan paragraf berdasarkan asumsi. URL EN tersedia, tetapi akses terakhir terkena bot verification sehingga perbandingan paragraf lengkap belum dapat diulang.
+
+### Sertifikasi
+
+Halaman ID dan EN memiliki empat kelompok sertifikasi, tetapi berkas dan jumlah dokumen yang ditampilkan berbeda. Rincian URL, metadata dokumen, dan konflik label dicatat di `docs/09-audit-halaman-sertifikasi-dan-kontak.md` dan `docs/10-inventaris-tautan-unduhan.md`.
+
+Perbedaan penting yang perlu konfirmasi pemilik:
+- PJK3 pada halaman ID sebelumnya tercatat tanpa berkas, sementara halaman EN menyediakan dokumen.
+- Halaman EN menampilkan PDF gabungan Registrasi KLH selain gambar per halaman.
+- Dua dokumen ISO 9001 memiliki nama file yang mengandung KAN/UKAS, tetapi isi dokumen yang diperiksa menyebut Bureau Veritas. Jangan menyimpulkan lembaga penerbit dari nama file.
+
+### Kontak
+
+Halaman EN yang diperiksa memiliki field Name, Email Address, Phone Number, Message, tombol Submit, informasi alamat, peta, telepon, WhatsApp, dan email. Padanan struktur ID tercatat di dokumen audit kontak. Perlu uji perilaku submit dan validasi melalui pengujian langsung yang aman; ekstraksi halaman tidak membuktikan bahwa pengiriman form berhasil.
+
+## 3. Aset hero halaman layanan
+
+Tujuh dari tujuh URL gambar spesifik layanan berhasil ditemukan dari tautan yang tertanam pada halaman detail.
+
+| Layanan | URL sumber |
+|---|---|
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp |
+| Laboratorium Lingkungan | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp |
+| Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp |
+| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp |
+| RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp |
+| Biomonitoring | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp |
+
+URL tersebut adalah aset aktual yang ditautkan halaman, bukan hasil pencarian ilustrasi. Kecocokan foto terhadap layanan, izin penggunaan, dimensi, ukuran file, dan crop mobile belum diverifikasi.
+
+## 4. Aset homepage dan brand yang sudah teridentifikasi
+
+| ID | Peran | URL |
 |---|---|---|
 | IMG-001 | Homepage hero 1 | https://www.pramatek.co.id/storage/sliders/oSer80BxlOsWRntWbSmqHLTGuAkVMf0ji624cE92.webp |
 | IMG-002 | Homepage hero 2 | https://www.pramatek.co.id/storage/sliders/4ubCLmvKnOxRsDorm7Q58hBDhBhcHr51rpL9k8OD.webp |
@@ -45,119 +81,51 @@ Catatan: pasangan layanan tertentu merupakan pencocokan berdasarkan judul/isi da
 | IMG-004 | Visual About Us | https://www.pramatek.co.id/storage/landing-page/about-us/m03AVK6OCvCQCnWz7bKrworlsXV27KKvIGbE5Tiq.webp |
 | IMG-005 | Logo web | https://www.pramatek.co.id/assets/image/logo-web-2.png |
 
-## 5. Audit visual layanan: status
+Empat gambar sertifikasi footer dan URL-nya dicatat pada `docs/04-inventaris-aset.md`.
 
-Ekstraksi halaman EN memperlihatkan label gambar pengenal pada beberapa halaman, tetapi URL file spesifik belum diekstrak. Jangan menebak nama file hash atau memakai satu gambar untuk semua layanan.
+## 5. Favicon, font, dan identitas visual
 
-| Layanan | Bukti gambar | URL aset spesifik | Status |
-|---|---|---|---|
-| Environmental Consulting & Licensing | Image label layanan ditemukan | Belum diketahui | Inspeksi DOM diperlukan |
-| Environmental Laboratory | Image label layanan ditemukan | Belum diketahui | Inspeksi DOM diperlukan |
-| Wastewater Quality Monitoring | Belum terverifikasi | Belum diketahui | Inspeksi halaman |
-| OHS Workplace Environmental Testing | Visual pengenal terdeteksi | Belum diketahui | Inspeksi DOM diperlukan |
-| Biomonitoring | Image label layanan ditemukan | Belum diketahui | Inspeksi DOM diperlukan |
-| Greenship Building Assessment | Image label layanan ditemukan | Belum diketahui | Inspeksi DOM diperlukan |
-| RoHS & SoC | Belum terverifikasi | Belum diketahui | Inspeksi halaman |
+- Logo web PNG sudah teridentifikasi.
+- URL favicon belum terverifikasi. Percobaan membuka `/favicon.ico` dan `/apple-touch-icon.png` pada host non-www tidak berhasil melalui alat pemeriksaan. Ini **bukan bukti bahwa situs tidak memiliki favicon**.
+- Font web, font-weight, palet warna, dan ikon belum berhasil diekstrak dari CSS.
+- Footer logo terdeteksi sebagai elemen gambar, tetapi URL spesifiknya belum terpetakan.
 
-Checklist saat browser audit: URL gambar, varian resolusi, dimensi, rasio aspek, format, ukuran file, alt text, background-vs-img, aset mobile, gambar tambahan dalam konten, dan hak penggunaan.
+## 6. Metadata dan pengukuran file
 
-## 6. Routing multilingual Astro
+Pengukuran dimensi piksel, ukuran file byte, rasio aspek, serta pemeriksaan varian mobile belum selesai. Percobaan pengambilan file gambar langsung dari lingkungan pemeriksaan gagal; karena itu tidak ada angka dimensi atau ukuran yang dicatat sebagai fakta.
 
-Pertahankan path lama jika memungkinkan: / untuk ID home, /en/ untuk EN home, /about-us dan /en/about-us, /services/[slug] dan /en/services/[slug]. Setiap konten harus menyimpan pasangan path secara eksplisit. Language switcher jangan sekadar menambahkan prefix /en karena pasangan halaman belum lengkap. Jika halaman terjemahan belum ada, jangan arahkan ke 404.
+Tindak lanjut ketika tersedia browser/devtools atau akses file langsung:
+1. Ambil metadata ketujuh gambar hero layanan, tiga slide homepage, gambar About, logo, dan empat gambar sertifikasi.
+2. Catat format aktual, dimensi, byte, rasio aspek, dan kemungkinan varian resolusi.
+3. Periksa `src`, `srcset`, `sizes`, alt text, dan apakah gambar dirender sebagai elemen img atau background.
+4. Periksa font dari CSS dan file `@font-face`, serta ikon yang digunakan.
+5. Simpan screenshot desktop dan mobile sebagai bukti layout.
 
-## 7. Sumber
+## 7. Catatan untuk implementasi multilingual Astro
 
-- https://pramatek.co.id/
-- https://www.pramatek.co.id/en
-- https://pramatek.co.id/about-us
-- https://www.pramatek.co.id/en/about-us
-- https://pramatek.co.id/en/services/environmental-consulting-licensing
-- https://pramatek.co.id/en/services/environmental-laboratory
-- https://pramatek.co.id/en/services/occupational-health-safety-ohs-workplace-environmental-testing
-- https://www.pramatek.co.id/en/services/biomonitoring
-- https://pramatek.co.id/en/services/greenship-building-assessment
+- Pertahankan path lama sejauh memungkinkan, termasuk slug ID dan EN yang tidak selalu terjemahan literal.
+- Simpan pasangan route secara eksplisit per konten; jangan membangun language switcher hanya dengan menambahkan prefix `/en`.
+- Tetapkan satu host kanonis (www atau non-www) setelah keputusan migrasi dan aturan redirect disetujui.
+- Konten dua bahasa perlu disimpan sebagai pasangan terstruktur, tetapi dokumen sertifikasi dan link unduhan harus bisa berbeda per bahasa jika itu memang keadaan sumber yang disetujui pemilik.
+- Jangan menerbitkan terjemahan yang belum disahkan atau menutupi perbedaan dokumen sertifikasi.
 
-## 8. Batasan
+## 8. Sumber pemeriksaan
 
-Belum dilakukan crawling menyeluruh, ekstraksi semua atribut HTML, verifikasi language switcher, atau screenshot desktop/mobile. URL dan aset yang belum ditemukan tetap ditandai terbuka.
-## 9. Pembaruan verifikasi rute Inggris dan gambar layanan (3 Desember 2026)
+- Homepage ID: https://pramatek.co.id/
+- Homepage EN: https://www.pramatek.co.id/en
+- Profil ID: https://pramatek.co.id/about-us
+- Profil EN: https://www.pramatek.co.id/en/about-us
+- Sertifikasi ID: https://pramatek.co.id/certificate
+- Sertifikasi EN: https://www.pramatek.co.id/en/certificate
+- Kontak ID: https://pramatek.co.id/contact-us
+- Kontak EN: https://www.pramatek.co.id/en/contact-us
+- Halaman layanan ID dan EN sesuai matriks pada bagian 1.
 
-Audit tautan pada menu Our Services di halaman layanan Inggris menemukan dua halaman detail EN yang sebelumnya belum terpetakan:
+## 9. Batasan audit
 
-- Wastewater Quality Monitoring: https://pramatek.co.id/en/services/wastewater-quality-monitoring
-- RoHS & SoC Testing: https://pramatek.co.id/en/services/rohs-soc-testing
-
-Kedua URL dibuka dari tautan menu situs, bukan hasil tebakan slug. Halaman Wastewater menjelaskan sampling, uji fisika/kimia/mikrobiologi, evaluasi tren, rekomendasi teknis, laporan, serta dukungan pelaporan DLH dan RKL-RPL/UKL-UPL. Halaman RoHS & SoC memuat 15 parameter uji, antara lain Pb, Cd, Cr6+, Hg, PBB, PBDE, Deca-BDE, HBCD, PFOS, DMF, asbestos, DEHP, BBP, DBP, dan DIBP.
-
-Sumber: https://pramatek.co.id/en/services/wastewater-quality-monitoring dan https://pramatek.co.id/en/services/rohs-soc-testing
-
-### URL gambar hero layanan yang berhasil diekstrak
-
-Gambar berikut dibuka melalui tautan gambar pada halaman detail layanan. URL adalah aset aktual dari domain sumber:
-
-| Layanan | URL gambar aktual | Status |
-|---|---|---|
-| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp | Ditemukan; visual konsultasi/meeting |
-| Laboratorium Lingkungan | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp | Ditemukan; visual aktivitas laboratorium |
-| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp | Ditemukan; visual konsultasi/pekerjaan terkait layanan |
-| Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp | Ditemukan; visual pengukuran lingkungan luar |
-| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp | Ditemukan; visual sampling/pemeriksaan instalasi |
-| RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp | Ditemukan; visual pengujian laboratorium |
-| Biomonitoring | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp | Ditemukan setelah halaman EN dibuka melalui host non-www |
-
-Catatan urutan: nama gambar ditetapkan berdasarkan halaman yang menautkan gambar, bukan semata-mata isi foto. Beberapa foto terlihat generik atau berpotensi dipakai ulang; minta pemilik mengonfirmasi kecocokan visual sebelum dipakai kembali.
-
-### Status multilingual setelah pemeriksaan
-
-Semua tujuh layanan kini memiliki URL detail EN yang ditemukan melalui navigasi halaman/menu atau hasil indeks yang dapat diverifikasi. Pasangan yang baru dipastikan: Wastewater Quality Monitoring dan RoHS & SoC Testing. Biomonitoring memiliki URL EN https://www.pramatek.co.id/en/services/biomonitoring, tetapi pemeriksaan visual halaman terhambat bot verification.
-
-Halaman EN untuk Sertifikasi dan Kontak masih belum dipastikan. Jangan buat pasangan URL hanya dengan menambahkan prefix /en.
-
-### Sumber tambahan
-
-- https://pramatek.co.id/en/services/wastewater-quality-monitoring
-- https://pramatek.co.id/en/services/rohs-soc-testing
-- https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp
-- https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp
-- https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp
-- https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp
-- https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp
-- https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp
-### Koreksi status Biomonitoring
-
-Pada percobaan awal, host www menampilkan bot verification. Halaman yang sama berhasil dibuka melalui host non-www: https://pramatek.co.id/en/services/biomonitoring. Tautan gambar hero aktual:
-
-https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp
-
-Kesimpulan terbaru: **7 dari 7 gambar hero layanan telah ditemukan**. Pemeriksaan screenshot desktop/mobile, dimensi file, ukuran file, serta crop responsif masih belum selesai.
-## 10. Halaman EN Sertifikasi dan Kontak
-
-Navigasi homepage EN menunjukkan tautan langsung berikut:
-
-- Company profile: https://www.pramatek.co.id/en/about-us
-- Certification: https://www.pramatek.co.id/en/certificate
-- Contact: https://www.pramatek.co.id/en/contact-us
-
-Halaman EN Contact terverifikasi memiliki form dengan Name, Email Address, Phone Number, Message, tombol Submit, alamat, iframe Google Maps, telepon, WhatsApp, dan email.
-
-Halaman EN Certification memuat empat kelompok: ISO 9001:2015, Environmental Laboratory Registration, PJK3 Appointment, dan ISO/IEC 17025:2017. Daftar dokumen berbeda dari halaman ID. Lihat docs/10 untuk target tautan dan rekonsiliasi metadata.
-
-### Matriks status pasangan halaman
-
-| Halaman | ID | EN |
-|---|---|---|
-| Beranda | https://pramatek.co.id/ | https://www.pramatek.co.id/en | Tersedia |
-| Profil | https://pramatek.co.id/about-us | https://www.pramatek.co.id/en/about-us | Tersedia |
-| Sertifikasi | https://pramatek.co.id/certificate | https://www.pramatek.co.id/en/certificate | Tersedia; konten dokumen berbeda |
-| Kontak | https://pramatek.co.id/contact-us | https://www.pramatek.co.id/en/contact-us | Tersedia |
-| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/services/konsultasi-perizinan-lingkungan | https://pramatek.co.id/en/services/environmental-consulting-licensing | Tersedia |
-| Laboratorium Lingkungan | https://pramatek.co.id/services/laboratorium-lingkungan | https://pramatek.co.id/en/services/environmental-laboratory | Tersedia |
-| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/services/pemantauan-kualitas-air-limbah | https://pramatek.co.id/en/services/wastewater-quality-monitoring | Tersedia |
-| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/services/riksa-uji-k3-lingkungan-kerja | https://pramatek.co.id/en/services/occupational-health-safety-ohs-workplace-environmental-testing | Tersedia |
-| Biomonitoring | https://pramatek.co.id/services/biomonitoring | https://pramatek.co.id/en/services/biomonitoring | Tersedia |
-| Greenship Building Assessment | https://pramatek.co.id/services/greenship-building-assessment | https://pramatek.co.id/en/services/greenship-building-assessment | Tersedia |
-| RoHS & SoC | https://pramatek.co.id/services/rohs-soc-test | https://pramatek.co.id/en/services/rohs-soc-testing | Tersedia |
-
-Semua sebelas kelompok halaman utama sekarang memiliki rute ID dan EN yang ditemukan. Ini mengonfirmasi keberadaan URL, bukan kesamaan isi atau parity seluruh konten.
-
-Sumber: homepage EN dan navigasi halaman: https://www.pramatek.co.id/en, https://www.pramatek.co.id/en/certificate, https://www.pramatek.co.id/en/contact-us.
+- Tidak dilakukan crawling penuh terhadap seluruh HTML/CSS/JS.
+- Tidak ada screenshot desktop/mobile yang berhasil diperiksa pada sesi ini.
+- Tidak ada pengukuran dimensi/ukuran byte karena pengambilan file gagal.
+- Tidak diuji pengiriman form ke backend.
+- URL route yang tersedia tidak membuktikan kesetaraan isi terjemahan.
+- Hak penggunaan ulang logo, foto, dan dokumen tetap perlu persetujuan pemilik.
