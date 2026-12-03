@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — runtime quality gates lulus; browser, aset, dan verifikasi data perusahaan masih pending  
+> **Status keseluruhan:** In progress — dynamic route templates telah ditambahkan; verifikasi CI pasca-upgrade Astro dan QA browser, aset, serta data perusahaan masih pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -56,7 +56,7 @@ Sebuah tahap hanya boleh berstatus **Approved** setelah seluruh sub-tahap yang b
 | 2/8 | Art direction dan sistem desain profesional | **In progress** |
 | 3/8 | Fondasi UI dan komponen global | **In progress** |
 | 4/8 | Redesain homepage | **In progress** |
-| 5/8 | Pembangunan template halaman | Not started |
+| 5/8 | Pembangunan template halaman | **In progress** |
 | 6/8 | Interaksi, animasi, dan UX | Not started |
 | 7/8 | Optimasi media, SEO, dan performa | Not started |
 | 8/8 | Quality assurance dan serah terima | Not started |
@@ -76,7 +76,7 @@ Pemeriksaan statis repository pada 4 Desember 2026 telah menghasilkan baseline d
 - [x] Menyelaraskan registrasi Astro, validator, route resolver, loader, dan route tests ke empat collection aktif.
 - [x] Mengarsipkan delapan seed article/category di docs/archive/CONTENT-SEEDS-NON-PUBLIC.md; ID 200–203 dan 300–303 tetap dicadangkan.
 - [x] Menambahkan workflow GitHub Actions untuk test, content validation, Astro check, dan production build.
-- [x] Menambahkan scripts/smoke-routes.ts untuk memeriksa seluruh 22 baseline route setelah build; smoke sengaja belum dijadikan gate CI sampai route Astro benar-benar diimplementasikan.
+- [x] Menambahkan scripts/smoke-routes.ts untuk memeriksa seluruh 22 baseline route setelah build; setelah dynamic routes ditambahkan, smoke kini menjadi gate CI.
 - [x] Temuan, prioritas, acceptance criteria, risiko, dan urutan tindak lanjut tersedia di docs/FRONTEND-AUDIT.md.
 
 Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm run validate, npm run build, browser test, maupun audit aksesibilitas.
@@ -156,7 +156,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Browser validation desktop/tablet/mobile, keyboard, contrast, dan aksesibilitas selesai.
 - [x] Scope empat collection diputuskan dan dicatat pada ADR-001 berdasarkan IA; implementasi collection dan validator sudah diselaraskan.
 - [x] Package manager npm, package-lock, dan workflow npm ci sudah diselaraskan.
-- [ ] Smoke test seluruh 22 route lulus setelah route Astro diimplementasikan; saat ini file route dinamis masih belum dibangun. Ini gate implementasi routing, bukan klaim bahwa route sudah tersedia.
+- [~] Smoke test seluruh 22 route sudah dimasukkan ke workflow CI setelah dynamic routes tersedia; hasil eksekusi pasca-upgrade Astro masih menunggu verifikasi.
 
 ---
 
@@ -356,24 +356,27 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ## Tahap 5/8 — Pembangunan template halaman
 
-**Status:** Not started  
+**Status:** In progress  
 **Tujuan:** menerapkan kualitas desain dan pola interaksi yang konsisten ke seluruh jenis halaman yang benar-benar dibutuhkan.
 
 ### Checklist pekerjaan
 
-- [ ] **5.1 — Pemetaan template**
-  - [ ] Cocokkan kebutuhan template dengan IA, content model, dan route aktual.
-  - [ ] Kelompokkan halaman yang dapat berbagi template.
-  - [ ] Hindari template/halaman tanpa kebutuhan.
+- [~] **5.1 — Pemetaan template**
+  - [x] Cocokkan kebutuhan awal dengan IA, empat collection aktif, dan manifest 22 route.
+  - [x] Gunakan pola dynamic route terpisah untuk homepage EN, Page ID/EN, dan Service ID/EN.
+  - [x] Hindari route artikel/kategori dan service index yang tidak termasuk scope IA.
+  - [ ] Review seluruh 22 URL hasil build dan konsistensi navigasinya.
 - [ ] **5.2 — Halaman profil/tentang perusahaan**
   - [ ] Implementasikan hanya jika tercantum dalam IA.
   - [ ] Pastikan konten dan fakta bersumber.
 - [ ] **5.3 — Listing layanan**
   - [ ] Bangun listing jika dibutuhkan.
   - [ ] Pastikan card dan urutan berasal dari query konten.
-- [ ] **5.4 — Detail layanan**
-  - [ ] Bangun template detail berdasarkan kontrak konten dan block registry.
-  - [ ] Pastikan CTA dan relasi konten valid.
+- [~] **5.4 — Detail layanan**
+  - [x] Bangun dynamic route ID/EN berdasarkan `getStaticPaths()` dan koleksi Service.
+  - [x] Render judul, intro, dan blocks dari frontmatter melalui BlockRenderer.
+  - [x] Gunakan SiteLayout bersama serta konteks footer yang netral pada halaman layanan.
+  - [ ] Verifikasi seluruh halaman layanan hasil build, relasi CTA, dan detail konten.
 - [ ] **5.5 — Kontak**
   - [ ] Bangun informasi kontak dan form hanya sesuai kebutuhan nyata.
   - [ ] Verifikasi tujuan pengiriman dan mekanisme privasi sebelum mengaktifkan form.
@@ -383,13 +386,14 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] **5.7 — Halaman pendukung**
   - [ ] Implementasikan template lain yang disahkan IA.
   - [ ] Catat alasan untuk template yang tidak berlaku.
-- [ ] **5.8 — Integrasi konten**
-  - [ ] Pastikan semua template membaca Markdown/Content Collections.
-  - [ ] Pastikan block renderer mengikuti registry dan tidak mengabaikan block tak dikenal.
-  - [ ] Pastikan relasi dan route tervalidasi.
-- [ ] **5.9 — Konsistensi lintas halaman**
-  - [ ] Audit header, footer, typography, spacing, breadcrumb, dan CTA.
-  - [ ] Audit tampilan responsif lintas template.
+- [~] **5.8 — Integrasi konten**
+  - [x] Dynamic page/service templates membaca Content Collections dan frontmatter.
+  - [x] Template menggunakan BlockRenderer untuk blocks dan mempertahankan kontrak registry aktif.
+  - [ ] Verifikasi runtime semua relasi dan route melalui CI smoke test.
+- [~] **5.9 — Konsistensi lintas halaman**
+  - [x] Seluruh route baru memakai SiteLayout, header, dan footer bersama.
+  - [ ] Audit typography, spacing, breadcrumb, CTA, dan active navigation lintas template.
+  - [ ] Audit tampilan responsif melalui browser.
 
 ### Keluaran wajib
 
@@ -398,11 +402,11 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ### Gate Tahap 5
 
-- [ ] Semua template yang diwajibkan IA tersedia.
-- [ ] Tidak ada halaman tambahan tanpa dasar.
-- [ ] Konten terpisah dari presentasi.
-- [ ] Route, relasi, dan navigasi bekerja.
-- [ ] Kualitas visual konsisten lintas halaman.
+- [~] Template awal untuk homepage EN, Page ID/EN, dan Service ID/EN telah tersedia; listing/contact/other page visual masih perlu penyesuaian.
+- [x] Tidak menambahkan route article/category atau service index di luar scope.
+- [x] Konten halaman dan layanan dibaca dari Content Collections/frontmatter.
+- [~] Route dan relasi menunggu CI smoke test seluruh 22 hasil build.
+- [ ] Kualitas visual konsisten lintas halaman dan browser QA selesai.
 
 ---
 
@@ -658,6 +662,12 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 | 2026-12-04 | Tahap 3/8 — UI regression test | `eac2528de2ab4fbc8bb344f750b703d3e4dafd91` | Memperbarui test agar mengikuti pemisahan homepage ke layout, navigasi, block renderer, dan UI primitives | [GitHub Actions run 47207592576](https://github.com/pramateklingker/pramateklingker/actions/runs/47207592576) sukses: 44/44 tests, 26 dokumen, 22 routes, 0 issues, Astro check, build |
 | 2026-12-04 | Tahap 3/8 — site config dan mobile accessibility | `261db35dcf480de2688ae58351ec80c52ae7f7bf`, `4d0faa39532bf353e1318be1b7db827df977e1fe`, `27405ad98e55d490f59fc7277ff900ca089e447c`, `f3cbbcd7005bb122c1774a19c6cc6c51f1ab63e6`, `e293abf23febf9693fa7081cb7353553307459c3` | Memusatkan nama brand/theme color, menghubungkan konfigurasi ke layout/header/footer, dan menambahkan Escape close dengan focus return | Source diverifikasi; test ditambahkan |
 | 2026-12-04 | Tahap 3/8 — navigation tests and CI | `81c9d6bd356bf7f8707dfef45f58606a45b9e1e2`, `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` | Menambahkan test recursive menu, mobile disclosure, Escape, focus restore, dan brand config | [GitHub Actions run 47207967914](https://github.com/pramateklingker/pramateklingker/actions/runs/47207967914) sukses: 47/47 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
+| 2026-12-04 | Merge PR #2 | `e9fe1a49ebc9fca0e917b4e1de55dc0e5a2070e5` | Merge upgrade Astro 7.4.13, dynamic Page/Service routes ID/EN, homepage EN, dan service-aware footer | PR #2 merged; PR CI 50/50 test dan validasi 26 dokumen/22 route/0 issue lulus, tetapi Astro check gagal karena Node CI 22.12.0 di bawah minimum 22.23.4 |
+| 2026-12-04 | Toolchain follow-up | `27fbe34a445069aabab8b8d847d848fbc288630c` | Menyamakan Node CI dengan minimum Astro 7.4.13 (22.23.4) | Workflow diperbarui; verifikasi ulang menunggu |
+| 2026-12-04 | Tahap 5/8 — route template baseline | `0c4f1924423c14e1248ced206328dd8d4ac841a5`, `5e85f9868f03842f999512368a00a1c41396eb4a`, `921a7649c67476b7ed67d3014737384b84d8d7e2`, `5eebdf408fb52dbb096c841c752bbd2788e62f9d` | Menambahkan Page dan Service dynamic routes ID/EN; memperbaiki nested main landmark menjadi article di bawah main SiteLayout | Source inspection; CI/build/smoke test menunggu |
+| 2026-12-04 | Tahap 3/5 — factual content guard | `cfd8faece17c80a4238dcac7a44b8851e68385cf`, `089609b7c7ecf15091e18e07fc81227a8375b43c` | Menghapus klaim kemampuan fallback homepage EN yang belum disahkan dan membuat footer hanya menampilkan konteks halaman layanan secara netral | Source inspection; regression tests ditambahkan |
+| 2026-12-04 | Quality gate hardening | `1fee2f5fd5d2089468504bcbc24f9bc194c5277b`, `3fabcd168a06006496c335677718d31f9c715fb4` | Menambahkan route smoke test ke CI dan regression tests untuk landmarks serta factual fallback copy | CI baru belum terkonfirmasi; pemeriksaan final wajib menunggu hasil |
+
 | 2026-12-04 | Tahap 3/8 — renderer coverage verification | `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` | Menambahkan regression test bahwa setiap block registry memiliki renderer Astro eksplisit dan renderer memvalidasi data sebelum render | [GitHub Actions run 47208187592](https://github.com/pramateklingker/pramateklingker/actions/runs/47208187592) sukses: 48/48 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
 | 2026-12-04 | Tahap 4/8 — homepage hero | `a22c057a146a0c7edb1b339a76fe38bf483362c5`, `e28a17fc33cb90f0490166136aad20e644ade04d`, `ab0aa5d371f43bd2d2ae9753bf00c56ed9618e22`, `4936024fe3bd63b16af70143f5cc7050393715ef`, `91216876fd35120171945e8c09c6c1029f629603`, `e730e890a1e6fac5dc6b9187faa7a617876ea26e`, `74a585e0734f95182ebc05a12a04d6e677917c55` | Menambahkan eyebrow hero, menghapus logo placeholder, menerapkan komposisi geometris editorial responsif, dan menjaga alt text bila image informatif dipakai | Source diterapkan; quality run menunggu |
 | 2026-12-04 | Tahap 4/8 — visual refinement | `998c5c0c1942546f9c6abb63ecd79f5137e6c79b`, `e4a39a8f373cfc47271ad6d75a349bb19012b49e` | Memperhalus service card dan CTA panel serta mengganti aksen hero menjadi color-mix dari token palet kanonis | CI pada commit berikutnya lulus |
@@ -710,3 +720,4 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 | 2.4.0 | 2026-12-04 | Menyempurnakan visual service card/CTA, menggunakan token palet pada aksen hero, dan mencatat CI 50/50 test lulus; checklist Tahap 4 diperbarui. |
 | 2.5.0 | 2026-12-04 | Membuat checklist input pemilik konten/aset agar homepage, kredibilitas, layanan, kontak, dan SEO tidak diisi dengan informasi yang tidak terverifikasi. |
 | 2.6.0 | 2026-12-04 | Mencatat CI sukses untuk roadmap dan content-owner inputs; 50/50 test, 26 dokumen, 22 route, 0 issue, Astro check, dan build. |
+| 2.7.0 | 2026-12-04 | Mencatat merge PR #2, upgrade Astro, dynamic route templates awal, koreksi Node CI, perbaikan landmark/factual copy, dan penambahan smoke test 22 route. |
