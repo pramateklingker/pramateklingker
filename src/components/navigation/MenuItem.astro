@@ -1,0 +1,54 @@
+---
+import { routePathFor } from '../../lib/content/routes';
+import type { ContentKind } from '../../lib/validation/content-schemas';
+
+interface MenuEntry {
+  label: string;
+  pageId?: number;
+  url?: string;
+  external?: boolean;
+  children?: MenuEntry[];
+}
+interface ContentEntry {
+  kind: string;
+  data: Record<string, any>;
+}
+interface Props {
+  item: MenuEntry;
+  pages: ContentEntry[];
+  services: ContentEntry[];
+  homepages: ContentEntry[];
+  locale: 'id' | 'en';
+  activePath: string;
+}
+const { item, pages, services, homepages, locale, activePath } = Astro.props as Props;
+const target = typeof item.pageId === 'number'
+  ? [...homepages, ...pages, ...services].find((entry) => Number(entry.data.id) === item.pageId)
+  : undefined;
+const href = item.url ?? (target
+  ? routePathFor(target.kind as ContentKind, locale, String(target.data.slug)) ?? '#'
+  : '#');
+const isActive = href !== '#' && (activePath === href || activePath.startsWith(`${href}/`));
+---
+<li class="site-nav__item">
+  <a
+    href={href}
+    aria-current={isActive ? 'page' : undefined}
+    target={item.external ? '_blank' : undefined}
+    rel={item.external ? 'noopener noreferrer' : undefined}
+  >{item.label}</a>
+  {item.children?.length ? (
+    <ul class="site-nav__submenu">
+      {item.children.map((child) => (
+        <Astro.self
+          item={child}
+          pages={pages}
+          services={services}
+          homepages={homepages}
+          locale={locale}
+          activePath={activePath}
+        />
+      ))}
+    </ul>
+  ) : null}
+</li>

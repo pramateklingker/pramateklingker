@@ -54,8 +54,8 @@ Sebuah tahap hanya boleh berstatus **Approved** setelah seluruh sub-tahap yang b
 |---|---|---|
 | 1/8 | Audit frontend dan penetapan baseline | **In progress** |
 | 2/8 | Art direction dan sistem desain profesional | **In progress** |
-| 3/8 | Fondasi UI dan komponen global | Not started |
-| 4/8 | Redesain homepage | Not started |
+| 3/8 | Fondasi UI dan komponen global | **In progress** |
+| 4/8 | Redesain homepage | **In progress** |
 | 5/8 | Pembangunan template halaman | Not started |
 | 6/8 | Interaksi, animasi, dan UX | Not started |
 | 7/8 | Optimasi media, SEO, dan performa | Not started |
@@ -214,97 +214,123 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ## Tahap 3/8 — Fondasi UI dan komponen global
 
-**Status:** Not started  
-**Tujuan:** membuat komponen presentasi reusable dan aksesibel sebagai fondasi halaman.
+**Status:** In progress  
+**Tujuan:** membangun shell UI, komponen reusable, serta sistem block yang secara eksplisit mengikuti kontrak Markdown/frontmatter PRD.
 
-**Urutan implementasi block:** pekerjaan block dimulai pada Tahap 3/8 (registry, strict props schema, renderer, schema pairing, dan test). Penerapan block dalam komposisi homepage dimulai Tahap 4/8. Block tambahan untuk template halaman lain dikerjakan pada Tahap 5/8. Semua konten dan urutan section tetap bersumber dari Markdown/frontmatter sesuai PRD.
+**Urutan implementasi block:** registry, strict props schema, renderer, schema pairing, dan test dimulai di Tahap 3/8. Penerapan komposisi homepage dilakukan pada Tahap 4/8. Penambahan block untuk template halaman dilakukan pada Tahap 5/8. Konten dan urutan section tetap dikendalikan Markdown/frontmatter.
 
 ### Checklist pekerjaan
 
-- [ ] **3.1 — Global layout**
-  - [ ] Bangun kerangka halaman dan content container.
-  - [ ] Tetapkan struktur semantic landmark dan skip link.
-  - [ ] Integrasikan global stylesheet dan design tokens.
-- [ ] **3.2 — Header desktop**
-  - [ ] Bangun brand area dan primary navigation.
-  - [ ] Tetapkan active state, hover, focus, dan behavior saat scroll bila diperlukan.
-  - [ ] Pastikan navigasi tetap usable pada lebar menengah.
-- [ ] **3.3 — Navigasi mobile**
-  - [ ] Bangun menu mobile dengan kontrol yang dapat diakses keyboard.
-  - [ ] Kelola expanded state, focus, Escape, dan penutupan menu.
-  - [ ] Uji tanpa JavaScript berlebihan dan tanpa layout shift yang mengganggu.
-- [ ] **3.4 — Footer**
-  - [ ] Bangun struktur footer berdasarkan data/konfigurasi yang sah.
-  - [ ] Pastikan tautan, identitas, dan informasi kontak bersumber benar.
-- [ ] **3.5 — Komponen dasar**
-  - [ ] Button/link variants dan state.
-  - [ ] Card, badge, section heading, divider, container.
-  - [ ] Breadcrumb dan elemen navigasi sesuai IA.
-  - [ ] Form field, validation feedback, dan status jika diperlukan.
-- [ ] **3.6 — Komponen media**
-  - [ ] Buat pola image/picture yang responsif.
-  - [ ] Tentukan alt text dan dekoratif/non-dekoratif.
-  - [ ] Tentukan aspect ratio, object fit, dan loading behavior.
-- [ ] **3.7 — Pengujian komponen**
-  - [ ] Uji variasi props dan state.
-  - [ ] Uji keyboard/focus dan responsive behavior.
-  - [ ] Tambahkan test regresi untuk perilaku penting.
-
-### 3.8 — Block registry dan renderer berbasis frontmatter
-
-- [ ] Audit seluruh block yang benar-benar dibutuhkan oleh empat collection aktif dan IA.
-- [ ] Cocokkan nama component dengan kontrak PRD dan dokumentasikan keputusan adopsi/penyempitan pada registry proyek.
-- [ ] Definisikan strict props schema per block (required/optional, tipe, nested props, dan validasi).
-- [ ] Petakan setiap key `component` ke Astro renderer eksplisit.
-- [ ] Definisikan pasangan block–Schema.org yang diizinkan; schema block opsional dan hanya digunakan jika relevan dengan konten yang terlihat.
-- [ ] Tolak component/props yang tidak dikenal; jangan gunakan silent fallback.
-- [ ] Pertahankan urutan block sesuai array frontmatter dan ID block unik di dalam dokumen.
-- [ ] Tambahkan test registry, props, schema pairing, dan rendering setiap block yang diadopsi.
+- [x] **3.1 — Global layout**
+  - [x] Ekstrak kerangka halaman ke `src/layouts/SiteLayout.astro`.
+  - [x] Integrasikan global stylesheet dan design tokens.
+  - [x] Tetapkan semantic header/main/footer landmark, skip link, dan metadata title/description.
+- [x] **3.2 — Header desktop**
+  - [x] Bangun brand area dan reusable recursive menu item renderer.
+  - [x] Render navigasi dari collection `menu`, bukan hard-coded daftar tautan.
+  - [x] Tetapkan active state, hover, focus, dan submenu untuk desktop.
+- [~] **3.3 — Navigasi mobile**
+  - [x] Gunakan native `details/summary` disclosure agar menu tetap bekerja tanpa JavaScript.
+  - [x] Sediakan nested menu dan focus state yang terlihat.
+  - [x] Tangani Escape untuk menutup menu dan mengembalikan fokus ke summary; ditambah source-level regression test.
+  - [ ] Uji screen reader dan viewport perangkat aktual di browser.
+- [x] **3.4 — Footer**
+  - [x] Render tautan footer dari collection `menu` lokasi `footer`.
+  - [x] Gunakan tahun copyright dinamis.
+  - [x] Pindahkan nama brand dan theme color ke `src/config/site.ts`.
+  - [ ] Data kontak footer belum ditampilkan karena data kontak saat ini masih menunggu verifikasi pemilik.
+- [~] **3.5 — Komponen dasar**
+  - [x] Terapkan primitive awal hero, service card/list, CTA, rich text, dan contact panel.
+  - [x] Ekstrak Container, SectionHeading, ServiceCard, dan ButtonLink sebagai komponen reusable serta gunakan pada BlockRenderer.
+  - [ ] Tambahkan Divider/Breadcrumb dan form field hanya pada halaman yang membutuhkannya.
+- [~] **3.6 — Komponen media**
+  - [x] Terapkan media hero dengan alt text, eager loading, dan decoding eksplisit.
+  - [ ] Bangun pola picture/srcset responsif dan strategi ukuran media.
+  - [ ] Verifikasi aset aktual, dimensi, lisensi, dan crop.
+- [~] **3.7 — Pengujian komponen**
+  - [x] Tambahkan test strict registry, block props, dan schema frontmatter aktif.
+  - [x] Tambahkan test bahwa setiap identifier registry memiliki cabang renderer Astro eksplisit.
+  - [x] Tambahkan regression test navigasi menu, mobile disclosure, Escape, dan focus restore.
+  - [x] Validasi content dan referensi block lintas dokumen; 26 dokumen, 22 route, 0 issue.
+  - [ ] Tambahkan browser test visual/rendered interaction untuk setiap block.
+  - [ ] Jalankan keyboard/focus, screen reader, dan responsive browser test.
+- [~] **3.8 — Block registry dan renderer berbasis frontmatter**
+  - [x] Audit block yang benar-benar digunakan oleh empat collection aktif.
+  - [x] Cocokkan identifier `hero`, `cta`, `contact-panel`, dan `service-list` dengan katalog PRD.
+  - [x] Menandai `rich-text` secara eksplisit sebagai project extension yang dipertahankan untuk konten Page/Service lama.
+  - [x] Menghapus identifier `service-grid`, `article-list`, dan `category-list` dari registry aktif; konten homepage memakai `service-list`.
+  - [x] Definisikan strict props schema untuk lima block aktif.
+  - [x] Petakan kelima identifier ke Astro BlockRenderer dengan cabang eksplisit.
+  - [x] Tolak component dan props yang tidak dikenal; renderer tidak memakai silent fallback.
+  - [x] Pertahankan urutan array `blocks` dan ID unik per dokumen.
+  - [x] Batasi page-level Schema.org type per collection aktif; tipe `DefinedTerm` tidak diaktifkan sebelum semantic validator dan JSON-LD mapping tersedia.
+  - [x] Dokumentasikan project Block & Schema Registry serta adapter `serviceIds` yang spesifik proyek.
+  - [x] Tambahkan pemeriksaan referensi service-list dan CTA ke dokumen target dengan locale yang sama.
+  - [x] Block-level Schema.org tidak diaktifkan untuk lima block ini karena belum ada pasangan type/mapping yang relevan; registry menolak schema yang tidak disetujui.
+  - [x] Unit test registry/schema, UI shell, navigasi, renderer mapping, content validation, Astro check, serta production build lulus pada commit `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a`.
+  - [x] 50/50 unit test lulus; validasi 26 dokumen, 22 route, 0 issue.
+  - [ ] Render/browser test, screen reader, dan responsive visual QA masih menunggu.
 
 ### Keluaran wajib
 
-- Komponen dan layout global pada `src/components/` dan `src/layouts/` sesuai arsitektur proyek.
-- Project block registry, block renderer, dokumentasi komponen, dan test relevan.
+- `src/components/blocks/BlockRenderer.astro`
+- `src/lib/blocks/registry.ts`
+- `src/lib/validation/content-schemas.ts`
+- `src/layouts/SiteLayout.astro`
+- `src/components/navigation/`
+- `docs/architecture/BLOCK-AND-SCHEMA-REGISTRY.md`
+- Test registry, strict props, schema, referensi, dan rendering.
 
 ### Gate Tahap 3
 
-- [ ] Komponen reusable tidak menyimpan konten spesifik halaman.
-- [ ] State interaksi utama berfungsi.
+- [x] Kerangka Astro layout reusable tersedia dan homepage menggunakannya.
+- [x] Header/footer membaca collection menu; footer data organisasi masih menunggu verifikasi/config.
+- [ ] Navigasi mobile lolos keyboard, screen reader, dan responsive browser test.
+- [ ] Setiap block aktif memiliki strict schema dan renderer yang diuji.
+- [ ] Semua referensi lintas dokumen valid dan locale-consistent.
 - [ ] Komponen responsive dan dapat diakses.
-- [ ] Struktur layout sesuai standar Astro dan PRD.
-- [ ] Tidak ada dependency tanpa justifikasi.
+- [x] Quality gates CI lulus pada commit `a7f841bac1759ee3a7efe7ee33dbeb4633ecc8b5` (run `47209381039`); 50/50 tests, 26 dokumen, 22 route, 0 issue, Astro check, dan build.
+- [x] Tidak ada dependency baru yang ditambahkan.
 
 ---
 
 ## Tahap 4/8 — Redesain homepage
 
-**Status:** Not started  
-**Tujuan:** membuat homepage menjadi representasi utama kualitas, identitas, dan penawaran perusahaan.
+**Status:** In progress  
+**Tujuan:** mengubah homepage dari susunan sederhana menjadi pengalaman editorial profesional, tanpa menambah klaim atau bukti yang tidak tersedia.
 
 ### Checklist pekerjaan
 
-- [ ] **4.1 — Struktur dan hero**
-  - [ ] Tetapkan urutan informasi berdasarkan kebutuhan pengguna dan IA.
-  - [ ] Rancang hero dengan hierarchy jelas dan komposisi visual kuat.
-  - [ ] Pastikan pesan dan CTA didukung konten yang disetujui.
+- [~] **4.1 — Struktur dan hero**
+  - [x] Mempertahankan urutan konten dari frontmatter: hero → service-list → CTA.
+  - [x] Membuat hero editorial dua kolom desktop dan satu kolom mobile.
+  - [x] Menambahkan eyebrow "Website resmi / Official website" yang didukung konteks dokumen homepage.
+  - [x] Menghapus logo placeholder dari hero; menggunakan komposisi geometris CSS sampai aset final diverifikasi.
+  - [x] Menggunakan aksen yang bersumber dari token palet kanonis, bukan nilai warna baru.
+  - [ ] Meninjau copy final dan CTA dengan pemilik konten.
+  - [x] Mencatat seluruh kebutuhan copy/aset yang belum tersedia di `docs/CONTENT-OWNER-INPUTS.md`.
 - [ ] **4.2 — Pengenalan perusahaan**
-  - [ ] Rancang section pengenalan dengan konten bersumber.
-  - [ ] Gunakan media hanya jika relevan dan sah.
-- [ ] **4.3 — Penyajian layanan**
-  - [ ] Rancang ringkasan layanan dengan pembeda dan jalur menuju detail.
-  - [ ] Hindari klaim atau manfaat yang tidak terverifikasi.
+  - [ ] Rancang section pengenalan dari sumber konten Page yang telah disetujui.
+  - [ ] Jangan menggandakan intro halaman Tentang Kami atau menambah klaim baru.
+- [~] **4.3 — Penyajian layanan**
+  - [x] Menggunakan service-list yang mengambil data Service berdasarkan ID dan locale dari frontmatter.
+  - [x] Menyajikan layanan sebagai card grid responsif dengan jalur ke halaman detail.
+  - [x] Memperhalus border accent, hover/focus state, spacing, dan reduced-motion behavior pada service card.
+  - [ ] Memperhalus pembeda dan deskripsi layanan setelah konten bisnis diverifikasi.
 - [ ] **4.4 — Kredibilitas**
-  - [ ] Gunakan bukti nyata seperti sertifikasi, pengalaman, proyek, atau testimoni hanya jika tersedia dan disetujui.
-  - [ ] Jika bukti belum tersedia, jangan mengisi dengan angka atau logo rekaan.
+  - [ ] Gunakan sertifikasi, pengalaman, proyek, atau testimoni hanya jika file/data asli diserahkan dan disetujui.
+  - [ ] Jangan mengisi kekosongan bukti dengan statistik, logo, atau testimonial rekaan.
 - [ ] **4.5 — Proses/keunggulan**
-  - [ ] Rancang proses atau keunggulan jika didukung data bisnis.
-  - [ ] Pastikan informasi membantu pengambilan keputusan pengguna.
-- [ ] **4.6 — Conversion path**
-  - [ ] Susun CTA utama dan sekunder.
-  - [ ] Periksa tujuan link, konsistensi label, dan friction pengguna.
-- [ ] **4.7 — Responsive refinement**
-  - [ ] Sempurnakan komposisi mobile, tablet, dan desktop.
-  - [ ] Uji panjang judul, wrapping, media, dan urutan konten.
+  - [ ] Tambahkan proses atau keunggulan hanya jika tersedia sumber bisnis yang valid.
+- [~] **4.6 — Conversion path**
+  - [x] Mempertahankan CTA utama yang menuju halaman kontak berdasarkan page ID.
+  - [x] Memvalidasi target CTA terhadap collection Page dan locale.
+  - [ ] Tinjau label/tujuan CTA dengan pemilik konten.
+- [~] **4.7 — Responsive refinement**
+  - [x] Menyediakan perubahan hero dari dua kolom ke satu kolom.
+  - [x] Menyediakan service grid adaptif, hero breakpoint, dan CTA panel dengan ukuran fluid.
+  - [x] Menghormati prefers-reduced-motion pada interaksi card.
+  - [ ] Browser review desktop/tablet/mobile dan uji judul panjang masih menunggu.
 - [ ] **4.8 — Homepage acceptance**
   - [ ] Periksa visual akhir pada browser.
   - [ ] Periksa aksesibilitas, link, dan konsistensi design system.
@@ -312,16 +338,19 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 
 ### Keluaran wajib
 
-- Homepage yang telah didesain ulang dan dirender dari sumber konten sesuai kontrak.
+- Homepage dengan hero editorial, service-list yang dikendalikan konten, dan CTA.
+- CSS responsif yang memakai token design system.
 - Test/regression checks dan bukti visual.
 
 ### Gate Tahap 4
 
-- [ ] Hierarki informasi jelas dan sesuai IA.
-- [ ] Tidak ada konten substantif rekaan/duplikat dalam komponen.
-- [ ] Semua CTA dan tautan memiliki tujuan yang benar.
-- [ ] Tampilan desktop/tablet/mobile diperiksa.
-- [ ] Homepage konsisten dengan design system.
+- [x] Urutan section dan data tetap berasal dari frontmatter.
+- [x] Tidak ada gambar placeholder logo yang ditampilkan sebagai aset hero final.
+- [x] Semua CTA dan service links dibentuk dari ID/slug konten dan locale yang benar.
+- [x] Mencatat input pemilik yang dibutuhkan untuk pengenalan, layanan, kredibilitas, proses, kontak, media, dan domain pada `docs/CONTENT-OWNER-INPUTS.md`.
+- [ ] Pengenalan perusahaan dan credibility proof hanya ditambahkan setelah sumber disetujui.
+- [ ] Tampilan desktop/tablet/mobile diperiksa pada browser.
+- [ ] Homepage acceptance dan visual evidence selesai.
 
 ---
 
@@ -596,14 +625,55 @@ Periksa dokumentasi versi aktual saat implementasi; jangan mengasumsikan contoh 
 
 | Tanggal | Tahap/subtahap | Commit SHA / tautan | Ringkasan | Verifikasi |
 |---|---|---|---|---|
-| 2026-12-04 | Roadmap | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Menambahkan roadmap dan checklist pelacakan | File diverifikasi pada branch main |\n| 2026-12-04 | Tahap 1/8 — audit | `0b1a00160efb005a7d6f176f70dd87a2b509784e` | Menerbitkan audit frontend statis | File audit dibaca ulang dari main |\n| 2026-12-04 | Tahap 1/8 — tracking | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Mengisi checklist awal berdasarkan bukti audit | Checklist diverifikasi pada main |\n| 2026-12-04 | ADR-001 | `57812260f27e8f26c1756d0df159c09bb27addf9` | Mencatat konflik scope collection dan opsi keputusan | ADR dibuat; status Pending approval |\n| 2026-12-04 | Audit lanjutan | `4af7d701668ab3d64574fba82f219f8f9bc8f8d6` | Menambahkan temuan PRD, lockfile, dan CI | Audit dibaca ulang dari main |\n| 2026-12-04 | CI dan smoke route | `33962c9a0d471dbdf5e769bd94b2148a69486dfa` | Menambahkan workflow quality gates dan memperbaiki script smoke:routes yang hilang | File diverifikasi di main; workflow run dipantau |\n| 2026-12-04 | Scope implementation | `142ff3c7033097cc594baaad6be47a5bcada8cd4` | Membatasi collection aktif ke empat jenis dan menguji route manifest 22 path | Source/test berubah; hasil CI menunggu |\n| 2026-12-04 | Archive and ID registry | `273ec1f04eeda7b7d70d038fe1249e7d048809b3` | Mengarsipkan seed non-publik dan mencatat ID aktif/arsip | Delapan seed dipertahankan di docs/archive; registry path diverifikasi |\n| 2026-12-04 | npm lockfile sync | `e9e6336ff443e09bc39803e6a04d91551359791e` | Meregenerasi package-lock.json melalui CI | Root dependencies Tailwind tercatat; lockfile terverifikasi |\n| 2026-12-04 | npm clean install | `dbfc589ae5d20846bf5a16efecb8520480710ef7` | Menetapkan npm@10.9.0, menghapus pnpm lock, dan mengubah CI ke npm ci | Workflow quality run sukses |\n| 2026-12-04 | Audit follow-up | `f56c337a1aa60b2132bf96e94b79b8f4ce483ff5` | Mencatat status pasca implementasi dan bukti CI | Audit follow-up tersedia |\n| 2026-12-04 | Technical Architecture | `e2b0575ac127339fa2deb5f4ff6326780c4fb088` | Memutakhirkan package manager dan Node CI baseline | Architecture mencatat npm 10.9.0 dan Node 22.12.0 |\n| 2026-12-04 | ADR-001 | `46ac7601ce998b835da48dc73ca973607be84b2a` | Mengadopsi empat collection dan mencatat implementasi/arsip | Status Adopted; delapan seed dipindahkan ke arsip, ID dipertahankan |
+| 2026-12-04 | Roadmap | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Menambahkan roadmap dan checklist pelacakan | File diverifikasi pada branch main |
+| 2026-12-04 | Tahap 1/8 — audit | `0b1a00160efb005a7d6f176f70dd87a2b509784e` | Menerbitkan audit frontend statis | File audit dibaca ulang dari main |
+| 2026-12-04 | Tahap 1/8 — tracking | `bf7e789db7af8d4e33a69462cd579c6f40fa850d` | Mengisi checklist awal berdasarkan bukti audit | Checklist diverifikasi pada main |
+| 2026-12-04 | ADR-001 | `57812260f27e8f26c1756d0df159c09bb27addf9` | Mencatat konflik scope collection dan opsi keputusan | ADR dibuat; status Pending approval |
+| 2026-12-04 | Audit lanjutan | `4af7d701668ab3d64574fba82f219f8f9bc8f8d6` | Menambahkan temuan PRD, lockfile, dan CI | Audit dibaca ulang dari main |
+| 2026-12-04 | CI dan smoke route | `33962c9a0d471dbdf5e769bd94b2148a69486dfa` | Menambahkan workflow quality gates dan memperbaiki script smoke:routes yang hilang | File diverifikasi di main; workflow run dipantau |
+| 2026-12-04 | Scope implementation | `142ff3c7033097cc594baaad6be47a5bcada8cd4` | Membatasi collection aktif ke empat jenis dan menguji route manifest 22 path | Source/test berubah; hasil CI menunggu |
+| 2026-12-04 | Archive and ID registry | `273ec1f04eeda7b7d70d038fe1249e7d048809b3` | Mengarsipkan seed non-publik dan mencatat ID aktif/arsip | Delapan seed dipertahankan di docs/archive; registry path diverifikasi |
+| 2026-12-04 | npm lockfile sync | `e9e6336ff443e09bc39803e6a04d91551359791e` | Meregenerasi package-lock.json melalui CI | Root dependencies Tailwind tercatat; lockfile terverifikasi |
+| 2026-12-04 | npm clean install | `dbfc589ae5d20846bf5a16efecb8520480710ef7` | Menetapkan npm@10.9.0, menghapus pnpm lock, dan mengubah CI ke npm ci | Workflow quality run sukses |
+| 2026-12-04 | Audit follow-up | `f56c337a1aa60b2132bf96e94b79b8f4ce483ff5` | Mencatat status pasca implementasi dan bukti CI | Audit follow-up tersedia |
+| 2026-12-04 | Technical Architecture | `e2b0575ac127339fa2deb5f4ff6326780c4fb088` | Memutakhirkan package manager dan Node CI baseline | Architecture mencatat npm 10.9.0 dan Node 22.12.0 |
+| 2026-12-04 | ADR-001 | `46ac7601ce998b835da48dc73ca973607be84b2a` | Mengadopsi empat collection dan mencatat implementasi/arsip | Status Adopted; delapan seed dipindahkan ke arsip, ID dipertahankan |
 
-| 2026-12-04 | Tahap 2/8 — art direction | `c66bce2cbe07ecaf116be83590bc1300157f1963` dan `2fe3c4f85ac5edbec256c1c7fbe2249a42c1cdc9` | Menetapkan art direction, design system, dan token nonwarna | Dokumen dan CSS diverifikasi; quality workflow menunggu hasil commit terakhir |\n\n| 2026-12-04 | Tahap 2/8 — token correction | `b91d561deac3926d1fe7b7c1d5440a9ca9dcada9` | Memastikan token tipografi/layout benar-benar terdefinisi pada :root dan heading memakai font token | CSS dibaca ulang; quality workflow menunggu hasil commit terakhir |\n### 6.2 Log keputusan dan blocker
+| 2026-12-04 | Tahap 2/8 — art direction | `c66bce2cbe07ecaf116be83590bc1300157f1963` dan `2fe3c4f85ac5edbec256c1c7fbe2249a42c1cdc9` | Menetapkan art direction, design system, dan token nonwarna | Dokumen dan CSS diverifikasi; quality workflow menunggu hasil commit terakhir |
+
+| 2026-12-04 | Tahap 2/8 — token correction | `b91d561deac3926d1fe7b7c1d5440a9ca9dcada9` | Memastikan token tipografi/layout benar-benar terdefinisi pada :root dan heading memakai font token | CSS dibaca ulang; quality workflow menunggu hasil commit terakhir |
+| 2026-12-04 | Tahap 3/8 — registry dan schema | `488228fc8bd7893cd60be4c1efcbfe2f391a86d7`, `25e36d66479bcf0ae224ac9401744cf665df2244` | Menyempitkan registry ke lima block aktif dan membatasi schema.type per collection aktif | Source ditulis; menunggu quality workflow |
+| 2026-12-04 | Tahap 3/8 — renderer dan tests | `b84e210d4987886824a4b9a1467f1ac8c7bb64de`, `485ef57605ea165e7fc0697a91ac0a1c61a449d9`, `4bef715be0c0b835f0c7a410e977bbc412a68849` | Menambahkan Astro BlockRenderer, schema tests, dan registry regression tests | Source dibaca ulang; CI menunggu |
+| 2026-12-04 | Tahap 3/8 — homepage wiring | `04dc4a115848d8f67f9481b94b7fc40b2a0e9b95`, `656d5864bea298eb1998cdd0ab0d6343f5233e85`, `18b6208c3fdc1064ec12d1ebb3e016d872168061` | Mengganti service-grid menjadi service-list dan menghubungkan homepage ke renderer | Konten dan route wiring diperbarui |
+| 2026-12-04 | Tahap 3/8 — reference validation dan styling | `82bdc72bbd9b338c723ccf9bdc7ca8fea280ae9c`, `2a37602e7df14f36382fb60c767c5ec27b066260` | Menambahkan validasi referensi block serta primitive CSS rich text/contact | CI menunggu |
+| 2026-12-04 | Tahap 3/8 — registry docs | `791e3b636cb0fd72cce15f12559eb5aad9afd955` | Mendokumentasikan Block Registry, Schema Registry, project extensions, dan batas dukungan Schema.org | Dokumen diterbitkan |
+| 2026-12-04 | Tahap 3/8 — hardening | `67cf65b3f16ed3ae5f2bf3fe86c62bf5133a1b9a`, `e4733b6b1d967a8629eb0b371c272a9d555cb013`, `bfc5dde28692edc29a4c487a2339bc2df4c61deb`, `7a0aa52fc9d2f25cbb01e759c1cd88041d3341b6`, `9373b82b649591be67ee92b3cfb56502f2e2035d` | Menangani locale links, strict CTA target, test registry, larangan DefinedTerm yang belum didukung, dan hero asset validation | Menunggu CI final |
+
+| 2026-12-04 | Tahap 3/8 — registry discriminated union fix | `1cfd41158b12708a97555795831b2ac7a9f007fa` | Memindahkan refinement CTA ke union-level agar seluruh discriminator tetap berupa Zod object | Source diperbaiki; menunggu CI |
+| 2026-12-04 | Tahap 3/8 — site shell dan navigation | `6500f82175eea677efbe91e5aeee77a1d738bddb`, `bd523c9e2b15bd714b713986396532324d62a627`, `4c574f5cef83d9ad4c5fd00214f4790a215132c1`, `ec21194548c87bfbc12fc169d8cb7c595f541703`, `8a42d0ff5037d4ab047a3b4203f38a2cf44818cc`, `36a99673132b5e6b9ba404071a77f365988027a4` | Menambahkan recursive menu item, header desktop/mobile, footer, SiteLayout, wiring homepage, dan CSS navigasi responsif | Source diverifikasi; CI menunggu |
+| 2026-12-04 | Tahap 3/8 — shared content typing | `2df4c06e1cd10c3c6c77c9d5e30145c0fdadc7ce`, `51c2a606ebef89af48dd18a3cf4de609046552b5`, `fdd2f183c7c28c0dd08c9899b46f11d180a8a6e0`, `c5c6deadfdf7bee052941da09067f23c9632091d` | Menyamakan tipe props navigasi/layout dengan model ContentDocument yang dipakai loader | Source dibaca ulang; CI queued |
+
+| 2026-12-04 | Tahap 3/8 — quality verification | `8f4cca9d879d8b25d9419831f788e131817c5c54` | Memperbaiki regression test setelah shell dipindahkan dari index ke layout/component; seluruh gate lulus: npm ci, npm test (44/44), validate (26 dokumen, 22 route, 0 issue), Astro check, dan build | [GitHub Actions run 47207101082](https://github.com/pramateklingker/pramateklingker/actions/runs/47207101082) sukses |
+| 2026-12-04 | Tahap 3/8 — reusable UI primitives | `08189961683fd13f8c2bf12d569198eaa8c42545`, `8f6b406119cacf6e3396c858c404ae8fd02ef4c1`, `d84737666ae66ee7948e7ec7b57672216a3498ea`, `fea9608cfca03ac30831aebae77af124eb1112ba`, `ada20128692aed9606ba477815c3b9590d100da7`, `3806fd0a1b3d928e296bccd7cb482ac5eec044ec`, `585c245814985bcdc2099d96ceac563ea05ceaf4` | Menambahkan Container, SectionHeading, ServiceCard, ButtonLink, mengintegrasikan ke BlockRenderer, dan menjaga kontras CTA | Source terverifikasi; CI berikutnya lulus |
+| 2026-12-04 | Tahap 3/8 — UI regression test | `eac2528de2ab4fbc8bb344f750b703d3e4dafd91` | Memperbarui test agar mengikuti pemisahan homepage ke layout, navigasi, block renderer, dan UI primitives | [GitHub Actions run 47207592576](https://github.com/pramateklingker/pramateklingker/actions/runs/47207592576) sukses: 44/44 tests, 26 dokumen, 22 routes, 0 issues, Astro check, build |
+| 2026-12-04 | Tahap 3/8 — site config dan mobile accessibility | `261db35dcf480de2688ae58351ec80c52ae7f7bf`, `4d0faa39532bf353e1318be1b7db827df977e1fe`, `27405ad98e55d490f59fc7277ff900ca089e447c`, `f3cbbcd7005bb122c1774a19c6cc6c51f1ab63e6`, `e293abf23febf9693fa7081cb7353553307459c3` | Memusatkan nama brand/theme color, menghubungkan konfigurasi ke layout/header/footer, dan menambahkan Escape close dengan focus return | Source diverifikasi; test ditambahkan |
+| 2026-12-04 | Tahap 3/8 — navigation tests and CI | `81c9d6bd356bf7f8707dfef45f58606a45b9e1e2`, `e5d8b3db1a04ffc8f11d675a5a7c6161949a2879` | Menambahkan test recursive menu, mobile disclosure, Escape, focus restore, dan brand config | [GitHub Actions run 47207967914](https://github.com/pramateklingker/pramateklingker/actions/runs/47207967914) sukses: 47/47 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
+| 2026-12-04 | Tahap 3/8 — renderer coverage verification | `ef5eac13c998e57a5d9d0e7b18b1b5db9a7b2255` | Menambahkan regression test bahwa setiap block registry memiliki renderer Astro eksplisit dan renderer memvalidasi data sebelum render | [GitHub Actions run 47208187592](https://github.com/pramateklingker/pramateklingker/actions/runs/47208187592) sukses: 48/48 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
+| 2026-12-04 | Tahap 4/8 — homepage hero | `a22c057a146a0c7edb1b339a76fe38bf483362c5`, `e28a17fc33cb90f0490166136aad20e644ade04d`, `ab0aa5d371f43bd2d2ae9753bf00c56ed9618e22`, `4936024fe3bd63b16af70143f5cc7050393715ef`, `91216876fd35120171945e8c09c6c1029f629603`, `e730e890a1e6fac5dc6b9187faa7a617876ea26e`, `74a585e0734f95182ebc05a12a04d6e677917c55` | Menambahkan eyebrow hero, menghapus logo placeholder, menerapkan komposisi geometris editorial responsif, dan menjaga alt text bila image informatif dipakai | Source diterapkan; quality run menunggu |
+| 2026-12-04 | Tahap 4/8 — visual refinement | `998c5c0c1942546f9c6abb63ecd79f5137e6c79b`, `e4a39a8f373cfc47271ad6d75a349bb19012b49e` | Memperhalus service card dan CTA panel serta mengganti aksen hero menjadi color-mix dari token palet kanonis | CI pada commit berikutnya lulus |
+| 2026-12-04 | Tahap 4/8 — homepage regression checks | `5cc8c78a34fbedb62a82b8c38e1f17fecfa8a04a` | Menambahkan test agar placeholder logo tidak kembali menjadi media hero homepage | [GitHub Actions run 47209058900](https://github.com/pramateklingker/pramateklingker/actions/runs/47209058900) sukses: 50/50 tests, 26 dokumen, 22 route, 0 issue, Astro check, build |
+| 2026-12-04 | Tahap 4/8 — owner content handoff | `e32f0c18bc3535a1d4bfd57316ff5b7c87eeadbc` | Membuat checklist copy, service facts, legal identity, contact data, credentials, media rights, translation, dan production domain yang harus disahkan pemilik | Tidak mengarang informasi perusahaan; bagian yang belum bersumber tetap belum ditampilkan |
+| 2026-12-04 | Tahap 4/8 — content handoff CI | `a7f841bac1759ee3a7efe7ee33dbeb4633ecc8b5` | Memverifikasi dokumen input pemilik dan roadmap setelah homepage hero/service visual diterapkan | [GitHub Actions run 47209381039](https://github.com/pramateklingker/pramateklingker/actions/runs/47209381039) sukses |
+### 6.2 Log keputusan dan blocker
 
 | Tanggal | Jenis | Keputusan / blocker | Dampak dan tindak lanjut |
 |---|---|---|---|
 | 2026-12-04 | Keputusan | Palet Teal–Burgundy–Warm Cream dipertahankan sebagai dasar visual | Rujuk `docs/design/COLOR-SYSTEM.md`; tidak membuka ulang tanpa alasan |
-| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |\n| 2026-12-04 | Blocker | Checkout lokal gagal karena DNS tidak dapat me-resolve github.com; belum ada workflow CI pada repository | Test/build belum dapat dieksekusi atau dibuktikan; siapkan environment/CI sebelum gate runtime |\n| 2026-12-04 | Scope decision | IA proyek secara eksplisit tidak memasukkan artikel/kategori; Technical Architecture menetapkan empat collection | Empat collection diadopsi sebagai subset scope proyek; PRD tetap menjadi kontrak teknis |\n| 2026-12-04 | Resolved | package manager dan lockfile tidak konsisten | npm@10.9.0 ditetapkan; package-lock diperbarui; pnpm-lock dihapus; npm ci lulus |\n| 2026-12-04 | Quality gate | Workflow frontend-quality.yml | Run `47203397552` pada HEAD `dbfc589` sukses untuk npm ci, test, validate, Astro check, dan build |
+| 2026-12-04 | Batas | Roadmap frontend tidak menyatakan Implementation Readiness Review disetujui | Status prototipe tetap dibedakan dari kesiapan produksi |
+| 2026-12-04 | Environment limitation | Checkout lokal pada sesi sebelumnya gagal karena DNS github.com tidak dapat di-resolve; workflow CI kini tersedia dan menjadi sumber eksekusi runtime | Jangan klaim lulus sampai workflow untuk commit implementasi terkini selesai |
+| 2026-12-04 | Scope decision | IA proyek secara eksplisit tidak memasukkan artikel/kategori; Technical Architecture menetapkan empat collection | Empat collection diadopsi sebagai subset scope proyek; PRD tetap menjadi kontrak teknis |
+| 2026-12-04 | Resolved | package manager dan lockfile tidak konsisten | npm@10.9.0 ditetapkan; package-lock diperbarui; pnpm-lock dihapus; npm ci lulus |
+| 2026-12-04 | Quality gate | Workflow frontend-quality.yml | Run `47207101082` pada commit `8f4cca9` sukses: npm ci, 44/44 tests, validate (26 dokumen/22 routes/0 issues), Astro check, dan build |
 
 ## 7. Format pembaruan progres
 
@@ -622,5 +692,21 @@ Jangan mengulang ringkasan tahap yang telah ditutup kecuali ada regresi atau buk
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
-| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |\n| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |\n| 1.2.0 | 2026-12-04 | Menambahkan workflow CI, route smoke script, mengadopsi empat collection sesuai IA, dan memperbarui blocker/checklist berdasarkan eksekusi aktual. |\n| 1.3.0 | 2026-12-04 | Menerapkan scope empat collection pada konfigurasi Astro, validator, route resolver, loader, dan tests; mengarsipkan seed article/category serta memperbarui registry ID. |\n| 1.4.0 | 2026-12-04 | Menetapkan npm tunggal, meregenerasi package-lock melalui CI, menghapus pnpm-lock, beralih ke npm ci, dan membuktikan seluruh quality gates lulus pada GitHub Actions. |\n| 1.5.0 | 2026-12-04 | Memperbarui status roadmap dari hasil CI aktual, memperbaiki checklist historis yang sudah resolved, dan mencatat tindak lanjut audit serta technical architecture. |\n| 1.6.0 | 2026-12-04 | Menambahkan art direction/design system dan token tipografi/layout; memperbarui checklist Tahap 2 serta menetapkan kapan block registry dan penerapan block dimulai. |
+| 1.0.0 | 2026-12-04 | Dokumen roadmap frontend 8 tahap, checklist sub-tahap, status baseline awal, teknologi kandidat, gate, dan aturan tracking pertama kali dibuat. |
+| 1.1.0 | 2026-12-04 | Memperbarui checklist Tahap 1 berdasarkan audit statis; mencatat ADR-001, ketidaksesuaian kedua lockfile, ketiadaan CI, serta blocker eksekusi runtime/browser. |
+| 1.2.0 | 2026-12-04 | Menambahkan workflow CI, route smoke script, mengadopsi empat collection sesuai IA, dan memperbarui blocker/checklist berdasarkan eksekusi aktual. |
+| 1.3.0 | 2026-12-04 | Menerapkan scope empat collection pada konfigurasi Astro, validator, route resolver, loader, dan tests; mengarsipkan seed article/category serta memperbarui registry ID. |
+| 1.4.0 | 2026-12-04 | Menetapkan npm tunggal, meregenerasi package-lock melalui CI, menghapus pnpm-lock, beralih ke npm ci, dan membuktikan seluruh quality gates lulus pada GitHub Actions. |
+| 1.5.0 | 2026-12-04 | Memperbarui status roadmap dari hasil CI aktual, memperbaiki checklist historis yang sudah resolved, dan mencatat tindak lanjut audit serta technical architecture. |
+| 1.6.0 | 2026-12-04 | Menambahkan art direction/design system dan token tipografi/layout; memperbarui checklist Tahap 2 serta menetapkan kapan block registry dan penerapan block dimulai. |
 | 1.6.1 | 2026-12-04 | Memperbaiki penerapan token root CSS setelah verifikasi source menemukan token belum terpasang pada blok :root; mencatat commit koreksi. |
+| 1.7.0 | 2026-12-04 | Memulai Tahap 3; membangun project block registry, strict frontmatter schemas, Astro renderer, cross-reference validation, tests, dan dokumentasi registry. |
+| 1.8.0 | 2026-12-04 | Menambahkan SiteLayout reusable, header/footer berbasis menu Markdown, navigasi desktop/mobile, dan memperbarui checklist Tahap 3. |
+| 1.9.0 | 2026-12-04 | Mencatat hasil quality gates Tahap 3: 44/44 test, validasi 26 dokumen/22 route tanpa issue, Astro check, dan build berhasil; menandai item CI yang telah terbukti. |
+| 2.0.0 | 2026-12-04 | Menambahkan komponen UI reusable yang dipakai renderer, memperbarui checklist 3.5, dan mencatat CI ulang yang lulus pada 44/44 test. |
+| 2.1.0 | 2026-12-04 | Memusatkan identitas brand, menambahkan Escape handling pada navigasi mobile, dan mencatat CI sukses dengan 47/47 test serta content validation tanpa issue. |
+| 2.2.0 | 2026-12-04 | Menambahkan pemeriksaan cakupan renderer untuk seluruh block aktif dan mencatat CI sukses 48/48 test; checklist Tahap 3 diperbarui. |
+| 2.3.0 | 2026-12-04 | Memulai Tahap 4 dengan redesain hero editorial, menghapus placeholder logo, serta memperbarui checklist dan acceptance criteria homepage. |
+| 2.4.0 | 2026-12-04 | Menyempurnakan visual service card/CTA, menggunakan token palet pada aksen hero, dan mencatat CI 50/50 test lulus; checklist Tahap 4 diperbarui. |
+| 2.5.0 | 2026-12-04 | Membuat checklist input pemilik konten/aset agar homepage, kredibilitas, layanan, kontak, dan SEO tidak diisi dengan informasi yang tidak terverifikasi. |
+| 2.6.0 | 2026-12-04 | Mencatat CI sukses untuk roadmap dan content-owner inputs; 50/50 test, 26 dokumen, 22 route, 0 issue, Astro check, dan build. |

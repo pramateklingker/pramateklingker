@@ -11,13 +11,11 @@ seo:
 blocks:
   - id: 1
     component: hero
+    eyebrow: Website resmi
     title: PT Pramatek Andal Analitika
     description: Layanan Riksa Uji K3, Laboratorium Lingkungan, dan Konsultasi Perizinan Terpadu.
-    image:
-      src: /images/placeholder-logo.svg
-      alt: Logo abstrak PT Pramatek Andal Analitika
   - id: 2
-    component: service-grid
+    component: service-list
     title: Layanan Utama Kami
     serviceIds: [100, 102, 104, 106, 108, 110, 112]
   - id: 3

@@ -1,0 +1,133 @@
+---
+import { marked } from 'marked';
+import { blockSchema } from '../../lib/blocks/registry';
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ServiceCard from '../ui/ServiceCard.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+
+interface Props {
+  blocks: unknown[];
+  services: Array<{ data: Record<string, any> }>;
+  pages: Array<{ data: Record<string, any> }>;
+  locale: 'id' | 'en';
+}
+
+const { blocks = [], services = [], pages = [], locale } = Astro.props as Props;
+const localePrefix = locale === 'en' ? '/en' : '';
+const parsedBlocks = blocks.map((block) => blockSchema.parse(block));
+const serviceById = new Map(services.map((entry) => [Number(entry.data.id), entry]));
+const pageById = new Map(pages.map((entry) => [Number(entry.data.id), entry]));
+
+function getPageUrl(pageId: number): string {
+  const page = pageById.get(pageId);
+  if (!page) throw new Error(`CTA block references unknown page ID ${pageId}.`);
+  return `${localePrefix}/${page.data.slug}`;
+}
+
+function getService(serviceId: number) {
+  const service = serviceById.get(serviceId);
+  if (!service) throw new Error(`Service-list block references unknown service ID ${serviceId}.`);
+  return service;
+}
+
+function renderMarkdown(content: string): string {
+  return marked.parse(content, { async: false }) as string;
+}
+---
+
+{parsedBlocks.map((block: any) => (
+  <>
+    {block.component === 'hero' && (
+      <section class="hero" aria-labelledby={`hero-title-${block.id}`}>
+        <Container width="wide">
+          <div class="hero__inner">
+            <div class="hero__content">
+              {block.eyebrow && <p class="hero__eyebrow">{block.eyebrow}</p>}
+              <h1 id={`hero-title-${block.id}`}>{block.title}</h1>
+              {block.description && <p class="hero__description">{block.description}</p>}
+            </div>
+            <div class="hero__visual" aria-hidden={block.image ? undefined : "true"}>
+              <div class="hero__visual-orbit"></div>
+              <div class="hero__visual-panel"></div>
+              <span class="hero__visual-dot"></span>
+              {block.image && (
+                <img
+                  src={block.image.src}
+                  alt={block.image.alt}
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              )}
+            </div>
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {block.component === 'service-list' && (
+      <section class="content-section">
+        <Container width="wide">
+          <SectionHeading id={`service-list-title-${block.id}`} title={block.title} />
+          <div class="service-grid">
+            {block.serviceIds.map((serviceId: number) => {
+              const service = getService(serviceId);
+              return (
+                <ServiceCard
+                  title={service.data.title}
+                  description={service.data.description}
+                  href={`${localePrefix}/services/${service.data.slug}`}
+                  actionLabel={locale === 'en' ? 'Learn more' : 'Selengkapnya'}
+                />
+              );
+            })}
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {block.component === 'cta' && (
+      <section class="cta-section">
+        <Container width="reading">
+          <div class="cta-section__inner">
+            <SectionHeading id={`cta-title-${block.id}`} title={block.title} description={block.description} />
+            {block.action && (
+              <ButtonLink
+                href={block.action.url || getPageUrl(block.action.pageId as number)}
+                label={block.action.label}
+                external={Boolean(block.action.url?.startsWith('http'))}
+              />
+            )}
+          </div>
+        </Container>
+      </section>
+    )}
+
+    {block.component === 'rich-text' && (
+      <section class="content-section">
+        <Container width="reading">
+          <div class="rich-text" set:html={renderMarkdown(block.content)} />
+        </Container>
+      </section>
+    )}
+
+    {block.component === 'contact-panel' && (
+      <section class="content-section contact-panel">
+        <Container width="wide">
+          <SectionHeading id={`contact-title-${block.id}`} title={block.title} />
+          <ul class="contact-panel__list">
+          {(block.channels || []).map((channel: any) => (
+            <li>
+              <strong>{channel.label}</strong>
+              {channel.href
+                ? <a href={channel.href}>{channel.value}</a>
+                : <span>{channel.value}</span>}
+            </li>
+          ))}
+          </ul>
+        </Container>
+      </section>
+    )}
+  </>
+))}

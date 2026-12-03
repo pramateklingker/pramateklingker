@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { articleSchema } from '../src/lib/validation/content-schemas.ts';
+import { articleSchema, homepageSchema, menuSchema, pageSchema, serviceSchema } from '../src/lib/validation/content-schemas.ts';
+import { blockSchema } from '../src/lib/blocks/registry.ts';
 import { menuItemSchema } from '../src/lib/validation/common.ts';
 
 const richTextBlock = {
@@ -45,18 +46,53 @@ test('unknown locale throws', () => {
 });
 
 test('unknown block component throws', () => {
-  assert.throws(() =>
-    articleSchema.parse({
-      ...validArticle,
-      blocks: [{ id: 1, component: 'unknown' }],
-    }),
-  );
+  assert.throws(() => articleSchema.parse({ ...validArticle, blocks: [{ id: 1, component: 'unknown' }] }));
+});
+
+test('service-list block accepts the active project extension props', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 2, component: 'service-list', title: 'Layanan', serviceIds: [100, 102],
+  }));
+});
+
+test('legacy service-grid identifier is rejected', () => {
+  assert.throws(() => blockSchema.parse({
+    id: 2, component: 'service-grid', title: 'Layanan', serviceIds: [100],
+  }));
+});
+
+test('CTA action must have exactly one target', () => {
+  assert.throws(() => blockSchema.parse({
+    id: 3, component: 'cta', title: 'Hubungi kami',
+    action: { label: 'Kontak', pageId: 24, url: 'https://example.com' },
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 3, component: 'cta', title: 'Hubungi kami',
+    action: { label: 'Kontak' },
+  }));
+});
+
+test('active document schemas restrict page-level Schema.org types', () => {
+  const base = {
+    id: 1, slug: 'home', title: 'Beranda', description: 'Ringkasan',
+    seo: { title: 'Beranda', description: 'Ringkasan' }, blocks: [richTextBlock],
+    updatedDate: '2026-12-03T00:00:00Z', locale: 'id',
+  };
+  assert.doesNotThrow(() => homepageSchema.parse({ ...base, schema: { type: 'WebPage' } }));
+  assert.throws(() => homepageSchema.parse({ ...base, schema: { type: 'DefinedTerm' } }));
+  assert.doesNotThrow(() => pageSchema.parse({ ...base, intro: 'Pengantar', schema: { type: 'AboutPage' } }));
+  assert.throws(() => pageSchema.parse({ ...base, intro: 'Pengantar', schema: { type: 'DefinedTerm' } }));
+  assert.doesNotThrow(() => serviceSchema.parse({ ...base, intro: 'Pengantar', schema: { type: 'Service' } }));
+  assert.throws(() => serviceSchema.parse({ ...base, intro: 'Pengantar', schema: { type: 'WebPage' } }));
+  assert.doesNotThrow(() => menuSchema.parse({
+    id: 2, slug: 'main-navigation', title: 'Menu', schema: { type: 'SiteNavigationElement' },
+    location: 'header', items: [{ label: 'Beranda', pageId: 1 }],
+    updatedDate: '2026-12-03T00:00:00Z', locale: 'id',
+  }));
 });
 
 test('menu item with both pageId and url throws', () => {
-  assert.throws(() =>
-    menuItemSchema.parse({ label: 'Beranda', pageId: 1, url: 'https://example.com' }),
-  );
+  assert.throws(() => menuItemSchema.parse({ label: 'Beranda', pageId: 1, url: 'https://example.com' }));
 });
 
 test('menu item with neither pageId nor url throws', () => {
@@ -64,29 +100,18 @@ test('menu item with neither pageId nor url throws', () => {
 });
 
 test('menu item nested deeper than three levels throws', () => {
-  assert.throws(() =>
-    menuItemSchema.parse({
-      label: 'Layanan Kami',
-      pageId: 1,
-      children: [
-        {
-          label: 'Level 2',
-          pageId: 2,
-          children: [
-            {
-              label: 'Level 3',
-              pageId: 3,
-              children: [{ label: 'Level 4', pageId: 4 }],
-            },
-          ],
-        },
-      ],
-    }),
-  );
+  assert.throws(() => menuItemSchema.parse({
+    label: 'Layanan Kami', pageId: 1,
+    children: [{
+      label: 'Level 2', pageId: 2,
+      children: [{
+        label: 'Level 3', pageId: 3,
+        children: [{ label: 'Level 4', pageId: 4 }],
+      }],
+    }],
+  }));
 });
 
 test('ISO timestamp without Z throws', () => {
-  assert.throws(() =>
-    articleSchema.parse({ ...validArticle, updatedDate: '2026-12-03T00:00:00' }),
-  );
+  assert.throws(() => articleSchema.parse({ ...validArticle, updatedDate: '2026-12-03T00:00:00' }));
 });

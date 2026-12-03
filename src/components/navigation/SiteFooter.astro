@@ -1,0 +1,40 @@
+---
+import MenuItem from './MenuItem.astro';
+import { siteConfig } from '../../config/site';
+
+interface MenuEntry {
+  label: string;
+  pageId?: number;
+  url?: string;
+  external?: boolean;
+  children?: MenuEntry[];
+}
+interface ContentEntry {
+  kind: string;
+  data: Record<string, any>;
+}
+interface Props {
+  items: MenuEntry[];
+  pages: ContentEntry[];
+  services: ContentEntry[];
+  homepages: ContentEntry[];
+  locale: 'id' | 'en';
+}
+const { items, pages, services, homepages, locale } = Astro.props as Props;
+const activePath = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <p class="site-footer__brand">{siteConfig.name}</p>
+    <nav aria-label={locale === 'en' ? 'Footer navigation' : 'Navigasi footer'}>
+      <ul class="site-footer__links">
+        {items.map((item) => (
+          <MenuItem item={item} pages={pages} services={services} homepages={homepages} locale={locale} activePath={activePath} />
+        ))}
+      </ul>
+    </nav>
+    <p class="site-footer__copyright">
+      © {new Date().getFullYear()} {siteConfig.name}. {locale === 'en' ? 'All rights reserved.' : 'Hak cipta dilindungi undang-undang.'}
+    </p>
+  </div>
+</footer>

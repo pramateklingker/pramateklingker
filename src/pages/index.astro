@@ -1,118 +1,44 @@
 ---
-import { getHomepage, getServices, getPages } from '../lib/content/load';
-import '../styles/global.css';
+import { getHomepage, getServices, getPages, getMenu } from '../lib/content/load';
+import BlockRenderer from '../components/blocks/BlockRenderer.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteConfig } from '../config/site';
 
-const homepage = await getHomepage('id');
-const services = await getServices('id');
-const pages = await getPages('id');
+const locale = 'id' as const;
+const [homepage, services, pages, headerMenu, footerMenu] = await Promise.all([
+  getHomepage(locale),
+  getServices(locale),
+  getPages(locale),
+  getMenu(locale, 'header'),
+  getMenu(locale, 'footer'),
+]);
 
-const data = homepage?.data as Record<string, unknown> | undefined;
-const blocks = (data?.blocks as Array<any>) || [];
+const data = homepage?.data as Record<string, any> | undefined;
+const blocks = (data?.blocks as unknown[]) || [];
 const seo = data?.seo as Record<string, unknown> | undefined;
-
-const getServiceById = (id: number) => services.find((s) => Number(s.data.id) === id);
-const getPageUrl = (pageId?: number) => {
-  if (!pageId) return '#';
-  const page = pages.find((p) => Number(p.data.id) === pageId);
-  return page ? `/${page.data.slug}` : '#';
-};
+const homepages = homepage ? [homepage] : [];
+const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
+const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
+const title = String(seo?.title || data?.title || siteConfig.name);
+const description = String(seo?.description || data?.description || '');
 ---
 
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{seo?.title || data?.title || 'PT Pramatek Andal Analitika'}</title>
-    <meta name="description" content={String(seo?.description || data?.description || '')} />
-  </head>
-  <body>
-    <a href="#main" class="skip-link">Lewati ke konten utama</a>
-
-    <header class="site-header">
-      <a class="site-brand" href="/" aria-label="PT Pramatek Andal Analitika — Beranda">
-        PT Pramatek Andal Analitika
-      </a>
-      <nav class="site-nav" aria-label="Navigasi utama">
-        <a href="/" aria-current="page">Beranda</a>
-        <a href="/about-us">Tentang Kami</a>
-        <a href="/certificate">Sertifikat</a>
-        <a href="/contact-us">Kontak</a>
-      </nav>
-    </header>
-
-    <main id="main">
-      {data ? (
-        <div>
-          {blocks.map((block: any) => {
-            if (block.component === 'hero') {
-              return (
-                <section class="hero">
-                  <div class="hero__inner">
-                    <h1>{block.title}</h1>
-                    {block.description && <p class="hero__description">{block.description}</p>}
-                    {block.image && (
-                      <div class="hero__media">
-                        <img src={block.image.src} alt={block.image.alt} />
-                      </div>
-                    )}
-                  </div>
-                </section>
-              );
-            }
-
-            if (block.component === 'service-grid') {
-              return (
-                <section class="content-section" aria-labelledby="services-title">
-                  <h2 class="section-title" id="services-title">{block.title}</h2>
-                  <div class="service-grid">
-                    {block.serviceIds.map((sId: number) => {
-                      const srv = getServiceById(sId);
-                      if (!srv) return null;
-                      return (
-                        <article class="service-card">
-                          <h3>{srv.data.title}</h3>
-                          <p>{srv.data.description}</p>
-                          <a class="service-card__link" href={`/services/${srv.data.slug}`}>
-                            Selengkapnya <span aria-hidden="true">→</span>
-                          </a>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            }
-
-            if (block.component === 'cta') {
-              return (
-                <section class="cta-section">
-                  <div class="cta-section__inner">
-                    <h2>{block.title}</h2>
-                    {block.description && <p class="cta-section__description">{block.description}</p>}
-                    {block.action && (
-                      <a class="cta-button" href={block.action.url || getPageUrl(block.action.pageId)}>
-                        {block.action.label}
-                      </a>
-                    )}
-                  </div>
-                </section>
-              );
-            }
-
-            return null;
-          })}
-        </div>
-      ) : (
-        <section class="empty-state">
-          <h1>PT Pramatek Andal Analitika</h1>
-          <p>Layanan Riksa Uji K3, Laboratorium Lingkungan, dan Konsultasi Perizinan Terpadu.</p>
-        </section>
-      )}
-    </main>
-
-    <footer class="site-footer">
-      <p>&copy; 2026 PT. Pramatek Andal Analitika. Hak cipta dilindungi undang-undang.</p>
-    </footer>
-  </body>
-</html>
+<SiteLayout
+  title={title}
+  description={description}
+  locale={locale}
+  headerItems={headerItems}
+  footerItems={footerItems}
+  pages={pages}
+  services={services}
+  homepages={homepages}
+>
+  {data ? (
+    <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
+  ) : (
+    <section class="empty-state">
+      <h1>PT Pramatek Andal Analitika</h1>
+      <p>Layanan Riksa Uji K3, Laboratorium Lingkungan, dan Konsultasi Perizinan Terpadu.</p>
+    </section>
+  )}
+</SiteLayout>

@@ -31,6 +31,10 @@ Karakter:
 - **Berbasis bukti:** foto, sertifikat, angka, dan klaim hanya tampil bila aset/data sudah diverifikasi.
 
 ### 2.2 Prinsip komposisi
+### Homepage hero composition
+
+Homepage hero memakai komposisi editorial dua kolom pada desktop dan satu kolom pada viewport sempit. Copy utama tetap berasal dari frontmatter `hero`; eyebrow hanya dipakai untuk konteks singkat yang sudah didukung konten. Karena aset logo/foto final belum diserahkan, sisi visual memakai bentuk geometris CSS dekoratif, bukan gambar placeholder atau ilustrasi yang menyiratkan fasilitas/peralatan tertentu. Pada masa depan, media nyata dapat menggantikan bentuk dekoratif setelah aset dan hak publikasinya diverifikasi.
+
 
 1. Gunakan hierarki satu pesan utama per section.
 2. Hindari semua section menjadi tumpukan kartu dengan pola identik.

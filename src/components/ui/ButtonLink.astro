@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  variant?: 'primary' | 'secondary';
+  external?: boolean;
+}
+const { href, label, variant = 'primary', external = false } = Astro.props as Props;
+---
+<a
+  class:list={['button-link', `button-link--${variant}`]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  {label}
+</a>
