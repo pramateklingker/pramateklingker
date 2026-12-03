@@ -128,3 +128,10 @@ Dengan ini, inventaris URL dan inspeksi visual hero layanan ID–EN selesai. Tah
 Kandidat favicon.ico dan site.webmanifest telah dicoba pada host www dan non-www. Tidak ada file yang berhasil dibaca melalui alat pemeriksaan, sehingga status favicon/manifest tetap belum diketahui. CSS mentah, computed styles, font, dan palet warna juga belum dapat diperiksa. Tidak ada kesimpulan bahwa aset tersebut tidak tersedia.
 
 Tahap 3/5 tetap **SEDANG DIKERJAKAN** sampai inspeksi browser desktop/mobile atau bukti sumber HTML/CSS yang memadai tersedia, selain penyelesaian gap lain dalam checklist.
+
+
+## Pembaruan progres Tahap 3/5 — pengulangan struktur homepage dan Sertifikasi (3 Desember 2026)
+
+Pemeriksaan ulang halaman ID dan EN mengonfirmasi bahwa hasil ekstraksi homepage menampilkan kelompok tujuh layanan dua kali. Halaman Sertifikasi ID dan EN juga menampilkan kelompok kategori serta daftar berkas dalam pola berulang. Tautan navigasi kategori yang dicoba kembali menghasilkan URL halaman Sertifikasi dengan konten penuh; alat pemeriksaan tidak menunjukkan state tab/accordion atau scroll yang dapat dipastikan.
+
+Temuan dicatat sebagai pengulangan pada hasil ekstraksi, bukan kesimpulan bahwa konten tampil ganda di layar. Screenshot dan uji browser tetap diperlukan. Status **Tahap 3/5 tetap berjalan**; belum ada perubahan tahap dan tidak ada pembahasan implementasi teknis.
