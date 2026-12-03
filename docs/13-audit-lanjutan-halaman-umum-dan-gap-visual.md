@@ -186,3 +186,8 @@ Kesimpulan yang aman: daftar aset dan perbedaan urutan link terverifikasi; posis
 Tautan gambar langsung dari seluruh halaman layanan ID dan EN telah diperiksa. Tujuh pasangan URL ditemukan. Tiga layanan menggunakan URL sama lintas bahasa (Laboratorium, Biomonitoring, Greenship); empat lainnya menggunakan URL berbeda dengan foto/adegan yang tampak sepadan (Konsultasi, Pemantauan Air Limbah, Riksa Uji K3, RoHS & SoC). Matriks URL lengkap ada di docs/04-inventaris-aset.md.
 
 Dua hash yang sebelumnya sempat dicatat sebagai kandidat URL lama (IRWq... dan mirS...) ternyata merupakan target EN untuk Konsultasi dan Riksa Uji K3. Jangan menghapus keduanya dari inventaris; simpan sebagai aset bahasa Inggris.
+
+
+## 12. Percobaan favicon dan manifest
+
+Kandidat favicon.ico dan site.webmanifest dicoba pada host www serta non-www, tetapi tidak dapat dibaca melalui alat pemeriksaan. Ini bukan bukti bahwa ikon/manifest tidak ada; path aktual masih perlu diperiksa dari elemen head atau browser DevTools. CSS, font, dan warna juga tetap belum terukur.
