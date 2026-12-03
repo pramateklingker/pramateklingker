@@ -63,7 +63,7 @@ Output utama:
 
 Kriteria selesai: seluruh 10 target telah diperiksa atau diberi status tidak dapat diperiksa dengan alasan; homepage dan satu halaman layanan relevan diperiksa sejauh tersedia; matriks komparatif dan gap Pramatek didukung URL/bukti; batasan dan hal yang belum diketahui ditandai. Tidak ada audit ulang penuh Pramatek, perluasan ke halaman lain, atau pembahasan implementasi Astro pada tahap ini.
 
-Status: **DOKUMEN KONTROL TERSEDIA; RISET KOMPETITOR BELUM DIMULAI**.
+Status: **BERJALAN; sub-tahap 4.1/5 sampai 4.4/5 selesai, 4.5/5 berikutnya**.
 
 ### Pembagian sub-tahap Tahap 4/5
 
@@ -260,7 +260,7 @@ Sub-tahap berikutnya adalah **4.3/5 — kompetitor nomor 6–10**. Tidak mengula
 
 Sub-tahap 4.3/5 selesai. Lima catatan kompetitor nomor 6–10 tersedia pada docs/20 sampai docs/24. Medialab, Delta Jaya Globalindo, dan WAL Inspeksi Sejahtera memiliki materi layanan lingkungan kerja yang relevan; Riksa Jaya Swastika dan Sinergi Mekatrotama dicatat sebagai pembanding tidak langsung karena layanan lingkungan kerja tidak ditemukan pada halaman yang diperiksa.
 
-Tahap berikutnya **4.4/5 — matriks perbandingan Pramatek + 10 kompetitor**. Sintesis harus menggunakan catatan yang sudah dibuat dan baseline Pramatek; jangan mengulang pemeriksaan situs.
+Sub-tahap 4.4/5 kemudian diselesaikan melalui matriks docs/25; status progres terkini dan pekerjaan berikutnya dicatat pada pembaruan 4.4/5 di bagian akhir dokumen.
 
 
 ## Pembaruan progres 4.4/5 — 3 Desember 2026
