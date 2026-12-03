@@ -1,5 +1,6 @@
 ---
 import MenuItem from './MenuItem.astro';
+import { siteConfig } from '../../config/site';
 
 interface MenuEntry {
   label: string;
@@ -24,8 +25,8 @@ const activePath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const menuProps = { pages, services, homepages, locale, activePath };
 ---
 <header class="site-header">
-  <a class="site-brand" href={locale === 'en' ? '/en' : '/'} aria-label="PT Pramatek Andal Analitika — Beranda">
-    <span class="site-brand__name">PT Pramatek Andal Analitika</span>
+  <a class="site-brand" href={locale === 'en' ? '/en' : '/'} aria-label={`${siteConfig.name} — ${locale === "en" ? "Home" : "Beranda"}`}>
+    <span class="site-brand__name">{siteConfig.name}</span>
   </a>
   <nav class="site-nav" aria-label={locale === 'en' ? 'Primary navigation' : 'Navigasi utama'}>
     <ul class="site-nav__list">
@@ -41,3 +42,15 @@ const menuProps = { pages, services, homepages, locale, activePath };
     </nav>
   </details>
 </header>
+
+<script>
+  const mobileMenu = document.querySelector('.mobile-menu');
+
+  if (mobileMenu instanceof HTMLDetailsElement) {
+    mobileMenu.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !mobileMenu.open) return;
+      mobileMenu.open = false;
+      mobileMenu.querySelector('summary')?.focus();
+    });
+  }
+</script>
