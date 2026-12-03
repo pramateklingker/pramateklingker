@@ -3,7 +3,7 @@ id: 24
 slug: contact-us
 title: Kontak Kami
 description: Kontak Pramatek Andal Analitika.
-intro: Informasi kontak publik.
+intro: Informasi kontak resmi akan ditampilkan setelah diverifikasi pemilik.
 schema:
   type: ContactPage
 seo:
@@ -11,15 +11,9 @@ seo:
   description: Kontak.
 blocks:
   - id: 1
-    component: contact-panel
-    title: Kontak
-    channels:
-      - label: Alamat
-        value: Jl. Dr. Setiabudi No. 123, Jakarta Selatan
-      - label: Telepon
-        value: +62 21 1234 5678
-      - label: Email
-        value: info@pramatek.co.id
+    component: rich-text
+    content: |
+      Informasi kontak resmi akan ditampilkan setelah diverifikasi pemilik.
 updatedDate: 2026-12-03T00:00:00Z
 locale: id
 translationPageId: 25
