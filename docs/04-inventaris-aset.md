@@ -187,8 +187,25 @@ Catatan: pasangan ID/EN di atas terlihat sepadan secara visual, tetapi file sumb
 
 ## 12. Koreksi URL hero layanan setelah pemeriksaan tautan langsung (3 Desember 2026)
 
-Pemeriksaan ulang dengan membuka tautan image langsung pada halaman layanan menemukan dua target aktif yang berbeda dari pencatatan sebelumnya:
-- Konsultasi & Perizinan: sebelumnya tercatat IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp; tautan langsung halaman saat ini menunjuk SH5CYcMHp7WaxVECu5NBZyJE7AgrnmPFpsXZkGCK.webp.
-- Riksa Uji K3: sebelumnya tercatat mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp; tautan langsung halaman saat ini menunjuk ZmHfAfTcp0rbquqL05bXagYgENcLTnRGgVCQUTMu.webp.
+Pemeriksaan silang halaman ID dan EN memperjelas bahwa dua hash yang semula dikira target lama sebenarnya adalah aset yang ditautkan halaman EN:
+- Konsultasi & Perizinan: ID menunjuk SH5CYcMHp7WaxVECu5NBZyJE7AgrnmPFpsXZkGCK.webp; EN menunjuk IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp.
+- Riksa Uji K3: ID menunjuk ZmHfAfTcp0rbquqL05bXagYgENcLTnRGgVCQUTMu.webp; EN menunjuk mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp.
 
-Tabel pada bagian 7 telah diperbarui menggunakan URL yang sekarang terverifikasi dari tautan gambar langsung halaman. Hash lama dipertahankan di catatan ini sebagai riwayat audit, bukan sebagai target aktif yang direkomendasikan. Penyebab perbedaan belum diketahui (dapat berupa perubahan aset pada situs atau perbedaan hasil ekstraksi sebelumnya); jangan menganggapnya sebagai file identik tanpa pemeriksaan lebih lanjut.
+Jadi, kedua URL tersebut bukan dinyatakan usang. Mereka dipisahkan ke pasangan bahasa yang tepat setelah tautan EN diperiksa langsung. Tabel ID pada bagian 7 menggunakan target halaman ID yang terverifikasi.
+
+
+## 13. Pemetaan lengkap hero layanan ID–EN (3 Desember 2026)
+
+Pemeriksaan langsung tautan gambar pada seluruh tujuh halaman ID dan tujuh halaman EN menghasilkan pasangan berikut. URL di kolom ID merupakan target yang ditautkan halaman ID; URL EN merupakan target halaman EN.
+
+| Layanan | URL hero ID | URL hero EN | Catatan visual |
+|---|---|---|---|
+| Konsultasi & Perizinan Lingkungan | https://pramatek.co.id/storage/services/SH5CYcMHp7WaxVECu5NBZyJE7AgrnmPFpsXZkGCK.webp | https://pramatek.co.id/storage/services/IRWqJd5ZRoT8NcJ9JOsaMsXC5ucCH1YapdaUgInF.webp | Adegan konsultasi melalui laptop tampak sepadan |
+| Laboratorium Lingkungan | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp | https://pramatek.co.id/storage/services/QK0iMKu6Y5jWA4tCEetcFUOz6CsK0TZXjNxfOGrl.webp | URL sama |
+| Pemantauan Kualitas Air Limbah | https://pramatek.co.id/storage/services/GHvqavEAeQOPO343eGyGBwCC5lGqpN49pty61063.webp | https://pramatek.co.id/storage/services/3ifiZf6xwSRsahfrWJsiIoOebFgC9QI2EsFwgYpK.webp | Adegan sampling di instalasi tampak sepadan |
+| Riksa Uji K3 Lingkungan Kerja | https://pramatek.co.id/storage/services/ZmHfAfTcp0rbquqL05bXagYgENcLTnRGgVCQUTMu.webp | https://pramatek.co.id/storage/services/mirS7W4bLutBaiLZMBAXQKiPdTMlCsGYKwvjG2KI.webp | Adegan diskusi tim tampak sepadan |
+| Biomonitoring | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp | https://pramatek.co.id/storage/services/qUb6XPM41df1ssReV44O8Qeu2NFQJdZziyZMsRDi.webp | URL sama |
+| Greenship Building Assessment | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp | https://pramatek.co.id/storage/services/ZTOR03DEcY5S0DFen4NbVcIcbzGRsjJ5BX7VSwML.webp | URL sama |
+| RoHS & SoC Test | https://pramatek.co.id/storage/services/tTBdOwCq76nY32aJicidG8u22kB25xXGTfA7JdCB.webp | https://pramatek.co.id/storage/services/YC2l1iG3fQpftrkoMqazqPq1R48kepbNaPu5tQXo.webp | Adegan pengujian instrumen tampak sepadan |
+
+Status: **7/7 pasangan URL ditemukan dan visual 7/7 ID serta 7/7 EN telah diperiksa**. “Tampak sepadan” adalah penilaian visual manusia terhadap adegan, bukan bukti file identik secara byte. Dimensi, ukuran file, crop mobile, dan hak penggunaan masih belum diverifikasi.
