@@ -1,6 +1,6 @@
 # Kontrol Riset Kompetitor — Riksa Uji Lingkungan Kerja
 
-Status: **dokumen kontrol disiapkan; riset komparatif belum dimulai**  
+Status: **4.1/5 dan 4.2/5 selesai; 4.3/5 berikutnya**  
 Tanggal: 3 Desember 2026  
 Tahap induk: **Tahap 4/5**  
 Situs rujukan: https://pramatek.co.id/
@@ -153,7 +153,7 @@ Tahap 4/5 dibagi menjadi **5 sub-tahap tetap**. Format resmi: **Tahap 4.x/5**. P
 | Sub-tahap | Pekerjaan | Batas output | Status |
 |---|---|---|---|
 | 4.1/5 | Penguncian metode, daftar 10 target, kriteria, dan format catatan | Dokumen kontrol docs/14; tidak mengaudit ulang situs | Selesai |
-| 4.2/5 | Audit kompetitor nomor 1–5 | Lima catatan situs; hanya homepage + satu halaman layanan relevan per situs | Berikutnya |
+| 4.2/5 | Audit kompetitor nomor 1–5 | Lima catatan situs; hanya homepage + satu halaman layanan relevan per situs | Selesai |
 | 4.3/5 | Audit kompetitor nomor 6–10 | Lima catatan situs; cakupan sama dengan 4.2/5 | Belum dimulai |
 | 4.4/5 | Perbandingan lintas 10 situs terhadap baseline Pramatek | Satu matriks komparasi; tidak mengulang penelusuran situs yang sudah dicatat | Belum dimulai |
 | 4.5/5 | Sintesis kekurangan, peluang, prioritas, dan penutupan Tahap 4/5 | Satu laporan kesimpulan berbasis matriks dan bukti; penetapan status selesai | Belum dimulai |
@@ -176,8 +176,32 @@ Tahap 4/5 dibagi menjadi **5 sub-tahap tetap**. Format resmi: **Tahap 4.x/5**. P
 - **4.4/5:** matriks Pramatek + 10 situs terisi; data yang tidak tersedia ditandai, bukan ditebak.
 - **4.5/5:** gap terkonfirmasi, peluang, prioritas, keterbatasan, dan simpulan tersusun; seluruh sumber ditautkan.
 
-**Status sub-tahap saat ini: 4.1/5 selesai. Berikutnya hanya 4.2/5 — pemeriksaan situs kompetitor nomor 1–5.**
+**Status sub-tahap saat ini: 4.1/5 dan 4.2/5 selesai. Berikutnya hanya 4.3/5 — pemeriksaan situs kompetitor nomor 6–10.**
 
 ## 10. Langkah berikutnya
 
-Mulai hanya **Tahap 4.2/5 — audit situs kompetitor nomor 1–5**. Jangan mengulang persiapan Tahap 4.1/5, audit Tahap 1/5–3/5, atau membahas implementasi Astro.
+Mulai hanya **Tahap 4.3/5 — audit situs kompetitor nomor 6–10**. Jangan mengulang persiapan Tahap 4.1/5, audit Tahap 1/5–3/5, atau situs nomor 1–5 yang sudah dicatat.
+
+
+## Pembaruan progres 4.2/5 — 3 Desember 2026
+
+**Status: SELESAI.** Lima target pertama telah diperiksa dengan batas homepage + satu halaman layanan relevan, dan satu catatan utama per target dibuat:
+
+| No. | Target | Hasil |
+|---:|---|---|
+| 1 | Amanah Presisi Utama | Diperiksa; halaman layanan khusus merinci parameter, tahapan, instrumen, LHP, dan rekomendasi. |
+| 2 | RiksaUji.com | Diperiksa; halaman layanan tersedia, tetapi proses rinci dan output belum dijelaskan. |
+| 3 | RiksaUji.co.id / PT Prima Kurnia Darma | Diperiksa; layanan tercantum pada beranda dan halaman khusus, dengan uraian proses/parameter masih umum. |
+| 4 | Asteria Grup | Tidak dapat diperiksa melalui akses web setelah dua percobaan; identitas dan relevansi situs belum dapat dipastikan. Target tidak diganti sepihak. |
+| 5 | Envirolab Nusantara | Diperiksa; cakupan higiene industri sangat rinci di beranda, namun alur proses dan deliverable tidak diuraikan rinci. |
+
+Catatan:
+- docs/15-kompetitor-01-amanah-presisi-utama.md
+- docs/16-kompetitor-02-riksauji-com.md
+- docs/17-kompetitor-03-riksauji-co-id.md
+- docs/18-kompetitor-04-asteria-grup.md
+- docs/19-kompetitor-05-envirolab.md
+
+Asteria dicatat sebagai belum dapat diperiksa, bukan diasumsikan tidak memiliki layanan. Tidak ada penggantian target tanpa persetujuan. Klaim legalitas/akreditasi yang ditampilkan situs lain hanya dicatat sebagai klaim dan tidak diverifikasi independen.
+
+**Sub-tahap berikutnya: 4.3/5 — kompetitor nomor 6–10.** Tidak perlu membuka kembali catatan nomor 1–5 kecuali ada koreksi material.
