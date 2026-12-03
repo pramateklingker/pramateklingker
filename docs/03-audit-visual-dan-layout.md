@@ -278,3 +278,12 @@ Halaman publik dibuka ulang pada host ID dan EN. Hasil ekstraksi yang tersedia m
 
 ### Batas interpretasi
 Pengulangan tersebut merupakan **fakta pada hasil ekstraksi konten/DOM yang tersedia**, bukan bukti bahwa semua blok terlihat sekaligus pada layar. Bisa berasal dari panel tersembunyi, template tab/accordion, elemen responsif ganda, atau struktur lain. Tanpa screenshot dan inspeksi browser, status visualnya tetap belum terkonfirmasi. Jangan menghapus atau menggandakan konten berdasarkan hasil ekstraksi semata.
+
+
+## 17. Pemeriksaan ulang halaman Kontak multilingual dan peta
+
+Halaman Kontak EN berhasil diakses pada host non-www, dan strukturnya sepadan dengan halaman ID: empat field form (nama, email, telepon, pesan), tombol submit, alamat, peta, telepon, WhatsApp, email, dan footer.
+
+Kedua halaman menautkan iframe Google Maps yang sama, dengan label tempat PT Pramatek Andal Analitika dan koordinat URL sekitar -6.2719008, 106.9486419. Ini mengonfirmasi konsistensi target embed ID–EN, tetapi tidak mengonfirmasi tampilan peta, ketepatan pin, maupun perilaku responsif iframe.
+
+Form belum diuji pengirimannya. Lihat docs/13 untuk rincian dan batas audit.
