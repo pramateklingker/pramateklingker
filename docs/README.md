@@ -6,12 +6,12 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 **Acuan penomoran resmi:** [Rencana Tahapan Riset — 5 Tahap](./00-rencana-tahapan-riset.md). Selalu gunakan format Tahap X/5. Nomor dokumen dan jumlah aktivitas bukan jumlah tahap.
 
-**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja.** Sub-tahap 4.1/5, 4.2/5, dan 4.3/5 selesai; sub-tahap berikutnya 4.4/5 (matriks perbandingan).
+**Progres saat ini: Tahap 4/5 — Riset 10 situs kompetitor Riksa Uji Lingkungan Kerja.** Sub-tahap 4.1/5–4.4/5 selesai; sub-tahap berikutnya 4.5/5 (sintesis dan penutupan).
 
 - Tahap 1/5: inventarisasi situs dan navigasi — selesai.
 - Tahap 2/5: audit konten dan fitur — selesai.
 - Tahap 3/5: audit visual, aset, dan multilingual — selesai dengan gap eksternal/teknis terdokumentasi.
-- Tahap 4/5: riset 10 situs kompetitor — berjalan; 4.1/5, 4.2/5, dan 4.3/5 selesai, 4.4/5 berikutnya.
+- Tahap 4/5: riset 10 situs kompetitor — berjalan; 4.1/5 sampai 4.4/5 selesai, 4.5/5 berikutnya.
 - Tahap 5/5: spesifikasi teknis Astro, validasi akhir, dan serah terima — belum dimulai.
 - Jangan mengulang audit Tahap 1/5–3/5. Gunakan dokumen baseline yang sudah ada dan catat hanya temuan komparatif baru.
 
@@ -43,6 +43,7 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 22. [Kompetitor 08 — WAL Inspeksi Sejahtera](./22-kompetitor-08-wal-inspeksi-sejahtera.md)
 23. [Kompetitor 09 — Riksa Jaya Swastika](./23-kompetitor-09-riksa-jaya-swastika.md)
 24. [Kompetitor 10 — Sinergi Mekatrotama](./24-kompetitor-10-sinergi-mekatrotama.md)
+25. [Matriks perbandingan Pramatek + 10 kompetitor](./25-matriks-perbandingan-pramatek-10-kompetitor.md)
 
 ## Prinsip pencatatan
 
@@ -136,3 +137,10 @@ Pemeriksaan kompetitor nomor 1–5 selesai dan dicatat satu dokumen per situs pa
 ### Penutupan sub-tahap 4.3/5 — 3 Desember 2026
 
 Pemeriksaan kompetitor nomor 6–10 selesai dan dicatat pada docs/20–docs/24. Medialab, Delta Jaya Globalindo, dan WAL Inspeksi Sejahtera memiliki layanan lingkungan kerja/higiene industri yang relevan. Riksa Jaya Swastika dan Sinergi Mekatrotama dicatat sebagai pembanding tidak langsung karena layanan lingkungan kerja tidak ditemukan pada halaman yang diperiksa. Berikutnya hanya 4.4/5 (matriks perbandingan).
+
+
+### Penutupan sub-tahap 4.4/5 — 3 Desember 2026
+
+Matriks perbandingan Pramatek + 10 kompetitor selesai dan disimpan pada docs/25. Matriks membandingkan posisi layanan, cakupan/parameter, proses/metode, output, regulasi, sinyal kepercayaan, CTA, serta skor kejelasan penyajian. Asteria tetap N/A karena tidak dapat diperiksa; Riksa Jaya Swastika dan Sinergi Mekatrotama tetap pembanding tidak langsung. Tidak dilakukan audit ulang situs.
+
+Berikutnya hanya **4.5/5 — sintesis gap, peluang, prioritas, keterbatasan, dan penutupan Tahap 4/5**.
