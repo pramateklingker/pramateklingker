@@ -1,8 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import yaml from 'yaml';
-import { contentSchemas, type ContentKind } from '../validation/content-schemas';
-import { blockSchema } from '../../lib/blocks/registry';
+import { contentSchemas, type ActiveContentKind } from '../validation/content-schemas';
 import { buildRouteManifest } from '../../lib/content/routes';
 import { findTranslation } from '../../lib/content/translations';
 import { resolveSeo } from '../seo/metadata';
@@ -24,7 +23,7 @@ export interface ValidationResult {
   issues: ValidationIssue[];
 }
 
-const KINDS: ContentKind[] = ['homepage', 'menu', 'page', 'service'];
+const KINDS: ActiveContentKind[] = ['homepage', 'menu', 'page', 'service'];
 
 export async function validateContent(
   rootDir: string,
