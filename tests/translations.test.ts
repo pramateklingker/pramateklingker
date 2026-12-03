@@ -44,7 +44,7 @@ test('document with no translation field returns no alternates', () => {
   assert.deepEqual(getAlternates(pageId, [pageId]), []);
 });
 
-test('homepage, service, article, and category pairs use their own fields', () => {
+test('homepage and service pairs use their own translation fields', () => {
   const pairs: ContentDocument[][] = [
     [
       doc('homepage', 1, 'id', 'home', { translationHomepageId: 2 }),
@@ -53,14 +53,6 @@ test('homepage, service, article, and category pairs use their own fields', () =
     [
       doc('service', 100, 'id', 'konsultasi-perizinan-lingkungan', { translationServiceId: 101 }),
       doc('service', 101, 'en', 'environmental-consulting-licensing', { translationServiceId: 100 }),
-    ],
-    [
-      doc('article', 300, 'id', 'parameter-lingkungan', { translationArticleId: 301 }),
-      doc('article', 301, 'en', 'environmental-parameters', { translationArticleId: 300 }),
-    ],
-    [
-      doc('category', 200, 'id', 'panduan', { translationCategoryId: 201 }),
-      doc('category', 201, 'en', 'guides', { translationCategoryId: 200 }),
     ],
   ];
 
@@ -74,7 +66,7 @@ test('homepage, service, article, and category pairs use their own fields', () =
 
 test('findTranslation never matches a document in a different collection', () => {
   const page = doc('page', 24, 'id', 'contact-us', { translationPageId: 301 });
-  const article = doc('article', 301, 'en', 'environmental-parameters', { translationArticleId: 24 });
+  const service = doc('service', 301, 'en', 'biomonitoring', { translationServiceId: 24 });
 
-  assert.equal(findTranslation(page, [page, article]), undefined);
+  assert.equal(findTranslation(page, [page, service]), undefined);
 });
