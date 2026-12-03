@@ -4,14 +4,18 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 
 ## Status riset
 
-- Tahap 1: inventarisasi awal halaman publik dan struktur navigasi.
-- Tahap berikutnya: audit visual/aset, interaksi, responsivitas, SEO, dan rancangan arsitektur Astro.
+- Tahap 1: inventarisasi halaman publik dan struktur navigasi.
+- Tahap 2: audit struktur visual, aset publik, multilingual, dan catatan kepatuhan.
+- Tahap berikutnya: audit rinci halaman layanan, SEO/metadata, interaksi form, responsivitas, serta rancangan arsitektur Astro.
 - Temuan yang berasal dari pemeriksaan halaman dicatat bersama URL sumber. Hal yang belum dapat dipastikan ditandai sebagai perlu verifikasi.
 
 ## Dokumen
 
 1. [Peta situs dan navigasi](./01-peta-situs.md)
 2. [Inventaris konten halaman](./02-inventaris-konten.md)
+3. [Audit visual dan layout](./03-audit-visual-dan-layout.md)
+4. [Inventaris aset](./04-inventaris-aset.md)
+5. [Catatan multilingual dan kepatuhan](./05-catatan-multilingual-dan-kepatuhan.md)
 
 ## Prinsip pencatatan
 
@@ -24,8 +28,8 @@ Dokumentasi ini menjadi bahan analisis dan spesifikasi untuk pembangunan versi s
 ## Situs sumber
 
 - https://pramatek.co.id/
-- Domain Inggris juga terindeks pada https://www.pramatek.co.id/en
+- https://www.pramatek.co.id/en
 
-## Catatan
+## Batasan
 
-Riset ini merupakan inventarisasi awal berdasarkan halaman yang dapat diakses publik. Belum mencakup audit menyeluruh terhadap semua tautan internal, file unduhan, perilaku form, tampilan mobile, atau seluruh aset media.
+Riset ini merupakan inventarisasi bertahap berdasarkan halaman publik yang dapat diakses. Belum mencakup inspeksi browser pixel-perfect pada seluruh viewport, pengujian backend form, seluruh file media pada setiap halaman, ataupun audit SEO teknis lengkap.
