@@ -236,3 +236,18 @@ test('CTA panel has distinct brand surfaces, centered content, and responsive sp
   assert.match(globalStyles, /\.cta-section--primary\s*\{[\s\S]*?var\(--color-brand-character\)/);
   assert.match(globalStyles, /\.cta-section--secondary\s*\{[\s\S]*?var\(--color-brand-primary\)/);
 });
+
+
+test('simple blocks receive distinct editorial presentation rather than browser-default styling', () => {
+  for (const selector of ['.heading-block h2', '.paragraph-block p', '.contact-panel__list li', '.rich-text blockquote', '.rich-text th']) {
+    assert.ok(globalStyles.includes(selector), `missing presentation rule ${selector}`);
+  }
+  assert.match(globalStyles, /\.contact-panel__list\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.contact-panel__list\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\)/);
+});
+
+test('FAQ, how-to, and timeline blocks use layered editorial cards and clear hierarchy', () => {
+  for (const selector of ['.faq-item[open]', '.howto-step__number', '.timeline-item__content', '.timeline-item--highlight .timeline-item__content']) {
+    assert.ok(globalStyles.includes(selector), `missing presentation rule ${selector}`);
+  }
+});
