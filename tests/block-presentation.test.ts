@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+const contentSectionBlock = readFileSync(new URL('../src/components/blocks/ContentSectionBlock.astro', import.meta.url), 'utf8');
 
 const SURFACES = ['canvas', 'surface', 'soft', 'brand', 'deep', 'accent'] as const;
 
