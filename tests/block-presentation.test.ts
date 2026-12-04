@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+const contentSectionBlock = readFileSync(new URL('../src/components/blocks/ContentSectionBlock.astro', import.meta.url), 'utf8');
 
 const SURFACES = ['canvas', 'surface', 'soft', 'brand', 'deep', 'accent'] as const;
 
@@ -69,13 +70,7 @@ test('wide page and service shells no longer constrain block bands', () => {
   assert.doesNotMatch(shellRule, /width:\s*min\(/);
 });
 
-test('rich-text keeps its reading-container contract and gains long-form spacing', () => {
-  const richTextRule = globalStyles.match(/\.rich-text\s*\{([^}]+)\}/)?.[1] ?? '';
-  assert.match(richTextRule, /width:\s*auto/);
-  assert.match(richTextRule, /margin-inline:\s*0/);
-  assert.match(globalStyles, /\.rich-text > :first-child/);
-  assert.match(globalStyles, /\.rich-text blockquote/);
-});
+
 
 test('page and service headers no longer wrap blocks in constrained containers', () => {
   const headerRule = globalStyles.match(/\.page-template__header,\s*\n\.service-page__header\s*\{([^}]+)\}/)?.[1] ?? '';
@@ -167,4 +162,86 @@ test('environmental consulting service applies the approved brand color palette'
   assert.match(globalStyles, /\.service-page__eyebrow\s*\{[\s\S]*?background:\s*var\(--color-brand-primary\)/);
   assert.match(globalStyles, /\.service-page__header h1\s*\{[\s\S]*?color:\s*var\(--color-brand-character\)/);
   assert.match(globalStyles, /\.service-page \.heading-block h2\s*\{[\s\S]*?border-left:[\s\S]*?var\(--color-brand-primary\)/);
+});
+
+
+test('service cards and service detail blocks use the shared Pramatek card treatment', () => {
+  assert.match(globalStyles, /\.service-card\s*\{[\s\S]*?background:[\s\S]*?var\(--color-bg-surface\)/);
+  assert.match(globalStyles, /\.service-page \.content-items--bento \.content-item\s*\{[\s\S]*?var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item\s*\{[\s\S]*?var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.service-page \.faq-item\[open\]\s*\{[\s\S]*?var\(--color-surface-soft\)/);
+  assert.match(globalStyles, /\.service-page \.heading-block,\s*\n\.service-page \.paragraph-block\s*\{\s*background:\s*transparent/);
+  assert.match(globalStyles, /prefers-reduced-motion:\s*reduce/);
+});
+
+
+test('feature-list content uses accessible teal icon markers and editorial feature rows', () => {
+  assert.match(contentSectionBlock, /layout === 'feature-list'/);
+  assert.match(contentSectionBlock, /<svg viewBox="0 0 24 24"/);
+  assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item__number[\s\S]*?background:\s*var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item p[\s\S]*?color:\s*var\(--color-text-secondary\)/);
+});
+
+test('case-study grid uses responsive cards and semantic Pramatek brand tokens', () => {
+  for (const selector of ['.case-study-grid__list', '.case-study-card__inner', '.case-study-card__media', '.case-study-card__tags', '.case-study-card__outcome']) {
+    assert.ok(globalStyles.includes(selector), `missing ${selector}`);
+  }
+  assert.match(globalStyles, /\.case-study-grid__list\s*\{[\s\S]*?repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(globalStyles, /@media \(max-width: 64rem\)[\s\S]*?\.case-study-grid__list \{ grid-template-columns: repeat\(2/);
+  assert.match(globalStyles, /@media \(max-width: 42rem\)[\s\S]*?\.case-study-grid__list \{ grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(globalStyles, /\.case-study-card__content h3[\s\S]*?var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.case-study-card__tags li[\s\S]*?var\(--color-brand-primary-strong\)/);
+  assert.match(globalStyles, /prefers-reduced-motion:\s*reduce[\s\S]*?\.case-study-card__inner/);
+});
+
+test('values-split uses asymmetric desktop columns, teal markers, and mobile stacking', () => {
+  assert.match(globalStyles, /\.content-section--values-split > \.container[\s\S]*?grid-template-columns:\s*minmax\(0, 0\.88fr\) minmax\(0, 1\.12fr\)/);
+  assert.match(globalStyles, /\.content-items--values-split \.content-item__number[\s\S]*?border-radius:\s*50%/);
+  assert.match(globalStyles, /\.content-items--values-split \.content-item__number[\s\S]*?var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.content-section--values-split > \.container[\s\S]*?grid-template-columns:\s*1fr/);
+});
+
+
+test('feature-list uses a centered intro and responsive three-column icon-led layout', () => {
+  assert.match(globalStyles, /\.content-section--feature-list \.section-heading\s*\{[\s\S]*?text-align:\s*center/);
+  assert.match(globalStyles, /\.content-section--feature-list \.content-items--feature\s*\{[\s\S]*?repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(globalStyles, /@media \(max-width: 64rem\)[\s\S]*?\.content-section--feature-list \.content-items--feature\s*\{[\s\S]*?repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(globalStyles, /@media \(max-width: 42rem\)[\s\S]*?\.content-section--feature-list \.content-items--feature\s*\{[\s\S]*?minmax\(0, 1fr\)/);
+  assert.match(globalStyles, /\.content-section--feature-list \.content-item__number svg\s*\{[\s\S]*?stroke:\s*currentColor/);
+});
+
+
+test('timeline alternates milestones on desktop and stacks to one rail on mobile', () => {
+  assert.match(globalStyles, /\.timeline-track::before[\s\S]*?left:\s*50%/);
+  assert.match(globalStyles, /\.timeline-item:nth-child\(odd\)[\s\S]*?text-align:\s*right/);
+  assert.match(globalStyles, /\.timeline-item:nth-child\(even\)[\s\S]*?transform:\s*translateY/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.timeline-list\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(globalStyles, /\.timeline-item--highlight \.timeline-item__marker[\s\S]*?var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /prefers-reduced-motion:\s*reduce[\s\S]*?\.timeline-item/);
+});
+
+
+test('CTA panel has distinct brand surfaces, centered content, and responsive spacing', () => {
+  for (const selector of ['.cta-section__panel', '.cta-section--primary', '.cta-section--secondary', '.cta-section--ghost', '.cta-section__actions']) {
+    assert.ok(globalStyles.includes(selector), `missing CTA rule ${selector}`);
+  }
+  assert.match(globalStyles, /\.cta-section \.cta-section__panel\s*\{[\s\S]*?max-width|\.cta-section \.cta-section__panel\s*\{[\s\S]*?width:\s*min\(100%, 52rem\)/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.cta-section \.cta-section__panel/);
+  assert.match(globalStyles, /\.cta-section--primary\s*\{[\s\S]*?var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.cta-section--secondary\s*\{[\s\S]*?var\(--color-brand-primary\)/);
+});
+
+
+test('simple blocks receive distinct editorial presentation rather than browser-default styling', () => {
+  for (const selector of ['.heading-block h2', '.paragraph-block p', '.contact-panel__list li']) {
+    assert.ok(globalStyles.includes(selector), `missing presentation rule ${selector}`);
+  }
+  assert.match(globalStyles, /\.contact-panel__list\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.contact-panel__list\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\)/);
+});
+
+test('FAQ, how-to, and timeline blocks use layered editorial cards and clear hierarchy', () => {
+  for (const selector of ['.faq-item[open]', '.howto-step__number', '.timeline-item__content', '.timeline-item--highlight .timeline-item__content']) {
+    assert.ok(globalStyles.includes(selector), `missing presentation rule ${selector}`);
+  }
 });

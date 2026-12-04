@@ -3,11 +3,13 @@ import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ButtonLink from '../ui/ButtonLink.astro';
 import type { CtaBlockData } from '../../lib/blocks/registry';
+
 interface Props {
   block: CtaBlockData;
   pages: Array<{ data: Record<string, any> }>;
   localePrefix: string;
 }
+
 const { block, pages, localePrefix } = Astro.props;
 const pageById = new Map(pages.map((entry) => [Number(entry.data.id), entry]));
 
@@ -16,17 +18,32 @@ function getPageUrl(pageId: number): string {
   if (!page) throw new Error(`CTA block references unknown page ID ${pageId}.`);
   return `${localePrefix}/${page.data.slug}`;
 }
+
+const actionHref = block.action
+  ? block.action.url || getPageUrl(block.action.pageId as number)
+  : undefined;
+const actionIsExternal = Boolean(block.action?.url?.startsWith('http'));
 ---
-<section class:list={["block-section", "cta-section", `cta-section--${block.variant ?? "primary"}`, "block-section--canvas"]} aria-labelledby={`cta-title-${block.id}`}>
-  <Container width="reading">
-    <div class="cta-section__inner">
-      <SectionHeading id={`cta-title-${block.id}`} title={block.title} description={block.description} />
-      {block.action && (
-        <ButtonLink
-          href={block.action.url || getPageUrl(block.action.pageId as number)}
-          label={block.action.label}
-          external={Boolean(block.action.url?.startsWith('http'))}
-        />
+<section
+  class:list={['block-section', 'cta-section', `cta-section--${block.variant ?? 'primary'}']}
+  aria-labelledby={`cta-title-${block.id}`}
+>
+  <Container width="wide">
+    <div class="cta-section__panel">
+      <SectionHeading
+        id={`cta-title-${block.id}`}
+        title={block.title}
+        description={block.description}
+        align="center"
+      />
+      {block.action && actionHref && (
+        <div class="cta-section__actions">
+          <ButtonLink
+            href={actionHref}
+            label={block.action.label}
+            external={actionIsExternal}
+          />
+        </div>
       )}
     </div>
   </Container>

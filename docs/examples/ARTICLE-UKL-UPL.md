@@ -35,11 +35,16 @@ Persetujuan Lingkungan (PL) merupakan persetujuan pemerintah yang menjadi prasya
 
 Pasal 78 PP 28/2025 membedakan bentuk pemenuhan tersebut berdasarkan kategori kegiatan:
 
-| Instrumen | Gambaran penerapan | Bentuk Persetujuan Lingkungan |
-|---|---|---|
-| AMDAL | Rencana usaha/kegiatan yang termasuk kriteria wajib AMDAL karena memiliki dampak penting | Keputusan Kelayakan Lingkungan Hidup |
-| UKL-UPL | Rencana usaha/kegiatan yang tidak termasuk wajib AMDAL dan masuk kriteria wajib UKL-UPL | Pernyataan Kesanggupan Pengelolaan Lingkungan Hidup |
-| SPPL | Kegiatan yang tidak wajib AMDAL maupun UKL-UPL sesuai kriteria | SPPL |
+| Aspek perbandingan | AMDAL | UKL-UPL | SPPL |
+|---|---|---|---|
+| **Kapan digunakan** | Untuk rencana usaha dan/atau kegiatan yang masuk kriteria wajib AMDAL karena berpotensi menimbulkan dampak penting terhadap lingkungan hidup. | Untuk rencana usaha dan/atau kegiatan yang tidak wajib AMDAL, tetapi masuk kriteria wajib UKL-UPL. | Untuk usaha dan/atau kegiatan yang tidak wajib AMDAL maupun UKL-UPL sesuai kriteria yang berlaku. |
+| **Dasar penapisan** | Jenis kegiatan, skala atau besaran, lokasi, serta kriteria dampak penting berdasarkan daftar dan ketentuan yang berlaku. | Jenis kegiatan, skala atau kapasitas, lokasi, dan kriteria UKL-UPL pada daftar serta ketentuan sektoral yang berlaku. | Hasil penapisan menunjukkan kegiatan tidak termasuk kriteria wajib AMDAL maupun UKL-UPL. |
+| **Dokumen utama** | Dokumen AMDAL yang mencakup proses pelingkupan dan kajian ANDAL serta rencana pengelolaan dan pemantauan lingkungan (RKL-RPL), sesuai ketentuan. | Formulir UKL-UPL standar spesifik atau formulir UKL-UPL standar, sesuai ketersediaan dan ketentuan untuk jenis kegiatan. | Surat Pernyataan Kesanggupan Pengelolaan dan Pemantauan Lingkungan Hidup (SPPL). |
+| **Fokus substansi** | Mengkaji dampak penting yang diperkirakan timbul dan menilai kelayakan lingkungan rencana usaha dan/atau kegiatan. | Mengidentifikasi dampak yang relevan serta merumuskan tindakan pengelolaan dan pemantauan yang dapat dilaksanakan. | Pernyataan kesanggupan penanggung jawab untuk melakukan pengelolaan dan pemantauan lingkungan sesuai kewajiban yang berlaku. |
+| **Bentuk Persetujuan Lingkungan** | Keputusan Kelayakan Lingkungan Hidup. | Pernyataan Kesanggupan Pengelolaan Lingkungan Hidup. | SPPL, sesuai mekanisme yang ditetapkan. |
+| **Pengelolaan dan pemantauan** | Dilaksanakan berdasarkan komitmen RKL-RPL yang menjadi bagian dari persetujuan dan kewajiban lingkungan kegiatan. | Dilaksanakan berdasarkan komitmen pengelolaan dan pemantauan dalam formulir UKL-UPL yang disetujui/diterima sesuai mekanisme berlaku. | Dilaksanakan berdasarkan pernyataan kesanggupan dan ketentuan pengelolaan lingkungan yang berlaku bagi kegiatan. |
+| **Persetujuan teknis** | Diperlukan apabila karakteristik kegiatan dan ketentuan teknis yang relevan mensyaratkannya; bukan otomatis untuk semua kegiatan. | Dilengkapi apabila dipersyaratkan menurut ketentuan lingkungan hidup dan/atau lalu lintas yang relevan. | Kebutuhan persyaratan teknis mengikuti karakteristik kegiatan dan ketentuan sektoral yang berlaku; jangan disimpulkan hanya dari jenis instrumennya. |
+| **Hal yang perlu diperhatikan** | Kajian harus proporsional terhadap potensi dampak penting, kondisi lokasi, dan lingkup kegiatan yang direncanakan. | Matriks UKL-UPL harus spesifik terhadap proses, sumber dampak, lokasi, parameter, frekuensi, dan penanggung jawab. | SPPL bukan pilihan bebas untuk menghindari AMDAL atau UKL-UPL; penggunaannya mengikuti hasil penapisan dan kriteria resmi. |
 
 Tabel tersebut merupakan gambaran umum, bukan alat penetapan otomatis. Kriteria rinci harus diperiksa berdasarkan peraturan dan lampiran yang berlaku untuk sektor, jenis kegiatan, skala atau kapasitas, serta lokasi yang bersangkutan.
 

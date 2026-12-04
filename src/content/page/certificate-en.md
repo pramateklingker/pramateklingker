@@ -11,10 +11,9 @@ seo:
   description: Certificates.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Final certificate documents require owner/legal approval before publication.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Final certificate documents require owner/legal approval before publication."
+updatedDate: 2026-12-05T00:00:00Z
 locale: en
 translationPageId: 22
 publishedDate: 2026-12-03T00:00:00Z

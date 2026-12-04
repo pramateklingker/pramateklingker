@@ -9,13 +9,6 @@ export interface JsonLdInput {
   alternates: Array<{ locale: string; path: string }>;
 }
 
-export interface BlockJsonLdInput {
-  id: number;
-  component: string;
-  schema?: { type: string };
-  content?: string;
-}
-
 function stripUndefined(value: unknown): unknown {
   if (Array.isArray(value)) {
     return value.map(stripUndefined);
@@ -31,33 +24,6 @@ function stripUndefined(value: unknown): unknown {
 
 function absoluteUrl(siteUrl: string, path: string): string {
   return new URL(path, siteUrl).toString();
-}
-
-/**
- * Build Schema.org only for block types with an explicit registry mapping.
- * rich-text/WebPageElement maps its visible editorial text to CreativeWork.text.
- */
-export function buildBlockJsonLd(
-  block: BlockJsonLdInput,
-  pageUrl: string,
-): Record<string, unknown> | undefined {
-  if (
-    block.component !== 'rich-text'
-    || block.schema?.type !== 'WebPageElement'
-    || typeof block.content !== 'string'
-    || block.content.trim().length === 0
-  ) {
-    return undefined;
-  }
-
-  const canonicalPageUrl = new URL(pageUrl).toString();
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebPageElement',
-    '@id': `${canonicalPageUrl}#block-${block.id}`,
-    isPartOf: { '@id': canonicalPageUrl },
-    text: block.content.trim(),
-  };
 }
 
 export function buildJsonLd(input: JsonLdInput): Record<string, unknown> {

@@ -11,12 +11,9 @@ seo:
   description: Layanan pengujian laboratorium lingkungan.
 blocks:
   - id: 1
-    component: rich-text
-    schema:
-      type: WebPageElement
-    content: |
-      Layanan pengujian laboratorium lingkungan.
-updatedDate: 2026-12-04T00:00:00Z
+    component: paragraph
+    text: "Layanan pengujian laboratorium lingkungan."
+updatedDate: 2026-12-05T00:00:00Z
 locale: id
 translationServiceId: 103
 relatedServiceIds: [104, 106, 108, 110, 112]

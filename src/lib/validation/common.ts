@@ -64,6 +64,7 @@ export type MenuItem = {
   pageId?: number;
   url?: string;
   external?: boolean;
+  group?: string;
   children?: MenuItem[];
 };
 
@@ -83,6 +84,7 @@ export const menuItemSchema: z.ZodType<MenuItem> = z.lazy(() =>
       pageId: positiveIntSchema.optional(),
       url: z.string().min(1).optional(),
       external: z.boolean().optional(),
+      group: z.string().min(1).optional(),
       children: z.array(menuItemSchema).optional(),
     })
     .strict()

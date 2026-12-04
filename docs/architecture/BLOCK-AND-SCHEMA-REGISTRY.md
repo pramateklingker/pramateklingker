@@ -43,7 +43,6 @@ The current runtime registry is `src/lib/blocks/registry.ts`. Only these identif
 | `hero` | PRD page-structure block | `id`, `title` | `description`, `image {src, alt}` | Hero branch in `BlockRenderer.astro` |
 | `service-list` | PRD catalog block; project adapter | `id`, `title`, `serviceIds[]` | none | ServiceList branch in `BlockRenderer.astro` |
 | `cta` | PRD catalog block | `id`, `title` | `description`, `action` | CTA branch in `BlockRenderer.astro` |
-| `rich-text` | Retained project extension for existing Page/Service content; not claimed as a PRD catalog identifier | `id`, `content` | `schema: { type: WebPageElement }` | RichText branch in `BlockRenderer.astro` |
 | `contact-panel` | PRD catalog block | `id`, `title` | `channels[]` | ContactPanel branch in `BlockRenderer.astro` |
 
 ### 3.1 Explicit project adapter: service-list
@@ -57,11 +56,11 @@ The PRD catalog records several source-specific APIs for `service-list`; there i
 
 This preserves the existing editorial selection of homepage services while using the PRD's `service-list` identifier. It is a project-specific API, not a claim that every PRD implementation uses `serviceIds`.
 
-### 3.2 Explicit project extension: rich-text
+### 3.2 Case study grid
 
-Existing Page and Service documents use `rich-text`. It is retained temporarily as a project extension so content is not lost during the transition. Its content is Markdown authored in the repository. It must not be used for arbitrary untrusted HTML. A later content migration may adopt a canonical PRD editorial block after its exact props contract is selected.
+`case-study-grid` presents verified project or field-work documentation as responsive cards. Each item requires a title and factual description. Images are optional and should use repository-local assets; when omitted, the renderer uses a branded visual fallback. Tags are limited to four per item. `outcome` is optional and must describe a substantiated result; do not add invented performance figures or client claims. `href` is an optional detail-page URL.
 
-### 3.3 Strict behavior
+### 3.4 Strict behavior
 
 - Block IDs are positive integers and unique within their owning document.
 - The discriminator is `component`; unknown identifiers fail Zod validation.
@@ -70,7 +69,6 @@ Existing Page and Service documents use `rich-text`. It is retained temporarily 
 - The renderer has an explicit branch for every registered identifier; no generic silent fallback exists.
 - Block order is the original frontmatter array order.
 - Block-level Schema.org is opt-in and registry-controlled; it is separate from the owning page's `schema.type`.
-- The current approved mapping is `rich-text` → `WebPageElement`, with visible block content mapped to `text`, a stable `@id` derived from the canonical page URL and block ID, and `isPartOf` pointing to the page URL.
 - `hero`, `service-list`, `cta`, and `contact-panel` currently have no block-level Schema.org mapping. Unsupported declarations fail Zod validation.
 - Do not assign generic `Thing` to decorative or structural blocks. Add future FAQ/HowTo/ItemList mappings only with a matching content contract, visible-content parity, and tests.
 
@@ -103,3 +101,23 @@ The content validator additionally verifies:
 - [Frontmatter Templates 1.4](https://github.com/skyforgged/prd-situs-astro/blob/main/content-contract/FRONTMATTER-TEMPLATES.md)
 - [Astro Component & Block Catalog](https://github.com/skyforgged/prd-situs-astro/blob/main/catalog/ASTRO-COMPONENT-BLOCK-CATALOG.md)
 - [Validator Milestone 4](https://github.com/skyforgged/prd-situs-astro/blob/main/VALIDATOR-MILESTONE-4.md)
+
+
+### Values split layout
+
+The `content-section` block supports `layout: values-split` for a two-column values/principles section. The introduction (eyebrow, title, description) occupies the left column and the ordered principle list occupies the right. Each list item uses the existing required title and optional description fields. The layout stacks on narrow screens and uses the shared brand tokens; it does not introduce a separate block schema.
+
+
+### Feature list presentation
+
+The `content-section` block supports `layout: feature-list` for an icon-led feature grid. Its heading and description are centered; each item places a teal-toned icon beside its title and description without a card surface. The grid uses three columns on desktop, two on tablet, and one on narrow mobile screens. It reuses the existing item contract and does not add a separate block schema.
+
+
+### Timeline block
+
+The `timeline` block presents a chronological sequence of verified company or project milestones. It requires a section title and at least one item; each item requires a date label and title, with optional description, a constrained icon (`rocket`, `globe`, `star`, `award`, or `check`), and a boolean `highlight` flag. Desktop uses alternating columns around a central rail; mobile uses one left-aligned rail. The ordered list remains semantic, the rail is decorative CSS, and no Schema.org type is assigned by default. Dates and claims must be factually verified before publication.
+
+
+### CTA panel presentation
+
+The existing `cta` block uses a centered, single-action panel inspired by an editorial call-to-action pattern. It keeps the existing strict data contract (`title`, optional `description`, and optional `action` with exactly one page or URL target). The renderer provides a constrained reading width, balanced heading and description, and a centered action area. Variants map to the approved brand system: `primary` uses burgundy, `secondary` uses teal, and `ghost` uses the canvas surface with a subtle border. The panel stacks naturally on mobile and does not require client-side JavaScript.

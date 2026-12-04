@@ -7,6 +7,7 @@ interface MenuEntry {
   pageId?: number;
   url?: string;
   external?: boolean;
+  group?: string;
   children?: MenuEntry[];
 }
 interface ContentEntry {
@@ -21,27 +22,38 @@ interface Props {
   locale: 'id' | 'en';
   serviceTitle?: string;
 }
-const { items, pages, services, homepages, locale, serviceTitle } = Astro.props as Props;
+const { items, pages, services, homepages, locale } = Astro.props as Props;
 const activePath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const year = new Date().getFullYear();
-
-const serviceContext = serviceTitle
-  ? (locale === 'en' ? `Service page: ${serviceTitle}` : `Halaman layanan: ${serviceTitle}`)
-  : null;
+const groups = [...new Set(items.map((item) => item.group ?? (locale === 'en' ? 'Company' : 'Perusahaan')))];
+const groupedItems = groups.map((group) => ({
+  group,
+  items: items.filter((item) => (item.group ?? (locale === 'en' ? 'Company' : 'Perusahaan')) === group),
+}));
 ---
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <p class="site-footer__brand">{siteConfig.name}</p>
-    {serviceContext && <p class="site-footer__context">{serviceContext}</p>}
-    <nav aria-label={locale === 'en' ? 'Footer navigation' : 'Navigasi footer'}>
-      <ul class="site-footer__links">
-        {items.map((item) => (
-          <MenuItem item={item} pages={pages} services={services} homepages={homepages} locale={locale} activePath={activePath} />
+    <div class="site-footer__main">
+      <div class="site-footer__identity">
+        <a class="site-footer__brand" href={locale === 'en' ? '/en' : '/'}>{siteConfig.name}</a>
+      </div>
+      <nav class="site-footer__navigation" aria-label={locale === 'en' ? 'Footer navigation' : 'Navigasi footer'}>
+        {groupedItems.map(({ group, items: groupItems }) => (
+          <section class="site-footer__group" aria-label={group}>
+            <h2 class="site-footer__heading">{group}</h2>
+            <ul class="site-footer__links">
+              {groupItems.map((item) => (
+                <MenuItem item={item} pages={pages} services={services} homepages={homepages} locale={locale} activePath={activePath} />
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
-    </nav>
-    <p class="site-footer__copyright">
-      © {year} {siteConfig.name}. {locale === 'en' ? 'All rights reserved.' : 'Hak cipta dilindungi undang-undang.'}
-    </p>
+      </nav>
+    </div>
+    <div class="site-footer__bottom">
+      <p class="site-footer__copyright">
+        © {year} {siteConfig.name}. {locale === 'en' ? 'All rights reserved.' : 'Hak cipta dilindungi undang-undang.'}
+      </p>
+    </div>
   </div>
 </footer>

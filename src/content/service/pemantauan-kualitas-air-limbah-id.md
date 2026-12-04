@@ -11,10 +11,9 @@ seo:
   description: Layanan pemantauan kualitas air limbah.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Layanan pengawasan kualitas air limbah.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Layanan pengawasan kualitas air limbah."
+updatedDate: 2026-12-05T00:00:00Z
 locale: id
 translationServiceId: 105
 featuredImage:

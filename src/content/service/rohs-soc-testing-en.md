@@ -11,9 +11,9 @@ seo:
   description: RoHS and SoC testing services.
 blocks:
   - id: 1
-    component: rich-text
-    content: RoHS and SoC testing services.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "RoHS and SoC testing services."
+updatedDate: 2026-12-05T00:00:00Z
 locale: en
 featuredImage:
   src: /images/placeholder-service.svg

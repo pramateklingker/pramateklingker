@@ -6,14 +6,17 @@ interface Props { block: ContentSectionBlockData; }
 const { block } = Astro.props;
 const surface = block.surface ?? 'canvas';
 const layout = block.layout ?? 'numbered-grid';
+const isValuesSplit = layout === 'values-split';
+const isFeatureList = layout === 'feature-list';
+const itemsLayout = layout === 'feature-list' ? 'feature' : layout;
 ---
-<section class:list={['block-section', 'content-section', `block-section--${surface}`]} aria-labelledby={`content-section-title-${block.id}`}>
+<section class:list={['block-section', 'content-section', `block-section--${surface}`, isValuesSplit && 'content-section--values-split', isFeatureList && 'content-section--feature-list']} aria-labelledby={`content-section-title-${block.id}`}>
   <Container width="wide">
-    <SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="left" />
-    {block.items?.length ? <ol class:list={['content-items', `content-items--${layout}`]}>
+    {isValuesSplit ? <div class="content-section__values-intro"><SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="left" /></div> : <SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align={isFeatureList ? 'center' : 'left'} />}
+    {block.items?.length ? <ol class:list={['content-items', `content-items--${itemsLayout}`, isValuesSplit && 'content-items--values-split']}>
       {block.items.map((item, index) => <li class="content-item">
-        <span class="content-item__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <div><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div>
+        <span class="content-item__number" aria-hidden="true">{layout === 'feature-list' ? <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4L19 6" /></svg> : String(index + 1).padStart(2, '0')}</span>
+        <div class="content-item__body"><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div>
       </li>)}
     </ol> : null}
     {block.note && <p class="content-section__note">{block.note}</p>}

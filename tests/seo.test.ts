@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { ContentDocument } from '../src/lib/content/types.ts';
 import type { RouteEntry } from '../src/lib/content/types.ts';
 import { resolveSeo } from '../src/lib/seo/metadata.ts';
-import { buildBlockJsonLd, buildJsonLd } from '../src/lib/schema/jsonld.ts';
+import { buildJsonLd } from '../src/lib/schema/jsonld.ts';
 
 const siteUrl = 'http://localhost:4321';
 
@@ -127,31 +127,6 @@ test('article JSON-LD exposes article properties', () => {
     '@type': 'WebPage',
     '@id': 'http://localhost:4321/articles/parameter-lingkungan',
   });
-});
-
-test('rich-text block emits a stable WebPageElement node linked to its page', () => {
-  const node = buildBlockJsonLd({
-    id: 1,
-    component: 'rich-text',
-    schema: { type: 'WebPageElement' },
-    content: 'Layanan pengujian laboratorium lingkungan.',
-  }, 'https://pramatek.example/services/laboratorium-lingkungan');
-
-  assert.deepEqual(node, {
-    '@context': 'https://schema.org',
-    '@type': 'WebPageElement',
-    '@id': 'https://pramatek.example/services/laboratorium-lingkungan#block-1',
-    isPartOf: { '@id': 'https://pramatek.example/services/laboratorium-lingkungan' },
-    text: 'Layanan pengujian laboratorium lingkungan.',
-  });
-});
-
-test('block JSON-LD is omitted when no approved mapping is declared', () => {
-  assert.equal(buildBlockJsonLd({
-    id: 1,
-    component: 'hero',
-    content: 'Isi',
-  }, 'https://pramatek.example/services/laboratorium-lingkungan'), undefined);
 });
 
 test('service JSON-LD exposes provider name', () => {

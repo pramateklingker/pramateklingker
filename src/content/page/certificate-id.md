@@ -11,10 +11,9 @@ seo:
   description: Sertifikasi.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Dokumen sertifikasi resmi memerlukan verifikasi dan persetujuan legal dari manajemen perusahaan sebelum publikasi final.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Dokumen sertifikasi resmi memerlukan verifikasi dan persetujuan legal dari manajemen perusahaan sebelum publikasi final."
+updatedDate: 2026-12-05T00:00:00Z
 locale: id
 translationPageId: 23
 publishedDate: 2026-12-03T00:00:00Z

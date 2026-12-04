@@ -11,10 +11,9 @@ seo:
   description: Occupational health and safety workplace environmental testing.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Layanan riksa uji lingkungan kerja.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Layanan riksa uji lingkungan kerja."
+updatedDate: 2026-12-05T00:00:00Z
 locale: en
 translationServiceId: 106
 featuredImage:
