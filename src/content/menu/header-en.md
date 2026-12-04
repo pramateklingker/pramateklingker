@@ -13,10 +13,10 @@ items:
   - label: Certificate
     pageId: 23
   - label: Services
-    url: /en/services/
+    url: /en/service/
     children:
       - label: All Services
-        url: /en/services/
+        url: /en/service/
       - label: Environmental Consulting Licensing
         pageId: 101
       - label: Environmental Laboratory
@@ -32,7 +32,7 @@ items:
       - label: RoHS & SoC Testing
         pageId: 113
   - label: Articles
-    url: /en/articles/
+    url: /en/article/
   - label: Contact
     pageId: 25
 updatedDate: 2026-12-04T00:00:00Z
