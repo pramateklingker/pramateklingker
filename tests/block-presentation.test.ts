@@ -45,3 +45,41 @@ test('ButtonLink supports a ghost variant for band CTAs', () => {
   assert.match(buttonLink, /'primary'\s*\|\s*'secondary'\s*\|\s*'ghost'/);
   assert.ok(globalStyles.includes('.button-link--ghost'));
 });
+
+test('hero uses an editorial line label instead of a full pill', () => {
+  const eyebrowRule = globalStyles.match(/\.hero__eyebrow\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(eyebrowRule, /border-left:\s*2px solid var\(--color-brand-character\)/);
+  assert.match(eyebrowRule, /border-radius:\s*0/);
+  assert.doesNotMatch(eyebrowRule, /border-radius:\s*999px/);
+});
+
+test('service cards keep their hover and reduced-motion guards', () => {
+  assert.match(globalStyles, /\.service-card:hover/);
+  assert.match(globalStyles, /\.service-card:focus-within/);
+});
+
+test('homepage bands stack without double gutters', () => {
+  assert.match(globalStyles, /\.block-section\s*\{[\s\S]*?padding-block:/);
+  assert.match(globalStyles, /\.container\s*\{[\s\S]*?margin-inline:\s*auto/);
+});
+
+test('wide page and service shells no longer constrain block bands', () => {
+  const shellRule = globalStyles.match(/\.page-template,\s*\n\.service-page\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(shellRule, /width:\s*100%/);
+  assert.doesNotMatch(shellRule, /width:\s*min\(/);
+});
+
+test('rich-text keeps its reading-container contract and gains long-form spacing', () => {
+  const richTextRule = globalStyles.match(/\.rich-text\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(richTextRule, /width:\s*auto/);
+  assert.match(richTextRule, /margin-inline:\s*0/);
+  assert.match(globalStyles, /\.rich-text > :first-child/);
+  assert.match(globalStyles, /\.rich-text blockquote/);
+});
+
+test('page and service headers no longer wrap blocks in constrained containers', () => {
+  const headerRule = globalStyles.match(/\.page-template__header,\s*\n\.service-page__header\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(headerRule, /width:\s*min\(calc\(100% - 2 \* var\(--layout-gutter\)\), var\(--layout-content-reading\)\)/);
+  assert.match(headerRule, /margin-inline:\s*auto/);
+  assert.match(headerRule, /padding-block:\s*clamp\(2\.5rem, 6vw, 4\.5rem\)/);
+});
