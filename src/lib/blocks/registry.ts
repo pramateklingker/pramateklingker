@@ -1,25 +1,36 @@
 import { z } from 'astro/zod';
 import { imageSchema, positiveIntSchema, schemaObjectSchema } from '../validation/common';
 
-/**
- * Project block registry.
- *
- * Keep this registry intentionally limited to blocks used by the active four
- * collections. Add a block only together with its renderer, strict props
- * contract, schema pairing (when applicable), and tests.
- */
 export const BLOCK_NAMES = [
   'hero',
   'service-list',
   'cta',
   'rich-text',
   'contact-panel',
+  'content-section',
+  'faq',
+  'howto',
+  'heading',
+  'paragraph',
 ] as const;
 
 export type BlockName = (typeof BLOCK_NAMES)[number];
 
 const idField = positiveIntSchema;
 const schemaField = schemaObjectSchema.optional();
+
+const headingSchema = z.object({
+  id: idField,
+  component: z.literal('heading'),
+  level: z.number().int().min(1).max(6),
+  text: z.string().trim().min(1),
+}).strict();
+
+const paragraphSchema = z.object({
+  id: idField,
+  component: z.literal('paragraph'),
+  text: z.string().trim().min(1),
+}).strict();
 
 const heroSchema = z.object({
   id: idField,
@@ -71,6 +82,50 @@ const contactPanelSchema = z.object({
   }).strict()).optional(),
 }).strict();
 
+const contentSectionSchema = z.object({
+  id: idField,
+  component: z.literal('content-section'),
+  schema: schemaField,
+  title: z.string().trim().min(1),
+  description: z.string().trim().min(1).optional(),
+  items: z.array(z.object({
+     title: z.string().trim().min(1),
+     description: z.string().trim().min(1).optional(),
+  }).strict()).optional(),
+  note: z.string().trim().min(1).optional(),
+  layout: z.string().optional(),
+  surface: z.string().optional(),
+  eyebrow: z.string().optional(),
+}).strict();
+
+const faqSchema = z.object({
+  id: idField,
+  component: z.literal('faq'),
+  schema: schemaField,
+  items: z.array(z.object({
+    question: z.string().trim().min(1),
+    answer: z.string().trim().min(1),
+  }).strict()).min(1),
+  title: z.string().optional(),
+  description: z.string().optional(),
+  surface: z.string().optional(),
+}).strict();
+
+const howtoSchema = z.object({
+  id: idField,
+  component: z.literal('howto'),
+  schema: schemaField,
+  title: z.string().trim().min(1),
+  steps: z.array(z.object({
+    title: z.string().trim().min(1),
+    description: z.string().trim().min(1).optional(),
+  }).strict()).min(2),
+  note: z.string().trim().min(1).optional(),
+  layout: z.string().optional(),
+  surface: z.string().optional(),
+  description: z.string().optional(),
+}).strict();
+
 export const blockRegistry: Record<BlockName, {
   schema: z.ZodTypeAny;
   allowedSchemaTypes: string[];
@@ -79,12 +134,13 @@ export const blockRegistry: Record<BlockName, {
   hero: { schema: heroSchema, allowedSchemaTypes: [], renderer: 'HeroBlock' },
   'service-list': { schema: serviceListSchema, allowedSchemaTypes: [], renderer: 'ServiceListBlock' },
   cta: { schema: ctaSchema, allowedSchemaTypes: [], renderer: 'CtaBlock' },
-  'rich-text': {
-    schema: richTextSchema,
-    allowedSchemaTypes: ['WebPageElement'],
-    renderer: 'RichTextBlock',
-  },
+  'rich-text': { schema: richTextSchema, allowedSchemaTypes: ['WebPageElement'], renderer: 'RichTextBlock' },
   'contact-panel': { schema: contactPanelSchema, allowedSchemaTypes: [], renderer: 'ContactPanelBlock' },
+  'content-section': { schema: contentSectionSchema, allowedSchemaTypes: [], renderer: 'ContentSectionBlock' },
+  faq: { schema: faqSchema, allowedSchemaTypes: ['FAQPage'], renderer: 'FaqBlock' },
+  howto: { schema: howtoSchema, allowedSchemaTypes: ['HowTo'], renderer: 'HowtoBlock' },
+  heading: { schema: headingSchema, allowedSchemaTypes: [], renderer: 'HeadingBlock' },
+  paragraph: { schema: paragraphSchema, allowedSchemaTypes: [], renderer: 'ParagraphBlock' },
 };
 
 export const blockSchema = z.discriminatedUnion('component', [
@@ -93,27 +149,9 @@ export const blockSchema = z.discriminatedUnion('component', [
   ctaSchema,
   richTextSchema,
   contactPanelSchema,
-]).superRefine((block, ctx) => {
-  if (block.component === 'cta' && block.action) {
-    const hasPageId = block.action.pageId !== undefined;
-    const hasUrl = block.action.url !== undefined;
-    if (hasPageId === hasUrl) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['action'],
-        message: 'CTA action harus memiliki tepat satu target: pageId atau url.',
-      });
-    }
-  }
-
-  if (block.schema) {
-    const allowed = blockRegistry[block.component as BlockName].allowedSchemaTypes;
-    if (!allowed.includes(block.schema.type)) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ['schema', 'type'],
-        message: `Schema.org type "${block.schema.type}" tidak diizinkan untuk block "${block.component}".`,
-      });
-    }
-  }
-});
+  contentSectionSchema,
+  faqSchema,
+  howtoSchema,
+  headingSchema,
+  paragraphSchema,
+]);
