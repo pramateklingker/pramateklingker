@@ -56,12 +56,84 @@ Tidak termasuk route indeks `/services` atau `/en/services` karena belum terkonf
 
 ### 4.3 Konten dan bilingual
 
-- Konten substantif berasal dari Markdown + frontmatter.
+- Dokumen konten menggunakan Markdown sebagai format file, tetapi seluruh konten substantif halaman disimpan sebagai data terstruktur di YAML frontmatter; tidak ada sintaks Markdown di dalam frontmatter dan body setelah frontmatter harus kosong. Rinciannya ada pada §4.3.1.
 - Collection baseline: homepage, menu, page, service.
 - Slug ID/EN dipetakan eksplisit.
 - Semua klaim teknis, metode, parameter, regulasi, kompetensi, hasil, sertifikasi, dan dokumen memerlukan review owner domain.
 - Konten EN harus ditinjau untuk kesetaraan makna dan terminologi; perbedaan dokumen yang disahkan boleh direpresentasikan eksplisit.
 - Artikel, kategori, lokasi, portal pelanggan, login, pembayaran, dan fitur yang belum terbukti tidak termasuk baseline.
+
+#### 4.3.1 Kontrak format konten dan frontmatter
+
+**Keputusan khusus proyek:** seluruh konten substantif halaman disimpan sebagai data terstruktur pada array `blocks` di YAML frontmatter dokumen Markdown. YAML frontmatter hanya berisi data YAML, bukan sintaks atau dokumen Markdown yang disisipkan sebagai string.
+
+Ketentuan wajib:
+
+- Tidak boleh ada Markdown di dalam frontmatter. Larangan ini mencakup heading Markdown (`#`), penekanan (`**` / `*`), tautan Markdown, gambar Markdown, blockquote, tabel Markdown, dan daftar Markdown yang disimpan sebagai teks scalar.
+- Dilarang menggunakan pola seperti `content: |` atau `text: |` untuk menyimpan satu fragmen atau seluruh dokumen Markdown di dalam frontmatter.
+- Jangan menggunakan block `rich-text` sebagai wadah Markdown terselubung. Block yang menerima teks harus menerima teks biasa; format dan struktur konten harus dinyatakan melalui field dan block tersendiri.
+- Array `blocks` adalah urutan baca dan urutan render. Setiap block memiliki `id` positif yang unik di dalam dokumen, `component` yang terdaftar, serta properti sesuai schema registry.
+- Setiap heading adalah tepat satu block `heading` tersendiri. Block tersebut memiliki `level` (integer 1–6) dan `text` (teks biasa). Jangan menggabungkan heading dengan paragraf atau block lain. Renderer wajib menghasilkan elemen HTML `h1` sampai `h6` yang sesuai dan menjaga hierarki heading dokumen.
+- Setiap paragraf adalah satu block `paragraph` tersendiri dengan field `text` berupa teks biasa. Beberapa paragraf tidak boleh digabung menjadi satu string multiline.
+- Daftar direpresentasikan oleh block `list` tersendiri dengan jenis daftar dan array item terstruktur. Item daftar bukan Markdown; urutan item harus dipertahankan.
+- Elemen lain seperti gambar, tautan, tabel data, FAQ, dan langkah prosedur harus menggunakan block terdaftar dengan field eksplisit. Jangan menyisipkan sintaks Markdown untuk menyatakan elemen tersebut.
+- Teks biasa boleh memuat karakter tanda baca normal. Yang dilarang adalah menggunakan sintaks Markdown sebagai bahasa markup tersembunyi di dalam nilai frontmatter.
+- Konten body Markdown setelah penutup frontmatter tidak digunakan sebagai sumber konten halaman. Untuk menghindari dua sumber kebenaran, body harus kosong atau hanya memuat whitespace. Validator wajib menolak body substantif atau Markdown setelah frontmatter.
+
+Contoh struktur yang diharapkan:
+
+```yaml
+---
+id: 12
+slug: konsultasi-perizinan
+title: Konsultasi Perizinan
+description: Pendampingan untuk memahami kebutuhan dan proses perizinan.
+intro: Layanan pendampingan untuk memahami kebutuhan dan tahapan perizinan.
+schema:
+  type: Service
+blocks:
+  - id: 1
+    component: heading
+    level: 2
+    text: Mulai dari kebutuhan dan karakteristik kegiatan
+  - id: 2
+    component: paragraph
+    text: Penjelasan awal mengenai kebutuhan kegiatan.
+  - id: 3
+    component: paragraph
+    text: Penjelasan lanjutan dalam paragraf tersendiri.
+  - id: 4
+    component: heading
+    level: 2
+    text: Dokumen lingkungan yang dapat dikonsultasikan
+  - id: 5
+    component: heading
+    level: 3
+    text: AMDAL
+  - id: 6
+    component: paragraph
+    text: Penjelasan mengenai dokumen AMDAL.
+  - id: 7
+    component: list
+    ordered: false
+    items:
+      - text: Item pertama
+      - text: Item kedua
+updatedDate: 2026-12-04T00:00:00Z
+---
+```
+
+Contoh tersebut menjelaskan bentuk data, bukan konten layanan final. Nama block dan properti final harus didefinisikan dalam block registry dan diuji validator sebelum authoring/migrasi.
+
+#### 4.3.2 Aturan Schema.org dan JSON-LD
+
+- Schema utama pada level dokumen tetap menyatakan tipe halaman/entitas utama sesuai kontrak PRD universal; untuk dokumen layanan menggunakan `Service`.
+- Schema.org bukan sistem untuk memberi tipe pada setiap elemen visual. Heading dan paragraf biasa tidak otomatis menjadi node Schema.org dan tidak boleh diberi `Thing` atau tipe generik lain hanya untuk mengisi properti schema.
+- Schema pada level block bersifat opsional dan hanya digunakan ketika block benar-benar merepresentasikan tipe Schema.org yang sesuai, kontennya terlihat, dan field sumbernya tersedia. Keputusan untuk tidak memakai schema harus mengikuti makna konten, bukan keterbatasan implementasi.
+- Kandidat pemetaan: block FAQ yang benar-benar menampilkan pertanyaan dan jawaban dapat menggunakan `FAQPage`; prosedur berurutan yang benar-benar menjelaskan langkah dapat menggunakan `HowTo`; daftar entitas yang memang disajikan sebagai daftar terstruktur dapat menggunakan `ItemList`. Daftar biasa tidak otomatis wajib menjadi `ItemList`.
+- Properti JSON-LD harus dipetakan secara eksplisit ke field konten yang tervalidasi. Dilarang mengarang data, menampilkan schema untuk konten tersembunyi, atau mengeluarkan node duplikat/bertentangan.
+- Semua schema dokumen dan block digabungkan ke graph JSON-LD halaman secara konsisten. Schema block tidak menggantikan schema utama dokumen.
+- Block registry harus mendeklarasikan apakah Schema.org didukung, tidak relevan/dilarang, atau opsional bersyarat; tipe yang diizinkan; pemetaan field; serta kondisi schema dihilangkan. Validator menolak tipe atau properti schema yang tidak terdaftar.
 
 ### 4.4 Sertifikasi dan dokumen
 
@@ -113,6 +185,7 @@ Tidak termasuk route indeks `/services` atau `/en/services` karena belum terkonf
 | AC-10 | JSON-LD valid, tidak duplikat, dan hanya memuat data yang terlihat/disahkan | Schema validator + rendered graph review |
 | AC-11 | Production build dan deployment smoke tests berhasil | CI log + production smoke test |
 | AC-12 | Implementation Readiness Review disetujui sebelum produksi | Signed review/decision record |
+| AC-13 | Frontmatter hanya berisi YAML terstruktur; tidak ada Markdown terselubung atau body substantif; setiap heading dan paragraf menjadi block tersendiri | Frontmatter/body validator + fixture tests + rendered heading/paragraph assertions |
 
 ## 8. Prioritas
 
