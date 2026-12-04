@@ -1,0 +1,31 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import type { TimelineBlockData } from '../../lib/blocks/registry';
+interface Props { block: TimelineBlockData; }
+const { block } = Astro.props;
+const surface = block.surface ?? 'canvas';
+---
+<section class:list={['block-section', `block-section--${surface}`, 'timeline-block']} aria-labelledby={`timeline-title-${block.id}`}>
+  <Container width="wide">
+    <SectionHeading id={`timeline-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="center" />
+    <div class="timeline-track">
+      <ol class="timeline-list">
+        {block.items.map((item, index) => <li class:list={['timeline-item', item.highlight && 'timeline-item--highlight']}>
+          <span class="timeline-item__marker" aria-hidden="true">
+            {item.icon === 'rocket' ? <svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 3-2 5 2 0 4-.5 5-2m3-3 3 3m-2-5 4 4c3-3 5-8 5-14-6 0-11 2-14 5l4 5Zm3-4h.01" /></svg>
+            : item.icon === 'globe' ? <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18" /></svg>
+            : item.icon === 'star' ? <svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z" /></svg>
+            : item.icon === 'award' ? <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="m8.5 12-2 9 5.5-3 5.5 3-2-9" /></svg>
+            : <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>}
+          </span>
+          <div class="timeline-item__content">
+            <time class="timeline-item__date">{item.date}</time>
+            <h3>{item.title}</h3>
+            {item.description && <p>{item.description}</p>}
+          </div>
+        </li>)}
+      </ol>
+    </div>
+  </Container>
+</section>
