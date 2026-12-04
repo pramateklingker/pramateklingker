@@ -1,0 +1,39 @@
+---
+import { getPublishedArticles, getPages, getServices, getMenu } from '../../lib/content/load';
+import ArticleCard from '../../components/ui/ArticleCard.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const locale = 'id' as const;
+const pageSize = 9;
+const [allArticles, pages, services, headerMenu, footerMenu] = await Promise.all([
+  getPublishedArticles(locale), getPages(locale), getServices(locale), getMenu(locale, 'header'), getMenu(locale, 'footer'),
+]);
+const articles = [...allArticles].sort((a,b) => String(b.data.publishedDate ?? '').localeCompare(String(a.data.publishedDate ?? '')));
+const pageCount = Math.ceil(articles.length / pageSize);
+const pageArticles = articles.slice(0, pageSize);
+const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
+const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
+---
+<SiteLayout title="Artikel" description="Artikel dan wawasan terbaru dari Pramatek." locale={locale} headerItems={headerItems} footerItems={footerItems} pages={pages} services={services} homepages={[]}>
+  <section class="article-collection">
+    <header class="article-collection__header">
+      <p class="article-collection__eyebrow">Wawasan Pramatek</p>
+      <h1>Artikel & Pengetahuan</h1>
+      <p>Informasi, panduan, dan wawasan seputar lingkungan, laboratorium, serta kepatuhan usaha.</p>
+    </header>
+    {pageArticles.length > 0 ? <div class="article-collection__grid">{pageArticles.map((article) => <ArticleCard title={String(article.data.title)} description={String(article.data.intro)} href={`/article/${article.data.slug}/`} date={String(article.data.publishedDate ?? '')} image={article.data.featuredImage as any} actionLabel="Baca Artikel" />)}</div> : <p class="article-collection__empty">Artikel sedang disiapkan. Silakan kunjungi kembali untuk membaca wawasan terbaru dari Pramatek.</p>}
+    {pageCount > 1 && <nav class="article-pagination" aria-label="Navigasi halaman">{Array.from({length:pageCount},(_,i)=>i+1).map((page)=><a href={page===1?'/article/':`/article/page/${page}/`} aria-current={page===1?'page':undefined}>{page}</a>)}</nav>}
+  </section>
+</SiteLayout>
+<style>
+.article-collection{width:min(100% - 2rem,76rem);margin:0 auto;padding:clamp(3rem,7vw,6rem) 0 7rem}
+.article-collection__header{max-width:54rem;margin:0 auto 3rem;text-align:center}
+.article-collection__eyebrow{color:var(--color-brand-character);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.article-collection__header h1{margin:.8rem 0 1rem;color:var(--color-text-primary);font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.05;letter-spacing:-.05em}
+.article-collection__header>p:last-child{max-width:42rem;margin:0 auto;color:var(--color-text-secondary);font-size:1.1rem;line-height:1.7}
+.article-collection__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem}
+.article-collection__empty{padding:3rem;text-align:center;border-radius:1rem;background:var(--color-bg-surface);color:var(--color-text-secondary)}
+.article-pagination{display:flex;justify-content:center;gap:.6rem;margin-top:3rem}
+.article-pagination a{display:grid;min-width:2.75rem;min-height:2.75rem;place-items:center;border:1px solid var(--color-border-default);border-radius:.6rem;color:var(--color-text-primary);font-weight:700;text-decoration:none}
+.article-pagination a[aria-current=page],.article-pagination a:hover{border-color:var(--color-brand-primary-strong);background:var(--color-brand-primary-strong);color:white}
+</style>
