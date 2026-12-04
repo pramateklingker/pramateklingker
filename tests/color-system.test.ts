@@ -37,7 +37,7 @@ function resolveThemeColor(token: string, seen: Set<string> = new Set()): string
     const second = resolveThemeColor(mix[3], new Set(seen));
     const firstChannels = [1, 3, 5].map((offset) => Number.parseInt(first.slice(offset, offset + 2), 16)) as [number, number, number];
     const secondChannels = [1, 3, 5].map((offset) => Number.parseInt(second.slice(offset, offset + 2), 16)) as [number, number, number];
-    const weight = Number(mix[2]);
+    const weight = Number(mix[2]) / 100;
     const mixedChannels = [
       (firstChannels[0] * weight) + (secondChannels[0] * (1 - weight)),
       (firstChannels[1] * weight) + (secondChannels[1] * (1 - weight)),
