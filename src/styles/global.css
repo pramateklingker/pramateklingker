@@ -341,22 +341,65 @@ a:hover {
 }
 
 .cta-section {
-  margin-top: clamp(3rem, 7vw, 4.5rem);
-  padding: clamp(3rem, 7vw, 4rem) 1.25rem;
-  background: var(--color-action-primary-bg);
-  color: var(--color-text-inverse);
   text-align: center;
 }
 
-.cta-section h2 {
-  margin: 0 0 1rem;
-  font-size: clamp(1.65rem, 3vw, 2rem);
-  line-height: 1.2;
+.cta-section--primary { --block-bg: var(--color-brand-primary-strong); }
+.cta-section--secondary { --block-bg: var(--color-brand-primary); }
+.cta-section--ghost { --block-bg: var(--color-bg-canvas); }
+
+.cta-section__inner {
+  max-width: var(--layout-content-reading);
+  margin-inline: auto;
 }
 
-.cta-section__description {
-  margin: 0 auto 1.75rem;
-  font-size: 1.1rem;
+.cta-section .section-heading {
+  margin-bottom: var(--space-6);
+}
+
+.cta-section--primary .section-heading h2,
+.cta-section--primary .section-heading__description {
+  color: var(--color-text-inverse);
+}
+
+.cta-section--secondary .section-heading h2,
+.cta-section--secondary .section-heading__description {
+  color: var(--color-text-primary);
+}
+
+.cta-section--ghost {
+  border-block: 1px solid var(--block-border);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.cta-section--ghost .section-heading h2,
+.cta-section--ghost .section-heading__description {
+  color: var(--color-text-primary);
+}
+
+.cta-section--ghost .button-link--ghost {
+  color: var(--color-text-link);
+}
+
+/* Secondary variant overrides */
+.cta-section--secondary .button-link--primary {
+  border-color: var(--color-text-primary);
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.cta-section--secondary .button-link:focus-visible {
+  outline-color: var(--color-text-primary);
+}
+
+/* Keep existing primary and focus rules */
+.cta-section .button-link--primary {
+  background: var(--color-action-on-inverse-bg);
+  color: var(--color-action-on-inverse-text);
+}
+
+.cta-section .button-link:focus-visible {
+  outline-color: var(--color-text-inverse);
 }
 
 .cta-button {

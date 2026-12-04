@@ -83,3 +83,15 @@ test('page and service headers no longer wrap blocks in constrained containers',
   assert.match(headerRule, /margin-inline:\s*auto/);
   assert.match(headerRule, /padding-block:\s*clamp\(2\.5rem, 6vw, 4\.5rem\)/);
 });
+
+test('CTA variants map to distinct bands', () => {
+  assert.ok(globalStyles.includes('.cta-section--primary'));
+  assert.ok(globalStyles.includes('.cta-section--secondary'));
+  assert.ok(globalStyles.includes('.cta-section--ghost'));
+  assert.match(globalStyles, /\.cta-section--secondary\s*\{[\s\S]*?--block-bg:\s*var\(--color-brand-primary\)/);
+});
+
+test('CTA text colors follow the band, not one hardcoded inverse color', () => {
+  assert.match(globalStyles, /\.cta-section--primary \.section-heading h2/);
+  assert.match(globalStyles, /\.cta-section--secondary \.section-heading h2/);
+});
