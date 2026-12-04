@@ -5,6 +5,7 @@ import SiteLayout from '../../../../layouts/SiteLayout.astro';
 const locale = 'en' as const;
 const pageSize = 9;
 export async function getStaticPaths() {
+  const pageSize = 9;
   const articles = await getPublishedArticles('en');
   const pageCount = Math.ceil(articles.length / pageSize);
   return Array.from({length: Math.max(0,pageCount-1)},(_,index)=>({params:{page:String(index+2)}}));
