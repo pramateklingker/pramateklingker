@@ -112,3 +112,8 @@ The content validator additionally verifies:
 ### Values split layout
 
 The `content-section` block supports `layout: values-split` for a two-column values/principles section. The introduction (eyebrow, title, description) occupies the left column and the ordered principle list occupies the right. Each list item uses the existing required title and optional description fields. The layout stacks on narrow screens and uses the shared brand tokens; it does not introduce a separate block schema.
+
+
+### Feature list presentation
+
+The `content-section` block supports `layout: feature-list` for an icon-led feature grid. Its heading and description are centered; each item places a teal-toned icon beside its title and description without a card surface. The grid uses three columns on desktop, two on tablet, and one on narrow mobile screens. It reuses the existing item contract and does not add a separate block schema.
