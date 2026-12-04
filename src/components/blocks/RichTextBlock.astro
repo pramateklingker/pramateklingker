@@ -1,0 +1,12 @@
+---
+import { marked } from 'marked';
+import type { RichTextBlockData } from '../../lib/blocks/registry';
+interface Props {
+  block: RichTextBlockData;
+}
+const { block } = Astro.props;
+function renderMarkdown(content: string): string {
+  return marked.parse(content, { async: false }) as string;
+}
+---
+<div class="rich-text block-section block-section--canvas" set:html={renderMarkdown(block.content)} />

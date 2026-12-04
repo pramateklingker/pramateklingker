@@ -1,0 +1,33 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+import type { CtaBlockData } from '../../lib/blocks/registry';
+interface Props {
+  block: CtaBlockData;
+  pages: Array<{ data: Record<string, any> }>;
+  localePrefix: string;
+}
+const { block, pages, localePrefix } = Astro.props;
+const pageById = new Map(pages.map((entry) => [Number(entry.data.id), entry]));
+
+function getPageUrl(pageId: number): string {
+  const page = pageById.get(pageId);
+  if (!page) throw new Error(`CTA block references unknown page ID ${pageId}.`);
+  return `${localePrefix}/${page.data.slug}`;
+}
+---
+<section class="block-section block-section--canvas cta-section block-section--canvas" aria-labelledby={`cta-title-${block.id}`}>
+  <Container width="reading">
+    <div class="cta-section__inner">
+      <SectionHeading id={`cta-title-${block.id}`} title={block.title} description={block.description} />
+      {block.action && (
+        <ButtonLink
+          href={block.action.url || getPageUrl(block.action.pageId as number)}
+          label={block.action.label}
+          external={Boolean(block.action.url?.startsWith('http'))}
+        />
+      )}
+    </div>
+  </Container>
+</section>
