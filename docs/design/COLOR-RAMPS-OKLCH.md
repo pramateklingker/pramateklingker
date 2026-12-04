@@ -288,7 +288,7 @@ Sebelum proposal ini dipakai di runtime:
 
 Tahap 3/6 menghasilkan spesifikasi awal enam ramp dan semantic-token proposal. Tahap ini dapat dianggap **selesai pada tingkat dokumentasi proposal**, bukan implementasi atau persetujuan visual.
 
-Tahap 4/6 berikutnya adalah audit kontras terukur terhadap anchor, stop ramp, pasangan semantic token, gradient, dan state komponen. Hasil tahap 4 dapat meminta penyesuaian ramp sebelum penerapan runtime.
+Audit statis Tahap 4/6 telah dihimpun pada [COLOR-CONTRAST-STATE-AUDIT.md](COLOR-CONTRAST-STATE-AUDIT.md): seluruh 66 stop ramp diuji terhadap Deep Charcoal dan Pure White, semantic pairs dihitung, dan state stylesheet diinventarisasi. Rendered/browser QA, pengujian keyboard, forced-colors, serta manual accessibility review masih terbuka. Hasil audit ini menjadi guardrail sebelum pemetaan komponen dan penerapan runtime.
 
 ## 8. Referensi metode
 

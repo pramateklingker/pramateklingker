@@ -96,7 +96,7 @@ Skill warna hanya salah satu instrumen dalam proses design engineering. Kualitas
 | 1. Integrasi sumber skill dan pin versi | Submodule, atribusi, panduan checkout | **Selesai** |
 | 2. Audit implementasi warna aktual | Inventaris CSS/token/komponen dan temuan | **Selesai — source statis** |
 | 3. Spesifikasi ramp dan semantic token | Enam ramp OKLCH dan semantic-token proposal | **Selesai — dokumentasi proposal** |
-| 4. Audit kontras dan state | Matriks pasangan warna, hasil pengukuran, gap | Belum dimulai |
+| 4. Audit kontras dan state | Matriks 66 stop ramp, semantic pairs, dan inventaris state | **Selesai — statis; rendered QA terbuka** |
 | 5. Pemetaan ke komponen | Peta token per komponen dan state | Belum dimulai |
 | 6. Validasi otomatis dan QA visual | Pemeriksaan terotomasi, browser, dokumentasi hasil | Belum dimulai |
 
