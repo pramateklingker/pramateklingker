@@ -67,7 +67,7 @@ function renderMarkdown(content: string): string {
     )}
 
     {block.component === 'service-list' && (
-      <section class="content-section">
+      <section class="content-section service-list-section">
         <Container width="wide">
           <SectionHeading id={`service-list-title-${block.id}`} title={block.title} />
           <div class="service-grid">
@@ -88,7 +88,7 @@ function renderMarkdown(content: string): string {
     )}
 
     {block.component === 'cta' && (
-      <section class="cta-section">
+      <section class="cta-section cta-section--conversion">
         <Container width="reading">
           <div class="cta-section__inner">
             <SectionHeading id={`cta-title-${block.id}`} title={block.title} description={block.description} />
@@ -105,9 +105,9 @@ function renderMarkdown(content: string): string {
     )}
 
     {block.component === 'rich-text' && (
-      <section class="content-section">
+      <section class="content-section content-section--editorial">
         <Container width="reading">
-          <div class="rich-text" set:html={renderMarkdown(block.content)} />
+          <div class="rich-text rich-text--editorial" set:html={renderMarkdown(block.content)} />
         </Container>
       </section>
     )}
