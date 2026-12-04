@@ -1871,3 +1871,10 @@ a:hover {
     padding: 1.35rem;
   }
 }
+
+
+/* Keep service-card keyboard focus visible across browser focus heuristics. */
+.service-card__link:focus {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
