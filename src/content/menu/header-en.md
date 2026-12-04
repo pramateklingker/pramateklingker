@@ -31,6 +31,8 @@ items:
         pageId: 113
   - label: Contact
     pageId: 25
+  - label: Articles
+    pageId: 21
 updatedDate: 2026-12-03T00:00:00Z
 locale: en
 ---
