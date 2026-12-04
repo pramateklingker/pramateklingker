@@ -19,6 +19,7 @@ export function routePathFor(kind: ContentKind, locale: Locale, slug: string): s
     case 'service':
       return `${prefix}/services/${slug}`;
     case 'article':
+      return `${prefix}/articles/${slug}`;
     case 'category':
       return null;
   }
