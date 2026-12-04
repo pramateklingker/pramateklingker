@@ -46,7 +46,7 @@ jobs:
         run: npm run smoke:routes
 
       - name: Install Chromium for visual QA
-        run: npx --yes playwright install --with-deps chromium
+        run: npx --yes playwright install chromium
 
       - name: Start production preview
         run: |
@@ -70,8 +70,12 @@ jobs:
           npx --yes playwright screenshot --browser chromium --viewport-size="1440,1000" --full-page http://127.0.0.1:4321/ artifacts/visual-qa/home-desktop.png
           npx --yes playwright screenshot --browser chromium --viewport-size="768,1024" --full-page http://127.0.0.1:4321/ artifacts/visual-qa/home-tablet.png
           npx --yes playwright screenshot --browser chromium --viewport-size="390,844" --full-page http://127.0.0.1:4321/ artifacts/visual-qa/home-mobile.png
-          npx --yes playwright screenshot --browser chromium --viewport-size="1440,1000" --full-page http://127.0.0.1:4321/en/ artifacts/visual-qa/home-en-desktop.png
-          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" --full-page http://127.0.0.1:4321/en/ artifacts/visual-qa/home-en-mobile.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="1440,1000" --full-page http://127.0.0.1:4321/en artifacts/visual-qa/home-en-desktop.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" --full-page http://127.0.0.1:4321/en artifacts/visual-qa/home-en-mobile.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="1440,1000" --full-page http://127.0.0.1:4321/services/konsultasi-perizinan-lingkungan artifacts/visual-qa/service-id-desktop.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" --full-page http://127.0.0.1:4321/services/konsultasi-perizinan-lingkungan artifacts/visual-qa/service-id-mobile.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="1440,1000" --full-page http://127.0.0.1:4321/en/services/environmental-consulting-licensing artifacts/visual-qa/service-en-desktop.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" --full-page http://127.0.0.1:4321/en/services/environmental-consulting-licensing artifacts/visual-qa/service-en-mobile.png
 
       - name: Upload visual QA screenshots
         uses: actions/upload-artifact@v4

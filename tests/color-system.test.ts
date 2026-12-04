@@ -30,7 +30,17 @@ function resolveThemeColor(token: string, seen: Set<string> = new Set()): string
   if (seen.has(token)) throw new Error(`circular color token reference at ${token}`);
   seen.add(token);
   const reference = /^var\((--[\w-]+)\)$/.exec(value);
-  return reference?.[1] ? resolveThemeColor(reference[1], seen) : value;
+  if (reference?.[1]) return resolveThemeColor(reference[1], seen);
+  const mix = /^color-mix\(in srgb,\s*var\((--[\w-]+)\)\s+([\d.]+)%,\s*var\((--[\w-]+)\)\)$/i.exec(value);
+  if (mix?.[1] && mix[2] && mix[3]) {
+    const first = resolveThemeColor(mix[1], new Set(seen));
+    const second = resolveThemeColor(mix[3], new Set(seen));
+    const firstChannels = [1, 3, 5].map((offset) => Number.parseInt(first.slice(offset, offset + 2), 16));
+    const secondChannels = [1, 3, 5].map((offset) => Number.parseInt(second.slice(offset, offset + 2), 16));
+    const weight = Number(mix[2]) / 100;
+    return '#' + firstChannels.map((channel, index) => Math.round((channel * weight) + (secondChannels[index] * (1 - weight))).toString(16).padStart(2, '0')).join('');
+  }
+  return value;
 }
 
 function relativeLuminance(hex: string): number {
@@ -147,6 +157,7 @@ test('semantic text and action token pairs meet WCAG AA contrast thresholds', ()
     ['--color-action-on-inverse-text', '--color-action-on-inverse-bg', 4.5],
     ['--color-text-inverse', '--color-bg-inverse', 4.5],
     ['--color-text-inverse', '--color-brand-primary-strong', 4.5],
+    ['--color-text-inverse-muted', '--color-bg-inverse', 4.5],
   ];
 
   for (const [foreground, background, minimum] of pairs) {
@@ -156,7 +167,7 @@ test('semantic text and action token pairs meet WCAG AA contrast thresholds', ()
 });
 
 test('focus indicator color meets non-text contrast on light canvas and surface', () => {
-  for (const background of ['--color-bg-canvas', '--color-bg-surface']) {
+  for (const background of ['--color-bg-canvas', '--color-bg-surface', '--color-action-primary-bg']) {
     const ratio = contrastRatio('--color-focus-ring', background);
     assert.ok(ratio >= 3, `focus ring on ${background} is only ${ratio.toFixed(2)}:1`);
   }
