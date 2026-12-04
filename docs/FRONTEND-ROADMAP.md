@@ -401,6 +401,8 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
   - [x] Terapkan pola Page/Service header dan breadcrumb layanan yang responsif melalui token CSS.
   - [ ] Audit typography, spacing, CTA, dan active navigation lintas template di browser.
   - [ ] Audit tampilan responsif melalui browser.
+  - [x] Terapkan komposisi visual berbeda untuk Service hero, rich-text editorial, CTA conversion, service-list, dan contact-panel tanpa mengubah kontrak frontmatter.
+  - [ ] Lakukan browser visual review desktop/tablet/mobile dan perbaiki temuan aktual.
 
 ### Keluaran wajib
 
@@ -835,3 +837,22 @@ Halaman ID/EN memanfaatkan template Service yang sudah tersedia di `src/pages/se
 
 
 | 2026-12-04 | Tahap 5/8 — English service content | `66a2bfd79ad0bf124650eff7663552139ce12a04` | Mengisi halaman EN dengan terjemahan lengkap dan terminologi AMDAL/UKL-UPL/SPPL, DELH/DPLH, PERTEK, RINTEK, ANDALALIN, SLO; mempertahankan relasi terjemahan/CTA dan menghapus placeholder image | Commit langsung ke `main`; CI untuk commit ini menunggu |
+
+
+### 10.6 Penyempurnaan visual block halaman layanan — 4 Desember 2026
+
+**Branch:** `design/service-block-visual-variation`
+
+- [x] Mengidentifikasi masalah visual: beberapa block berbagi pola permukaan, border, dan jarak yang terlalu generik; rich-text panjang tampil seperti satu kolom teks tanpa hierarki editorial.
+- [x] Memisahkan art direction tiap block berdasarkan fungsi: header layanan sebagai editorial hero, rich-text sebagai reading surface bernomor, CTA sebagai conversion panel kontras, service-list sebagai staggered card grid, dan contact-panel sebagai direktori kanal kontak.
+- [x] Menambahkan modifier class pada BlockRenderer tanpa menambah identifier, props, atau mengubah schema/frontmatter.
+- [x] Mempertahankan token warna kanonis Teal/Burgundy/Warm Cream dan tidak menambah dependency.
+- [x] Menambahkan responsive layout dan reduced-motion fallback untuk treatment baru.
+- [ ] Jalankan ulang unit test, content validation, Astro check, production build, dan route smoke melalui CI.
+- [ ] Browser visual QA desktop/tablet/mobile; belum ada klaim hasil visual runtime sebelum pemeriksaan ini dilakukan.
+
+Berkas implementasi:
+- `src/components/blocks/BlockRenderer.astro`
+- `src/styles/global.css`
+
+Catatan: treatment ini merupakan peningkatan source-level. Kualitas visual akhir tetap harus dikonfirmasi pada hasil render browser, khususnya panjang heading, rich-text panjang, dan variasi jumlah card.
