@@ -848,10 +848,96 @@ Pekerjaan ini memperkuat metode pada sistem desain warna yang sudah disetujui, b
 - [x] Mem-pin upstream pada `5bf7c7704d56bccc6aeea38c36bcf449abe56a6c` agar versi skill deterministik.
 - [x] Menambahkan panduan integrasi, checkout, atribusi, batas penggunaan, dan rencana penerapan.
 - [x] Menetapkan bahwa palet Teal–Burgundy–Warm Cream dan HEX kanonis tetap mengikuti COLOR-SYSTEM.md.
-- [ ] Menjalankan audit warna aktual pada CSS, komponen, dan state UI.
+- [x] Menjalankan audit statis seluruh stylesheet global dan source Astro komponen/layout/route; inventaris token, literal warna, utility Tailwind, serta pemetaan warna aktual dicatat di `docs/design/COLOR-AUDIT.md`.
+- [x] Menghitung pasangan foreground/background dasar yang digunakan komponen dan mencatat kombinasi palet yang tidak aman untuk teks normal.
+- [ ] Melanjutkan pemeriksaan kontras pada seluruh rendered state, gradient, focus/non-text indicator, viewport, dan browser.
 - [ ] Menyusun ramp perseptual serta semantic-token mapping sebagai usulan untuk ditinjau.
-- [ ] Mengukur pasangan kontras aktual dan mendokumentasikan gap aksesibilitas.
 - [ ] Menerapkan pemetaan token ke komponen setelah hasil audit disetujui.
 - [ ] Menambahkan validasi otomatis dan melakukan QA visual lintas viewport.
 
-**Batas bukti:** pemasangan submodule dan dokumentasi telah di-commit. Belum ada klaim bahwa warna situs telah diaudit, ramp baru diterapkan, atau WCAG/APCA telah lulus. Pemeriksaan build/test aplikasi tidak dijalankan karena perubahan tahap ini hanya berupa metadata submodule dan dokumentasi.
+**Batas bukti:** integrasi skill dan audit source statis telah di-commit. Audit browser/rendered UI, pengujian seluruh state, ramp baru, dan sign-off WCAG/APCA belum dilakukan. Pemeriksaan build/test aplikasi tidak dijalankan karena pekerjaan ini berupa audit source dan dokumentasi; tidak ada perubahan runtime.
+
+
+## Addendum — Ramp OKLCH dan semantic tokens (4 Desember 2026)
+
+Tahap 3/6 color-expert menghasilkan proposal dokumentasi tanpa mengubah runtime:
+
+- [x] Menetapkan metode ramp berbasis OKLCH dengan anchor HEX resmi dipertahankan.
+- [x] Menyusun enam ramp: Teal, Burgundy, Warm Cream, Deep Charcoal, Deep Sage, dan Terracotta.
+- [x] Menyusun semantic-token graph: reference palette → ramp → semantic role → component.
+- [x] Memetakan semantic roles ke token CSS yang sudah ada dan mencatat alias yang perlu ditinjau.
+- [x] Mendokumentasikan batas gamut sRGB, aturan kontras, dan validasi lanjutan pada `docs/design/COLOR-RAMPS-OKLCH.md`.
+- [ ] Review dan persetujuan pemilik proyek atas ramp turunan.
+- [ ] Validasi independen hasil konversi, monotonicity, dan jarak perceptual antarsampel.
+- [ ] Audit kontras seluruh stop ramp, semantic pair, gradient, serta rendered component states.
+- [ ] Implementasi token ramp/semantic ke CSS setelah proposal disetujui.
+
+**Batas bukti:** Tahap 3/6 selesai pada tingkat spesifikasi proposal. Tidak ada perubahan CSS/runtime, tidak ada klaim persetujuan visual, dan tidak ada klaim WCAG untuk seluruh ramp. Tahap 4/6 harus menyelesaikan pengukuran kontras sebelum pemetaan runtime.
+
+
+
+## Addendum — Audit kontras dan state warna (4 Desember 2026)
+
+Tahap 4/6 color-expert menyelesaikan pengukuran statis dan inventaris state:
+
+- [x] Hitung kontras 66 stop dari enam ramp terhadap Deep Charcoal dan Pure White (132 pasangan).
+- [x] Audit semantic pairs dari palet kanonis: teks, CTA, link, status, border, focus.
+- [x] Petakan zona ramp yang memenuhi 4.5:1 untuk foreground Deep Charcoal/Pure White.
+- [x] Audit selector hover, focus-visible, focus-within, dan aria-current.
+- [x] Catat state yang belum memiliki styling eksplisit: pressed, disabled, visited, invalid, prefers-contrast, forced-colors.
+- [x] Audit statis border, alpha footer, gradient hero, dan shadow.
+- [ ] Validasi kontras dengan alat independen kedua.
+- [ ] Browser screenshot/pixel sampling pada desktop, tablet, dan mobile.
+- [ ] Keyboard interaction, focus visibility, zoom, forced-colors, dan prefers-contrast QA.
+- [ ] Tambahkan automated contrast regression tests dan lakukan manual WCAG 2.2 AA review.
+
+Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
+
+**Batas bukti:** tahap 4/6 selesai pada tingkat perhitungan dan inspeksi source statis. Rendered/browser QA, automated accessibility tooling, dan manual review belum dilakukan; tidak ada klaim sign-off WCAG.
+
+
+
+## Addendum — Pemetaan semantic tokens ke komponen (Tahap 5/6 color-expert, 4 Desember 2026)
+
+- [x] Memetakan SiteLayout, header, MenuItem, footer, breadcrumb, dan skip link.
+- [x] Memetakan seluruh block aktif: hero, service-list/ServiceCard, CTA/ButtonLink, rich-text, contact-panel.
+- [x] Memetakan Page/Service templates, SectionHeading, dan Container.
+- [x] Menambah semantic aliases untuk inverse surface, action primary/secondary, warm accent, inverse muted text.
+- [x] Mengganti reference palette usages pada component selectors; HEX kanonis tetap.
+- [x] Menghapus utility Tailwind `text-slate-400` dari footer.
+- [x] Mengganti shadow RGB literals dengan `color-mix()` berbasis semantic token.
+- [x] Menambah source regression test dan [peta komponen](design/COLOR-COMPONENT-TOKEN-MAP.md).
+- [x] `npm test` lulus 63/63 pada GitHub Actions run [47247112580](https://github.com/pramateklingker/pramateklingker/actions/runs/47247112580).
+- [x] Content validation lulus: 26 dokumen, 22 route, 0 issue. CTA service EN diperbaiki dari `pageId: 24` (kontak ID) ke `pageId: 25` (kontak EN).
+- [x] `npm run check` lulus dengan 0 error; `npm run build` menghasilkan 22 halaman; `npm run smoke:routes` menemukan seluruh 22 baseline route.
+- [x] Sembilan screenshot Chromium desktop/tablet/mobile diperiksa secara visual; artifact final tersedia pada [frontend-visual-qa](https://github.com/pramateklingker/pramateklingker/actions/runs/47247112580/artifacts/15793972575).
+- [x] Pixel sampling representatif: hero gradient, CTA, tombol CTA, dan footer; temuan dicatat pada [COLOR-VISUAL-QA.md](design/COLOR-VISUAL-QA.md).
+- [x] Temuan gutter ganda pada rich text service mobile diperbaiki; `.rich-text` tidak lagi menerapkan gutter kedua.
+- [x] Browser QA Chromium 6/6: responsive reflow, skip-link keyboard focus, mobile menu Enter/Escape, CTA/service focus ring, prefers-contrast, dan forced-colors.
+- [ ] Tindak lanjut di luar exit criteria tahap ini: zoom browser 200% aktual, cross-browser Firefox/WebKit, OS forced-colors, sampling menyeluruh, dan manual WCAG 2.2 AA.
+
+**Batas bukti:** source mapping selesai dan seluruh quality gate otomatis lulus. Screenshot telah diinspeksi secara visual untuk layout dasar; keyboard/accessibility QA masih terbuka. Ramp OKLCH tetap proposal. Tahap 5/6 selesai pada tingkat pemetaan source, bukan sign-off aksesibilitas.
+
+
+## Tahap 6/6 — Validasi otomatis dan QA visual (4 Desember 2026)
+
+**Status: Selesai — exit criteria CI dan Chromium visual/browser QA terpenuhi. Extended accessibility assurance tetap menjadi tindak lanjut.**
+
+- [x] Memperbaiki relasi CTA service EN agar menunjuk halaman kontak EN (ID 25), bukan halaman kontak ID (ID 24).
+- [x] Menambahkan perhitungan kontras WCAG otomatis dari CSS semantic tokens, termasuk pasangan teks, tombol, focus ring, dan footer muted text hasil `color-mix()`.
+- [x] Menambahkan state `:active`, `prefers-contrast: more`, dan `forced-colors: active` pada stylesheet.
+- [x] GitHub Actions run [47248512540](https://github.com/pramateklingker/pramateklingker/actions/runs/47248512540) lulus: 63/63 unit test dan 6/6 browser QA.
+- [x] Content validation: 26 dokumen, 22 route, 0 issue.
+- [x] Astro check: 44 file diperiksa, 0 error.
+- [x] Production build: 22 halaman berhasil dibuat.
+- [x] Route smoke test: 22/22 baseline route ditemukan pada output build.
+- [x] Menghasilkan dan memeriksa sembilan screenshot Chromium untuk homepage dan halaman layanan Indonesia/Inggris pada viewport desktop (1440×1000), tablet (768×1024), dan mobile (390×844).
+- [x] Memperbaiki gutter ganda pada rich-text service page mobile dan mengambil ulang screenshot setelah perbaikan.
+- [x] Melakukan pixel sampling representatif pada hero gradient, CTA heading, tombol CTA, dan footer; detail rasio ada pada [COLOR-VISUAL-QA.md](design/COLOR-VISUAL-QA.md).
+- [x] Keyboard browser QA Chromium untuk skip link, mobile menu, CTA, dan service-card link; simulasi forced-colors/prefers-contrast juga lulus.
+- [ ] Zoom browser 200% aktual, cross-browser Firefox/WebKit, OS forced-colors, dan sampling menyeluruh.
+- [ ] Manual WCAG 2.2 AA review dan sign-off pemilik proyek.
+
+Artifact screenshot final: [frontend-visual-qa — GitHub Actions](https://github.com/pramateklingker/pramateklingker/actions/runs/47248512540/artifacts/15796885043).
+
+**Exit criteria Tahap 6/6 terpenuhi:** CI, responsive reflow, keyboard focus/navigation, prefers-contrast/forced-colors simulation, screenshot inspection, dan pixel sampling representatif lulus pada Chromium. Zoom aktual, cross-browser/OS, sampling komprehensif, dan manual WCAG 2.2 AA tetap dicatat sebagai extended assurance; tahap ini tidak menyatakan sertifikasi atau sign-off WCAG.

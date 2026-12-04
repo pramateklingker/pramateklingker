@@ -354,24 +354,24 @@ Dokumen ini dapat dijadikan checklist ketika design system dan halaman mulai dir
 - [ ] Warm Cream tetap menjadi fondasi visual utama.
 - [ ] Aksen digunakan secara selektif.
 - [ ] Tidak ada warna baru tanpa keputusan.
-- [ ] Pemetaan komponen dan halaman konsisten.
+- [~] Pemetaan komponen dan halaman telah diterapkan pada source dan didokumentasikan; rendered consistency/browser review masih terbuka.
 
 ### 12.2 Pemeriksaan aksesibilitas
 
-- [ ] Teks normal memenuhi rasio minimum 4.5:1.
+- [~] Pasangan semantic text/action yang menjadi regression guard memenuhi 4.5:1; audit seluruh teks hasil render masih terbuka.
 - [ ] Teks besar memenuhi rasio minimum 3:1.
 - [ ] Komponen UI/grafis informatif memenuhi rasio minimum 3:1 bila persyaratan berlaku.
 - [ ] Status tidak hanya dibedakan melalui warna.
-- [ ] Focus indicator terlihat dan memiliki kontras memadai.
-- [ ] Hover, active, disabled, error, success, dan warning telah diperiksa.
+- [~] Rasio token focus ring diuji otomatis dan Chromium keyboard test memverifikasi skip link, CTA, serta service link; zoom, cross-browser, area/occlusion manual review masih terbuka.
+- [~] Hover/active dan preferensi kontras memiliki aturan dasar; forced-colors/prefers-contrast diuji pada Chromium. Disabled/error/success/warning belum relevan pada komponen saat ini atau perlu audit saat tersedia.
 - [ ] Tidak ada teks putih pada Teal atau Terracotta untuk teks normal.
 - [ ] Tidak ada teks normal Deep Charcoal di atas Terracotta.
 
 ### 12.3 Pemeriksaan visual
 
-- [ ] Homepage dan seluruh template halaman memakai sistem warna yang konsisten.
-- [ ] Header, navigasi, footer, tombol, link, form, kartu, dan badge sudah diperiksa.
-- [ ] Desktop dan mobile sudah diperiksa.
+- [~] Homepage dan template layanan ID/EN telah diperiksa melalui screenshot; template lain belum dicakup.
+- [~] Header, navigasi, footer, tombol, link, dan kartu diperiksa pada screenshot; form/badge belum dicakup karena belum menjadi komponen aktif.
+- [~] Screenshot desktop/tablet/mobile homepage dan service ID/EN telah dihasilkan dan diperiksa untuk clipping/overflow dasar; pengujian interaksi dan cross-browser masih terbuka.
 - [ ] Tidak ada penggunaan aksen yang berlebihan.
 - [ ] Kontras teks pada gambar/banner telah diperiksa.
 - [ ] Perbedaan status aktif dan fokus dapat diketahui tanpa mengandalkan warna saja.
@@ -429,8 +429,8 @@ Setiap perubahan harus mencatat tanggal, versi, ringkasan, alasan, dan status pe
 | Komposisi final per halaman | Belum dipetakan | Terapkan pada rancangan halaman setelah design direction |
 | State hover/pressed/disabled final | Belum diuji | Validasi bersama spesifikasi komponen |
 | Dark mode | Di luar cakupan v1.0 | Jangan implementasikan tanpa keputusan baru |
-| Pengujian WCAG pada UI aktual | Belum dilakukan | Uji setelah rancangan/implementasi tersedia |
-| Screenshot desktop/mobile | Belum tersedia untuk sistem warna baru | Siapkan pada tahap desain visual |
+| Pengujian WCAG pada UI aktual | Parsial — pasangan semantic token diuji otomatis dan pixel sampling representatif dilakukan; keyboard/manual audit belum selesai | Lanjutkan keyboard, forced-colors, zoom, cross-browser, dan manual WCAG 2.2 AA review |
+| Screenshot desktop/mobile | Tersedia sebagai artifact CI dan telah diperiksa secara visual untuk layout dasar; gutter rich-text mobile diperbaiki | Lanjutkan keyboard, forced-colors, zoom, cross-browser, dan manual WCAG review |
 | Lokasi dan format token teknis | Belum ditetapkan | Ikuti Technical Architecture PRD saat implementasi |
 
 ## 15. Status implementasi prototipe

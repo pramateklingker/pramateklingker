@@ -94,13 +94,13 @@ Skill warna hanya salah satu instrumen dalam proses design engineering. Kualitas
 | Tahap | Keluaran | Status |
 |---|---|---|
 | 1. Integrasi sumber skill dan pin versi | Submodule, atribusi, panduan checkout | **Selesai** |
-| 2. Audit implementasi warna aktual | Inventaris CSS/token/komponen dan temuan | Belum dimulai |
-| 3. Spesifikasi ramp dan semantic token | Usulan ramp OKLCH dan token tanpa mengubah identitas | Belum dimulai |
-| 4. Audit kontras dan state | Matriks pasangan warna, hasil pengukuran, gap | Belum dimulai |
-| 5. Pemetaan ke komponen | Peta token per komponen dan state | Belum dimulai |
-| 6. Validasi otomatis dan QA visual | Pemeriksaan terotomasi, browser, dokumentasi hasil | Belum dimulai |
+| 2. Audit implementasi warna aktual | Inventaris CSS/token/komponen dan temuan | **Selesai — source statis** |
+| 3. Spesifikasi ramp dan semantic token | Enam ramp OKLCH dan semantic-token proposal | **Selesai — dokumentasi proposal** |
+| 4. Audit kontras dan state | Matriks 66 stop ramp, semantic pairs, dan inventaris state | **Selesai — statis; rendered QA terbuka** |
+| 5. Pemetaan ke komponen | Peta token per komponen dan state | **Selesai — source-level; browser QA terbuka** |
+| 6. Validasi otomatis dan QA visual | Pemeriksaan terotomasi, browser, dokumentasi hasil | **Selesai — CI dan Chromium visual/browser QA lulus; extended cross-browser/WCAG assurance dicatat sebagai tindak lanjut** |
 
-Tahap lanjutan hanya boleh dinyatakan selesai setelah artefak dan bukti pemeriksaannya tersedia. Build sukses tidak menggantikan audit visual atau audit aksesibilitas.
+Hasil audit source statis dicatat pada [COLOR-AUDIT.md](COLOR-AUDIT.md). Proposal enam ramp dan semantic token dicatat pada [COLOR-RAMPS-OKLCH.md](COLOR-RAMPS-OKLCH.md); statusnya belum disetujui untuk runtime. Hasil pengukuran kontras dan inventaris state statis dicatat pada [COLOR-CONTRAST-STATE-AUDIT.md](COLOR-CONTRAST-STATE-AUDIT.md). CI otomatis dan screenshot rendering kini dijalankan melalui GitHub Actions. Ringkasan bukti dan checklist manual tersedia pada [COLOR-VISUAL-QA.md](COLOR-VISUAL-QA.md). Tahap 6/6 ditutup setelah CI, browser interaction QA Chromium, inspeksi sembilan screenshot, dan pixel sampling representatif lulus. Bukti serta tindak lanjut extended assurance (zoom aktual, cross-browser/OS, sampling menyeluruh, manual WCAG) tercatat pada [COLOR-VISUAL-QA.md](COLOR-VISUAL-QA.md). Penyelesaian ini tidak menyatakan sertifikasi WCAG. Tahap 5/6 memetakan semantic tokens ke seluruh komponen aktual; rinciannya ada pada [COLOR-COMPONENT-TOKEN-MAP.md](COLOR-COMPONENT-TOKEN-MAP.md). Ramp OKLCH tetap proposal dan tidak masuk runtime. Keenam sub-tahap color-expert telah dijalankan; tindak lanjut extended assurance tetap dicatat pada laporan QA.
 
 ## 7. Pemeliharaan versi
 

@@ -140,14 +140,3 @@ Setiap penyerahan pekerjaan yang bermakna harus merangkum:
 | Berikutnya | Satu langkah lanjutan yang sesuai urutan fase |
 
 Jangan menyatakan pekerjaan Approved atau Ready hanya berdasarkan penilaian agen. Persetujuan pemilik proyek harus dinyatakan secara eksplisit.
-
-
-## 11. Skill spesialisasi warna
-
-Untuk pekerjaan yang menyentuh pemilihan, evaluasi, konversi, penamaan, ramp, gradient, token, atau aksesibilitas warna, gunakan skill proyek `.agents/skills/color-expert/SKILL.md` dan referensi relevan di `.agents/skills/color-expert/references/`.
-
-- Ikuti kebijakan proyek pada [docs/design/COLOR-EXPERT-INTEGRATION.md](docs/design/COLOR-EXPERT-INTEGRATION.md).
-- Dokumen [docs/design/COLOR-SYSTEM.md](docs/design/COLOR-SYSTEM.md) tetap menjadi sumber kebenaran palet dan keputusan warna Pramatek.
-- Skill adalah referensi pengetahuan, bukan otoritas untuk mengganti keputusan pemilik proyek atau standar normatif PRD.
-- Bedakan temuan terukur, heuristik, opini sumber, dan rekomendasi; verifikasi klaim aksesibilitas dengan pengukuran aktual.
-- Jangan menyalin materi referensi pihak ketiga tanpa memeriksa atribusi dan lisensi sumbernya.

@@ -32,7 +32,7 @@ const serviceContext = serviceTitle
 <footer class="site-footer">
   <div class="site-footer__inner">
     <p class="site-footer__brand">{siteConfig.name}</p>
-    {serviceContext && <p class="mt-4 text-sm leading-7 text-slate-400">{serviceContext}</p>}
+    {serviceContext && <p class="site-footer__context">{serviceContext}</p>}
     <nav aria-label={locale === 'en' ? 'Footer navigation' : 'Navigasi footer'}>
       <ul class="site-footer__links">
         {items.map((item) => (
