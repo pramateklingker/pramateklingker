@@ -167,10 +167,13 @@ test('semantic text and action token pairs meet WCAG AA contrast thresholds', ()
 });
 
 test('focus indicator color meets non-text contrast on light canvas and surface', () => {
-  for (const background of ['--color-bg-canvas', '--color-bg-surface', '--color-action-primary-bg']) {
+  for (const background of ['--color-bg-canvas', '--color-bg-surface']) {
     const ratio = contrastRatio('--color-focus-ring', background);
     assert.ok(ratio >= 3, `focus ring on ${background} is only ${ratio.toFixed(2)}:1`);
   }
+  const inverseSurfaceRatio = contrastRatio('--color-text-inverse', '--color-action-primary-bg');
+  assert.ok(inverseSurfaceRatio >= 3, `inverse focus ring on CTA surface is only ${inverseSurfaceRatio.toFixed(2)}:1`);
+  assert.ok(globalStyles.includes('.cta-section .button-link:focus-visible'));
 });
 
 test('interaction styles support pressed, increased-contrast, and forced-color modes', () => {
