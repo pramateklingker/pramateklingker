@@ -10,7 +10,7 @@ const homepageEn = readFileSync(new URL('../src/content/homepage/home-en.md', im
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 test('registry contains only active project blocks', () => {
-  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel', 'content-section', 'faq', 'howto', 'heading', 'paragraph']);
+  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel', 'content-section', 'case-study-grid', 'faq', 'howto', 'heading', 'paragraph']);
   assert.deepEqual(Object.keys(blockRegistry).sort(), [...BLOCK_NAMES].sort());
 });
 
@@ -86,4 +86,23 @@ test('homepage hero does not present a placeholder logo as final media', () => {
   assert.doesNotMatch(homepageEn, /placeholder-logo\.svg/);
   assert.ok(heroBlock.includes('hero__visual-panel'), 'hero decorative composition must exist');
   assert.ok(globalStyles.includes('color-mix(in srgb, var(--color-brand-primary)'), 'hero accents must derive from semantic brand tokens');
+});
+
+test('case-study-grid validates editorial project cards and rejects unknown item props', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 12, component: 'case-study-grid', eyebrow: 'Portofolio', title: 'Pekerjaan Terbaru',
+    description: 'Dokumentasi pekerjaan kami.', items: [{
+      title: 'Pemantauan kualitas air', description: 'Pengambilan dan analisis sampel air.',
+      image: { src: '/images/environmental-laboratory-featured.jpg', alt: 'Laboratorium lingkungan' },
+      tags: ['Laboratorium', 'Lingkungan'], outcome: 'Laporan hasil pengujian diterbitkan',
+    }],
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 12, component: 'case-study-grid', title: 'Pekerjaan', items: [{
+      title: 'Proyek', description: 'Deskripsi', unverifiedMetric: '+38%',
+    }],
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 12, component: 'case-study-grid', title: 'Pekerjaan', items: [],
+  }));
 });
