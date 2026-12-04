@@ -10,7 +10,7 @@ const homepageEn = readFileSync(new URL('../src/content/homepage/home-en.md', im
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 test('registry contains only active project blocks', () => {
-  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel', 'content-section', 'case-study-grid', 'faq', 'howto', 'heading', 'paragraph']);
+  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel', 'content-section', 'case-study-grid', 'timeline', 'faq', 'howto', 'heading', 'paragraph']);
   assert.deepEqual(Object.keys(blockRegistry).sort(), [...BLOCK_NAMES].sort());
 });
 
@@ -117,5 +117,23 @@ test('content-section values-split accepts an intro and principle list', () => {
       { title: 'Kompetensi', description: 'Mengutamakan ketelitian dan mutu.' },
       { title: 'Tanggung jawab', description: 'Peduli keselamatan dan lingkungan.' },
     ],
+  }));
+});
+
+
+test('timeline schema validates dated milestones and rejects unknown item properties', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 20, component: 'timeline', eyebrow: 'Perjalanan Kami', title: 'Sejarah Perusahaan',
+    description: 'Tonggak perkembangan perusahaan.',
+    items: [
+      { date: '2019', title: 'Awal berdiri', description: 'Perusahaan mulai beroperasi.', icon: 'rocket' },
+      { date: '2024', title: 'Pengembangan layanan', icon: 'award', highlight: true },
+    ],
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 20, component: 'timeline', title: 'Sejarah', items: [{ date: '2020', title: 'Milestone', inventedMetric: '99%' }],
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 20, component: 'timeline', title: 'Sejarah', items: [],
   }));
 });
