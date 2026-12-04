@@ -688,6 +688,10 @@ a:hover {
   outline-offset: 3px;
 }
 
+.cta-section .button-link:focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
 .service-card {
   min-height: 100%;
 }
