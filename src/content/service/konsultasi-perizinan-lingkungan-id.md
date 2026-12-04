@@ -24,7 +24,7 @@ blocks:
     component: content-section
     title: Dokumen lingkungan yang dapat dikonsultasikan
     layout: bento
-    surface: surface
+    surface: canvas
     items:
       - title: AMDAL
         description: Analisis Mengenai Dampak Lingkungan untuk rencana usaha dan/atau kegiatan yang memenuhi kriteria wajib AMDAL. Proses penyusunannya dapat mencakup Kerangka Acuan, ANDAL, serta RKL-RPL sesuai ketentuan.
@@ -79,7 +79,7 @@ blocks:
     title: Informasi awal yang sebaiknya disiapkan
     description: "Untuk membantu pembahasan awal, perusahaan dapat menyiapkan informasi yang tersedia, seperti:"
     layout: feature-list
-    surface: surface
+    surface: canvas
     items:
       - title: Identitas badan usaha dan NIB
       - title: Uraian kegiatan utama dan kegiatan pendukung

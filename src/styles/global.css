@@ -19,37 +19,37 @@
   --color-warm-sand: #D8C3A5;
 
   /* Semantic */
-  --color-bg-canvas: var(--color-warm-cream);
-  --color-bg-inverse: var(--color-deep-charcoal);
-  --color-bg-surface: var(--color-pure-white);
+  --color-bg-canvas: var(--color-bg-canvas);
+  --color-bg-inverse: var(--color-text-primary);
+  --color-bg-surface: var(--color-bg-surface);
   --color-bg-surface-muted: var(--color-warm-sand);
-  --color-bg-subtle: var(--color-soft-border);
+  --color-bg-subtle: var(--color-border-default);
   --color-surface-soft: color-mix(in srgb, var(--color-brand-primary) 14%, var(--color-bg-surface));
   --color-surface-accent: color-mix(in srgb, var(--color-soft-coral) 22%, var(--color-bg-surface));
-  --color-text-primary: var(--color-deep-charcoal);
-  --color-text-secondary: var(--color-deep-charcoal);
-  --color-text-inverse: var(--color-pure-white);
-  --color-text-link: var(--color-burgundy);
-  --color-brand-primary: var(--color-teal);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-primary);
+  --color-text-inverse: var(--color-bg-surface);
+  --color-text-link: var(--color-brand-character);
+  --color-brand-primary: var(--color-brand-primary);
   --color-brand-primary-strong: var(--color-deep-sage);
-  --color-brand-character: var(--color-burgundy);
+  --color-brand-character: var(--color-brand-character);
   --color-brand-secondary: var(--color-terracotta);
   --color-accent-warm: var(--color-sand-orange);
   --color-action-primary-bg: var(--color-deep-sage);
-  --color-action-primary-text: var(--color-pure-white);
-  --color-action-secondary-bg: var(--color-teal);
-  --color-action-secondary-text: var(--color-deep-charcoal);
+  --color-action-primary-text: var(--color-bg-surface);
+  --color-action-secondary-bg: var(--color-brand-primary);
+  --color-action-secondary-text: var(--color-text-primary);
   --color-action-on-inverse-bg: var(--color-pastel-yellow);
-  --color-action-on-inverse-text: var(--color-deep-charcoal);
-  --color-text-inverse-muted: color-mix(in srgb, var(--color-pure-white) 86%, var(--color-deep-charcoal));
-  --color-border-default: var(--color-soft-border);
-  --color-focus-ring: var(--color-burgundy);
+  --color-action-on-inverse-text: var(--color-text-primary);
+  --color-text-inverse-muted: color-mix(in srgb, var(--color-bg-surface) 86%, var(--color-text-primary));
+  --color-border-default: var(--color-border-default);
+  --color-focus-ring: var(--color-brand-character);
   --color-selection-bg: var(--color-pastel-yellow);
-  --color-selection-text: var(--color-deep-charcoal);
-  --color-status-info: var(--color-teal);
+  --color-selection-text: var(--color-text-primary);
+  --color-status-info: var(--color-brand-primary);
   --color-status-success: var(--color-deep-sage);
   --color-status-warning: var(--color-pastel-yellow);
-  --color-status-danger: var(--color-burgundy);
+  --color-status-danger: var(--color-brand-character);
 }
 
  :root {
@@ -1886,8 +1886,8 @@ a:hover {
   width: 100%;
   margin-inline: 0;
   padding-inline: max(var(--layout-gutter), calc((100vw - var(--layout-container-wide)) / 2));
-  background: var(--color-warm-cream);
-  border-bottom: 0.375rem solid var(--color-teal);
+  background: var(--color-bg-canvas);
+  border-bottom: 0.375rem solid var(--color-brand-primary);
 }
 .service-page__eyebrow {
   display: inline-flex;
@@ -1895,40 +1895,40 @@ a:hover {
   align-items: center;
   padding: 0.35rem 0.8rem;
   border-radius: 999px;
-  background: var(--color-teal);
-  color: var(--color-deep-charcoal);
+  background: var(--color-brand-primary);
+  color: var(--color-text-primary);
 }
 .service-page__header h1 {
-  color: var(--color-burgundy);
+  color: var(--color-brand-character);
 }
 .service-page__intro {
-  color: var(--color-deep-charcoal);
+  color: var(--color-text-primary);
 }
 .service-page .heading-block,
 .service-page .paragraph-block {
-  background: var(--color-pure-white);
+  background: var(--color-bg-surface);
 }
 .service-page .heading-block h2 {
   padding-left: 1rem;
-  border-left: 0.25rem solid var(--color-teal);
-  color: var(--color-burgundy);
+  border-left: 0.25rem solid var(--color-brand-primary);
+  color: var(--color-brand-character);
 }
 .service-page .content-section .section-heading h2,
 .service-page .howto-block .section-heading h2,
 .service-page .faq-block .section-heading h2 {
-  color: var(--color-burgundy);
+  color: var(--color-brand-character);
 }
 .service-page .content-items--bento .content-item {
-  border-top-color: var(--color-teal);
+  border-top-color: var(--color-brand-primary);
 }
 .service-page .content-items--feature .content-item {
-  border-top-color: color-mix(in srgb, var(--color-burgundy) 32%, var(--color-soft-border));
+  border-top-color: color-mix(in srgb, var(--color-brand-character) 32%, var(--color-border-default));
 }
 .service-page .content-section__note,
 .service-page .howto-block__note {
-  background: color-mix(in srgb, var(--color-teal) 20%, var(--color-pure-white));
-  border-left-color: var(--color-burgundy);
+  background: color-mix(in srgb, var(--color-brand-primary) 20%, var(--color-bg-surface));
+  border-left-color: var(--color-brand-character);
 }
 .service-page .faq-item[open] {
-  background: color-mix(in srgb, var(--color-teal) 12%, var(--color-pure-white));
+  background: color-mix(in srgb, var(--color-brand-primary) 12%, var(--color-bg-surface));
 }
