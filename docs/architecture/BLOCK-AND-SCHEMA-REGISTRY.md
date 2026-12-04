@@ -57,11 +57,15 @@ The PRD catalog records several source-specific APIs for `service-list`; there i
 
 This preserves the existing editorial selection of homepage services while using the PRD's `service-list` identifier. It is a project-specific API, not a claim that every PRD implementation uses `serviceIds`.
 
-### 3.2 Explicit project extension: rich-text
+### 3.2 Case study grid
+
+`case-study-grid` presents verified project or field-work documentation as responsive cards. Each item requires a title and factual description. Images are optional and should use repository-local assets; when omitted, the renderer uses a branded visual fallback. Tags are limited to four per item. `outcome` is optional and must describe a substantiated result; do not add invented performance figures or client claims. `href` is an optional detail-page URL.
+
+## 3.3 Explicit project extension: rich-text
 
 Existing Page and Service documents use `rich-text`. It is retained temporarily as a project extension so content is not lost during the transition. Its content is Markdown authored in the repository. It must not be used for arbitrary untrusted HTML. A later content migration may adopt a canonical PRD editorial block after its exact props contract is selected.
 
-### 3.3 Strict behavior
+### 3.4 Strict behavior
 
 - Block IDs are positive integers and unique within their owning document.
 - The discriminator is `component`; unknown identifiers fail Zod validation.
