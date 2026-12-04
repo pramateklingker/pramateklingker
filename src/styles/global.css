@@ -26,6 +26,10 @@
   --color-bg-surface: var(--color-pure-white);
   --color-bg-surface-muted: var(--color-warm-sand);
   --color-bg-subtle: var(--color-soft-border);
+  --color-surface-soft: color-mix(in srgb, var(--color-brand-primary) 14%, var(--color-bg-surface));
+  --color-surface-accent: color-mix(in srgb, var(--color-soft-coral) 22%, var(--color-bg-surface));
+  --color-bg-canvas: var(--color-warm-cream);
+  --color-bg-surface: var(--color-pure-white);
   --color-text-primary: var(--color-deep-charcoal);
   --color-text-secondary: var(--color-deep-charcoal);
   --color-text-inverse: var(--color-pure-white);
@@ -254,6 +258,39 @@ a:hover {
   margin-inline: auto;
   filter: drop-shadow(var(--shadow-media));
 }
+
+/* Block system — Editorial Bands */
+.block-section {
+  --block-bg: var(--color-bg-surface);
+  --block-fg: var(--color-text-primary);
+  --block-heading: var(--color-brand-character);
+  --block-muted: var(--color-text-secondary);
+  --block-border: var(--color-border-default);
+  --block-accent: var(--color-brand-primary);
+  --block-accent-fg: var(--color-text-inverse);
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: var(--block-bg);
+  color: var(--block-fg);
+}
+
+.block-section--canvas { --block-bg: var(--color-bg-canvas); }
+.block-section--surface { --block-bg: var(--color-bg-surface); }
+.block-section--soft {
+  --block-bg: var(--color-surface-soft);
+  --block-heading: var(--color-brand-character);
+}
+.block-section--brand {
+  --block-bg: var(--color-brand-primary);
+  --block-heading: var(--color-text-primary);
+}
+.block-section--deep {
+  --block-bg: var(--color-brand-primary-strong);
+  --block-fg: var(--color-text-inverse);
+  --block-heading: var(--color-text-inverse);
+  --block-muted: var(--color-text-inverse);
+  --block-border: color-mix(in srgb, var(--color-text-inverse) 35%, transparent);
+}
+.block-section--accent { --block-bg: var(--color-surface-accent); }
 
 .content-section {
   width: min(100% - 2rem, 1200px);
