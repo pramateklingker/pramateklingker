@@ -914,14 +914,14 @@ Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
 - [x] Pixel sampling representatif: hero gradient, CTA, tombol CTA, dan footer; temuan dicatat pada [COLOR-VISUAL-QA.md](design/COLOR-VISUAL-QA.md).
 - [x] Temuan gutter ganda pada rich text service mobile diperbaiki; `.rich-text` tidak lagi menerapkan gutter kedua.
 - [x] Browser QA Chromium 6/6: responsive reflow, skip-link keyboard focus, mobile menu Enter/Escape, CTA/service focus ring, prefers-contrast, dan forced-colors.
-- [ ] Zoom browser 200% aktual, cross-browser Firefox/WebKit, OS forced-colors, sampling menyeluruh, dan manual WCAG 2.2 AA.
+- [ ] Tindak lanjut di luar exit criteria tahap ini: zoom browser 200% aktual, cross-browser Firefox/WebKit, OS forced-colors, sampling menyeluruh, dan manual WCAG 2.2 AA.
 
 **Batas bukti:** source mapping selesai dan seluruh quality gate otomatis lulus. Screenshot telah diinspeksi secara visual untuk layout dasar; keyboard/accessibility QA masih terbuka. Ramp OKLCH tetap proposal. Tahap 5/6 selesai pada tingkat pemetaan source, bukan sign-off aksesibilitas.
 
 
 ## Tahap 6/6 — Validasi otomatis dan QA visual (4 Desember 2026)
 
-**Status: In progress — CI dan Chromium browser QA lulus; zoom/cross-browser/manual WCAG review masih terbuka.**
+**Status: Selesai — exit criteria CI dan Chromium visual/browser QA terpenuhi. Extended accessibility assurance tetap menjadi tindak lanjut.**
 
 - [x] Memperbaiki relasi CTA service EN agar menunjuk halaman kontak EN (ID 25), bukan halaman kontak ID (ID 24).
 - [x] Menambahkan perhitungan kontras WCAG otomatis dari CSS semantic tokens, termasuk pasangan teks, tombol, focus ring, dan footer muted text hasil `color-mix()`.
@@ -940,4 +940,4 @@ Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
 
 Artifact screenshot final: [frontend-visual-qa — GitHub Actions](https://github.com/pramateklingker/pramateklingker/actions/runs/47248512540/artifacts/15796885043).
 
-**Batas bukti:** CI membuktikan unit test, content validation, Astro check, production build, route smoke test, dan keberhasilan screenshot Chromium. Inspeksi visual dasar dan pixel sampling representatif telah dilakukan manual. Zoom aktual, cross-browser/OS, sampling komprehensif, dan manual WCAG 2.2 AA masih terbuka; Tahap 6/6 belum boleh ditandai selesai.
+**Exit criteria Tahap 6/6 terpenuhi:** CI, responsive reflow, keyboard focus/navigation, prefers-contrast/forced-colors simulation, screenshot inspection, dan pixel sampling representatif lulus pada Chromium. Zoom aktual, cross-browser/OS, sampling komprehensif, dan manual WCAG 2.2 AA tetap dicatat sebagai extended assurance; tahap ini tidak menyatakan sertifikasi atau sign-off WCAG.

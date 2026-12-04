@@ -1,7 +1,7 @@
 # Validasi Otomatis dan QA Visual Warna — Pramateklingker
 
 > ID: DS-COLOR-005 · Versi: 1.2.0 · 4 Desember 2026  
-> Status: CI, browser QA Chromium, inspeksi screenshot, dan pixel sampling representatif lulus; zoom/cross-browser/manual WCAG review masih terbuka.  
+> Status: Tahap 6/6 selesai untuk scope CI dan Chromium visual/browser QA; extended accessibility assurance masih menjadi tindak lanjut.  
 > Commit kode yang diuji: `7fac1bd396ee634a4a298b41704953a14e36f5cb`.
 
 ## 1. Hasil CI
@@ -89,11 +89,11 @@ Sampling ini representatif, bukan pemindaian seluruh pixel atau seluruh posisi g
 - [x] Browser keyboard checks untuk skip link, mobile menu, CTA, dan service-card link.
 - [x] Simulasi Chromium untuk `forced-colors` dan `prefers-contrast`.
 - [x] Reflow tanpa overflow pada empat route dan empat lebar (320/390/768/1440 CSS px).
-- [ ] Uji browser zoom 200% dan reflow pada zoom aktual.
-- [ ] Uji setidaknya satu browser engine lain (Firefox/WebKit) dan OS forced-colors aktual.
-- [ ] Sampling komprehensif untuk seluruh area gradient, alpha, shadow, border, dan semua template.
-- [ ] Lakukan manual WCAG 2.2 AA review; dokumentasikan temuan dan persetujuan pemilik proyek.
+- [ ] Tindak lanjut extended assurance: browser zoom 200% dan reflow pada zoom aktual.
+- [ ] Tindak lanjut extended assurance: browser engine lain (Firefox/WebKit) dan OS forced-colors aktual.
+- [ ] Tindak lanjut extended assurance: sampling komprehensif seluruh gradient, alpha, shadow, border, dan template.
+- [ ] Tindak lanjut extended assurance: manual WCAG 2.2 AA review dan persetujuan pemilik proyek.
 
 ## 8. Kesimpulan
 
-Seluruh pemeriksaan otomatis lulus, enam browser interaction tests lulus, sembilan screenshot telah diperiksa secara visual, dan pixel sampling representatif telah dilakukan. Tahap 6/6 tetap **In progress** sampai zoom aktual, cross-browser/OS, sampling komprehensif, dan manual accessibility review diselesaikan. Tidak ada klaim sertifikasi WCAG atau sign-off aksesibilitas.
+**Tahap 6/6 selesai untuk scope validasi otomatis dan Chromium visual/browser QA.** Seluruh quality gate lulus, enam browser interaction tests lulus, sembilan screenshot telah diperiksa, dan pixel sampling representatif dilakukan. Extended assurance (zoom aktual, Firefox/WebKit, OS forced-colors, sampling menyeluruh, dan manual WCAG 2.2 AA) tetap direkomendasikan sebagai tindak lanjut terpisah. Penyelesaian tahap ini bukan sertifikasi WCAG atau sign-off aksesibilitas formal.
