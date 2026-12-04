@@ -37,6 +37,8 @@
   --color-brand-character: var(--color-burgundy);
   --color-brand-secondary: var(--color-terracotta);
   --color-accent-warm: var(--color-sand-orange);
+  --color-decorative-coral: var(--color-soft-coral);
+  --color-decorative-warm-sand: var(--color-warm-sand);
   --color-action-primary-bg: var(--color-deep-sage);
   --color-action-primary-text: var(--color-pure-white);
   --color-action-secondary-bg: var(--color-teal);
@@ -2316,18 +2318,18 @@ a:hover {
   place-items: center;
   overflow: hidden;
   background:
-    radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--color-soft-coral) 58%, transparent) 0 14%, transparent 14.5%),
+    radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--color-decorative-coral) 58%, transparent) 0 14%, transparent 14.5%),
     linear-gradient(135deg, color-mix(in srgb, var(--color-brand-primary) 36%, var(--color-bg-surface)), var(--color-bg-canvas));
 }
 .case-study-card:nth-child(3n + 2) .case-study-card__visual {
   background:
-    radial-gradient(circle at 22% 78%, color-mix(in srgb, var(--color-sand-orange) 55%, transparent) 0 16%, transparent 16.5%),
+    radial-gradient(circle at 22% 78%, color-mix(in srgb, var(--color-accent-warm) 55%, transparent) 0 16%, transparent 16.5%),
     linear-gradient(135deg, color-mix(in srgb, var(--color-brand-character) 10%, var(--color-bg-surface)), var(--color-bg-canvas));
 }
 .case-study-card:nth-child(3n) .case-study-card__visual {
   background:
-    radial-gradient(circle at 78% 78%, color-mix(in srgb, var(--color-deep-sage) 28%, transparent) 0 18%, transparent 18.5%),
-    linear-gradient(135deg, color-mix(in srgb, var(--color-warm-sand) 42%, var(--color-bg-surface)), var(--color-bg-canvas));
+    radial-gradient(circle at 78% 78%, color-mix(in srgb, var(--color-brand-primary-strong) 28%, transparent) 0 18%, transparent 18.5%),
+    linear-gradient(135deg, color-mix(in srgb, var(--color-decorative-warm-sand) 42%, var(--color-bg-surface)), var(--color-bg-canvas));
 }
 .case-study-card__visual svg {
   width: min(42%, 9rem);

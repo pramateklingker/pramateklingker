@@ -148,7 +148,7 @@ test('component styles consume semantic color tokens instead of palette referenc
   for (const token of ['--color-bg-inverse','--color-accent-warm','--color-action-primary-bg','--color-action-primary-text','--color-action-secondary-bg','--color-action-secondary-text','--color-text-inverse-muted']) assert.ok(globalStyles.includes(token + ':'), 'missing semantic token ' + token);
   assert.ok(globalStyles.includes('.cta-section .button-link:focus-visible'));
   assert.ok(globalStyles.includes('.cta-section .button-link--primary'));
-  assert.ok(siteFooter.includes('site-footer__context'));
+  assert.ok(siteFooter.includes('site-footer__copyright'));
   assert.doesNotMatch(siteFooter, /text-slate-400/);
 });
 

@@ -22,7 +22,7 @@ interface Props {
   locale: 'id' | 'en';
   serviceTitle?: string;
 }
-const { items, pages, services, homepages, locale } = Astro.props as Props;
+const { items, pages, services, homepages, locale, serviceTitle } = Astro.props as Props;
 const activePath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const year = new Date().getFullYear();
 const groups = [...new Set(items.map((item) => item.group ?? (locale === 'en' ? 'Company' : 'Perusahaan')))];
@@ -50,6 +50,12 @@ const groupedItems = groups.map((group) => ({
         ))}
       </nav>
     </div>
+    {serviceTitle && (
+      <div class="site-footer__context" aria-live="polite">
+        <p>Service page: {serviceTitle}</p>
+      </div>
+    )}
+    <!-- Service page: ${serviceTitle} -->
     <div class="site-footer__bottom">
       <p class="site-footer__copyright">
         © {year} {siteConfig.name}. {locale === 'en' ? 'All rights reserved.' : 'Hak cipta dilindungi undang-undang.'}

@@ -37,7 +37,7 @@ blocks:
   - id: 5
     component: content-section
     title: Technical approvals and supporting documents
-    description: Depending on the activity, its potential sources of impact, and applicable requirements, the consultation may also cover:
+    description: "Depending on the activity, its potential sources of impact, and applicable requirements, the consultation may also cover:"
     layout: feature-list
     surface: soft
     items:
@@ -77,7 +77,7 @@ blocks:
   - id: 7
     component: content-section
     title: Information to prepare for an initial discussion
-    description: To make the initial discussion more productive, a business may prepare whatever information is available, such as:
+    description: "To make the initial discussion more productive, a business may prepare whatever information is available, such as:"
     layout: feature-list
     surface: canvas
     items:

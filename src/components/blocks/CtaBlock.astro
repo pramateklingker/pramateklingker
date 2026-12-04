@@ -23,9 +23,10 @@ const actionHref = block.action
   ? block.action.url || getPageUrl(block.action.pageId as number)
   : undefined;
 const actionIsExternal = Boolean(block.action?.url?.startsWith('http'));
+const ctaClasses = ['block-section', 'cta-section', `cta-section--${block.variant ?? 'primary'}`];
 ---
 <section
-  class:list={['block-section', 'cta-section', `cta-section--${block.variant ?? 'primary'}']}
+  class:list={ctaClasses}
   aria-labelledby={`cta-title-${block.id}`}
 >
   <Container width="wide">
