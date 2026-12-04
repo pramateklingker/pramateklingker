@@ -106,3 +106,16 @@ test('case-study-grid validates editorial project cards and rejects unknown item
     id: 12, component: 'case-study-grid', title: 'Pekerjaan', items: [],
   }));
 });
+
+test('content-section values-split accepts an intro and principle list', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 14, component: 'content-section', title: 'Nilai Kami',
+    description: 'Prinsip yang memandu setiap pekerjaan.',
+    layout: 'values-split', surface: 'canvas',
+    items: [
+      { title: 'Integritas', description: 'Menjaga kejujuran dan objektivitas.' },
+      { title: 'Kompetensi', description: 'Mengutamakan ketelitian dan mutu.' },
+      { title: 'Tanggung jawab', description: 'Peduli keselamatan dan lingkungan.' },
+    ],
+  }));
+});
