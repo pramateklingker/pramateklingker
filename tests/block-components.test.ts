@@ -95,3 +95,13 @@ test('timeline renderer uses a semantic ordered list, configurable milestone ico
   assert.match(source, /item\.icon/);
   assert.match(source, /aria-labelledby=/);
 });
+
+
+test('CTA renderer uses a centered panel, semantic heading, and one action region', () => {
+  const source = readBlock('CtaBlock');
+  assert.match(source, /cta-section__panel/);
+  assert.match(source, /SectionHeading/);
+  assert.match(source, /cta-section__actions/);
+  assert.match(source, /aria-labelledby=/);
+  assert.match(source, /block\.action/);
+});

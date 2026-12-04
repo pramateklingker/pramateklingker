@@ -225,3 +225,14 @@ test('timeline alternates milestones on desktop and stacks to one rail on mobile
   assert.match(globalStyles, /\.timeline-item--highlight \.timeline-item__marker[\s\S]*?var\(--color-brand-primary\)/);
   assert.match(globalStyles, /prefers-reduced-motion:\s*reduce[\s\S]*?\.timeline-item/);
 });
+
+
+test('CTA panel has distinct brand surfaces, centered content, and responsive spacing', () => {
+  for (const selector of ['.cta-section__panel', '.cta-section--primary', '.cta-section--secondary', '.cta-section--ghost', '.cta-section__actions']) {
+    assert.ok(globalStyles.includes(selector), `missing CTA rule ${selector}`);
+  }
+  assert.match(globalStyles, /\.cta-section \.cta-section__panel\s*\{[\s\S]*?max-width|\.cta-section \.cta-section__panel\s*\{[\s\S]*?width:\s*min\(100%, 52rem\)/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.cta-section \.cta-section__panel/);
+  assert.match(globalStyles, /\.cta-section--primary\s*\{[\s\S]*?var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.cta-section--secondary\s*\{[\s\S]*?var\(--color-brand-primary\)/);
+});

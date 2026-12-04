@@ -122,3 +122,8 @@ The `content-section` block supports `layout: feature-list` for an icon-led feat
 ### Timeline block
 
 The `timeline` block presents a chronological sequence of verified company or project milestones. It requires a section title and at least one item; each item requires a date label and title, with optional description, a constrained icon (`rocket`, `globe`, `star`, `award`, or `check`), and a boolean `highlight` flag. Desktop uses alternating columns around a central rail; mobile uses one left-aligned rail. The ordered list remains semantic, the rail is decorative CSS, and no Schema.org type is assigned by default. Dates and claims must be factually verified before publication.
+
+
+### CTA panel presentation
+
+The existing `cta` block uses a centered, single-action panel inspired by an editorial call-to-action pattern. It keeps the existing strict data contract (`title`, optional `description`, and optional `action` with exactly one page or URL target). The renderer provides a constrained reading width, balanced heading and description, and a centered action area. Variants map to the approved brand system: `primary` uses burgundy, `secondary` uses teal, and `ghost` uses the canvas surface with a subtle border. The panel stacks naturally on mobile and does not require client-side JavaScript.
