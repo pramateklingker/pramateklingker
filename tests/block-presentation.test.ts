@@ -95,3 +95,24 @@ test('CTA text colors follow the band, not one hardcoded inverse color', () => {
   assert.match(globalStyles, /\.cta-section--primary \.section-heading h2/);
   assert.match(globalStyles, /\.cta-section--secondary \.section-heading h2/);
 });
+
+test('all content-section layouts have dedicated rules', () => {
+  const layoutSelectors: Record<string, string> = {
+    'numbered-grid': '.content-items--numbered',
+    editorial: '.content-items--editorial',
+    bento: '.content-items--bento',
+    highlight: '.content-items--highlight',
+    'feature-list': '.content-items--feature',
+    comparison: '.content-items--comparison',
+  };
+  for (const [layout, selector] of Object.entries(layoutSelectors)) {
+    assert.ok(globalStyles.includes(selector), `missing layout rule for ${layout}`);
+  }
+  assert.ok(globalStyles.includes('.content-item__number'));
+  assert.ok(globalStyles.includes('.content-items--feature'));
+});
+
+test('content-section grids collapse on mobile', () => {
+  assert.match(globalStyles, /@media \(max-width: 64rem\)/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)/);
+});
