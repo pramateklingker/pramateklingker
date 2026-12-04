@@ -85,3 +85,13 @@ test('content-section feature-list centers its heading and renders an icon-led g
   assert.match(source, /align=\{isFeatureList \? 'center' : 'left'\}/);
   assert.match(source, /layout === 'feature-list'/);
 });
+
+
+test('timeline renderer uses a semantic ordered list, configurable milestone icons, and an accessible section heading', () => {
+  const source = readBlock('TimelineBlock');
+  assert.match(source, /<ol class="timeline-list">/);
+  assert.match(source, /<time class="timeline-item__date">/);
+  assert.match(source, /item\.highlight/);
+  assert.match(source, /item\.icon/);
+  assert.match(source, /aria-labelledby=/);
+});
