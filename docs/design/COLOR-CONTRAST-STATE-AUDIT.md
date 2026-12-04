@@ -158,8 +158,8 @@ Teks putih dengan opacity 0.86 di atas Deep Charcoal menghasilkan warna komposit
 - [x] Periksa border, alpha footer, gradient, dan shadow secara statis.
 - [x] Implementasikan ulang perhitungan WCAG relative luminance secara independen pada regression test Node; belum menggunakan alat pihak ketiga.
 - [x] Capture dan inspeksi visual dasar sembilan screenshot Chromium pada desktop, tablet, dan mobile; pixel sampling representatif pada hero, CTA, tombol, dan footer juga dilakukan. Sampling menyeluruh masih terbuka.
-- [ ] Uji keyboard focus, hover, focus-within, menu terbuka, CTA, serta semua komponen interaktif.
-- [~] Tambahkan aturan CSS forced-colors dan prefers-contrast; simulasi browser, zoom, dan browser/device aktual masih terbuka.
+- [~] Browser test Chromium memverifikasi skip link, mobile menu, CTA focus ring, dan service-card link focus; audit manual semua komponen/interaksi masih terbuka.
+- [~] CSS forced-colors/prefers-contrast telah disimulasikan pada Chromium; zoom aktual dan browser/OS lain masih terbuka.
 - [x] Tambahkan automated contrast regression tests untuk semantic text/action pairs dan inverse muted footer text.
 - [ ] Audit komponen form/status saat tersedia.
 - [ ] Lakukan manual WCAG 2.2 AA review sebelum sign-off.

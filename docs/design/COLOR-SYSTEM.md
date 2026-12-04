@@ -362,8 +362,8 @@ Dokumen ini dapat dijadikan checklist ketika design system dan halaman mulai dir
 - [ ] Teks besar memenuhi rasio minimum 3:1.
 - [ ] Komponen UI/grafis informatif memenuhi rasio minimum 3:1 bila persyaratan berlaku.
 - [ ] Status tidak hanya dibedakan melalui warna.
-- [~] Rasio token focus ring diuji otomatis dan CSS state tersedia; visibility/area/occlusion perlu keyboard browser QA.
-- [~] Hover/active dan preferensi kontras memiliki aturan dasar; disabled/error/success/warning belum relevan pada komponen saat ini atau perlu audit saat tersedia.
+- [~] Rasio token focus ring diuji otomatis dan Chromium keyboard test memverifikasi skip link, CTA, serta service link; zoom, cross-browser, area/occlusion manual review masih terbuka.
+- [~] Hover/active dan preferensi kontras memiliki aturan dasar; forced-colors/prefers-contrast diuji pada Chromium. Disabled/error/success/warning belum relevan pada komponen saat ini atau perlu audit saat tersedia.
 - [ ] Tidak ada teks putih pada Teal atau Terracotta untuk teks normal.
 - [ ] Tidak ada teks normal Deep Charcoal di atas Terracotta.
 
