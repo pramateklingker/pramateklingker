@@ -19,7 +19,7 @@ test('every block component uses the shared band wrapper', () => {
   for (const name of BLOCK_NAMES) {
     const source = readBlock(blockRegistry[name].renderer);
     assert.match(source, /block-section/, `${name} must use .block-section`);
-    assert.match(source, /block-section--/, `${name} must apply a surface modifier`);
+    if (name === 'cta') {\n      assert.match(source, /cta-section--/, 'cta must apply a CTA surface variant');\n    } else {\n      assert.match(source, /block-section--/, `${name} must apply a surface modifier`);\n    }
   }
 });
 

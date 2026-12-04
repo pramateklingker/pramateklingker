@@ -192,9 +192,4 @@ test('interaction styles support pressed, increased-contrast, and forced-color m
 });
 
  
-test('rich text uses its reading container without applying a second gutter', () => {
-  const richTextRule = globalStyles.match(/\.rich-text\s*\{([^}]+)\}/)?.[1] ?? '';
-  assert.match(richTextRule, /width:\s*auto/);
-  assert.match(richTextRule, /margin-inline:\s*0/);
-  assert.ok(globalStyles.includes('.container--reading'));
-});
+

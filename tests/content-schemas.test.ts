@@ -5,10 +5,10 @@ import { articleSchema, homepageSchema, menuSchema, pageSchema, serviceSchema } 
 import { blockSchema } from '../src/lib/blocks/registry.ts';
 import { menuItemSchema } from '../src/lib/validation/common.ts';
 
-const richTextBlock = {
+const paragraphBlock = {
   id: 1,
-  component: 'rich-text',
-  content: 'Ringkasan prototipe yang belum disetujui.',
+  component: 'paragraph',
+  text: 'Ringkasan prototipe yang belum disetujui.',
 };
 
 const validArticle = {
@@ -22,7 +22,7 @@ const validArticle = {
   featuredImage: { src: '/images/placeholder-article.svg', alt: 'Ilustrasi abstrak' },
   publishedDate: '2026-12-03T00:00:00Z',
   updatedDate: '2026-12-03T00:00:00Z',
-  blocks: [richTextBlock],
+  blocks: [paragraphBlock],
   locale: 'id',
   categoryIds: [200],
   translationArticleId: 301,
@@ -75,7 +75,7 @@ test('CTA action must have exactly one target', () => {
 test('active document schemas restrict page-level Schema.org types', () => {
   const base = {
     id: 1, slug: 'home', title: 'Beranda', description: 'Ringkasan',
-    seo: { title: 'Beranda', description: 'Ringkasan' }, blocks: [richTextBlock],
+    seo: { title: 'Beranda', description: 'Ringkasan' }, blocks: [paragraphBlock],
     updatedDate: '2026-12-03T00:00:00Z', locale: 'id',
   };
   assert.doesNotThrow(() => homepageSchema.parse({ ...base, schema: { type: 'WebPage' } }));
