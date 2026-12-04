@@ -199,3 +199,10 @@ test('case-study grid uses responsive cards and semantic Pramatek brand tokens',
   assert.match(globalStyles, /\.case-study-card__tags li[\s\S]*?var\(--color-brand-primary-strong\)/);
   assert.match(globalStyles, /prefers-reduced-motion:\s*reduce[\s\S]*?\.case-study-card__inner/);
 });
+
+test('values-split uses asymmetric desktop columns, teal markers, and mobile stacking', () => {
+  assert.match(globalStyles, /\.content-section--values-split > \.container[\s\S]*?grid-template-columns:\s*minmax\(0, 0\.88fr\) minmax\(0, 1\.12fr\)/);
+  assert.match(globalStyles, /\.content-items--values-split \.content-item__number[\s\S]*?border-radius:\s*50%/);
+  assert.match(globalStyles, /\.content-items--values-split \.content-item__number[\s\S]*?var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.content-section--values-split > \.container[\s\S]*?grid-template-columns:\s*1fr/);
+});
