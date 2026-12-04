@@ -1004,3 +1004,53 @@ a:hover {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+/* Explicit interaction and user contrast preferences */
+.button-link:active,
+.cta-button:active {
+  transform: translateY(0);
+}
+
+@media (prefers-contrast: more) {
+  :focus-visible {
+    outline-width: 4px;
+    outline-offset: 4px;
+  }
+
+  .site-header,
+  .site-nav__submenu,
+  .mobile-menu summary,
+  .service-card,
+  .contact-panel__list li,
+  .page-template__header,
+  .service-page__header {
+    border-color: var(--color-text-primary);
+  }
+
+  .button-link {
+    border-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+
+  .button-link,
+  .mobile-menu summary {
+    border: 1px solid ButtonText;
+  }
+
+  .service-card,
+  .contact-panel__list li,
+  .site-nav__submenu {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .site-nav__item > a[aria-current="page"] {
+    color: LinkText;
+    text-decoration: underline;
+  }
+}

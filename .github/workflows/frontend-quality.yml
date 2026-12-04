@@ -44,3 +44,39 @@ jobs:
 
       - name: Route smoke test
         run: npm run smoke:routes
+
+      - name: Install Chromium for visual QA
+        run: npx --yes playwright install --with-deps chromium
+
+      - name: Start production preview
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/astro-preview.log 2>&1 &
+          echo $! > /tmp/astro-preview.pid
+
+      - name: Wait for production preview
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4321/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/astro-preview.log
+          exit 1
+
+      - name: Capture desktop, tablet, and mobile screenshots
+        run: |
+          mkdir -p artifacts/visual-qa
+          npx --yes playwright screenshot --browser chromium --viewport-size="1440,1000" --full-page http://127.0.0.1:4321/ artifacts/visual-qa/home-desktop.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="768,1024" --full-page http://127.0.0.1:4321/ artifacts/visual-qa/home-tablet.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" --full-page http://127.0.0.1:4321/ artifacts/visual-qa/home-mobile.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="1440,1000" --full-page http://127.0.0.1:4321/en/ artifacts/visual-qa/home-en-desktop.png
+          npx --yes playwright screenshot --browser chromium --viewport-size="390,844" --full-page http://127.0.0.1:4321/en/ artifacts/visual-qa/home-en-mobile.png
+
+      - name: Upload visual QA screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-visual-qa
+          path: artifacts/visual-qa/
+          if-no-files-found: error
+          retention-days: 14
