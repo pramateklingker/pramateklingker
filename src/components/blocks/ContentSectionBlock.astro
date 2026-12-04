@@ -7,7 +7,7 @@ const { block } = Astro.props;
 const surface = block.surface ?? 'canvas';
 const layout = block.layout ?? 'numbered-grid';
 ---
-<section class:list={['block-section', `block-section--${surface}`]} aria-labelledby={`content-section-title-${block.id}`}>
+<section class:list={['block-section', 'content-section', `block-section--${surface}`]} aria-labelledby={`content-section-title-${block.id}`}>
   <Container width="wide">
     <SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="left" />
     {block.items?.length ? <ol class:list={['content-items', `content-items--${layout}`]}>
