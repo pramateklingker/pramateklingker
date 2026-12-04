@@ -17,7 +17,7 @@ function getPageUrl(pageId: number): string {
   return `${localePrefix}/${page.data.slug}`;
 }
 ---
-<section class="block-section block-section--canvas cta-section block-section--canvas" aria-labelledby={`cta-title-${block.id}`}>
+<section class:list={["block-section", "cta-section", `cta-section--${block.variant ?? "primary"}`, "block-section--canvas"]} aria-labelledby={`cta-title-${block.id}`}>
   <Container width="reading">
     <div class="cta-section__inner">
       <SectionHeading id={`cta-title-${block.id}`} title={block.title} description={block.description} />

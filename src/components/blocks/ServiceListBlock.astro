@@ -12,7 +12,7 @@ interface Props {
 const { block, services, localePrefix, locale } = Astro.props;
 const serviceById = new Map(services.map((entry) => [Number(entry.data.id), entry]));
 ---
-<section class="block-section block-section--canvas" aria-labelledby={`service-list-title-${block.id}`}>
+<section class="block-section block-section--canvas service-list-block" aria-labelledby={`service-list-title-${block.id}`}>
   <Container width="wide">
     <SectionHeading id={`service-list-title-${block.id}`} title={block.title} />
     <div class="service-grid">

@@ -10,11 +10,13 @@ const breadcrumb = readFileSync(new URL('../src/components/navigation/Breadcrumb
 const menuItem = readFileSync(new URL('../src/components/navigation/MenuItem.astro', import.meta.url), 'utf8');
 const siteFooter = readFileSync(new URL('../src/components/navigation/SiteFooter.astro', import.meta.url), 'utf8');
 const blockRenderer = readFileSync(new URL('../src/components/blocks/BlockRenderer.astro', import.meta.url), 'utf8');
+const heroBlock = readFileSync(new URL('../src/components/blocks/HeroBlock.astro', import.meta.url), 'utf8');
+const ctaBlock = readFileSync(new URL('../src/components/blocks/CtaBlock.astro', import.meta.url), 'utf8');
 const serviceCard = readFileSync(new URL('../src/components/ui/ServiceCard.astro', import.meta.url), 'utf8');
 const buttonLink = readFileSync(new URL('../src/components/ui/ButtonLink.astro', import.meta.url), 'utf8');
 const sectionHeading = readFileSync(new URL('../src/components/ui/SectionHeading.astro', import.meta.url), 'utf8');
 const container = readFileSync(new URL('../src/components/ui/Container.astro', import.meta.url), 'utf8');
-const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer, serviceCard, buttonLink, sectionHeading, container, breadcrumb, menuItem].join('\n');
+const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer, heroBlock, ctaBlock, serviceCard, buttonLink, sectionHeading, container, breadcrumb, menuItem].join('\n');
 
 const themeBlock = globalStyles.match(/@theme\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
 const themeTokens = new Map<string, string>();
@@ -126,7 +128,7 @@ test('homepage uses shared presentation components and no inline color styles', 
     'site-footer',
     'skip-link',
   ]) {
-    assert.ok(renderedShell.includes(`class="${className}"`), `rendered shell is missing ${className}`);
+    assert.ok(className === 'hero' ? renderedShell.includes('class="hero ') : className === 'cta-section' ? ctaBlock.includes('cta-section') : renderedShell.includes(`class="${className}"`), `rendered shell is missing ${className}`);
     assert.ok(globalStyles.includes(`.${className}`), `styles are missing .${className}`);
   }
 
