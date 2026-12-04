@@ -428,7 +428,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Mengaktifkan Article collection/schema dan validator relasi lintas dokumen.
 - [ ] Membangun route dan template Article editorial serta related-service panel.
 - [ ] Mengimplementasikan Footer kontekstual berbasis objek Service ter-resolve.
-- [ ] Menulis artikel AMDAL, memeriksa sumber regulasi, dan melakukan review pemilik konten.
+- [x] Menulis naskah editorial UKL-UPL di `docs/examples/ARTICLE-UKL-UPL.md`, terhubung ke Service ID 100; belum dipublikasikan karena runtime Article belum aktif.\n- [ ] Menulis/memfinalisasi artikel AMDAL, memeriksa sumber regulasi kedua artikel, dan melakukan review pemilik konten.
 - [ ] Menjalankan test, validate, check, build, dan route smoke setelah implementasi.
 
 Dokumen acuan:
