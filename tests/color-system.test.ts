@@ -35,10 +35,15 @@ function resolveThemeColor(token: string, seen: Set<string> = new Set()): string
   if (mix?.[1] && mix[2] && mix[3]) {
     const first = resolveThemeColor(mix[1], new Set(seen));
     const second = resolveThemeColor(mix[3], new Set(seen));
-    const firstChannels = [1, 3, 5].map((offset) => Number.parseInt(first.slice(offset, offset + 2), 16));
-    const secondChannels = [1, 3, 5].map((offset) => Number.parseInt(second.slice(offset, offset + 2), 16));
-    const weight = Number(mix[2]) / 100;
-    return '#' + firstChannels.map((channel, index) => Math.round((channel * weight) + (secondChannels[index] * (1 - weight))).toString(16).padStart(2, '0')).join('');
+    const firstChannels = [1, 3, 5].map((offset) => Number.parseInt(first.slice(offset, offset + 2), 16)) as [number, number, number];
+    const secondChannels = [1, 3, 5].map((offset) => Number.parseInt(second.slice(offset, offset + 2), 16)) as [number, number, number];
+    const weight = Number(mix[2]);
+    const mixedChannels = [
+      (firstChannels[0] * weight) + (secondChannels[0] * (1 - weight)),
+      (firstChannels[1] * weight) + (secondChannels[1] * (1 - weight)),
+      (firstChannels[2] * weight) + (secondChannels[2] * (1 - weight)),
+    ];
+    return '#' + mixedChannels.map((channel) => Math.round(channel).toString(16).padStart(2, '0')).join('');
   }
   return value;
 }
