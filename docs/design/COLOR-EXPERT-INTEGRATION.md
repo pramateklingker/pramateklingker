@@ -98,9 +98,9 @@ Skill warna hanya salah satu instrumen dalam proses design engineering. Kualitas
 | 3. Spesifikasi ramp dan semantic token | Enam ramp OKLCH dan semantic-token proposal | **Selesai — dokumentasi proposal** |
 | 4. Audit kontras dan state | Matriks 66 stop ramp, semantic pairs, dan inventaris state | **Selesai — statis; rendered QA terbuka** |
 | 5. Pemetaan ke komponen | Peta token per komponen dan state | **Selesai — source-level; browser QA terbuka** |
-| 6. Validasi otomatis dan QA visual | Pemeriksaan terotomasi, browser, dokumentasi hasil | Belum dimulai |
+| 6. Validasi otomatis dan QA visual | Pemeriksaan terotomasi, browser, dokumentasi hasil | **In progress — CI dan screenshot pass; inspeksi visual/manual QA terbuka** |
 
-Hasil audit source statis dicatat pada [COLOR-AUDIT.md](COLOR-AUDIT.md). Proposal enam ramp dan semantic token dicatat pada [COLOR-RAMPS-OKLCH.md](COLOR-RAMPS-OKLCH.md); statusnya belum disetujui untuk runtime. Hasil pengukuran kontras dan inventaris state statis dicatat pada [COLOR-CONTRAST-STATE-AUDIT.md](COLOR-CONTRAST-STATE-AUDIT.md). Browser rendering, audit seluruh state, dan sign-off aksesibilitas tetap terbuka dan harus ditutup pada tahap kontras/QA berikutnya. Tahap 5/6 memetakan semantic tokens ke seluruh komponen aktual; rinciannya ada pada [COLOR-COMPONENT-TOKEN-MAP.md](COLOR-COMPONENT-TOKEN-MAP.md). Ramp OKLCH tetap proposal dan tidak masuk runtime. Tahap 6/6 menutup validasi otomatis, rendered QA, dan accessibility review.
+Hasil audit source statis dicatat pada [COLOR-AUDIT.md](COLOR-AUDIT.md). Proposal enam ramp dan semantic token dicatat pada [COLOR-RAMPS-OKLCH.md](COLOR-RAMPS-OKLCH.md); statusnya belum disetujui untuk runtime. Hasil pengukuran kontras dan inventaris state statis dicatat pada [COLOR-CONTRAST-STATE-AUDIT.md](COLOR-CONTRAST-STATE-AUDIT.md). CI otomatis dan screenshot rendering kini dijalankan melalui GitHub Actions. Inspeksi visual manusia, pixel sampling, keyboard interaction, simulasi forced-colors/prefers-contrast, zoom, cross-browser, dan sign-off aksesibilitas tetap terbuka. Tahap 5/6 memetakan semantic tokens ke seluruh komponen aktual; rinciannya ada pada [COLOR-COMPONENT-TOKEN-MAP.md](COLOR-COMPONENT-TOKEN-MAP.md). Ramp OKLCH tetap proposal dan tidak masuk runtime. Tahap 6/6 menutup validasi otomatis, rendered QA, dan accessibility review.
 
 ## 7. Pemeliharaan versi
 

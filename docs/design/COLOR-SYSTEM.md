@@ -358,12 +358,12 @@ Dokumen ini dapat dijadikan checklist ketika design system dan halaman mulai dir
 
 ### 12.2 Pemeriksaan aksesibilitas
 
-- [ ] Teks normal memenuhi rasio minimum 4.5:1.
+- [~] Pasangan semantic text/action yang menjadi regression guard memenuhi 4.5:1; audit seluruh teks hasil render masih terbuka.
 - [ ] Teks besar memenuhi rasio minimum 3:1.
 - [ ] Komponen UI/grafis informatif memenuhi rasio minimum 3:1 bila persyaratan berlaku.
 - [ ] Status tidak hanya dibedakan melalui warna.
-- [ ] Focus indicator terlihat dan memiliki kontras memadai.
-- [ ] Hover, active, disabled, error, success, dan warning telah diperiksa.
+- [~] Rasio token focus ring diuji otomatis dan CSS state tersedia; visibility/area/occlusion perlu keyboard browser QA.
+- [~] Hover/active dan preferensi kontras memiliki aturan dasar; disabled/error/success/warning belum relevan pada komponen saat ini atau perlu audit saat tersedia.
 - [ ] Tidak ada teks putih pada Teal atau Terracotta untuk teks normal.
 - [ ] Tidak ada teks normal Deep Charcoal di atas Terracotta.
 
@@ -371,7 +371,7 @@ Dokumen ini dapat dijadikan checklist ketika design system dan halaman mulai dir
 
 - [ ] Homepage dan seluruh template halaman memakai sistem warna yang konsisten.
 - [ ] Header, navigasi, footer, tombol, link, form, kartu, dan badge sudah diperiksa.
-- [ ] Desktop dan mobile sudah diperiksa.
+- [~] Screenshot desktop/tablet/mobile telah dihasilkan untuk homepage dan halaman layanan ID/EN; inspeksi visual manual belum dilakukan.
 - [ ] Tidak ada penggunaan aksen yang berlebihan.
 - [ ] Kontras teks pada gambar/banner telah diperiksa.
 - [ ] Perbedaan status aktif dan fokus dapat diketahui tanpa mengandalkan warna saja.
@@ -429,8 +429,8 @@ Setiap perubahan harus mencatat tanggal, versi, ringkasan, alasan, dan status pe
 | Komposisi final per halaman | Belum dipetakan | Terapkan pada rancangan halaman setelah design direction |
 | State hover/pressed/disabled final | Belum diuji | Validasi bersama spesifikasi komponen |
 | Dark mode | Di luar cakupan v1.0 | Jangan implementasikan tanpa keputusan baru |
-| Pengujian WCAG pada UI aktual | Belum dilakukan | Uji setelah rancangan/implementasi tersedia |
-| Screenshot desktop/mobile | Belum tersedia untuk sistem warna baru | Siapkan pada tahap desain visual |
+| Pengujian WCAG pada UI aktual | Parsial — pasangan semantic token diuji otomatis; rendered/manual audit belum dilakukan | Lanjutkan keyboard, pixel, forced-colors, zoom, dan manual WCAG 2.2 AA review |
+| Screenshot desktop/mobile | Tersedia sebagai artifact CI untuk homepage dan service page ID/EN | Inspeksi manual dan catat temuan visual sebelum sign-off |
 | Lokasi dan format token teknis | Belum ditetapkan | Ikuti Technical Architecture PRD saat implementasi |
 
 ## 15. Status implementasi prototipe

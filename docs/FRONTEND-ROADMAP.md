@@ -907,10 +907,35 @@ Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
 - [x] Menghapus utility Tailwind `text-slate-400` dari footer.
 - [x] Mengganti shadow RGB literals dengan `color-mix()` berbasis semantic token.
 - [x] Menambah source regression test dan [peta komponen](design/COLOR-COMPONENT-TOKEN-MAP.md).
-- [x] `npm test` lulus 59/59 pada GitHub Actions run [47244025621](https://github.com/pramateklingker/pramateklingker/actions/runs/47244025621).
-- [!] `npm run validate` terhenti pada QG-06: `src/content/service/environmental-consulting-licensing-en.md` merujuk `blocks.action.pageId=24`, tetapi Page ID tersebut tidak tersedia untuk locale `en`. Temuan yang sama ada pada parent commit `7833d88195075ec8ff4760ea308301d5703db63c`, sehingga bukan regresi pemetaan warna.
-- [ ] Astro check dan production build; workflow tidak melanjutkan kedua langkah setelah content validation gagal.
-- [ ] Browser QA desktop/tablet/mobile, hover/focus, focus ring, dan footer muted text.
+- [x] `npm test` lulus 62/62 pada GitHub Actions run [47246105232](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232).
+- [x] Content validation lulus: 26 dokumen, 22 route, 0 issue. CTA service EN diperbaiki dari `pageId: 24` (kontak ID) ke `pageId: 25` (kontak EN).
+- [x] `npm run check` lulus dengan 0 error; `npm run build` menghasilkan 22 halaman; `npm run smoke:routes` menemukan seluruh 22 baseline route.
+- [x] Sembilan screenshot Chromium desktop/tablet/mobile tersedia pada [artifact visual QA](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232/artifacts/15793644104).
+- [ ] Inspeksi visual manual, pixel sampling, keyboard focus, forced-colors/prefers-contrast simulation, zoom, dan cross-browser QA.
 - [ ] Uji pressed/disabled/invalid/loading bila komponen terkait tersedia, forced-colors, prefers-contrast.
 
-**Batas bukti:** source mapping selesai dan `npm test` 59/59 lulus. Content validation masih terblokir oleh QG-06 pada dokumen layanan EN yang telah gagal sebelum perubahan ini; Astro check/build tidak tercapai. Browser QA belum tersedia. Ramp OKLCH tetap proposal. Tahap 5/6 selesai pada tingkat pemetaan source, bukan sign-off visual atau aksesibilitas.
+**Batas bukti:** source mapping selesai dan seluruh quality gate otomatis pada CI lulus. Screenshot telah dihasilkan tetapi belum diinspeksi manusia. Ramp OKLCH tetap proposal. Tahap 5/6 selesai pada tingkat pemetaan source, bukan sign-off visual atau aksesibilitas.
+
+
+## Tahap 6/6 — Validasi otomatis dan QA visual (4 Desember 2026)
+
+**Status: In progress — seluruh pemeriksaan otomatis lulus; review visual/manual masih terbuka.**
+
+- [x] Memperbaiki relasi CTA service EN agar menunjuk halaman kontak EN (ID 25), bukan halaman kontak ID (ID 24).
+- [x] Menambahkan perhitungan kontras WCAG otomatis dari CSS semantic tokens, termasuk pasangan teks, tombol, focus ring, dan footer muted text hasil `color-mix()`.
+- [x] Menambahkan state `:active`, `prefers-contrast: more`, dan `forced-colors: active` pada stylesheet.
+- [x] GitHub Actions run [47246105232](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232) lulus: 62/62 unit test.
+- [x] Content validation: 26 dokumen, 22 route, 0 issue.
+- [x] Astro check: 44 file diperiksa, 0 error.
+- [x] Production build: 22 halaman berhasil dibuat.
+- [x] Route smoke test: 22/22 baseline route ditemukan pada output build.
+- [x] Menghasilkan sembilan screenshot Chromium untuk homepage dan halaman layanan Indonesia/Inggris pada viewport desktop (1440×1000), tablet (768×1024), dan mobile (390×844).
+- [ ] Inspeksi visual manual terhadap artifact screenshot dan catat temuan/perbaikan.
+- [ ] Pixel sampling kontras pada area gradient/alpha dan komponen hasil render.
+- [ ] Keyboard-only QA untuk header, menu, breadcrumb, CTA, link, dan focus visibility.
+- [ ] Simulasi browser forced-colors dan prefers-contrast, zoom, serta pengujian lintas browser.
+- [ ] Manual WCAG 2.2 AA review dan sign-off pemilik proyek.
+
+Artifact screenshot: [frontend-visual-qa — GitHub Actions](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232/artifacts/15793644104).
+
+**Batas bukti:** CI membuktikan unit test, content validation, Astro check, production build, route smoke test, dan keberhasilan pengambilan screenshot Chromium. CI tidak menilai apakah komposisi visual terlihat baik, tidak melakukan pixel sampling atau keyboard review, dan tidak menggantikan inspeksi manusia. Oleh karena itu Tahap 6/6 belum boleh ditandai selesai.

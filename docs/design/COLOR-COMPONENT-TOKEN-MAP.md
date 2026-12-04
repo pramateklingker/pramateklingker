@@ -73,10 +73,10 @@ Shadow card/media memakai `color-mix()` dari `--color-text-primary`, bukan liter
 
 - Active nav memakai Burgundy + underline; submenu hover memakai subtle surface; service card hover memakai Burgundy border/shadow.
 - Global focus ring tetap Burgundy; CTA gelap mempertahankan outline putih kontekstual.
-- Pressed, disabled, invalid, loading, forced-colors, dan prefers-contrast belum dinyatakan selesai.
+- Pressed (`:active`), `prefers-contrast: more`, dan `forced-colors: active` kini memiliki aturan dasar. Disabled/invalid/loading belum diterapkan karena komponen/state terkait belum tersedia.
 - Deep Sage/white memiliki kontras statis 4.63:1 (margin tipis).
 - Browser rendering, focus visibility, non-text contrast, dan footer composite masih perlu diverifikasi.
 
 ## Verifikasi
 
-Regression guard source-level ditambahkan di `tests/color-system.test.ts`. GitHub Actions run [47244025621](https://github.com/pramateklingker/pramateklingker/actions/runs/47244025621) menjalankan `npm test` dan seluruh 59 test lulus. `npm run validate` berhenti pada issue QG-06 yang sudah muncul pada parent commit sebelum perubahan warna: `src/content/service/environmental-consulting-licensing-en.md` merujuk `blocks.action.pageId=24`, tetapi Page ID tersebut tidak tersedia untuk locale `en`. Karena workflow berhenti di validasi konten, Astro check dan production build belum berjalan. Screenshot, responsive review, dan manual accessibility review juga masih terbuka. Tahap 6/6 menutup pekerjaan tersebut.
+Regression guard source-level dan automated contrast calculation berada di `tests/color-system.test.ts`. GitHub Actions run [47246105232](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232) lulus: 62/62 test, content validation 26 dokumen/22 route/0 issue, Astro check 0 error, production build 22 halaman, dan route smoke test 22/22. Sembilan screenshot Chromium dihasilkan pada desktop/tablet/mobile dan tersedia sebagai [artifact visual QA](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232/artifacts/15793644104). Screenshot belum menjalani inspeksi visual manusia, pixel sampling, atau manual keyboard/accessibility review.

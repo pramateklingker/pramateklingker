@@ -91,12 +91,12 @@ Pencarian selector pada `src/styles/global.css` menghasilkan:
 | `:focus-visible` | Ya | Global outline 3px Burgundy, offset 3px; CTA mengganti outline menjadi putih |
 | `:focus-within` | Ya | Membuka submenu dan memberi state visual pada service card |
 | `[aria-current="page"]` | Ya | Navigasi aktif memakai Burgundy + underline; breadcrumb current memakai Deep Charcoal |
-| `:active` / pressed | Tidak | Belum ada state visual pressed eksplisit |
+| `:active` / pressed | Ya | `.button-link` dan `.cta-button` mengembalikan transform ke posisi tekan; tidak mengubah pasangan warna |
 | `:disabled` / `[aria-disabled]` | Tidak | Belum ada state disabled eksplisit |
 | `:visited` | Tidak | Tidak ada warna visited eksplisit |
 | `:invalid` / `[aria-invalid]` | Tidak | Belum ada state validasi form eksplisit |
-| `prefers-contrast` | Tidak | Belum ada penyesuaian preferensi kontras |
-| `forced-colors` | Tidak | Belum ada aturan forced-colors eksplisit |
+| `prefers-contrast: more` | Ya | Outline diperbesar dan border komponen diperkuat; browser simulation masih terbuka |
+| `forced-colors: active` | Ya | Focus memakai system color `Highlight`; border memakai `ButtonText`/`CanvasText`; browser simulation masih terbuka |
 
 Tidak ditemukannya selector tidak berarti seluruh state tidak tersedia melalui browser default atau komponen lain; ini hanya hasil pemeriksaan stylesheet global saat ini.
 
@@ -147,7 +147,7 @@ Teks putih dengan opacity 0.86 di atas Deep Charcoal menghasilkan warna komposit
 6. **Border:** Soft Border tetap dekoratif; kontrol harus punya indikator lain yang cukup kontras.
 7. **Focus:** pertahankan outline jelas; verifikasi semua komponen, varian, dan surface melalui keyboard.
 8. **Status:** status info/success/warning/danger belum dipakai komponen saat ini; saat diterapkan wajib memakai teks/ikon selain warna.
-9. **State yang belum ada:** jangan membuat disabled/pressed/invalid/visited tanpa desain token dan pengujian tersendiri.
+9. **State yang belum ada:** disabled, invalid, dan visited belum memiliki styling eksplisit karena belum ada form/state tersebut pada komponen yang diaudit. Pressed, prefers-contrast, dan forced-colors kini memiliki aturan dasar; verifikasi browser tetap wajib.
 10. **Automasi:** tambahkan test untuk pasangan warna terlarang dan contrast floor pada semantic pairs; test tidak menggantikan browser QA.
 
 ## 8. Keterbatasan dan pekerjaan tersisa
@@ -156,15 +156,15 @@ Teks putih dengan opacity 0.86 di atas Deep Charcoal menghasilkan warna komposit
 - [x] Audit pasangan semantic token kanonis yang dipakai dan diusulkan.
 - [x] Inventaris selector hover/focus/current-page dan ketiadaan state tertentu.
 - [x] Periksa border, alpha footer, gradient, dan shadow secara statis.
-- [ ] Validasi hasil dengan implementasi perhitungan independen/alat aksesibilitas kedua.
-- [ ] Jalankan browser screenshot dan pixel sampling pada desktop, tablet, dan mobile.
+- [x] Implementasikan ulang perhitungan WCAG relative luminance secara independen pada regression test Node; belum menggunakan alat pihak ketiga.
+- [~] Capture sembilan screenshot Chromium pada desktop, tablet, dan mobile; pixel sampling dan inspeksi visual manusia masih terbuka.
 - [ ] Uji keyboard focus, hover, focus-within, menu terbuka, CTA, serta semua komponen interaktif.
-- [ ] Uji forced-colors, prefers-contrast, zoom, dan browser/device aktual.
-- [ ] Tambahkan automated contrast regression tests.
+- [~] Tambahkan aturan CSS forced-colors dan prefers-contrast; simulasi browser, zoom, dan browser/device aktual masih terbuka.
+- [x] Tambahkan automated contrast regression tests untuk semantic text/action pairs dan inverse muted footer text.
 - [ ] Audit komponen form/status saat tersedia.
 - [ ] Lakukan manual WCAG 2.2 AA review sebelum sign-off.
 
-**Status tahap 4/6:** perhitungan dan audit state statis selesai. Rendered UI, automated tooling, dan manual accessibility verification tetap terbuka; ini bukan sertifikasi WCAG.
+**Status tahap 4/6:** audit statis selesai dan kini dilengkapi regression test kontras pada CI serta sembilan rendered screenshots. Inspeksi visual, keyboard/browser state QA, pixel sampling, dan manual accessibility verification masih terbuka; ini bukan sertifikasi WCAG.
 
 ## 9. Referensi
 
