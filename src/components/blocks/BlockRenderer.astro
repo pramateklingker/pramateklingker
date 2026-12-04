@@ -1,5 +1,6 @@
 ---
 import { blockSchema, type BlockName } from '../../lib/blocks/registry';
+import { buildBlockJsonLd, type BlockJsonLdInput } from '../../lib/schema/jsonld';
 import HeroBlock from './HeroBlock.astro';
 import ServiceListBlock from './ServiceListBlock.astro';
 import CtaBlock from './CtaBlock.astro';
@@ -29,9 +30,24 @@ const blockComponents = {
   faq: FaqBlock,
   howto: HowtoBlock,
 };
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+
+function renderBlockJsonLd(block: BlockJsonLdInput): string | undefined {
+  const jsonLd = buildBlockJsonLd(block, pageUrl);
+  return jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
+}
 ---
 
 {parsedBlocks.map((block) => {
   const Component = blockComponents[block.component as BlockName];
-  return <Component block={block as any} services={services} pages={pages} locale={locale} />;
+  const jsonLdScript = block.schema ? renderBlockJsonLd(block as any) : undefined;
+  return (
+    <>
+      <Component block={block as any} services={services} pages={pages} locale={locale} />
+      {jsonLdScript && (
+        <script type="application/ld+json" set:html={jsonLdScript} />
+      )}
+    </>
+  );
 })}
