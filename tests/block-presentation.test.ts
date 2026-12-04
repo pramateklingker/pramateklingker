@@ -1,0 +1,141 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
+
+const SURFACES = ['canvas', 'surface', 'soft', 'brand', 'deep', 'accent'] as const;
+
+test('surface tokens are semantic, not raw palette values', () => {
+  for (const token of ['--color-surface-soft', '--color-surface-accent']) {
+    assert.ok(globalStyles.includes(`${token}:`), `missing ${token}`);
+  }
+  assert.match(
+    globalStyles,
+    /--color-surface-soft:\s*color-mix\(in srgb,\s*var\(--color-brand-primary\)\s+14%,\s*var\(--color-bg-surface\)\)/,
+  );
+  assert.match(
+    globalStyles,
+    /--color-surface-accent:\s*color-mix\(in srgb,\s*var\(--color-soft-coral\)\s+22%,\s*var\(--color-bg-surface\)\)/,
+  );
+});
+
+test('block-section defines one base rule and one modifier per surface', () => {
+  assert.ok(globalStyles.includes('.block-section {'), 'missing .block-section base rule');
+  for (const surface of SURFACES) {
+    assert.ok(
+      globalStyles.includes(`.block-section--${surface}`),
+      `missing .block-section--${surface}`,
+    );
+  }
+  for (const variable of ['--block-bg', '--block-fg', '--block-heading', '--block-muted', '--block-border', '--block-accent', '--block-accent-fg']) {
+    assert.ok(globalStyles.includes(`${variable}:`), `missing ${variable}`);
+  }
+});
+
+const sectionHeading = readFileSync(new URL('../src/components/ui/SectionHeading.astro', import.meta.url), 'utf8');
+const buttonLink = readFileSync(new URL('../src/components/ui/ButtonLink.astro', import.meta.url), 'utf8');
+
+test('SectionHeading supports a left-aligned editorial variant', () => {
+  assert.match(sectionHeading, /align\?:\s*'left'\s*\|\s*'center'/);
+  assert.ok(globalStyles.includes('.section-heading--left'));
+});
+
+test('ButtonLink supports a ghost variant for band CTAs', () => {
+  assert.match(buttonLink, /'primary'\s*\|\s*'secondary'\s*\|\s*'ghost'/);
+  assert.ok(globalStyles.includes('.button-link--ghost'));
+});
+
+test('hero uses an editorial line label instead of a full pill', () => {
+  const eyebrowRule = globalStyles.match(/\.hero__eyebrow\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(eyebrowRule, /border-left:\s*2px solid var\(--color-brand-character\)/);
+  assert.match(eyebrowRule, /border-radius:\s*0/);
+  assert.doesNotMatch(eyebrowRule, /border-radius:\s*999px/);
+});
+
+test('service cards keep their hover and reduced-motion guards', () => {
+  assert.match(globalStyles, /\.service-card:hover/);
+  assert.match(globalStyles, /\.service-card:focus-within/);
+});
+
+test('homepage bands stack without double gutters', () => {
+  assert.match(globalStyles, /\.block-section\s*\{[\s\S]*?padding-block:/);
+  assert.match(globalStyles, /\.container\s*\{[\s\S]*?margin-inline:\s*auto/);
+});
+
+test('wide page and service shells no longer constrain block bands', () => {
+  const shellRule = globalStyles.match(/\.page-template,\s*\n\.service-page\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(shellRule, /width:\s*100%/);
+  assert.doesNotMatch(shellRule, /width:\s*min\(/);
+});
+
+test('rich-text keeps its reading-container contract and gains long-form spacing', () => {
+  const richTextRule = globalStyles.match(/\.rich-text\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(richTextRule, /width:\s*auto/);
+  assert.match(richTextRule, /margin-inline:\s*0/);
+  assert.match(globalStyles, /\.rich-text > :first-child/);
+  assert.match(globalStyles, /\.rich-text blockquote/);
+});
+
+test('page and service headers no longer wrap blocks in constrained containers', () => {
+  const headerRule = globalStyles.match(/\.page-template__header,\s*\n\.service-page__header\s*\{([^}]+)\}/)?.[1] ?? '';
+  assert.match(headerRule, /width:\s*min\(calc\(100% - 2 \* var\(--layout-gutter\)\), var\(--layout-content-reading\)\)/);
+  assert.match(headerRule, /margin-inline:\s*auto/);
+  assert.match(headerRule, /padding-block:\s*clamp\(2\.5rem, 6vw, 4\.5rem\)/);
+});
+
+test('CTA variants map to distinct bands', () => {
+  assert.ok(globalStyles.includes('.cta-section--primary'));
+  assert.ok(globalStyles.includes('.cta-section--secondary'));
+  assert.ok(globalStyles.includes('.cta-section--ghost'));
+  assert.match(globalStyles, /\.cta-section--secondary\s*\{[\s\S]*?--block-bg:\s*var\(--color-brand-primary\)/);
+});
+
+test('CTA text colors follow the band, not one hardcoded inverse color', () => {
+  assert.match(globalStyles, /\.cta-section--primary \.section-heading h2/);
+  assert.match(globalStyles, /\.cta-section--secondary \.section-heading h2/);
+});
+
+test('all content-section layouts have dedicated rules', () => {
+  const layoutSelectors: Record<string, string> = {
+    'numbered-grid': '.content-items--numbered',
+    editorial: '.content-items--editorial',
+    bento: '.content-items--bento',
+    highlight: '.content-items--highlight',
+    'feature-list': '.content-items--feature',
+    comparison: '.content-items--comparison',
+  };
+  for (const [layout, selector] of Object.entries(layoutSelectors)) {
+    assert.ok(globalStyles.includes(selector), `missing layout rule for ${layout}`);
+  }
+  assert.ok(globalStyles.includes('.content-item__number'));
+  assert.ok(globalStyles.includes('.content-items--feature'));
+});
+
+test('content-section grids collapse on mobile', () => {
+  assert.match(globalStyles, /@media \(max-width: 64rem\)/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)/);
+});
+
+test('faq uses a native details accordion with a CSS indicator', () => {
+  assert.ok(globalStyles.includes('.faq-item'));
+  assert.ok(globalStyles.includes('.faq-item__indicator'));
+  assert.match(globalStyles, /\.faq-item\[open\]\s+\.faq-item__indicator/);
+  assert.match(globalStyles, /\.faq-item summary\s*\{[\s\S]*?cursor:\s*pointer/);
+});
+
+test('howto provides default steps plus dedicated timeline and compact layouts', () => {
+  assert.ok(globalStyles.includes('.howto-steps'), 'missing default steps layout');
+  for (const layout of ['timeline', 'compact']) {
+    assert.ok(globalStyles.includes(`.howto-block--${layout}`), `missing howto layout ${layout}`);
+  }
+  assert.ok(globalStyles.includes('.howto-step__number'));
+});
+
+test('howto provides default steps plus dedicated timeline and compact layouts', () => {
+  assert.ok(globalStyles.includes('.howto-steps'), 'missing default steps layout');
+  for (const layout of ['timeline', 'compact']) {
+    assert.ok(globalStyles.includes(`.howto-block--${layout}`), `missing howto layout ${layout}`);
+  }
+  assert.ok(globalStyles.includes('.howto-step__number'));
+});

@@ -1,0 +1,24 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import type { ContactPanelBlockData } from '../../lib/blocks/registry';
+interface Props {
+  block: ContactPanelBlockData;
+}
+const { block } = Astro.props;
+---
+<section class="block-section contact-panel block-section--canvas" aria-labelledby={`contact-title-${block.id}`}>
+  <Container width="wide">
+    <SectionHeading id={`contact-title-${block.id}`} title={block.title} />
+    <ul class="contact-panel__list">
+      {(block.channels || []).map((channel: any) => (
+        <li>
+          <strong>{channel.label}</strong>
+          {channel.href
+            ? <a href={channel.href}>{channel.value}</a>
+            : <span>{channel.value}</span>}
+        </li>
+      ))}
+    </ul>
+  </Container>
+</section>

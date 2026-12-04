@@ -1,0 +1,22 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import type { HowtoBlockData } from '../../lib/blocks/registry';
+interface Props {
+  block: HowtoBlockData;
+}
+const { block } = Astro.props;
+---
+<section class="block-section block-section--canvas howto" aria-labelledby={`howto-title-${block.id}`}>
+  <Container width="wide">
+    <SectionHeading id={`howto-title-${block.id}`} title={block.title} description={block.description} />
+    <ol>
+      {block.steps.map((step: any) => (
+        <li>
+          <h3>{step.title}</h3>
+          {step.description && <p>{step.description}</p>}
+        </li>
+      ))}
+    </ol>
+  </Container>
+</section>

@@ -1,0 +1,22 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import type { FaqBlockData } from '../../lib/blocks/registry';
+interface Props {
+  block: FaqBlockData;
+}
+const { block } = Astro.props;
+---
+<section class="block-section block-section--canvas faq" aria-labelledby={`faq-title-${block.id}`}>
+  <Container width="reading">
+    {block.title && <SectionHeading id={`faq-title-${block.id}`} title={block.title} />}
+    <div class="faq-items">
+      {block.items.map((item: any) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,33 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ServiceCard from '../ui/ServiceCard.astro';
+import type { ServiceListBlockData } from '../../lib/blocks/registry';
+interface Props {
+  block: ServiceListBlockData;
+  services: Array<{ data: Record<string, any> }>;
+  localePrefix: string;
+  locale: 'id' | 'en';
+}
+const { block, services, localePrefix, locale } = Astro.props;
+const serviceById = new Map(services.map((entry) => [Number(entry.data.id), entry]));
+---
+<section class="block-section block-section--canvas" aria-labelledby={`service-list-title-${block.id}`}>
+  <Container width="wide">
+    <SectionHeading id={`service-list-title-${block.id}`} title={block.title} />
+    <div class="service-grid">
+      {block.serviceIds.map((serviceId: number) => {
+        const service = serviceById.get(serviceId);
+        if (!service) return null;
+        return (
+          <ServiceCard
+            title={service.data.title}
+            description={service.data.description}
+            href={`${localePrefix}/services/${service.data.slug}`}
+            actionLabel={locale === 'en' ? 'Learn more' : 'Selengkapnya'}
+          />
+        );
+      })}
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,60 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+import { BLOCK_NAMES, blockRegistry } from '../src/lib/blocks/registry.ts';
+
+const blocksDir = new URL('../src/components/blocks/', import.meta.url);
+const readBlock = (renderer: string) => readFileSync(new URL(`${renderer}.astro`, blocksDir), 'utf8');
+
+test('every registry renderer exists as its own Astro component', () => {
+  for (const name of BLOCK_NAMES) {
+    const entry = blockRegistry[name];
+    const path = new URL(`${entry.renderer}.astro`, blocksDir);
+    assert.ok(existsSync(path), `missing component ${entry.renderer}.astro for ${name}`);
+  }
+});
+
+test('every block component uses the shared band wrapper', () => {
+  for (const name of BLOCK_NAMES) {
+    const source = readBlock(blockRegistry[name].renderer);
+    assert.match(source, /block-section/, `${name} must use .block-section`);
+    assert.match(source, /block-section--/, `${name} must apply a surface modifier`);
+  }
+});
+
+test('only the homepage hero emits an H1', () => {
+  for (const name of BLOCK_NAMES) {
+    const source = readBlock(blockRegistry[name].renderer);
+    if (name === 'hero') {
+      assert.match(source, /<h1/);
+    } else {
+      assert.doesNotMatch(source, /<h1\b/, `${name} must not emit an H1`);
+    }
+  }
+});
+
+test('headless blocks avoid unlabeled section landmarks', () => {
+  for (const name of BLOCK_NAMES) {
+    const source = readBlock(blockRegistry[name].renderer);
+    if (name === 'rich-text') {
+      assert.doesNotMatch(source, /<section\b/, 'rich-text has no guaranteed heading and must use a div');
+      continue;
+    }
+    assert.match(source, /aria-labelledby=/, `${name} must label its section`);
+  }
+});
+
+test('faq and howto use native, JavaScript-free structures', () => {
+  assert.match(readBlock('FaqBlock'), /<details/);
+  assert.match(readBlock('FaqBlock'), /<summary/);
+  assert.match(readBlock('HowtoBlock'), /<ol/);
+  assert.doesNotMatch(readBlock('FaqBlock'), /<script/);
+  assert.doesNotMatch(readBlock('HowtoBlock'), /<script/);
+});
+
+test('content-section renders every item without slicing', () => {
+  const source = readBlock('ContentSectionBlock');
+  assert.doesNotMatch(source, /\.slice\(/);
+  assert.match(source, /block\.items/);
+});
