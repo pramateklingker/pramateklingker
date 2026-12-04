@@ -187,3 +187,15 @@ test('feature-list content uses accessible teal icon markers and editorial featu
   assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item__number[\s\S]*?background:\s*var\(--color-brand-primary\)/);
   assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item p[\s\S]*?color:\s*var\(--color-text-secondary\)/);
 });
+
+test('case-study grid uses responsive cards and semantic Pramatek brand tokens', () => {
+  for (const selector of ['.case-study-grid__list', '.case-study-card__inner', '.case-study-card__media', '.case-study-card__tags', '.case-study-card__outcome']) {
+    assert.ok(globalStyles.includes(selector), `missing ${selector}`);
+  }
+  assert.match(globalStyles, /\.case-study-grid__list\s*\{[\s\S]*?repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(globalStyles, /@media \(max-width: 64rem\)[\s\S]*?\.case-study-grid__list \{ grid-template-columns: repeat\(2/);
+  assert.match(globalStyles, /@media \(max-width: 42rem\)[\s\S]*?\.case-study-grid__list \{ grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(globalStyles, /\.case-study-card__content h3[\s\S]*?var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.case-study-card__tags li[\s\S]*?var\(--color-brand-primary-strong\)/);
+  assert.match(globalStyles, /prefers-reduced-motion:\s*reduce[\s\S]*?\.case-study-card__inner/);
+});
