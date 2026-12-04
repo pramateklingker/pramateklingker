@@ -37,7 +37,7 @@ blocks:
   - id: 5
     component: content-section
     title: Persetujuan teknis dan dokumen pendukung
-    description: Bergantung pada karakteristik kegiatan dan sumber dampaknya, kebutuhan konsultasi juga dapat mencakup:
+    description: "Bergantung pada karakteristik kegiatan dan sumber dampaknya, kebutuhan konsultasi juga dapat mencakup:"
     layout: feature-list
     surface: soft
     items:
@@ -77,7 +77,7 @@ blocks:
   - id: 7
     component: content-section
     title: Informasi awal yang sebaiknya disiapkan
-    description: Untuk membantu pembahasan awal, perusahaan dapat menyiapkan informasi yang tersedia, seperti:
+    description: "Untuk membantu pembahasan awal, perusahaan dapat menyiapkan informasi yang tersedia, seperti:"
     layout: feature-list
     surface: surface
     items:
