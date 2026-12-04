@@ -912,7 +912,6 @@ Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
 - [x] `npm run check` lulus dengan 0 error; `npm run build` menghasilkan 22 halaman; `npm run smoke:routes` menemukan seluruh 22 baseline route.
 - [x] Sembilan screenshot Chromium desktop/tablet/mobile tersedia pada [artifact visual QA](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232/artifacts/15793644104).
 - [ ] Inspeksi visual manual, pixel sampling, keyboard focus, forced-colors/prefers-contrast simulation, zoom, dan cross-browser QA.
-- [ ] Uji pressed/disabled/invalid/loading bila komponen terkait tersedia, forced-colors, prefers-contrast.
 
 **Batas bukti:** source mapping selesai dan seluruh quality gate otomatis pada CI lulus. Screenshot telah dihasilkan tetapi belum diinspeksi manusia. Ramp OKLCH tetap proposal. Tahap 5/6 selesai pada tingkat pemetaan source, bukan sign-off visual atau aksesibilitas.
 
