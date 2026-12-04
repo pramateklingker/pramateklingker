@@ -848,10 +848,11 @@ Pekerjaan ini memperkuat metode pada sistem desain warna yang sudah disetujui, b
 - [x] Mem-pin upstream pada `5bf7c7704d56bccc6aeea38c36bcf449abe56a6c` agar versi skill deterministik.
 - [x] Menambahkan panduan integrasi, checkout, atribusi, batas penggunaan, dan rencana penerapan.
 - [x] Menetapkan bahwa palet Teal–Burgundy–Warm Cream dan HEX kanonis tetap mengikuti COLOR-SYSTEM.md.
-- [ ] Menjalankan audit warna aktual pada CSS, komponen, dan state UI.
+- [x] Menjalankan audit statis seluruh stylesheet global dan source Astro komponen/layout/route; inventaris token, literal warna, utility Tailwind, serta pemetaan warna aktual dicatat di `docs/design/COLOR-AUDIT.md`.
+- [x] Menghitung pasangan foreground/background dasar yang digunakan komponen dan mencatat kombinasi palet yang tidak aman untuk teks normal.
+- [ ] Melanjutkan pemeriksaan kontras pada seluruh rendered state, gradient, focus/non-text indicator, viewport, dan browser.
 - [ ] Menyusun ramp perseptual serta semantic-token mapping sebagai usulan untuk ditinjau.
-- [ ] Mengukur pasangan kontras aktual dan mendokumentasikan gap aksesibilitas.
 - [ ] Menerapkan pemetaan token ke komponen setelah hasil audit disetujui.
 - [ ] Menambahkan validasi otomatis dan melakukan QA visual lintas viewport.
 
-**Batas bukti:** pemasangan submodule dan dokumentasi telah di-commit. Belum ada klaim bahwa warna situs telah diaudit, ramp baru diterapkan, atau WCAG/APCA telah lulus. Pemeriksaan build/test aplikasi tidak dijalankan karena perubahan tahap ini hanya berupa metadata submodule dan dokumentasi.
+**Batas bukti:** integrasi skill dan audit source statis telah di-commit. Audit browser/rendered UI, pengujian seluruh state, ramp baru, dan sign-off WCAG/APCA belum dilakukan. Pemeriksaan build/test aplikasi tidak dijalankan karena pekerjaan ini berupa audit source dan dokumentasi; tidak ada perubahan runtime.
