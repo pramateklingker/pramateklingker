@@ -56,8 +56,9 @@ test('keyboard focus is visible on the primary CTA and service cards', async ({ 
   expect(ctaStyle.outlineColor).toBe('rgb(255, 255, 255)');
   await page.goto(`${baseURL}/`);
   await tabUntilFocused(page, '.service-card__link');
-  const borderColor = await page.locator('.service-card').first().evaluate((element) => getComputedStyle(element).borderTopColor);
-  expect(borderColor).toBe('rgb(142, 21, 35)');
+  const cardLinkStyle = await page.locator('.service-card__link').first().evaluate((element) => ({ outlineColor: getComputedStyle(element).outlineColor, outlineStyle: getComputedStyle(element).outlineStyle }));
+  expect(cardLinkStyle.outlineStyle).toBe('solid');
+  expect(cardLinkStyle.outlineColor).toBe('rgb(142, 21, 35)');
 });
 
 test('prefers-contrast more increases keyboard focus outline width', async ({ page }) => {
