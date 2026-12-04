@@ -1,0 +1,3 @@
+[submodule ".agents/skills/color-expert"]
+	path = .agents/skills/color-expert
+	url = https://github.com/meodai/skill.color-expert.git
