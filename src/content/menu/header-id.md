@@ -13,8 +13,10 @@ items:
   - label: Sertifikasi
     pageId: 22
   - label: Layanan Kami
-    pageId: 1
+    url: /services/
     children:
+      - label: Semua Layanan
+        url: /services/
       - label: Konsultasi Perizinan Lingkungan
         pageId: 100
       - label: Laboratorium Lingkungan
@@ -23,14 +25,16 @@ items:
         pageId: 104
       - label: Riksa Uji K3 Lingkungan Kerja
         pageId: 106
-      - label: Biomitoring
+      - label: Biomonitoring
         pageId: 108
       - label: Greenship Building Assessment
         pageId: 110
       - label: RoHS & SoC Test
         pageId: 112
+  - label: Artikel
+    url: /articles/
   - label: Kontak
     pageId: 24
-updatedDate: 2026-12-03T00:00:00Z
+updatedDate: 2026-12-04T00:00:00Z
 locale: id
 ---
