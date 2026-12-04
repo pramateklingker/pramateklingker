@@ -1,6 +1,7 @@
 ---
 import { marked } from 'marked';
 import { blockSchema } from '../../lib/blocks/registry';
+import { buildBlockJsonLd } from '../../lib/schema/jsonld';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ServiceCard from '../ui/ServiceCard.astro';
@@ -16,6 +17,7 @@ interface Props {
 const { blocks = [], services = [], pages = [], locale } = Astro.props as Props;
 const localePrefix = locale === 'en' ? '/en' : '';
 const parsedBlocks = blocks.map((block) => blockSchema.parse(block));
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 const serviceById = new Map(services.map((entry) => [Number(entry.data.id), entry]));
 const pageById = new Map(pages.map((entry) => [Number(entry.data.id), entry]));
 
@@ -33,6 +35,11 @@ function getService(serviceId: number) {
 
 function renderMarkdown(content: string): string {
   return marked.parse(content, { async: false }) as string;
+}
+
+function renderBlockJsonLd(block: Record<string, any>): string | undefined {
+  const jsonLd = buildBlockJsonLd(block, pageUrl);
+  return jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 }
 ---
 
@@ -128,6 +135,10 @@ function renderMarkdown(content: string): string {
           </ul>
         </Container>
       </section>
+    )}
+
+    {block.schema && renderBlockJsonLd(block) && (
+      <script type="application/ld+json" set:html={renderBlockJsonLd(block)} />
     )}
   </>
 ))}
