@@ -168,3 +168,13 @@ test('environmental consulting service applies the approved brand color palette'
   assert.match(globalStyles, /\.service-page__header h1\s*\{[\s\S]*?color:\s*var\(--color-brand-character\)/);
   assert.match(globalStyles, /\.service-page \.heading-block h2\s*\{[\s\S]*?border-left:[\s\S]*?var\(--color-brand-primary\)/);
 });
+
+
+test('service cards and service detail blocks use the shared Pramatek card treatment', () => {
+  assert.match(globalStyles, /\.service-card\s*\{[\s\S]*?background:[\s\S]*?var\(--color-bg-surface\)/);
+  assert.match(globalStyles, /\.service-page \.content-items--bento \.content-item\s*\{[\s\S]*?var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item\s*\{[\s\S]*?var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.service-page \.faq-item\[open\]\s*\{[\s\S]*?var\(--color-surface-soft\)/);
+  assert.match(globalStyles, /\.service-page \.heading-block,\s*\n\.service-page \.paragraph-block\s*\{\s*background:\s*transparent/);
+  assert.match(globalStyles, /prefers-reduced-motion:\s*reduce/);
+});
