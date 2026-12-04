@@ -33,6 +33,16 @@ export async function getArticles(locale: Locale): Promise<ContentDocument[]> {
   return docs.filter((doc) => doc.kind === 'article' && doc.data.locale === locale);
 }
 
+export async function getPublishedArticles(locale: Locale): Promise<ContentDocument[]> {
+  const articles = await getArticles(locale);
+  return articles.filter((doc) => !doc.data.draft);
+}
+
+export async function getPublishedServices(locale: Locale): Promise<ContentDocument[]> {
+  const services = await getServices(locale);
+  return services.filter((doc) => !doc.data.draft);
+}
+
 export async function getService(locale: Locale, slug: string): Promise<ContentDocument | undefined> {
   const services = await getServices(locale);
   return services.find((doc) => doc.data.slug === slug);

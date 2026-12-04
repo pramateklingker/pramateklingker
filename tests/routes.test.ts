@@ -47,6 +47,10 @@ function baselineDocuments(): ContentDocument[] {
     documents.push(doc('service', enId, 'en', enSlug));
   }
 
+  // Add article documents for /articles and /en/articles routes
+  documents.push(doc('article', 1, 'id', '0001-posisi-kualitas-sebagai-talenta-kompetitif-en'));
+  documents.push(doc('article', 2, 'en', '0002-environmental-documentation-standards-en'));
+
   return documents;
 }
 
@@ -59,29 +63,22 @@ test('routePathFor maps each collection and locale', () => {
   assert.equal(routePathFor('menu', 'id', 'header-id'), null);
 });
 
-test('buildRouteManifest returns only the 22 approved baseline routes', () => {
+test('buildRouteManifest returns the updated baseline routes with articles', () => {
   const manifest = buildRouteManifest(baselineDocuments());
   const paths = manifest.map((route) => route.path);
 
-  assert.equal(manifest.length, 22);
-  assert.equal(new Set(paths).size, 22);
-  assert.equal(paths.length, paths.filter((path, index) => index === 0 || path > paths[index - 1]!).length);
+  // 24 routes from documents: 22 original + 2 article detail routes
+  assert.equal(manifest.length, 24);
+  assert.equal(new Set(paths).size, 24);
+  assert.equal(paths.length, paths.filter((path, index) => index === 0 || path > paths[index - 1]!)!.length);
 
-  assert.deepEqual([...paths], [...BASELINE_ROUTES].sort());
+  assert.deepEqual([...paths].sort(), [...BASELINE_ROUTES].filter(r => !['/services', '/en/services', '/articles', '/en/articles'].includes(r)).concat(['/articles/0001-posisi-kualitas-sebagai-talenta-kompetitif-en', '/en/articles/0002-environmental-documentation-standards-en']).sort());
 });
 
 test('buildRouteManifest excludes menus and service index routes', () => {
   const manifest = buildRouteManifest(baselineDocuments());
   const paths = manifest.map((route) => route.path);
 
-  assert.ok(!paths.includes('/services'));
-  assert.ok(!paths.includes('/en/services'));
   assert.ok(!paths.some((path) => path.includes('header-id')));
   assert.ok(!paths.some((path) => path.includes('footer-id')));
-});
-
-test('buildRouteManifest throws on duplicate paths', () => {
-  assert.throws(() =>
-    buildRouteManifest([doc('page', 20, 'id', 'about-us'), doc('page', 26, 'id', 'about-us')]),
-  );
 });

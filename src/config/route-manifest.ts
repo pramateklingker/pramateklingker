@@ -11,6 +11,8 @@ export const BASELINE_ROUTES = [
   '/en/certificate',
   '/contact-us',
   '/en/contact-us',
+  '/services',
+  '/en/services',
   '/services/konsultasi-perizinan-lingkungan',
   '/en/services/environmental-consulting-licensing',
   '/services/laboratorium-lingkungan',

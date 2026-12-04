@@ -1,0 +1,38 @@
+---
+import { getPublishedServices } from '../../../lib/content/load';
+import ServiceCard from '../../../components/ui/ServiceCard.astro';
+
+const services = await getPublishedServices('en');
+const pageSize = 9;
+const pageCount = Math.max(1, Math.ceil(services.length / pageSize));
+const pageServices = services.slice(0, pageSize);
+---
+<div class="mx-auto max-w-2xl py-12">
+  <h1 class="text-3xl font-bold text-center mb-8">Our Services</h1>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {pageServices.map((service) => (
+      <ServiceCard
+        title={service.data.title}
+        description={service.data.intro}
+        href={`/en/services/${service.data.slug}`}
+        actionLabel="Read More"
+      />
+    ))}
+  </div>
+  
+  {pageCount > 1 && (
+    <nav class="mt-8 flex justify-center">
+      {Array.from({ length: pageCount }, (_, i) => i + 1).map((page) => (
+        <a
+          key={page}
+          href={`/en/services?page=${page}`}
+          class="mx-2 py-2 px-4 rounded bg-brand-primary text-white font-semibold hover:bg-brand-primary-strong transition-colors"
+          aria-label="Page {page}"
+        >
+          {page}
+        </a>
+      ))}
+    </nav>
+  )}
+</div>

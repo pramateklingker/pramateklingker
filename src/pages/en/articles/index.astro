@@ -34,8 +34,8 @@ const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     {pageArticles.map((article) => (
       <ServiceCard
-        title={article.data.title}
-        description={article.data.intro}
+        title={String(article.data.title)}
+        description={String(article.data.intro)}
         href={`/en/articles/${article.data.slug}`}
         actionLabel="Read More"
       />
