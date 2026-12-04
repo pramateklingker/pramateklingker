@@ -55,6 +55,7 @@
  :root {
   color-scheme: light;
   --focus-on-inverse: #fff;
+  --color-focus-ring: var(--color-burgundy, #8E1523);
 
   /* Typography — system stack until a licensed brand font is approved. */
   --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
