@@ -8,11 +8,11 @@
 
 ## 1. Tujuan dan batas
 
-Article adalah jenis konten editorial mandiri, bukan varian panjang dari Service dan bukan tempat menggabungkan beberapa topik artikel. Implementasi pertama adalah satu artikel khusus AMDAL.
+Article adalah jenis konten editorial mandiri, bukan varian panjang dari Service dan bukan tempat menggabungkan beberapa topik artikel. Artikel yang sudah ditetapkan adalah AMDAL dan UKL-UPL; masing-masing merupakan halaman terpisah yang hanya membahas satu topik.
 
 Artikel menjawab kebutuhan informasi secara mendalam: konsep, dasar hukum, kriteria, proses, dokumen, pihak yang terlibat, kesalahan pemahaman, dan implikasi praktis. Halaman Service tetap berorientasi pada ruang lingkup bantuan Pramatek, kebutuhan calon klien, dan jalur konsultasi.
 
-Artikel AMDAL hanya membahas AMDAL. UKL-UPL, SPPL, DELH/DPLH, PERTEK, ANDALALIN, dan topik layanan lain hanya boleh disebut jika diperlukan untuk membedakan batas konsep atau memberi konteks, bukan dikembangkan menjadi artikel-artikel lain di halaman yang sama.
+Artikel AMDAL hanya membahas AMDAL. Artikel UKL-UPL hanya membahas UKL-UPL. Topik lain seperti SPPL, DELH/DPLH, PERTEK, dan ANDALALIN hanya boleh disebut seperlunya untuk menjelaskan batas konsep, bukan dibahas sebagai artikel-artikel lain di halaman yang sama.
 
 ## 2. Pemisahan tujuan halaman
 
@@ -41,7 +41,7 @@ Aturan:
 2. Service target harus memiliki locale yang sama dengan Article.
 3. Relasi divalidasi lintas dokumen; ID yang tidak ditemukan, ganda, atau berbeda locale menyebabkan validation error.
 4. Tidak menggunakan array `relatedServiceIds` pada Article.
-5. Artikel AMDAL saat ini menunjuk Service ID 100 (`konsultasi-perizinan-lingkungan`) untuk locale Indonesia.
+5. Artikel AMDAL dan artikel UKL-UPL ID masing-masing menunjuk Service ID 100 (`konsultasi-perizinan-lingkungan`). Setiap Article memiliki relasi sendiri; tidak ada relasi antarartikel.
 6. Bila artikel diterjemahkan, pasangan bahasa harus menunjuk service terjemahan yang sesuai locale masing-masing.
 
 Relasi ini adalah sumber tunggal untuk service context pada template Article. Jangan menulis nama layanan, slug, atau CTA layanan secara hard-coded pada route atau layout.
@@ -58,7 +58,7 @@ Template Article berbeda dari template Page dan Service. Struktur editorial yang
 7. Related-service panel yang diambil dari `relatedServiceId`.
 8. CTA kontekstual yang mengarah ke halaman Service terkait.
 
-Jangan menambahkan related-article grid atau daftar artikel lain pada implementasi awal. Satu artikel AMDAL tidak menjadi alasan membuat blog index, category archive, atau artikel tambahan.
+Jangan menambahkan related-article grid atau daftar artikel lain pada implementasi awal. Artikel AMDAL dan UKL-UPL tidak menjadi alasan membuat blog index, category archive, atau daftar artikel terkait.
 
 ## 5. Footer kontekstual
 

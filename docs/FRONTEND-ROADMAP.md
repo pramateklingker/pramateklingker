@@ -428,7 +428,7 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [ ] Mengaktifkan Article collection/schema dan validator relasi lintas dokumen.
 - [ ] Membangun route dan template Article editorial serta related-service panel.
 - [ ] Mengimplementasikan Footer kontekstual berbasis objek Service ter-resolve.
-- [ ] Menulis artikel AMDAL, memeriksa sumber regulasi, dan melakukan review pemilik konten.
+- [x] Menulis naskah editorial UKL-UPL di `docs/examples/ARTICLE-UKL-UPL.md`, terhubung ke Service ID 100; belum dipublikasikan karena runtime Article belum aktif.\n- [ ] Menulis/memfinalisasi artikel AMDAL, memeriksa sumber regulasi kedua artikel, dan melakukan review pemilik konten.
 - [ ] Menjalankan test, validate, check, build, dan route smoke setelah implementasi.
 
 Dokumen acuan:
@@ -835,3 +835,23 @@ Halaman ID/EN memanfaatkan template Service yang sudah tersedia di `src/pages/se
 
 
 | 2026-12-04 | Tahap 5/8 — English service content | `66a2bfd79ad0bf124650eff7663552139ce12a04` | Mengisi halaman EN dengan terjemahan lengkap dan terminologi AMDAL/UKL-UPL/SPPL, DELH/DPLH, PERTEK, RINTEK, ANDALALIN, SLO; mempertahankan relasi terjemahan/CTA dan menghapus placeholder image | Commit langsung ke `main`; CI untuk commit ini menunggu |
+
+
+---
+
+## Addendum — Integrasi color-expert (4 Desember 2026)
+
+Pekerjaan ini memperkuat metode pada sistem desain warna yang sudah disetujui, bukan membuka ulang keputusan palet. Rujukan kanonis tetap [docs/design/COLOR-SYSTEM.md](design/COLOR-SYSTEM.md); aturan integrasi dan tahapan penerapan ada di [docs/design/COLOR-EXPERT-INTEGRATION.md](design/COLOR-EXPERT-INTEGRATION.md).
+
+- [x] Memeriksa sumber upstream, struktur skill, cara instalasi, lisensi, dan third-party notices.
+- [x] Memasang `meodai/skill.color-expert` sebagai Git submodule di `.agents/skills/color-expert`.
+- [x] Mem-pin upstream pada `5bf7c7704d56bccc6aeea38c36bcf449abe56a6c` agar versi skill deterministik.
+- [x] Menambahkan panduan integrasi, checkout, atribusi, batas penggunaan, dan rencana penerapan.
+- [x] Menetapkan bahwa palet Teal–Burgundy–Warm Cream dan HEX kanonis tetap mengikuti COLOR-SYSTEM.md.
+- [ ] Menjalankan audit warna aktual pada CSS, komponen, dan state UI.
+- [ ] Menyusun ramp perseptual serta semantic-token mapping sebagai usulan untuk ditinjau.
+- [ ] Mengukur pasangan kontras aktual dan mendokumentasikan gap aksesibilitas.
+- [ ] Menerapkan pemetaan token ke komponen setelah hasil audit disetujui.
+- [ ] Menambahkan validasi otomatis dan melakukan QA visual lintas viewport.
+
+**Batas bukti:** pemasangan submodule dan dokumentasi telah di-commit. Belum ada klaim bahwa warna situs telah diaudit, ramp baru diterapkan, atau WCAG/APCA telah lulus. Pemeriksaan build/test aplikasi tidak dijalankan karena perubahan tahap ini hanya berupa metadata submodule dan dokumentasi.
