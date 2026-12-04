@@ -1,7 +1,7 @@
 ---
 import { marked } from 'marked';
 import { blockSchema } from '../../lib/blocks/registry';
-import { buildBlockJsonLd } from '../../lib/schema/jsonld';
+import { buildBlockJsonLd, type BlockJsonLdInput } from '../../lib/schema/jsonld';
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import ServiceCard from '../ui/ServiceCard.astro';
@@ -37,7 +37,7 @@ function renderMarkdown(content: string): string {
   return marked.parse(content, { async: false }) as string;
 }
 
-function renderBlockJsonLd(block: Record<string, any>): string | undefined {
+function renderBlockJsonLd(block: BlockJsonLdInput): string | undefined {
   const jsonLd = buildBlockJsonLd(block, pageUrl);
   return jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : undefined;
 }
