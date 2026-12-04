@@ -11,7 +11,7 @@ import {
 } from './common';
 
 export type ContentKind = 'homepage' | 'menu' | 'page' | 'service' | 'article' | 'category';
-export type ActiveContentKind = 'homepage' | 'menu' | 'page' | 'service';
+export type ActiveContentKind = ContentKind extends 'category' ? never : Exclude<ContentKind, 'category'>;
 
 const baseIdentity = {
   id: positiveIntSchema,
@@ -26,6 +26,7 @@ const pageSchemaObject = z.object({
   type: z.enum(['WebPage', 'AboutPage', 'ContactPage', 'CollectionPage']),
 }).strict();
 const serviceSchemaObject = z.object({ type: z.literal('Service') }).strict();
+const articleSchemaObject = z.object({ type: z.literal('Article') }).strict();
 
 export const homepageSchema = z.object({
   ...baseIdentity,
@@ -84,14 +85,14 @@ export const articleSchema = z.object({
   title: z.string().min(1),
   description: z.string().min(1),
   intro: z.string().min(1),
-  schema: z.object({ type: z.string().min(1) }).passthrough(),
+  schema: articleSchemaObject,
   seo: seoSchema,
-  featuredImage: imageSchema,
+  featuredImage: imageSchema.optional(),
   publishedDate: isoDateTimeSchema,
   updatedDate: isoDateTimeSchema,
   blocks: blocksRequired,
   locale: localeSchema,
-  categoryIds: z.array(positiveIntSchema).min(1),
+  categoryIds: z.array(positiveIntSchema).optional(),
   translationArticleId: positiveIntSchema.optional(),
   relatedArticleIds: z.array(positiveIntSchema).optional(),
   relatedServiceId: positiveIntSchema.optional(),
@@ -114,6 +115,7 @@ export const contentSchemas: Record<ActiveContentKind, z.ZodTypeAny> = {
   menu: menuSchema,
   page: pageSchema,
   service: serviceSchema,
+  article: articleSchema,
 };
 
 export function parseContent(kind: ActiveContentKind, data: unknown) {
