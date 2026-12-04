@@ -7,6 +7,7 @@ import CtaBlock from './CtaBlock.astro';
 import RichTextBlock from './RichTextBlock.astro';
 import ContactPanelBlock from './ContactPanelBlock.astro';
 import ContentSectionBlock from './ContentSectionBlock.astro';
+import CaseStudyGridBlock from './CaseStudyGridBlock.astro';
 import FaqBlock from './FaqBlock.astro';
 import HowtoBlock from './HowtoBlock.astro';
 import HeadingBlock from './HeadingBlock.astro';
@@ -29,6 +30,7 @@ function renderBlockJsonLd(block:BlockJsonLdInput):string|undefined{
   {block.component === 'rich-text' && <RichTextBlock block={block}/>}
   {block.component === 'contact-panel' && <ContactPanelBlock block={block}/>}
   {block.component === 'content-section' && <ContentSectionBlock block={block}/>}
+  {block.component === 'case-study-grid' && <CaseStudyGridBlock block={block}/>}
   {block.component === 'faq' && <FaqBlock block={block}/>}
   {block.component === 'howto' && <HowtoBlock block={block}/>}
   {block.component === 'heading' && <HeadingBlock block={block}/>}
