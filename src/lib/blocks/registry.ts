@@ -149,7 +149,7 @@ export const blockRegistry: Record<BlockName, {
   hero: { schema: heroSchema, allowedSchemaTypes: [], renderer: 'HeroBlock' },
   'service-list': { schema: serviceListSchema, allowedSchemaTypes: [], renderer: 'ServiceListBlock' },
   cta: { schema: ctaSchema, allowedSchemaTypes: [], renderer: 'CtaBlock' },
-  'rich-text': { schema: richTextSchema, allowedSchemaTypes: [], renderer: 'RichTextBlock' },
+  'rich-text': { schema: richTextSchema, allowedSchemaTypes: ['WebPageElement'], renderer: 'RichTextBlock' },
   'contact-panel': { schema: contactPanelSchema, allowedSchemaTypes: [], renderer: 'ContactPanelBlock' },
   'content-section': { schema: contentSectionSchema, allowedSchemaTypes: [], renderer: 'ContentSectionBlock' },
   faq: { schema: faqSchema, allowedSchemaTypes: [], renderer: 'FaqBlock' },

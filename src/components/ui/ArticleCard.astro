@@ -1,0 +1,34 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  date?: string;
+  image?: { src: string; alt: string };
+  actionLabel: string;
+}
+const { title, description, href, date, image, actionLabel } = Astro.props as Props;
+---
+<article class="article-card">
+  {image && <a class="article-card__image" href={href} tabindex="-1" aria-hidden="true"><img src={image.src} alt={image.alt} loading="lazy" /></a>}
+  <div class="article-card__body">
+    {date && <time class="article-card__date" datetime={date}>{new Date(date).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}</time>}
+    <h2><a href={href}>{title}</a></h2>
+    <p>{description}</p>
+    <a class="article-card__link" href={href}>{actionLabel} <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<style>
+.article-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid var(--color-border-default);border-radius:1rem 1rem 1rem .25rem;background:var(--color-bg-surface);box-shadow:0 1rem 2.5rem color-mix(in srgb,var(--color-deep-charcoal) 6%,transparent);transition:transform .2s ease,box-shadow .2s ease}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 1.4rem 3rem color-mix(in srgb,var(--color-deep-charcoal) 11%,transparent)}
+.article-card__image{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--color-warm-cream)}
+.article-card__image img{width:100%;height:100%;object-fit:cover}
+.article-card__body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:1.5rem}
+.article-card__date{margin-bottom:.7rem;color:var(--color-brand-character);font-size:.78rem;font-weight:700}
+.article-card h2{margin:0;color:var(--color-text-primary);font-size:1.25rem;line-height:1.3}
+.article-card h2 a{color:inherit;text-decoration:none}
+.article-card p{margin:.8rem 0 1.4rem;color:var(--color-text-secondary);line-height:1.7}
+.article-card__link{margin-top:auto;color:var(--color-brand-primary-strong);font-weight:800;text-decoration:none}
+.article-card__link:hover{text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.article-card{transition:none}.article-card:hover{transform:none}}
+</style>
