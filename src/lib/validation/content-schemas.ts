@@ -11,7 +11,7 @@ import {
 } from './common';
 
 export type ContentKind = 'homepage' | 'menu' | 'page' | 'service' | 'article' | 'category';
-export type ActiveContentKind = ContentKind extends 'category' ? never : Exclude<ContentKind, 'category'>;
+export type ActiveContentKind = Exclude<ContentKind, 'category'>;
 
 const baseIdentity = {
   id: positiveIntSchema,
