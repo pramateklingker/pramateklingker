@@ -895,3 +895,20 @@ Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
 
 **Batas bukti:** tahap 4/6 selesai pada tingkat perhitungan dan inspeksi source statis. Rendered/browser QA, automated accessibility tooling, dan manual review belum dilakukan; tidak ada klaim sign-off WCAG.
 
+
+
+## Addendum — Pemetaan semantic tokens ke komponen (Tahap 5/6 color-expert, 4 Desember 2026)
+
+- [x] Memetakan SiteLayout, header, MenuItem, footer, breadcrumb, dan skip link.
+- [x] Memetakan seluruh block aktif: hero, service-list/ServiceCard, CTA/ButtonLink, rich-text, contact-panel.
+- [x] Memetakan Page/Service templates, SectionHeading, dan Container.
+- [x] Menambah semantic aliases untuk inverse surface, action primary/secondary, warm accent, inverse muted text.
+- [x] Mengganti reference palette usages pada component selectors; HEX kanonis tetap.
+- [x] Menghapus utility Tailwind `text-slate-400` dari footer.
+- [x] Mengganti shadow RGB literals dengan `color-mix()` berbasis semantic token.
+- [x] Menambah source regression test dan [peta komponen](design/COLOR-COMPONENT-TOKEN-MAP.md).
+- [ ] Jalankan test, Astro check, content validation, production build pada CI.
+- [ ] Browser QA desktop/tablet/mobile, hover/focus, focus ring, dan footer muted text.
+- [ ] Uji pressed/disabled/invalid/loading bila komponen terkait tersedia, forced-colors, prefers-contrast.
+
+**Batas bukti:** source mapping selesai, tetapi test/build belum dijalankan pada sesi ini dan browser QA belum tersedia. Ramp OKLCH tetap proposal. Tahap 5/6 selesai hanya pada tingkat pemetaan source, bukan sign-off visual atau aksesibilitas.

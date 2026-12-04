@@ -6,13 +6,15 @@ const globalStyles = readFileSync(new URL('../src/styles/global.css', import.met
 const homepage = readFileSync(new URL('../src/pages/index.astro', import.meta.url), 'utf8');
 const siteLayout = readFileSync(new URL('../src/layouts/SiteLayout.astro', import.meta.url), 'utf8');
 const siteHeader = readFileSync(new URL('../src/components/navigation/SiteHeader.astro', import.meta.url), 'utf8');
+const breadcrumb = readFileSync(new URL('../src/components/navigation/Breadcrumb.astro', import.meta.url), 'utf8');
+const menuItem = readFileSync(new URL('../src/components/navigation/MenuItem.astro', import.meta.url), 'utf8');
 const siteFooter = readFileSync(new URL('../src/components/navigation/SiteFooter.astro', import.meta.url), 'utf8');
 const blockRenderer = readFileSync(new URL('../src/components/blocks/BlockRenderer.astro', import.meta.url), 'utf8');
 const serviceCard = readFileSync(new URL('../src/components/ui/ServiceCard.astro', import.meta.url), 'utf8');
 const buttonLink = readFileSync(new URL('../src/components/ui/ButtonLink.astro', import.meta.url), 'utf8');
 const sectionHeading = readFileSync(new URL('../src/components/ui/SectionHeading.astro', import.meta.url), 'utf8');
 const container = readFileSync(new URL('../src/components/ui/Container.astro', import.meta.url), 'utf8');
-const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer, serviceCard, buttonLink, sectionHeading, container].join('\n');
+const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer, serviceCard, buttonLink, sectionHeading, container, breadcrumb, menuItem].join('\n');
 
 const canonicalColors = [
   '#FFEFD2',
@@ -89,4 +91,13 @@ test('homepage uses shared presentation components and no inline color styles', 
 test('global styles include mobile and reduced-motion adaptations', () => {
   assert.ok(globalStyles.includes('@media (max-width: 42rem)'));
   assert.ok(globalStyles.includes('@media (prefers-reduced-motion: reduce)'));
+});
+
+
+test('component styles consume semantic color tokens instead of palette references', () => {
+  const componentStyles = globalStyles.slice(globalStyles.indexOf('/* Homepage prototype */'));
+  assert.doesNotMatch(componentStyles, /var\(--color-(?:warm-cream|deep-charcoal|pure-white|soft-border|teal|burgundy|terracotta|deep-sage|sand-orange|soft-rose|soft-coral|pastel-yellow|warm-sand)\)/);
+  for (const token of ['--color-bg-inverse','--color-accent-warm','--color-action-primary-bg','--color-action-primary-text','--color-action-secondary-bg','--color-action-secondary-text','--color-text-inverse-muted']) assert.ok(globalStyles.includes(token + ':'), 'missing semantic token ' + token);
+  assert.ok(siteFooter.includes('site-footer__context'));
+  assert.doesNotMatch(siteFooter, /text-slate-400/);
 });
