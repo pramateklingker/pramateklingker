@@ -23,7 +23,7 @@ export interface ValidationResult {
   issues: ValidationIssue[];
 }
 
-const KINDS: ActiveContentKind[] = ['homepage', 'menu', 'page', 'service'];
+const KINDS: ActiveContentKind[] = ['homepage', 'menu', 'page', 'service', 'article'];
 
 export async function validateContent(
   rootDir: string,

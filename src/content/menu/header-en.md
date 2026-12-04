@@ -13,8 +13,10 @@ items:
   - label: Certificate
     pageId: 23
   - label: Services
-    pageId: 2
+    url: /en/service/
     children:
+      - label: All Services
+        url: /en/service/
       - label: Environmental Consulting Licensing
         pageId: 101
       - label: Environmental Laboratory
@@ -23,14 +25,16 @@ items:
         pageId: 105
       - label: Occupational Health Safety OHS Workplace Environmental Testing
         pageId: 107
-      - label: Biomitoring
+      - label: Biomonitoring
         pageId: 109
       - label: Greenship Building Assessment
         pageId: 111
       - label: RoHS & SoC Testing
         pageId: 113
+  - label: Articles
+    url: /en/article/
   - label: Contact
     pageId: 25
-updatedDate: 2026-12-03T00:00:00Z
+updatedDate: 2026-12-04T00:00:00Z
 locale: en
 ---

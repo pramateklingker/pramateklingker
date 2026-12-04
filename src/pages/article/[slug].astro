@@ -1,0 +1,21 @@
+---
+import { getPublishedArticles, getPages, getServices, getMenu } from '../../lib/content/load';
+import BlockRenderer from '../../components/blocks/BlockRenderer.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Breadcrumb from '../../components/navigation/Breadcrumb.astro';
+import { siteConfig } from '../../config/site';
+export async function getStaticPaths(){const articles=await getPublishedArticles('id');return articles.map(article=>({params:{slug:String(article.data.slug)},props:{article}}));}
+const {article}=Astro.props;
+const locale='id' as const;
+const [pages,services,headerMenu,footerMenu]=await Promise.all([getPages(locale),getServices(locale),getMenu(locale,'header'),getMenu(locale,'footer')]);
+const headerItems=(headerMenu?.data.items as Array<any>)??[];
+const footerItems=(footerMenu?.data.items as Array<any>)??[];
+const articleSeo=article.data.seo as Record<string,unknown>|undefined;
+const title=String(articleSeo?.title??article.data.title??siteConfig.name);
+const description=String(articleSeo?.description??article.data.description??'');
+---
+<SiteLayout title={title} description={description} locale={locale} headerItems={headerItems} footerItems={footerItems} pages={pages} services={services} homepages={[]}>
+  <Breadcrumb locale={locale} items={[{label:'Beranda',href:'/'},{label:'Artikel',href:'/article/'},{label:String(article.data.title)}]} />
+  <article class="article-detail"><header><p>Wawasan Pramatek</p><h1>{article.data.title}</h1><p>{article.data.intro}</p></header><BlockRenderer blocks={article.data.blocks as unknown[]} services={services} pages={pages} locale={locale}/></article>
+</SiteLayout>
+<style>.article-detail{width:min(100% - 2rem,76rem);margin:0 auto;padding:2rem 0 6rem}.article-detail>header{max-width:54rem;margin:0 auto 3rem}.article-detail>header>p:first-child{color:var(--color-brand-character);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.article-detail h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.05;letter-spacing:-.05em}.article-detail>header>p:last-child{font-size:1.15rem;line-height:1.7;color:var(--color-text-secondary)}</style>

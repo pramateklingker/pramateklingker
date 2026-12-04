@@ -1,0 +1,30 @@
+---
+import { getPublishedArticles, getPages, getServices, getMenu } from '../../../../lib/content/load';
+import ArticleCard from '../../../../components/ui/ArticleCard.astro';
+import SiteLayout from '../../../../layouts/SiteLayout.astro';
+const locale = 'en' as const;
+const pageSize = 9;
+export async function getStaticPaths() {
+  const pageSize = 9;
+  const articles = await getPublishedArticles('en');
+  const pageCount = Math.ceil(articles.length / pageSize);
+  return Array.from({length: Math.max(0,pageCount-1)},(_,index)=>({params:{page:String(index+2)}}));
+}
+const currentPage = Number(Astro.params.page);
+const [allArticles,pages,services,headerMenu,footerMenu] = await Promise.all([getPublishedArticles(locale),getPages(locale),getServices(locale),getMenu(locale,'header'),getMenu(locale,'footer')]);
+const articles=[...allArticles].sort((a,b)=>String(b.data.publishedDate??'').localeCompare(String(a.data.publishedDate??'')));
+const pageCount=Math.ceil(articles.length/pageSize);
+const pageArticles=articles.slice((currentPage-1)*pageSize,currentPage*pageSize);
+const headerItems=(headerMenu?.data.items as Array<any>)??[];
+const footerItems=(footerMenu?.data.items as Array<any>)??[];
+---
+<SiteLayout title={`Articles — Page ${currentPage}`} description="Pramatek article collection." locale={locale} headerItems={headerItems} footerItems={footerItems} pages={pages} services={services} homepages={[]}>
+  <section class="article-collection">
+    <header class="article-collection__header"><p class="article-collection__eyebrow">Pramatek Insights</p><h1>Articles & Knowledge</h1><p>Information, guides, and insights on environmental management, laboratories, and business compliance.</p></header>
+    <div class="article-collection__grid">{pageArticles.map((article)=><ArticleCard title={String(article.data.title)} description={String(article.data.intro)} href={`/en/articles/${article.data.slug}/`} date={String(article.data.publishedDate??'')} image={article.data.featuredImage as any} actionLabel="Read Article" />)}</div>
+    <nav class="article-pagination" aria-label="Pagination">{Array.from({length:pageCount},(_,i)=>i+1).map((page)=><a href={page===1?'/en/articles/':`/en/articles/page/${page}/`} aria-current={page===currentPage?'page':undefined}>{page}</a>)}</nav>
+  </section>
+</SiteLayout>
+<style>
+.article-collection{width:min(100% - 2rem,76rem);margin:0 auto;padding:clamp(3rem,7vw,6rem) 0 7rem}.article-collection__header{max-width:54rem;margin:0 auto 3rem;text-align:center}.article-collection__eyebrow{color:var(--color-brand-character);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.article-collection__header h1{margin:.8rem 0 1rem;color:var(--color-text-primary);font-size:clamp(2.3rem,5vw,4.2rem);line-height:1.05;letter-spacing:-.05em}.article-collection__header>p:last-child{max-width:42rem;margin:0 auto;color:var(--color-text-secondary);font-size:1.1rem;line-height:1.7}.article-collection__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1.5rem}.article-pagination{display:flex;justify-content:center;gap:.6rem;margin-top:3rem}.article-pagination a{display:grid;min-width:2.75rem;min-height:2.75rem;place-items:center;border:1px solid var(--color-border-default);border-radius:.6rem;color:var(--color-text-primary);font-weight:700;text-decoration:none}.article-pagination a[aria-current=page],.article-pagination a:hover{border-color:var(--color-brand-primary-strong);background:var(--color-brand-primary-strong);color:white}
+</style>

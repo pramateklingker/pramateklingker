@@ -19,4 +19,8 @@ export const collections = {
     loader: glob({ pattern: '**/*.md', base: 'src/content/service' }),
     schema: contentSchemas.service,
   }),
+  article: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: 'src/content/article' }),
+    schema: contentSchemas.article,
+  }),
 };
