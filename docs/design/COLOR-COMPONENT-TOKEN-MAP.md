@@ -30,6 +30,7 @@ Canonical palette → Semantic tokens → Component styles → Astro components/
 | `--color-accent-warm` | Sand Orange | Aksen hero |
 | `--color-action-primary-bg/text` | Deep Sage / Pure White | Tombol primary |
 | `--color-action-secondary-bg/text` | Teal / Deep Charcoal | Tombol secondary |
+| `--color-action-on-inverse-bg/text` | Pastel Yellow / Deep Charcoal | Tombol primary di atas CTA Deep Sage |
 | `--color-border-default` | Soft Border | Border/divider |
 | `--color-focus-ring` | Burgundy | Focus indicator |
 | `--color-selection-bg/text` | Pastel Yellow / Deep Charcoal | Text selection |
@@ -62,7 +63,7 @@ Shadow card/media memakai `color-mix()` dari `--color-text-primary`, bukan liter
 ## Perubahan source
 
 1. Semantic aliases baru: inverse surface, warm accent, primary/secondary actions, inverse muted text.
-2. Button primary/secondary dipetakan ke pasangan kontras yang ditetapkan COLOR-SYSTEM.md.
+2. Button primary/secondary dipetakan ke pasangan kontras yang ditetapkan COLOR-SYSTEM.md; tombol primary di CTA gelap memakai Pastel Yellow agar tidak menyatu dengan background Deep Sage.
 3. Reference palette usages pada component selectors diganti dengan semantic aliases.
 4. Shadow RGB literal diganti `color-mix()` berbasis semantic text token.
 5. Utility `text-slate-400` di footer dihapus.

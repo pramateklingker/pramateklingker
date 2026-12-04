@@ -39,6 +39,8 @@
   --color-action-primary-text: var(--color-pure-white);
   --color-action-secondary-bg: var(--color-teal);
   --color-action-secondary-text: var(--color-deep-charcoal);
+  --color-action-on-inverse-bg: var(--color-pastel-yellow);
+  --color-action-on-inverse-text: var(--color-deep-charcoal);
   --color-text-inverse-muted: color-mix(in srgb, var(--color-pure-white) 86%, var(--color-deep-charcoal));
   --color-border-default: var(--color-soft-border);
   --color-focus-ring: var(--color-burgundy);
@@ -686,6 +688,15 @@ a:hover {
 .button-link:focus-visible {
   outline-color: var(--color-focus-ring);
   outline-offset: 3px;
+}
+
+.cta-section .button-link--primary {
+  background: var(--color-action-on-inverse-bg);
+  color: var(--color-action-on-inverse-text);
+}
+
+.cta-section .button-link--primary:hover {
+  background: var(--color-bg-surface-muted);
 }
 
 .cta-section .button-link:focus-visible {
