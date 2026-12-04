@@ -215,3 +215,13 @@ test('feature-list uses a centered intro and responsive three-column icon-led la
   assert.match(globalStyles, /@media \(max-width: 42rem\)[\s\S]*?\.content-section--feature-list \.content-items--feature\s*\{[\s\S]*?minmax\(0, 1fr\)/);
   assert.match(globalStyles, /\.content-section--feature-list \.content-item__number svg\s*\{[\s\S]*?stroke:\s*currentColor/);
 });
+
+
+test('timeline alternates milestones on desktop and stacks to one rail on mobile', () => {
+  assert.match(globalStyles, /\.timeline-track::before[\s\S]*?left:\s*50%/);
+  assert.match(globalStyles, /\.timeline-item:nth-child\(odd\)[\s\S]*?text-align:\s*right/);
+  assert.match(globalStyles, /\.timeline-item:nth-child\(even\)[\s\S]*?transform:\s*translateY/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.timeline-list\s*\{[\s\S]*?grid-template-columns:\s*minmax\(0, 1fr\)/);
+  assert.match(globalStyles, /\.timeline-item--highlight \.timeline-item__marker[\s\S]*?var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /prefers-reduced-motion:\s*reduce[\s\S]*?\.timeline-item/);
+});
