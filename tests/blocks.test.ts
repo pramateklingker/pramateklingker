@@ -75,5 +75,5 @@ test('homepage hero does not present a placeholder logo as final media', () => {
   assert.doesNotMatch(homepageId, /placeholder-logo\.svg/);
   assert.doesNotMatch(homepageEn, /placeholder-logo\.svg/);
   assert.ok(blockRenderer.includes('hero__visual-panel'), 'hero decorative composition must exist');
-  assert.ok(globalStyles.includes('color-mix(in srgb, var(--color-teal)'), 'hero accents must derive from canonical palette tokens');
+  assert.ok(globalStyles.includes('color-mix(in srgb, var(--color-brand-primary)'), 'hero accents must derive from semantic brand tokens');
 });
