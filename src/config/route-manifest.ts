@@ -25,6 +25,8 @@ export const BASELINE_ROUTES = [
   '/en/services/greenship-building-assessment',
   '/services/rohs-soc-test',
   '/en/services/rohs-soc-testing',
+  '/articles',
+  '/en/articles',
 ] as const;
 
 /** Slugs that a `page` document must never take because they shadow static routes. */

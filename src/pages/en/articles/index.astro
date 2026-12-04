@@ -1,0 +1,59 @@
+---
+import { getPublishedArticles, getPages, getMenu, getServices } from '../../../lib/content/load';
+import ServiceCard from '../../../components/ui/ServiceCard.astro';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+
+const locale = 'en' as const;
+const [articles, pages, services, headerMenu, footerMenu] = await Promise.all([
+  getPublishedArticles(locale),
+  getPages(locale),
+  getServices(locale),
+  getMenu(locale, 'header'),
+  getMenu(locale, 'footer'),
+]);
+
+const pageSize = 9;
+const pageCount = Math.max(1, Math.ceil(articles.length / pageSize));
+const pageArticles = articles.slice(0, pageSize);
+const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
+const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
+---
+<SiteLayout
+  title="Articles"
+  description="Latest articles"
+  locale={locale}
+  headerItems={headerItems}
+  footerItems={footerItems}
+  pages={pages}
+  services={services}
+  homepages={[]}
+>
+<div class="mx-auto max-w-2xl py-12">
+  <h1 class="text-3xl font-bold text-center mb-8">Latest Articles</h1>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {pageArticles.map((article) => (
+      <ServiceCard
+        title={article.data.title}
+        description={article.data.intro}
+        href={`/en/articles/${article.data.slug}`}
+        actionLabel="Read More"
+      />
+    ))}
+  </div>
+  
+  {pageCount > 1 && (
+    <nav class="mt-8 flex justify-center">
+      {Array.from({ length: pageCount }, (_, i) => i + 1).map((page) => (
+        <a
+          href={`/en/articles?page=${page}`}
+          class="mx-2 py-2 px-4 rounded bg-brand-primary text-white font-semibold hover:bg-brand-primary-strong transition-colors"
+          aria-label={`Page ${page}`}
+        >
+          {page}
+        </a>
+      ))}
+    </nav>
+  )}
+</div>
+</SiteLayout>
