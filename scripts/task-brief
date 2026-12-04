@@ -1,0 +1,6 @@
+#!/bin/bash
+PLAN_FILE=$1
+TASK_NUM=$2
+# Simple parser to extract the task section.
+sed -n "/^## Task $TASK_NUM —/,/^---/p" "$PLAN_FILE" | sed '$d' > "docs/superpowers/plans/task-$TASK_NUM-brief.md"
+echo "docs/superpowers/plans/task-$TASK_NUM-brief.md"

@@ -115,3 +115,25 @@ test('menu item nested deeper than three levels throws', () => {
 test('ISO timestamp without Z throws', () => {
   assert.throws(() => articleSchema.parse({ ...validArticle, updatedDate: '2026-12-03T00:00:00' }));
 });
+
+test('service accepts the structured editorial blocks', () => {
+  const base = {
+    id: 100,
+    slug: 'contoh-layanan',
+    title: 'Contoh Layanan',
+    description: 'Ringkasan.',
+    intro: 'Pengantar.',
+    schema: { type: 'Service' },
+    seo: { title: 'Contoh Layanan', description: 'Ringkasan.' },
+    updatedDate: '2026-12-04T00:00:00Z',
+    locale: 'id',
+  };
+  assert.doesNotThrow(() => serviceSchema.parse({
+    ...base,
+    blocks: [
+      { id: 1, component: 'content-section', title: 'Topik', items: [{ title: 'Satu' }, { title: 'Dua' }] },
+      { id: 2, component: 'howto', title: 'Proses', steps: [{ title: 'Satu' }, { title: 'Dua' }] },
+      { id: 3, component: 'faq', items: [{ question: 'Q?', answer: 'A.' }] },
+    ],
+  }));
+});

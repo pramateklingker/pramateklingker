@@ -199,7 +199,7 @@ Nama surface menggambarkan peran, bukan warna mentah. Ini menghindari nama seper
 |---|---|---|---|---|
 | `canvas` | Latar hangat utama | `--color-bg-canvas` | `--color-text-primary` | `--color-brand-character` |
 | `surface` | Kartu/panel bersih | `--color-bg-surface` | `--color-text-primary` | `--color-brand-character` |
-| `soft` | Aksen lembut | `color-mix(in srgb, var(--color-brand-primary) 14%, var(--color-bg-surface))` | `--color-text-primary` | `--color-brand-primary-strong` |
+| `soft` | Aksen lembut | `color-mix(in srgb, var(--color-brand-primary) 14%, var(--color-bg-surface))` | `--color-text-primary` | `--color-brand-character` |
 | `brand` | Band brand | `--color-brand-primary` | `--color-text-primary` | `--color-text-primary` |
 | `deep` | Band kontras | `--color-brand-primary-strong` | `--color-text-inverse` | `--color-text-inverse` |
 | `accent` | Aksen hangat | `color-mix(in srgb, var(--color-soft-coral) 22%, var(--color-bg-surface))` | `--color-text-primary` | `--color-brand-character` |
