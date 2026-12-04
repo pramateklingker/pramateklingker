@@ -4,7 +4,7 @@ const baseURL = 'http://127.0.0.1:4321';
 const routes = ['/', '/en', '/services/konsultasi-perizinan-lingkungan', '/en/services/environmental-consulting-licensing'];
 
 async function tabUntilFocused(page, selector, maxTabs = 40) {
-  const target = page.locator(selector);
+  const target = page.locator(selector).first();
   for (let index = 0; index < maxTabs; index += 1) {
     await page.keyboard.press('Tab');
     if (await target.evaluate((element) => element === document.activeElement)) return;
