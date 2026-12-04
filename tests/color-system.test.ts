@@ -17,33 +17,36 @@ const container = readFileSync(new URL('../src/components/ui/Container.astro', i
 const renderedShell = [homepage, siteLayout, siteHeader, siteFooter, blockRenderer, serviceCard, buttonLink, sectionHeading, container, breadcrumb, menuItem].join('\n');
 
 const themeBlock = globalStyles.match(/@theme\s*\{([\s\S]*?)\n\}/)?.[1] ?? '';
-const themeTokens = new Map(
-  [...themeBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]),
-);
-
-function resolveThemeColor(token, seen = new Set()) {
-  assert.ok(themeTokens.has(token), `missing color token ${token}`);
-  assert.ok(!seen.has(token), `circular color token reference at ${token}`);
-  seen.add(token);
-  const value = themeTokens.get(token);
-  const reference = /^var\((--[\w-]+)\)$/.exec(value);
-  return reference ? resolveThemeColor(reference[1], seen) : value;
+const themeTokens = new Map<string, string>();
+for (const match of themeBlock.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
+  const name = match[1];
+  const value = match[2];
+  if (name && value) themeTokens.set(name, value.trim());
 }
 
-function relativeLuminance(hex) {
+function resolveThemeColor(token: string, seen: Set<string> = new Set()): string {
+  const value = themeTokens.get(token);
+  if (value === undefined) throw new Error(`missing color token ${token}`);
+  if (seen.has(token)) throw new Error(`circular color token reference at ${token}`);
+  seen.add(token);
+  const reference = /^var\((--[\w-]+)\)$/.exec(value);
+  return reference?.[1] ? resolveThemeColor(reference[1], seen) : value;
+}
+
+function relativeLuminance(hex: string): number {
   assert.match(hex, /^#[\da-f]{6}$/i, `expected resolved sRGB HEX, received ${hex}`);
-  const channels = [1, 3, 5].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16) / 255);
-  const linear = channels.map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  const channels = [1, 3, 5].map((offset) => Number.parseInt(hex.slice(offset, offset + 2), 16) / 255) as [number, number, number];
+  const linear = channels.map((channel) => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4) as [number, number, number];
   return (0.2126 * linear[0]) + (0.7152 * linear[1]) + (0.0722 * linear[2]);
 }
 
-function contrastRatio(foregroundToken, backgroundToken) {
+function contrastRatio(foregroundToken: string, backgroundToken: string): number {
   const foreground = relativeLuminance(resolveThemeColor(foregroundToken));
   const background = relativeLuminance(resolveThemeColor(backgroundToken));
-  const [lighter, darker] = [foreground, background].sort((a, b) => b - a);
+  const lighter = Math.max(foreground, background);
+  const darker = Math.min(foreground, background);
   return (lighter + 0.05) / (darker + 0.05);
 }
-
 const canonicalColors = [
   '#FFEFD2',
   '#263238',
@@ -133,7 +136,7 @@ test('component styles consume semantic color tokens instead of palette referenc
 });
 
 test('semantic text and action token pairs meet WCAG AA contrast thresholds', () => {
-  const pairs = [
+  const pairs: Array<[string, string, number]> = [
     ['--color-text-primary', '--color-bg-canvas', 4.5],
     ['--color-text-primary', '--color-bg-surface', 4.5],
     ['--color-text-link', '--color-bg-canvas', 4.5],
