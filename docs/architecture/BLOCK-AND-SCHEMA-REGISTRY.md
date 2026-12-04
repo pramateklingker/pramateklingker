@@ -43,7 +43,7 @@ The current runtime registry is `src/lib/blocks/registry.ts`. Only these identif
 | `hero` | PRD page-structure block | `id`, `title` | `description`, `image {src, alt}` | Hero branch in `BlockRenderer.astro` |
 | `service-list` | PRD catalog block; project adapter | `id`, `title`, `serviceIds[]` | none | ServiceList branch in `BlockRenderer.astro` |
 | `cta` | PRD catalog block | `id`, `title` | `description`, `action` | CTA branch in `BlockRenderer.astro` |
-| `rich-text` | Retained project extension for existing Page/Service content; not claimed as a PRD catalog identifier | `id`, `content` | none | RichText branch in `BlockRenderer.astro` |
+| `rich-text` | Retained project extension for existing Page/Service content; not claimed as a PRD catalog identifier | `id`, `content` | `schema: { type: WebPageElement }` | RichText branch in `BlockRenderer.astro` |
 | `contact-panel` | PRD catalog block | `id`, `title` | `channels[]` | ContactPanel branch in `BlockRenderer.astro` |
 
 ### 3.1 Explicit project adapter: service-list
@@ -69,7 +69,10 @@ Existing Page and Service documents use `rich-text`. It is retained temporarily 
 - The renderer parses each block against the same registry before rendering.
 - The renderer has an explicit branch for every registered identifier; no generic silent fallback exists.
 - Block order is the original frontmatter array order.
-- Active blocks currently allow no block-level Schema.org declaration. This is intentional: none of the five active block contracts has an approved block schema mapping. A future FAQ/HowTo/ItemList block must be registered with an approved type, exact source mapping, visible-content parity, and tests before `schema` can be enabled.
+- Block-level Schema.org is opt-in and registry-controlled; it is separate from the owning page's `schema.type`.
+- The current approved mapping is `rich-text` → `WebPageElement`, with visible block content mapped to `text`, a stable `@id` derived from the canonical page URL and block ID, and `isPartOf` pointing to the page URL.
+- `hero`, `service-list`, `cta`, and `contact-panel` currently have no block-level Schema.org mapping. Unsupported declarations fail Zod validation.
+- Do not assign generic `Thing` to decorative or structural blocks. Add future FAQ/HowTo/ItemList mappings only with a matching content contract, visible-content parity, and tests.
 
 ## 4. Cross-reference rules
 
@@ -83,6 +86,7 @@ The content validator additionally verifies:
 | Concern | File |
 |---|---|
 | Block identifier, strict props schemas, renderer mapping, allowed block schema types | `src/lib/blocks/registry.ts` |
+| Block-level JSON-LD generation | `src/lib/schema/jsonld.ts` |
 | Active document schemas and page-level Schema.org type constraints | `src/lib/validation/content-schemas.ts` |
 | Cross-document reference checks | `src/lib/validation/validate.ts` |
 | Shared page shell | `src/layouts/SiteLayout.astro` |
