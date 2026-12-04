@@ -140,3 +140,22 @@ Setiap penyerahan pekerjaan yang bermakna harus merangkum:
 | Berikutnya | Satu langkah lanjutan yang sesuai urutan fase |
 
 Jangan menyatakan pekerjaan Approved atau Ready hanya berdasarkan penilaian agen. Persetujuan pemilik proyek harus dinyatakan secara eksplisit.
+
+## 11. Kontrak granularitas block dan Schema.org untuk konten editorial
+
+Arahan pemilik proyek untuk pemodelan konten Service dan konten editorial terstruktur:
+
+1. **Satu heading = satu block.** Setiap heading H1–H6 harus direpresentasikan oleh tepat satu block `heading` tersendiri dengan `level` dan `text` eksplisit. Jangan menggabungkan heading ke dalam block paragraf, rich-text, content-section, FAQ, atau block lain.
+2. **Elemen editorial dipisah berdasarkan jenisnya.** Paragraf menjadi block paragraf tersendiri. Daftar direpresentasikan sebagai block daftar terstruktur dengan item eksplisit; jangan menyembunyikan Markdown di dalam scalar YAML. Urutan array `blocks` adalah urutan baca dan urutan render.
+3. **Tidak ada Markdown terselubung dalam field block terstruktur.** Dilarang memakai scalar seperti `content: |` yang isinya tetap Markdown (heading, paragraf, list, atau format Markdown lain) untuk menggantikan data block. Teks biasa pada field `text`, `title`, `description`, dan field teks lain harus berupa teks biasa, bukan dokumen Markdown mini.
+4. **Jangan menyamakan heading dengan entitas Schema.org.** Heading dirender sebagai elemen HTML semantik `h1`–`h6` sesuai level dan hierarki dokumen. Heading tidak otomatis memperoleh `schema.type`; jangan memberi tipe generik seperti `Thing` hanya untuk mengisi schema.
+5. **Schema.org block mengikuti kontrak PRD.** Field `schema` pada block tetap opsional dan hanya dipakai jika block merepresentasikan tipe Schema.org yang tepat, kontennya terlihat, dan seluruh field sumber tersedia. Contoh pemetaan yang dapat relevan: block daftar terstruktur → `ItemList`, FAQ → `FAQPage`, prosedur berurutan → `HowTo`. Paragraf dan heading biasa tidak otomatis menjadi node JSON-LD.
+6. **Schema utama dokumen tetap terpisah.** Halaman Service menggunakan schema utama `Service` sesuai kontrak dokumen. Schema pada block, bila relevan, menjadi bagian graph halaman yang sama; hindari node duplikat, konflik, dan properti yang tidak didukung konten terlihat.
+7. **Registry adalah kontrak yang dapat diuji.** Setiap block wajib mempunyai Zod schema strict, renderer, aturan aksesibilitas, serta deklarasi dukungan Schema.org (didukung dengan mapping eksplisit, tidak relevan/dilarang, atau opsional bersyarat). Nama block, props, dan tipe schema yang tidak terdaftar harus ditolak.
+8. **Perubahan ini adalah keputusan khusus proyek**, bukan perubahan terhadap standar universal PRD. Jika ada ketegangan, pertahankan aturan PRD bahwa Markdown adalah sumber konten, Schema.org block opsional, dan schema harus sesuai konten terlihat. Catat keputusan proyek dan dampaknya pada Content Model, Block Registry, Service Authoring Guide, renderer, validator, fixtures, serta tes sebelum migrasi konten.
+9. **Jangan klaim migrasi atau implementasi selesai hanya dari perubahan dokumentasi.** Migrasi seluruh dokumen Service ID–EN, renderer, validator, tes, dan build harus diverifikasi terpisah. Status PRD proyek tetap mengikuti status persetujuan pemilik proyek.
+
+Rujukan normatif yang wajib dibaca untuk pekerjaan ini:
+- PRD proyek: `docs/PRD.md` (saat dicatat, status Draft — belum disetujui).
+- Arsitektur Service proyek: `docs/architecture/SERVICE-BLOCK-DRIVEN-CONTENT-ARCHITECTURE.md`.
+- PRD universal: [Website Constitution](https://github.com/skyforgged/prd-situs-astro/blob/main/constitution/WEBSITE-CONSTITUTION.md), [Content Contract §9](https://github.com/skyforgged/prd-situs-astro/blob/main/content-contract/CONTENT-CONTRACT.md), [Frontmatter Templates](https://github.com/skyforgged/prd-situs-astro/blob/main/content-contract/FRONTMATTER-TEMPLATES.md), dan [Validator Milestone 4](https://github.com/skyforgged/prd-situs-astro/blob/main/VALIDATOR-MILESTONE-4.md).
