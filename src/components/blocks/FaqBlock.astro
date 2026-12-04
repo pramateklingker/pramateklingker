@@ -2,21 +2,18 @@
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import type { FaqBlockData } from '../../lib/blocks/registry';
-interface Props {
-  block: FaqBlockData;
-}
+interface Props { block: FaqBlockData; }
 const { block } = Astro.props;
+const surface = block.surface ?? 'canvas';
 ---
-<section class="block-section block-section--canvas faq" aria-labelledby={`faq-title-${block.id}`}>
+<section class:list={['block-section', `block-section--${surface}`, 'faq-block']} aria-labelledby={`faq-title-${block.id}`}>
   <Container width="reading">
-    {block.title && <SectionHeading id={`faq-title-${block.id}`} title={block.title} />}
-    <div class="faq-items">
-      {block.items.map((item: any) => (
-        <details>
-          <summary>{item.question}</summary>
-          <p>{item.answer}</p>
-        </details>
-      ))}
+    {block.title && <SectionHeading id={`faq-title-${block.id}`} title={block.title} description={block.description} align="left" />}
+    <div class="faq-list">
+      {block.items.map((item) => <details class="faq-item">
+        <summary><h3>{item.question}</h3><span class="faq-item__indicator" aria-hidden="true"></span></summary>
+        <div class="faq-item__answer"><p>{item.answer}</p></div>
+      </details>)}
     </div>
   </Container>
 </section>

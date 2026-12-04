@@ -1,0 +1,9 @@
+---
+import type { HeadingBlockData } from '../../lib/blocks/registry';
+interface Props { block: HeadingBlockData; }
+const { block } = Astro.props;
+const HeadingTag = `h${block.level}` as 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+---
+<section class="block-section block-section--canvas heading-block" aria-labelledby={`heading-${block.id}`}>
+  <div class="container container--reading"><HeadingTag id={`heading-${block.id}`}>{block.text}</HeadingTag></div>
+</section>

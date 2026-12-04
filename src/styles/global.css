@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 @theme {
   /* Foundation */
   --color-warm-cream: #FFEFD2;
@@ -28,8 +26,6 @@
   --color-bg-subtle: var(--color-soft-border);
   --color-surface-soft: color-mix(in srgb, var(--color-brand-primary) 14%, var(--color-bg-surface));
   --color-surface-accent: color-mix(in srgb, var(--color-soft-coral) 22%, var(--color-bg-surface));
-  --color-bg-canvas: var(--color-warm-cream);
-  --color-bg-surface: var(--color-pure-white);
   --color-text-primary: var(--color-deep-charcoal);
   --color-text-secondary: var(--color-deep-charcoal);
   --color-text-inverse: var(--color-pure-white);
@@ -56,8 +52,9 @@
   --color-status-danger: var(--color-burgundy);
 }
 
-:root {
+ :root {
   color-scheme: light;
+  --focus-on-inverse: #fff;
 
   /* Typography — system stack until a licensed brand font is approved. */
   --font-family-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -1613,4 +1610,96 @@ a:hover {
 
 .howto-block--compact .howto-step__number {
   display: none;
+}
+
+
+/* Shared editorial band system. Every block consumes the same surface tokens. */
+.block-section {
+  width: 100%;
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  background: var(--block-bg);
+  color: var(--block-fg);
+  --block-heading: var(--block-fg);
+  --block-muted: color-mix(in srgb, var(--block-fg) 76%, transparent);
+  --block-border: color-mix(in srgb, var(--block-fg) 18%, transparent);
+  --block-accent: var(--color-brand-character);
+  --block-accent-fg: var(--color-text-inverse);
+}
+.block-section--canvas { --block-bg: var(--color-bg-canvas); --block-fg: var(--color-text-primary); }
+.block-section--surface { --block-bg: var(--color-bg-surface); --block-fg: var(--color-text-primary); }
+.block-section--soft { --block-bg: var(--color-surface-soft); --block-fg: var(--color-text-primary); }
+.block-section--brand { --block-bg: var(--color-brand-primary); --block-fg: var(--color-text-primary); }
+.block-section--deep { --block-bg: var(--color-bg-inverse); --block-fg: var(--color-text-inverse); --block-accent: var(--color-selection-bg); --block-accent-fg: var(--color-text-primary); }
+.block-section--accent { --block-bg: var(--color-surface-accent); --block-fg: var(--color-text-primary); }
+.cta-section--primary { --block-bg: var(--color-brand-character); --block-fg: var(--color-text-inverse); }
+.cta-section--secondary { --block-bg: var(--color-brand-primary); --block-fg: var(--color-text-primary); }
+.cta-section--ghost { --block-bg: transparent; --block-fg: var(--color-text-primary); }
+.cta-section--primary .section-heading h2,.cta-section--primary .section-heading__description,
+.cta-section--secondary .section-heading h2,.cta-section--secondary .section-heading__description,
+.cta-section--ghost .section-heading h2,.cta-section--ghost .section-heading__description { color: var(--block-fg); }
+.cta-section .button-link--primary { background: var(--color-action-on-inverse-bg); color: var(--color-action-on-inverse-text); }
+.faq-list { border-top: 1px solid var(--block-border); }
+.faq-item { border-bottom: 1px solid var(--block-border); }
+.faq-item summary { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-6); padding-block:var(--space-6); cursor:pointer; list-style:none; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary h3 { margin:0; color:var(--block-heading); font-size:clamp(1.05rem,1.5vw,1.25rem); }
+.faq-item__indicator { position:relative; flex:0 0 auto; width:1rem; height:1rem; margin-top:.25rem; }
+.faq-item__indicator::before,.faq-item__indicator::after { position:absolute; top:50%; left:0; width:100%; height:2px; background:var(--block-heading); content:""; }
+.faq-item__indicator::after { transform:rotate(90deg); transition:transform 160ms ease; }
+.faq-item[open] .faq-item__indicator::after { transform:rotate(0); }
+.faq-item__answer { padding:0 0 var(--space-6); color:var(--block-muted); }
+.faq-item__answer p { margin:0; max-width:68ch; }
+.howto-steps { margin:0; padding:0; list-style:none; }
+.howto-step { display:grid; grid-template-columns:2.75rem minmax(0,1fr); gap:var(--space-4); padding-block:var(--space-6); border-top:1px solid var(--block-border); }
+.howto-step__number { display:inline-flex; align-items:center; justify-content:center; width:2.25rem; height:2.25rem; border-radius:50%; background:var(--block-accent); color:var(--block-accent-fg); font-weight:800; }
+.howto-step__body h3 { margin:0 0 var(--space-2); color:var(--block-heading); }
+.howto-step__description { margin:0; color:var(--block-muted); }
+.howto-block--timeline .howto-steps { position:relative; }
+.howto-block--timeline .howto-steps::before { position:absolute; top:var(--space-4); bottom:var(--space-4); left:1.125rem; width:2px; background:var(--block-border); content:""; }
+.howto-block--timeline .howto-step__number { position:relative; z-index:1; background:var(--block-bg); border:2px solid var(--block-accent); color:var(--block-accent); }
+.howto-block--compact .howto-step { grid-template-columns:1fr; padding-block:var(--space-3); }
+.howto-block--compact .howto-step__number { display:none; }
+.rich-text { width:auto; margin-inline:0; }
+.rich-text > :first-child { margin-top:0; }
+.rich-text blockquote { margin-inline:0; padding-left:var(--space-5); border-left:3px solid var(--color-brand-character); color:var(--color-text-secondary); }
+@media (max-width:48rem) {
+ .content-items--numbered,.content-items--bento,.content-items--feature { grid-template-columns:1fr; }
+ .content-items--bento .content-item:first-child { grid-column:auto; }
+ .content-items--editorial .content-item { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) { .faq-item__indicator::after { transition:none; } }
+
+
+/* Explicit keyboard focus treatment for the inverse CTA surface. */
+.button-link:focus-visible {
+  outline: 4px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+.cta-section .button-link:focus-visible {
+  outline: 4px solid var(--focus-on-inverse);
+  outline-offset: 3px;
+}
+@media (prefers-contrast: more) {
+  .button-link:focus-visible,
+  .cta-section .button-link:focus-visible {
+    outline-width: 4px;
+    outline-offset: 4px;
+  }
+}
+@media (forced-colors: active) {
+  .cta-section .button-link:focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+
+.service-card__link:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+@media (prefers-contrast: more) {
+  .service-card__link:focus-visible {
+    outline-width: 4px;
+    outline-offset: 4px;
+  }
 }

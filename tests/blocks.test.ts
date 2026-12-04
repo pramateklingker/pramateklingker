@@ -4,12 +4,13 @@ import { readFileSync } from 'node:fs';
 import { blockRegistry, blockSchema, BLOCK_NAMES } from '../src/lib/blocks/registry.ts';
 
 const blockRenderer = readFileSync(new URL('../src/components/blocks/BlockRenderer.astro', import.meta.url), 'utf8');
+const heroBlock = readFileSync(new URL('../src/components/blocks/HeroBlock.astro', import.meta.url), 'utf8');
 const homepageId = readFileSync(new URL('../src/content/homepage/home-id.md', import.meta.url), 'utf8');
 const homepageEn = readFileSync(new URL('../src/content/homepage/home-en.md', import.meta.url), 'utf8');
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 test('registry contains only active project blocks', () => {
-  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel']);
+  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel', 'content-section', 'faq', 'howto', 'heading', 'paragraph']);
   assert.deepEqual(Object.keys(blockRegistry).sort(), [...BLOCK_NAMES].sort());
 });
 
@@ -83,6 +84,6 @@ test('hero schema accepts optional eyebrow for homepage art direction', () => {
 test('homepage hero does not present a placeholder logo as final media', () => {
   assert.doesNotMatch(homepageId, /placeholder-logo\.svg/);
   assert.doesNotMatch(homepageEn, /placeholder-logo\.svg/);
-  assert.ok(blockRenderer.includes('hero__visual-panel'), 'hero decorative composition must exist');
+  assert.ok(heroBlock.includes('hero__visual-panel'), 'hero decorative composition must exist');
   assert.ok(globalStyles.includes('color-mix(in srgb, var(--color-brand-primary)'), 'hero accents must derive from semantic brand tokens');
 });

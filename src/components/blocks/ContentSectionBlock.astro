@@ -2,21 +2,20 @@
 import Container from '../ui/Container.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import type { ContentSectionBlockData } from '../../lib/blocks/registry';
-interface Props {
-  block: ContentSectionBlockData;
-}
+interface Props { block: ContentSectionBlockData; }
 const { block } = Astro.props;
+const surface = block.surface ?? 'canvas';
+const layout = block.layout ?? 'numbered-grid';
 ---
-<section class="block-section block-section--canvas" aria-labelledby={`content-section-title-${block.id}`}>
+<section class:list={['block-section', `block-section--${surface}`]} aria-labelledby={`content-section-title-${block.id}`}>
   <Container width="wide">
-    <SectionHeading id={`content-section-title-${block.id}`} title={block.title} description={block.description} />
-    <div class="block-items">
-      {(block.items || []).map((item: any) => (
-        <div class="block-item">
-          <h3>{item.title}</h3>
-          {item.description && <p>{item.description}</p>}
-        </div>
-      ))}
-    </div>
+    <SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="left" />
+    {block.items?.length ? <ol class:list={['content-items', `content-items--${layout}`]}>
+      {block.items.map((item, index) => <li class="content-item">
+        <span class="content-item__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        <div><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div>
+      </li>)}
+    </ol> : null}
+    {block.note && <p class="content-section__note">{block.note}</p>}
   </Container>
 </section>

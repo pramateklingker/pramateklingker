@@ -1,0 +1,8 @@
+---
+import type { ParagraphBlockData } from '../../lib/blocks/registry';
+interface Props { block: ParagraphBlockData; }
+const { block } = Astro.props;
+---
+<section class="block-section block-section--canvas paragraph-block" aria-labelledby={`paragraph-${block.id}`} >
+  <div class="container container--reading"><p id={`paragraph-${block.id}`}>{block.text}</p></div>
+</section>
