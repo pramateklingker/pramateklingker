@@ -117,3 +117,8 @@ The `content-section` block supports `layout: values-split` for a two-column val
 ### Feature list presentation
 
 The `content-section` block supports `layout: feature-list` for an icon-led feature grid. Its heading and description are centered; each item places a teal-toned icon beside its title and description without a card surface. The grid uses three columns on desktop, two on tablet, and one on narrow mobile screens. It reuses the existing item contract and does not add a separate block schema.
+
+
+### Timeline block
+
+The `timeline` block presents a chronological sequence of verified company or project milestones. It requires a section title and at least one item; each item requires a date label and title, with optional description, a constrained icon (`rocket`, `globe`, `star`, `award`, or `check`), and a boolean `highlight` flag. Desktop uses alternating columns around a central rail; mobile uses one left-aligned rail. The ordered list remains semantic, the rail is decorative CSS, and no Schema.org type is assigned by default. Dates and claims must be factually verified before publication.
