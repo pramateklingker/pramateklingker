@@ -1033,7 +1033,8 @@ a:hover {
 }
 
 @media (forced-colors: active) {
-  :focus-visible {
+  :focus-visible,
+  .cta-section .button-link:focus-visible {
     outline-color: Highlight;
   }
 
