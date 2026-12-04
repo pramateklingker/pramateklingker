@@ -19,37 +19,37 @@
   --color-warm-sand: #D8C3A5;
 
   /* Semantic */
-  --color-bg-canvas: var(--color-bg-canvas);
-  --color-bg-inverse: var(--color-text-primary);
-  --color-bg-surface: var(--color-bg-surface);
+  --color-bg-canvas: var(--color-warm-cream);
+  --color-bg-inverse: var(--color-deep-charcoal);
+  --color-bg-surface: var(--color-pure-white);
   --color-bg-surface-muted: var(--color-warm-sand);
-  --color-bg-subtle: var(--color-border-default);
+  --color-bg-subtle: var(--color-soft-border);
   --color-surface-soft: color-mix(in srgb, var(--color-brand-primary) 14%, var(--color-bg-surface));
   --color-surface-accent: color-mix(in srgb, var(--color-soft-coral) 22%, var(--color-bg-surface));
-  --color-text-primary: var(--color-text-primary);
-  --color-text-secondary: var(--color-text-primary);
-  --color-text-inverse: var(--color-bg-surface);
-  --color-text-link: var(--color-brand-character);
-  --color-brand-primary: var(--color-brand-primary);
+  --color-text-primary: var(--color-deep-charcoal);
+  --color-text-secondary: var(--color-deep-charcoal);
+  --color-text-inverse: var(--color-pure-white);
+  --color-text-link: var(--color-burgundy);
+  --color-brand-primary: var(--color-teal);
   --color-brand-primary-strong: var(--color-deep-sage);
-  --color-brand-character: var(--color-brand-character);
+  --color-brand-character: var(--color-burgundy);
   --color-brand-secondary: var(--color-terracotta);
   --color-accent-warm: var(--color-sand-orange);
   --color-action-primary-bg: var(--color-deep-sage);
-  --color-action-primary-text: var(--color-bg-surface);
-  --color-action-secondary-bg: var(--color-brand-primary);
-  --color-action-secondary-text: var(--color-text-primary);
+  --color-action-primary-text: var(--color-pure-white);
+  --color-action-secondary-bg: var(--color-teal);
+  --color-action-secondary-text: var(--color-deep-charcoal);
   --color-action-on-inverse-bg: var(--color-pastel-yellow);
-  --color-action-on-inverse-text: var(--color-text-primary);
-  --color-text-inverse-muted: color-mix(in srgb, var(--color-bg-surface) 86%, var(--color-text-primary));
-  --color-border-default: var(--color-border-default);
-  --color-focus-ring: var(--color-brand-character);
+  --color-action-on-inverse-text: var(--color-deep-charcoal);
+  --color-text-inverse-muted: color-mix(in srgb, var(--color-pure-white) 86%, var(--color-deep-charcoal));
+  --color-border-default: var(--color-soft-border);
+  --color-focus-ring: var(--color-burgundy);
   --color-selection-bg: var(--color-pastel-yellow);
-  --color-selection-text: var(--color-text-primary);
-  --color-status-info: var(--color-brand-primary);
+  --color-selection-text: var(--color-deep-charcoal);
+  --color-status-info: var(--color-teal);
   --color-status-success: var(--color-deep-sage);
   --color-status-warning: var(--color-pastel-yellow);
-  --color-status-danger: var(--color-brand-character);
+  --color-status-danger: var(--color-burgundy);
 }
 
  :root {

@@ -163,8 +163,8 @@ test('service detail has responsive editorial hero and controlled reading rhythm
 
 
 test('environmental consulting service applies the approved brand color palette', () => {
-  assert.match(globalStyles, /\.service-page__header\s*\{[\s\S]*?background:\s*var\(--color-warm-cream\)/);
-  assert.match(globalStyles, /\.service-page__eyebrow\s*\{[\s\S]*?background:\s*var\(--color-teal\)/);
-  assert.match(globalStyles, /\.service-page__header h1\s*\{[\s\S]*?color:\s*var\(--color-burgundy\)/);
-  assert.match(globalStyles, /\.service-page \.heading-block h2\s*\{[\s\S]*?border-left:[\s\S]*?var\(--color-teal\)/);
+  assert.match(globalStyles, /\.service-page__header\s*\{[\s\S]*?background:\s*var\(--color-bg-canvas\)/);
+  assert.match(globalStyles, /\.service-page__eyebrow\s*\{[\s\S]*?background:\s*var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /\.service-page__header h1\s*\{[\s\S]*?color:\s*var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.service-page \.heading-block h2\s*\{[\s\S]*?border-left:[\s\S]*?var\(--color-brand-primary\)/);
 });
