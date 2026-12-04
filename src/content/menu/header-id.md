@@ -13,10 +13,10 @@ items:
   - label: Sertifikasi
     pageId: 22
   - label: Layanan Kami
-    url: /services/
+    url: /service/
     children:
       - label: Semua Layanan
-        url: /services/
+        url: /service/
       - label: Konsultasi Perizinan Lingkungan
         pageId: 100
       - label: Laboratorium Lingkungan
@@ -32,7 +32,7 @@ items:
       - label: RoHS & SoC Test
         pageId: 112
   - label: Artikel
-    url: /articles/
+    url: /article/
   - label: Kontak
     pageId: 24
 updatedDate: 2026-12-04T00:00:00Z
