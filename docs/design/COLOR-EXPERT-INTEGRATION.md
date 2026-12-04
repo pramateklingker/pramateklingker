@@ -100,7 +100,7 @@ Skill warna hanya salah satu instrumen dalam proses design engineering. Kualitas
 | 5. Pemetaan ke komponen | Peta token per komponen dan state | Belum dimulai |
 | 6. Validasi otomatis dan QA visual | Pemeriksaan terotomasi, browser, dokumentasi hasil | Belum dimulai |
 
-Hasil audit source statis dicatat pada [COLOR-AUDIT.md](COLOR-AUDIT.md). Proposal enam ramp dan semantic token dicatat pada [COLOR-RAMPS-OKLCH.md](COLOR-RAMPS-OKLCH.md); statusnya belum disetujui untuk runtime. Browser rendering, audit seluruh state, dan sign-off aksesibilitas tetap terbuka dan harus ditutup pada tahap kontras/QA berikutnya. Tahap lanjutan hanya boleh dinyatakan selesai setelah artefak dan bukti pemeriksaannya tersedia. Build sukses tidak menggantikan audit visual atau audit aksesibilitas.
+Hasil audit source statis dicatat pada [COLOR-AUDIT.md](COLOR-AUDIT.md). Proposal enam ramp dan semantic token dicatat pada [COLOR-RAMPS-OKLCH.md](COLOR-RAMPS-OKLCH.md); statusnya belum disetujui untuk runtime. Hasil pengukuran kontras dan inventaris state statis dicatat pada [COLOR-CONTRAST-STATE-AUDIT.md](COLOR-CONTRAST-STATE-AUDIT.md). Browser rendering, audit seluruh state, dan sign-off aksesibilitas tetap terbuka dan harus ditutup pada tahap kontras/QA berikutnya. Tahap lanjutan hanya boleh dinyatakan selesai setelah artefak dan bukti pemeriksaannya tersedia. Build sukses tidak menggantikan audit visual atau audit aksesibilitas.
 
 ## 7. Pemeliharaan versi
 

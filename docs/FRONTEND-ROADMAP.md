@@ -874,3 +874,24 @@ Tahap 3/6 color-expert menghasilkan proposal dokumentasi tanpa mengubah runtime:
 
 **Batas bukti:** Tahap 3/6 selesai pada tingkat spesifikasi proposal. Tidak ada perubahan CSS/runtime, tidak ada klaim persetujuan visual, dan tidak ada klaim WCAG untuk seluruh ramp. Tahap 4/6 harus menyelesaikan pengukuran kontras sebelum pemetaan runtime.
 
+
+
+## Addendum — Audit kontras dan state warna (4 Desember 2026)
+
+Tahap 4/6 color-expert menyelesaikan pengukuran statis dan inventaris state:
+
+- [x] Hitung kontras 66 stop dari enam ramp terhadap Deep Charcoal dan Pure White (132 pasangan).
+- [x] Audit semantic pairs dari palet kanonis: teks, CTA, link, status, border, focus.
+- [x] Petakan zona ramp yang memenuhi 4.5:1 untuk foreground Deep Charcoal/Pure White.
+- [x] Audit selector hover, focus-visible, focus-within, dan aria-current.
+- [x] Catat state yang belum memiliki styling eksplisit: pressed, disabled, visited, invalid, prefers-contrast, forced-colors.
+- [x] Audit statis border, alpha footer, gradient hero, dan shadow.
+- [ ] Validasi kontras dengan alat independen kedua.
+- [ ] Browser screenshot/pixel sampling pada desktop, tablet, dan mobile.
+- [ ] Keyboard interaction, focus visibility, zoom, forced-colors, dan prefers-contrast QA.
+- [ ] Tambahkan automated contrast regression tests dan lakukan manual WCAG 2.2 AA review.
+
+Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
+
+**Batas bukti:** tahap 4/6 selesai pada tingkat perhitungan dan inspeksi source statis. Rendered/browser QA, automated accessibility tooling, dan manual review belum dilakukan; tidak ada klaim sign-off WCAG.
+
