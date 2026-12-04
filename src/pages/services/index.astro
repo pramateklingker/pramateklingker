@@ -1,0 +1,35 @@
+---
+import { getPublishedServices, getPages, getMenu } from '../../lib/content/load';
+import ServiceCard from '../../components/ui/ServiceCard.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { siteConfig } from '../../config/site';
+
+const locale = 'id' as const;
+const [services, pages, headerMenu, footerMenu] = await Promise.all([
+  getPublishedServices(locale), getPages(locale), getMenu(locale, 'header'), getMenu(locale, 'footer'),
+]);
+const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
+const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
+---
+<SiteLayout title="Semua Layanan" description="Jelajahi seluruh layanan Pramatek." locale={locale} headerItems={headerItems} footerItems={footerItems} pages={pages} services={services} homepages={[]}>
+  <section class="collection-page">
+    <header class="collection-page__header">
+      <p class="collection-page__eyebrow">Pramatek · Layanan</p>
+      <h1>Solusi Lingkungan dan Pengujian Terpadu</h1>
+      <p>Jelajahi seluruh layanan konsultasi, laboratorium, pemantauan, dan pengujian yang tersedia.</p>
+    </header>
+    <div class="collection-page__grid">
+      {services.map((service) => <ServiceCard title={String(service.data.title)} description={String(service.data.intro)} href={`/services/${service.data.slug}/`} actionLabel="Lihat Detail" />)}
+    </div>
+    {services.length === 0 && <p class="collection-page__empty">Informasi layanan sedang disiapkan.</p>}
+  </section>
+</SiteLayout>
+<style>
+.collection-page{width:min(100% - 2rem,76rem);margin:0 auto;padding:clamp(3rem,7vw,6rem) 0 7rem}
+.collection-page__header{max-width:54rem;margin:0 auto 3rem;text-align:center}
+.collection-page__eyebrow{color:var(--color-brand-character);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.collection-page__header h1{margin:.8rem 0 1rem;color:var(--color-text-primary);font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.045em}
+.collection-page__header>p:last-child{max-width:42rem;margin:0 auto;color:var(--color-text-secondary);font-size:1.1rem;line-height:1.7}
+.collection-page__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem}
+.collection-page__empty{padding:3rem;text-align:center;color:var(--color-text-secondary);background:var(--color-bg-surface);border-radius:1rem}
+</style>
