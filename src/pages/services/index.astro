@@ -2,7 +2,6 @@
 import { getPublishedServices, getPages, getMenu } from '../../lib/content/load';
 import ServiceCard from '../../components/ui/ServiceCard.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { siteConfig } from '../../config/site';
 
 const locale = 'id' as const;
 const [services, pages, headerMenu, footerMenu] = await Promise.all([
