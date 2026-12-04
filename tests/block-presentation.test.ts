@@ -178,3 +178,11 @@ test('service cards and service detail blocks use the shared Pramatek card treat
   assert.match(globalStyles, /\.service-page \.heading-block,\s*\n\.service-page \.paragraph-block\s*\{\s*background:\s*transparent/);
   assert.match(globalStyles, /prefers-reduced-motion:\s*reduce/);
 });
+
+
+test('feature-list content uses accessible teal icon markers and editorial feature rows', () => {
+  assert.match(contentSectionBlock, /layout === 'feature-list'/);
+  assert.match(contentSectionBlock, /<svg viewBox="0 0 24 24"/);
+  assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item__number[\s\S]*?background:\s*var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /\.service-page \.content-items--feature \.content-item p[\s\S]*?color:\s*var\(--color-text-secondary\)/);
+});
