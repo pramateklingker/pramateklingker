@@ -107,3 +107,8 @@ The content validator additionally verifies:
 - [Frontmatter Templates 1.4](https://github.com/skyforgged/prd-situs-astro/blob/main/content-contract/FRONTMATTER-TEMPLATES.md)
 - [Astro Component & Block Catalog](https://github.com/skyforgged/prd-situs-astro/blob/main/catalog/ASTRO-COMPONENT-BLOCK-CATALOG.md)
 - [Validator Milestone 4](https://github.com/skyforgged/prd-situs-astro/blob/main/VALIDATOR-MILESTONE-4.md)
+
+
+### Values split layout
+
+The `content-section` block supports `layout: values-split` for a two-column values/principles section. The introduction (eyebrow, title, description) occupies the left column and the ordered principle list occupies the right. Each list item uses the existing required title and optional description fields. The layout stacks on narrow screens and uses the shared brand tokens; it does not introduce a separate block schema.
