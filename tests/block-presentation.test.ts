@@ -32,3 +32,16 @@ test('block-section defines one base rule and one modifier per surface', () => {
     assert.ok(globalStyles.includes(`${variable}:`), `missing ${variable}`);
   }
 });
+
+const sectionHeading = readFileSync(new URL('../src/components/ui/SectionHeading.astro', import.meta.url), 'utf8');
+const buttonLink = readFileSync(new URL('../src/components/ui/ButtonLink.astro', import.meta.url), 'utf8');
+
+test('SectionHeading supports a left-aligned editorial variant', () => {
+  assert.match(sectionHeading, /align\?:\s*'left'\s*\|\s*'center'/);
+  assert.ok(globalStyles.includes('.section-heading--left'));
+});
+
+test('ButtonLink supports a ghost variant for band CTAs', () => {
+  assert.match(buttonLink, /'primary'\s*\|\s*'secondary'\s*\|\s*'ghost'/);
+  assert.ok(globalStyles.includes('.button-link--ghost'));
+});

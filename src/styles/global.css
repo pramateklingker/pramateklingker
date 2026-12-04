@@ -685,6 +685,29 @@ a:hover {
   color: var(--color-text-secondary);
 }
 
+.section-heading--left {
+  text-align: left;
+}
+
+.section-heading--left .section-heading__description {
+  margin-inline: 0;
+}
+
+.button-link--ghost {
+  min-height: auto;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.button-link--ghost:hover {
+  transform: none;
+  border-bottom-color: var(--block-accent);
+}
+
 .button-link {
   display: inline-flex;
   align-items: center;
