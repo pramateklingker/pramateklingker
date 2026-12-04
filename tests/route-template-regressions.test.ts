@@ -11,6 +11,14 @@ test('SiteLayout owns the single main landmark', () => {
   assert.match(layout, /<main id="main">/);
 });
 
+test('static listing pages use the shared site layout', () => {
+  for (const route of ['../src/pages/services/index.astro', '../src/pages/en/services/index.astro']) {
+    const markup = source(route);
+    assert.match(markup, /import SiteLayout/, route);
+    assert.match(markup, /<SiteLayout/, route);
+  }
+});
+
 test('page and service templates do not nest main landmarks', () => {
   const routes = [
     '../src/pages/[slug].astro',

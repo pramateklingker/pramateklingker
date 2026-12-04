@@ -5,7 +5,7 @@ import { contentSchemas, type ActiveContentKind } from '../validation/content-sc
 import { buildRouteManifest } from '../../lib/content/routes';
 import { findTranslation } from '../../lib/content/translations';
 import { resolveSeo } from '../seo/metadata';
-import { BASELINE_ROUTES } from '../../config/route-manifest';
+import { BASELINE_ROUTES, STATIC_ROUTES } from '../../config/route-manifest';
 import type { ContentDocument, RouteEntry } from '../../lib/content/types';
 
 export interface ValidationIssue {
@@ -207,7 +207,8 @@ export async function validateContent(
             const target = documents.find(
               (d) =>
                 (d.kind === 'homepage' || d.kind === 'page' || d.kind === 'service') &&
-                d.data.id === item.pageId,
+                d.data.id === item.pageId &&
+                d.data.locale === doc.data.locale,
             );
             if (!target) {
               issues.push({
@@ -215,8 +216,8 @@ export async function validateContent(
                 file: doc.filePath,
                 field: 'items.pageId',
                 value: item.pageId,
-                message: `Menu pageId menunjuk ID ${item.pageId} yang tidak ditemukan pada collection homepage/page/service.`,
-                action: 'Gunakan ID dokumen yang valid.',
+                message: `Menu pageId menunjuk ID ${item.pageId} yang tidak ditemukan pada collection homepage/page/service untuk locale "${String(doc.data.locale)}".`,
+                action: 'Gunakan ID dokumen yang valid dan sesuai locale menu.',
               });
             }
           }
@@ -378,8 +379,10 @@ export async function validateContent(
               });
             }
           } else {
-            // Check route existence in routes manifest
-            const routeMatch = routes.some((r) => r.path === target);
+            // Check route existence in the document manifest and static pages.
+            const routeMatch =
+              routes.some((r) => r.path === target) ||
+              (STATIC_ROUTES as readonly string[]).includes(target);
             if (!routeMatch && target !== '/') {
               issues.push({
                 gate: 'QG-09',
@@ -396,8 +399,9 @@ export async function validateContent(
     }
   }
 
-  // QG-13: Baseline route check
-  const routePaths = new Set(routes.map((r) => r.path));
+  // QG-13: Baseline route check. Static pages are part of the public route
+  // surface even though they are not generated from content documents.
+  const routePaths = new Set([...routes.map((r) => r.path), ...STATIC_ROUTES]);
   for (const baseline of BASELINE_ROUTES) {
     if (!routePaths.has(baseline)) {
       issues.push({
@@ -405,7 +409,7 @@ export async function validateContent(
         file: 'manifest',
         value: baseline,
         message: `Baseline route "${baseline}" wajib ada di manifest.`,
-        action: 'Sediakan dokumen konten yang menghasilkan baseline route tersebut.',
+        action: 'Sediakan dokumen konten atau halaman statis yang menghasilkan baseline route tersebut.',
       });
     }
   }

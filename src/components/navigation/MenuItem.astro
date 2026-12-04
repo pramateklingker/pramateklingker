@@ -1,6 +1,5 @@
 ---
-import { routePathFor } from '../../lib/content/routes';
-import type { ContentKind } from '../../lib/validation/content-schemas';
+import { resolveMenuHref } from '../../lib/content/links';
 
 interface MenuEntry {
   label: string;
@@ -22,12 +21,7 @@ interface Props {
   activePath: string;
 }
 const { item, pages, services, homepages, locale, activePath } = Astro.props as Props;
-const target = typeof item.pageId === 'number'
-  ? [...homepages, ...pages, ...services].find((entry) => Number(entry.data.id) === item.pageId)
-  : undefined;
-const href = item.url ?? (target
-  ? routePathFor(target.kind as ContentKind, locale, String(target.data.slug)) ?? '#'
-  : '#');
+const href = resolveMenuHref(item, { locale, pages, services, homepages });
 const isActive = href !== '#' && (activePath === href || activePath.startsWith(`${href}/`));
 ---
 <li class="site-nav__item">

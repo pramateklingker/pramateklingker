@@ -1,39 +1,59 @@
 ---
-import { getPublishedServices } from '../../lib/content/load';
-import SectionHeading from '../../components/ui/SectionHeading.astro';
+import { getMenu, getPages, getPublishedServices, getServices } from '../../lib/content/load';
 import ServiceCard from '../../components/ui/ServiceCard.astro';
-import { siteConfig } from '../../config/site';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 
-const services = await getPublishedServices('id');
+const locale = 'id' as const;
+const [services, publishedServices, pages, headerMenu, footerMenu] = await Promise.all([
+  getServices(locale),
+  getPublishedServices(locale),
+  getPages(locale),
+  getMenu(locale, 'header'),
+  getMenu(locale, 'footer'),
+]);
+
 const pageSize = 9;
-const pageCount = Math.max(1, Math.ceil(services.length / pageSize));
-const pageServices = services.slice(0, pageSize);
+const pageCount = Math.max(1, Math.ceil(publishedServices.length / pageSize));
+const pageServices = publishedServices.slice(0, pageSize);
+const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
+const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
 ---
-<div class="mx-auto max-w-2xl py-12">
-  <h1 class="text-3xl font-bold text-center mb-8">Layanan Kami</h1>
-  
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    {pageServices.map((service) => (
-      <ServiceCard
-        title={String(service.data.title)}
-        description={String(service.data.intro)}
-        href={`/services/${service.data.slug}`}
-        actionLabel="Baca Selengkapnya"
-      />
-    ))}
-  </div>
-  
-  {pageCount > 1 && (
-    <nav class="mt-8 flex justify-center">
-      {Array.from({ length: pageCount }, (_, i) => i + 1).map((page) => (
-        <a
-          href={`/services?page=${page}`}
-          class="mx-2 py-2 px-4 rounded bg-brand-primary text-white font-semibold hover:bg-brand-primary-strong transition-colors"
-          aria-label={`Halaman ${page}`}
-        >
-          {page}
-        </a>
+
+<SiteLayout
+  title="Layanan Kami"
+  description="Daftar layanan lingkungan yang tersedia."
+  locale={locale}
+  headerItems={headerItems}
+  footerItems={footerItems}
+  pages={pages}
+  services={services}
+>
+  <div class="mx-auto max-w-2xl py-12">
+    <h1 class="text-3xl font-bold text-center mb-8">Layanan Kami</h1>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {pageServices.map((service) => (
+        <ServiceCard
+          title={String(service.data.title)}
+          description={String(service.data.intro)}
+          href={`/services/${service.data.slug}`}
+          actionLabel="Baca Selengkapnya"
+        />
       ))}
-    </nav>
-  )}
-</div>
+    </div>
+
+    {pageCount > 1 && (
+      <nav class="mt-8 flex justify-center">
+        {Array.from({ length: pageCount }, (_, i) => i + 1).map((page) => (
+          <a
+            href={`/services?page=${page}`}
+            class="mx-2 py-2 px-4 rounded bg-brand-primary text-white font-semibold hover:bg-brand-primary-strong transition-colors"
+            aria-label={`Halaman ${page}`}
+          >
+            {page}
+          </a>
+        ))}
+      </nav>
+    )}
+  </div>
+</SiteLayout>

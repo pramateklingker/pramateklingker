@@ -13,7 +13,7 @@ items:
   - label: Certificate
     pageId: 23
   - label: Services
-    pageId: 2
+    url: /en/services
     children:
       - label: Environmental Consulting Licensing
         pageId: 101
@@ -32,7 +32,7 @@ items:
   - label: Contact
     pageId: 25
   - label: Articles
-    pageId: 21
-updatedDate: 2026-12-03T00:00:00Z
+    url: /en/articles
+updatedDate: 2026-12-04T00:00:00Z
 locale: en
 ---

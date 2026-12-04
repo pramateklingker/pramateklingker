@@ -72,7 +72,15 @@ test('buildRouteManifest returns the updated baseline routes with articles', () 
   assert.equal(new Set(paths).size, 24);
   assert.equal(paths.length, paths.filter((path, index) => index === 0 || path > paths[index - 1]!)!.length);
 
-  assert.deepEqual([...paths].sort(), [...BASELINE_ROUTES].filter(r => !['/services', '/en/services', '/articles', '/en/articles'].includes(r)).concat(['/articles/0001-posisi-kualitas-sebagai-talenta-kompetitif-en', '/en/articles/0002-environmental-documentation-standards-en']).sort());
+  const expected = (BASELINE_ROUTES as readonly string[])
+    .filter((path) => !['/services', '/en/services', '/articles', '/en/articles'].includes(path))
+    .concat([
+      '/articles/0001-posisi-kualitas-sebagai-talenta-kompetitif-en',
+      '/en/articles/0002-environmental-documentation-standards-en',
+    ])
+    .sort();
+
+  assert.deepEqual([...paths].sort(), expected);
 });
 
 test('buildRouteManifest excludes menus and service index routes', () => {

@@ -16,7 +16,6 @@ const [homepage, services, pages, headerMenu, footerMenu] = await Promise.all([
 const data = homepage?.data as Record<string, any> | undefined;
 const blocks = (data?.blocks as unknown[]) || [];
 const seo = data?.seo as Record<string, unknown> | undefined;
-const homepages = homepage ? [homepage] : [];
 const headerItems = (headerMenu?.data.items as Array<any>) ?? [];
 const footerItems = (footerMenu?.data.items as Array<any>) ?? [];
 const title = String(seo?.title || data?.title || siteConfig.name);
@@ -31,7 +30,6 @@ const description = String(seo?.description || data?.description || '');
   footerItems={footerItems}
   pages={pages}
   services={services}
-  homepages={homepages}
 >
   {data ? (
     <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />

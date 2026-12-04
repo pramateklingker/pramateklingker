@@ -2,6 +2,7 @@
 import SiteHeader from '../components/navigation/SiteHeader.astro';
 import SiteFooter from '../components/navigation/SiteFooter.astro';
 import { siteConfig } from '../config/site';
+import { getHomepage } from '../lib/content/load';
 import '../styles/global.css';
 
 interface MenuEntry {
@@ -23,10 +24,14 @@ interface Props {
   footerItems: MenuEntry[];
   pages: ContentEntry[];
   services: ContentEntry[];
-  homepages: ContentEntry[];
   serviceTitle?: string;
 }
-const { title, description, locale, headerItems, footerItems, pages, services, homepages, serviceTitle } = Astro.props as Props;
+const { title, description, locale, headerItems, footerItems, pages, services, serviceTitle } = Astro.props as Props;
+
+// The header resolves homepage pageIds. Load it here so every route gets the
+// same navigation context instead of passing an empty array per page.
+const homepage = await getHomepage(locale);
+const homepages = homepage ? [homepage] : [];
 ---
 <!doctype html>
 <html lang={locale}>

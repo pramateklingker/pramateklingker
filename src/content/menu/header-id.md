@@ -13,7 +13,7 @@ items:
   - label: Sertifikasi
     pageId: 22
   - label: Layanan Kami
-    pageId: 1
+    url: /services
     children:
       - label: Konsultasi Perizinan Lingkungan
         pageId: 100
@@ -32,7 +32,7 @@ items:
   - label: Kontak
     pageId: 24
   - label: Artikel
-    pageId: 21
-updatedDate: 2026-12-03T00:00:00Z
+    url: /articles
+updatedDate: 2026-12-04T00:00:00Z
 locale: id
 ---

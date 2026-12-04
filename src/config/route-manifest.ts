@@ -1,4 +1,16 @@
 /**
+ * Routes implemented directly as static Astro pages rather than content
+ * documents. They still belong to the public route surface and must satisfy
+ * the baseline route check and internal menu links.
+ */
+export const STATIC_ROUTES = [
+  '/services',
+  '/en/services',
+  '/articles',
+  '/en/articles',
+] as const;
+
+/**
  * Route keys documented in docs/architecture/INFORMATION-ARCHITECTURE.md §3.
  * These are documentation identifiers, not content IDs.
  */
