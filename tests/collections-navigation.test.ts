@@ -21,6 +21,6 @@ test('article collection menu items resolve to localized collection URLs', () =>
 });
 
 test('article detail routes are generated for both locales', () => {
-  assert.equal(routePathFor('article', 'id', 'panduan-amdal'), '/article/panduan-amdal');
-  assert.equal(routePathFor('article', 'en', 'amdal-guide'), '/en/article/amdal-guide');
+  assert.equal(routePathFor('article', 'id', 'panduan-amdal'), '/articles/panduan-amdal');
+  assert.equal(routePathFor('article', 'en', 'amdal-guide'), '/en/articles/amdal-guide');
 });
