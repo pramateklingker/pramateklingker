@@ -79,4 +79,4 @@ Shadow card/media memakai `color-mix()` dari `--color-text-primary`, bukan liter
 
 ## Verifikasi
 
-Regression guard source-level ditambahkan di `tests/color-system.test.ts`. Test suite, Astro check, content validation, production build, screenshot, responsive review, dan manual accessibility review belum dijalankan pada perubahan ini. Tahap 6/6 menutup pekerjaan tersebut.
+Regression guard source-level ditambahkan di `tests/color-system.test.ts`. GitHub Actions run [47244025621](https://github.com/pramateklingker/pramateklingker/actions/runs/47244025621) menjalankan `npm test` dan seluruh 59 test lulus. `npm run validate` berhenti pada issue QG-06 yang sudah muncul pada parent commit sebelum perubahan warna: `src/content/service/environmental-consulting-licensing-en.md` merujuk `blocks.action.pageId=24`, tetapi Page ID tersebut tidak tersedia untuk locale `en`. Karena workflow berhenti di validasi konten, Astro check dan production build belum berjalan. Screenshot, responsive review, dan manual accessibility review juga masih terbuka. Tahap 6/6 menutup pekerjaan tersebut.

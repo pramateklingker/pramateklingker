@@ -907,8 +907,10 @@ Laporan: [COLOR-CONTRAST-STATE-AUDIT.md](design/COLOR-CONTRAST-STATE-AUDIT.md).
 - [x] Menghapus utility Tailwind `text-slate-400` dari footer.
 - [x] Mengganti shadow RGB literals dengan `color-mix()` berbasis semantic token.
 - [x] Menambah source regression test dan [peta komponen](design/COLOR-COMPONENT-TOKEN-MAP.md).
-- [ ] Jalankan test, Astro check, content validation, production build pada CI.
+- [x] `npm test` lulus 59/59 pada GitHub Actions run [47244025621](https://github.com/pramateklingker/pramateklingker/actions/runs/47244025621).
+- [!] `npm run validate` terhenti pada QG-06: `src/content/service/environmental-consulting-licensing-en.md` merujuk `blocks.action.pageId=24`, tetapi Page ID tersebut tidak tersedia untuk locale `en`. Temuan yang sama ada pada parent commit `7833d88195075ec8ff4760ea308301d5703db63c`, sehingga bukan regresi pemetaan warna.
+- [ ] Astro check dan production build; workflow tidak melanjutkan kedua langkah setelah content validation gagal.
 - [ ] Browser QA desktop/tablet/mobile, hover/focus, focus ring, dan footer muted text.
 - [ ] Uji pressed/disabled/invalid/loading bila komponen terkait tersedia, forced-colors, prefers-contrast.
 
-**Batas bukti:** source mapping selesai, tetapi test/build belum dijalankan pada sesi ini dan browser QA belum tersedia. Ramp OKLCH tetap proposal. Tahap 5/6 selesai hanya pada tingkat pemetaan source, bukan sign-off visual atau aksesibilitas.
+**Batas bukti:** source mapping selesai dan `npm test` 59/59 lulus. Content validation masih terblokir oleh QG-06 pada dokumen layanan EN yang telah gagal sebelum perubahan ini; Astro check/build tidak tercapai. Browser QA belum tersedia. Ramp OKLCH tetap proposal. Tahap 5/6 selesai pada tingkat pemetaan source, bukan sign-off visual atau aksesibilitas.

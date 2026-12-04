@@ -354,7 +354,7 @@ Dokumen ini dapat dijadikan checklist ketika design system dan halaman mulai dir
 - [ ] Warm Cream tetap menjadi fondasi visual utama.
 - [ ] Aksen digunakan secara selektif.
 - [ ] Tidak ada warna baru tanpa keputusan.
-- [ ] Pemetaan komponen dan halaman konsisten.
+- [~] Pemetaan komponen dan halaman telah diterapkan pada source dan didokumentasikan; rendered consistency/browser review masih terbuka.
 
 ### 12.2 Pemeriksaan aksesibilitas
 
