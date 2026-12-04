@@ -1879,3 +1879,56 @@ a:hover {
   outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
+
+
+/* Service detail color composition — apply the approved Pramatek palette visibly. */
+.service-page__header {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: max(var(--layout-gutter), calc((100vw - var(--layout-container-wide)) / 2));
+  background: var(--color-warm-cream);
+  border-bottom: 0.375rem solid var(--color-teal);
+}
+.service-page__eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-teal);
+  color: var(--color-deep-charcoal);
+}
+.service-page__header h1 {
+  color: var(--color-burgundy);
+}
+.service-page__intro {
+  color: var(--color-deep-charcoal);
+}
+.service-page .heading-block,
+.service-page .paragraph-block {
+  background: var(--color-pure-white);
+}
+.service-page .heading-block h2 {
+  padding-left: 1rem;
+  border-left: 0.25rem solid var(--color-teal);
+  color: var(--color-burgundy);
+}
+.service-page .content-section .section-heading h2,
+.service-page .howto-block .section-heading h2,
+.service-page .faq-block .section-heading h2 {
+  color: var(--color-burgundy);
+}
+.service-page .content-items--bento .content-item {
+  border-top-color: var(--color-teal);
+}
+.service-page .content-items--feature .content-item {
+  border-top-color: color-mix(in srgb, var(--color-burgundy) 32%, var(--color-soft-border));
+}
+.service-page .content-section__note,
+.service-page .howto-block__note {
+  background: color-mix(in srgb, var(--color-teal) 20%, var(--color-pure-white));
+  border-left-color: var(--color-burgundy);
+}
+.service-page .faq-item[open] {
+  background: color-mix(in srgb, var(--color-teal) 12%, var(--color-pure-white));
+}
