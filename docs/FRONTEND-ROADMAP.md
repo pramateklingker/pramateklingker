@@ -856,3 +856,21 @@ Pekerjaan ini memperkuat metode pada sistem desain warna yang sudah disetujui, b
 - [ ] Menambahkan validasi otomatis dan melakukan QA visual lintas viewport.
 
 **Batas bukti:** integrasi skill dan audit source statis telah di-commit. Audit browser/rendered UI, pengujian seluruh state, ramp baru, dan sign-off WCAG/APCA belum dilakukan. Pemeriksaan build/test aplikasi tidak dijalankan karena pekerjaan ini berupa audit source dan dokumentasi; tidak ada perubahan runtime.
+
+
+## Addendum — Ramp OKLCH dan semantic tokens (4 Desember 2026)
+
+Tahap 3/6 color-expert menghasilkan proposal dokumentasi tanpa mengubah runtime:
+
+- [x] Menetapkan metode ramp berbasis OKLCH dengan anchor HEX resmi dipertahankan.
+- [x] Menyusun enam ramp: Teal, Burgundy, Warm Cream, Deep Charcoal, Deep Sage, dan Terracotta.
+- [x] Menyusun semantic-token graph: reference palette → ramp → semantic role → component.
+- [x] Memetakan semantic roles ke token CSS yang sudah ada dan mencatat alias yang perlu ditinjau.
+- [x] Mendokumentasikan batas gamut sRGB, aturan kontras, dan validasi lanjutan pada `docs/design/COLOR-RAMPS-OKLCH.md`.
+- [ ] Review dan persetujuan pemilik proyek atas ramp turunan.
+- [ ] Validasi independen hasil konversi, monotonicity, dan jarak perceptual antarsampel.
+- [ ] Audit kontras seluruh stop ramp, semantic pair, gradient, serta rendered component states.
+- [ ] Implementasi token ramp/semantic ke CSS setelah proposal disetujui.
+
+**Batas bukti:** Tahap 3/6 selesai pada tingkat spesifikasi proposal. Tidak ada perubahan CSS/runtime, tidak ada klaim persetujuan visual, dan tidak ada klaim WCAG untuk seluruh ramp. Tahap 4/6 harus menyelesaikan pengukuran kontras sebelum pemetaan runtime.
+
