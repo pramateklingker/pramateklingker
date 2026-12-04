@@ -4,7 +4,7 @@
 > **Repository:** `pramateklingker/pramateklingker`  
 > **Branch kerja:** `main`  
 > **Dokumen:** `docs/FRONTEND-ROADMAP.md`  
-> **Status keseluruhan:** In progress — halaman layanan Konsultasi & Perizinan Lingkungan ID/EN telah tersedia di `main`; quality gates halaman ID pasca-merge telah lulus. Persetujuan konten, QA browser, aset, dan data perusahaan tetap pending  
+> **Status keseluruhan:** In progress — halaman layanan Konsultasi & Perizinan Lingkungan ID/EN tersedia; arsitektur Article editorial AMDAL dan relasi tunggal ke layanan telah ditetapkan pada ADR-002. Implementasi Article, Footer kontekstual, review konten, QA browser, aset, dan data perusahaan masih pending  
 > **Terakhir diperbarui:** 2026-12-04
 
 Dokumen ini adalah sumber pelacakan pekerjaan penyempurnaan frontend. Checklist hanya boleh ditandai selesai jika pekerjaan benar-benar dilakukan dan buktinya dapat ditunjukkan. Perubahan status harus disertai catatan commit, hasil pemeriksaan, atau alasan blocker.
@@ -415,6 +415,25 @@ Catatan: audit source code tidak menggantikan hasil npm test, npm run check, npm
 - [x] 22 route lulus smoke test pada CI run 47225203349 sebelum perubahan template terbaru.
 - [ ] CI ulang untuk commit template terbaru harus lulus.
 - [ ] Kualitas visual konsisten lintas halaman dan browser QA selesai.
+
+---
+
+### Keputusan tambahan — Article editorial AMDAL dan konteks layanan
+
+- [x] Memperjelas bahwa Article adalah tipe editorial mandiri, bukan Service panjang atau gabungan topik; keputusan dicatat pada ADR-002.
+- [x] Menetapkan artikel pertama berfokus khusus pada AMDAL dan tidak membuat article/category listing atau artikel topik lain pada tahap ini.
+- [x] Menetapkan relasi tunggal `relatedServiceId`; artikel AMDAL ID terhubung ke Service ID 100 (Konsultasi & Perizinan Lingkungan).
+- [x] Menetapkan pola Article long-form yang lebih mendalam daripada Service serta template terpisah.
+- [x] Menetapkan Footer kontekstual mengambil data layanan dari relasi Article, bukan hard-coded.
+- [ ] Mengaktifkan Article collection/schema dan validator relasi lintas dokumen.
+- [ ] Membangun route dan template Article editorial serta related-service panel.
+- [ ] Mengimplementasikan Footer kontekstual berbasis objek Service ter-resolve.
+- [ ] Menulis artikel AMDAL, memeriksa sumber regulasi, dan melakukan review pemilik konten.
+- [ ] Menjalankan test, validate, check, build, dan route smoke setelah implementasi.
+
+Dokumen acuan:
+- `docs/decisions/ADR-002-ARTICLE-EDITORIAL-SERVICE-RELATIONSHIP.md`
+- `docs/architecture/ARTICLE-EDITORIAL-AND-SERVICE-RELATIONSHIP.md`
 
 ---
 
