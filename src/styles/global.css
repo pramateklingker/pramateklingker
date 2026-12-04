@@ -1703,3 +1703,171 @@ a:hover {
     outline-offset: 4px;
   }
 }
+
+
+/* Service detail — warm technical editorial composition. */
+.service-page__header {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 1.1fr);
+  align-items: end;
+  column-gap: clamp(2rem, 6vw, 6rem);
+  width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-container-wide));
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2.75rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.service-page__eyebrow {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-4);
+}
+.service-page__header h1 {
+  grid-column: 1;
+  max-width: 15ch;
+  font-size: clamp(2.65rem, 5.2vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.service-page__intro {
+  grid-column: 2;
+  max-width: 46rem;
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+  line-height: 1.75;
+}
+.service-page .heading-block {
+  padding-block: clamp(3rem, 5vw, 4.25rem) 0;
+}
+.service-page .heading-block .container {
+  max-width: var(--layout-content-reading);
+}
+.service-page .heading-block h2 {
+  max-width: 22ch;
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+.service-page .paragraph-block {
+  padding-block: 0.9rem 0;
+}
+.service-page .paragraph-block p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  line-height: 1.85;
+}
+.service-page .paragraph-block + .paragraph-block {
+  padding-top: 0.75rem;
+}
+.service-page .paragraph-block + .content-section {
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+.service-page .content-section,
+.service-page .howto-block,
+.service-page .faq-block {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+.service-page .content-section .section-heading,
+.service-page .howto-block .section-heading,
+.service-page .faq-block .section-heading {
+  max-width: 54rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+}
+.service-page .content-section .section-heading h2,
+.service-page .howto-block .section-heading h2,
+.service-page .faq-block .section-heading h2 {
+  max-width: 24ch;
+  color: var(--color-text-primary);
+  font-size: clamp(2rem, 3.1vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+.service-page .content-section .section-heading__description,
+.service-page .howto-block .section-heading__description {
+  max-width: 62ch;
+  margin-top: var(--space-4);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+.service-page .content-items--bento .content-item,
+.service-page .content-items--feature .content-item {
+  min-height: 100%;
+}
+.service-page .content-items--bento .content-item {
+  padding: clamp(1.5rem, 2.6vw, 2.25rem);
+  border-top: 3px solid var(--color-brand-primary);
+  border-radius: var(--radius-card);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+}
+.service-page .content-items--bento .content-item__number,
+.service-page .content-items--feature .content-item__number {
+  color: var(--color-brand-character);
+}
+.service-page .content-items--feature {
+  column-gap: clamp(2rem, 4vw, 4rem);
+  row-gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.service-page .content-items--feature .content-item {
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--block-border);
+}
+.service-page .howto-block .howto-steps {
+  max-width: 66rem;
+}
+.service-page .howto-block__note,
+.service-page .content-section__note {
+  max-width: 68ch;
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4) var(--space-5);
+  border-left: 3px solid var(--color-brand-character);
+  background: color-mix(in srgb, var(--color-brand-primary) 12%, var(--color-bg-surface));
+  color: var(--color-text-primary);
+  line-height: 1.75;
+}
+.service-page .faq-block .container {
+  max-width: var(--layout-content-reading);
+}
+.service-page .faq-item summary {
+  gap: var(--space-5);
+}
+.service-page .faq-item summary h3 {
+  max-width: 58ch;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+}
+.service-page .cta-section {
+  margin-block: clamp(2rem, 4vw, 3.5rem);
+}
+@media (max-width: 48rem) {
+  .service-page__header {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-5);
+    padding-block: 2.75rem 2.5rem;
+  }
+  .service-page__eyebrow,
+  .service-page__header h1,
+  .service-page__intro {
+    grid-column: 1;
+  }
+  .service-page__header h1 {
+    max-width: 14ch;
+    font-size: clamp(2.5rem, 11vw, 3.5rem);
+  }
+  .service-page__intro {
+    font-size: 1.05rem;
+  }
+  .service-page .heading-block {
+    padding-top: 2.75rem;
+  }
+  .service-page .content-section,
+  .service-page .howto-block,
+  .service-page .faq-block {
+    padding-block: 3rem;
+  }
+  .service-page .content-items--bento .content-item {
+    padding: 1.35rem;
+  }
+}

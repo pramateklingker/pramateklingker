@@ -139,3 +139,24 @@ test('howto provides default steps plus dedicated timeline and compact layouts',
   }
   assert.ok(globalStyles.includes('.howto-step__number'));
 });
+
+
+const serviceContent = readFileSync(
+  new URL('../src/content/service/konsultasi-perizinan-lingkungan-id.md', import.meta.url),
+  'utf8',
+);
+
+test('environmental consulting service uses structured editorial blocks, not rich-text', () => {
+  assert.doesNotMatch(serviceContent, /component:\s*rich-text/);
+  for (const component of ['heading', 'paragraph', 'content-section', 'howto', 'faq', 'cta']) {
+    assert.match(serviceContent, new RegExp('component:\\s*' + component));
+  }
+  assert.match(serviceContent, /layout:\s*bento/);
+  assert.match(serviceContent, /layout:\s*timeline/);
+});
+
+test('service detail has responsive editorial hero and controlled reading rhythm', () => {
+  assert.match(globalStyles, /\.service-page__header\s*\{[\s\S]*?grid-template-columns:/);
+  assert.match(globalStyles, /\.service-page \.paragraph-block p\s*\{[\s\S]*?max-width:\s*68ch/);
+  assert.match(globalStyles, /@media \(max-width: 48rem\)\s*\{[\s\S]*?\.service-page__header/);
+});
