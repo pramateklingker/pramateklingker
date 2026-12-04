@@ -2370,3 +2370,87 @@ a:hover {
   .case-study-card__media img,
   .case-study-card__link span { transition: none; }
 }
+
+
+/* Values split — editorial introduction beside numbered principles */
+.content-section--values-split > .container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+}
+.content-section--values-split .content-section__values-intro {
+  position: sticky;
+  top: 2rem;
+}
+.content-section--values-split .section-heading {
+  margin: 0;
+  text-align: left;
+}
+.content-section--values-split .section-heading h2 {
+  max-width: 12ch;
+  color: var(--block-heading);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+.content-section--values-split .section-heading__description {
+  max-width: 38rem;
+  margin-top: 1.15rem;
+  color: var(--block-muted);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
+  line-height: 1.75;
+}
+.content-section--values-split .content-items--values-split {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 0;
+}
+.content-items--values-split .content-item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1.15rem;
+  padding: 0 0 clamp(1.5rem, 2.8vw, 2rem);
+  border-bottom: 1px solid var(--block-border);
+}
+.content-items--values-split .content-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.content-items--values-split .content-item__number {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--color-brand-primary-strong) 28%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-brand-primary) 25%, var(--color-bg-surface));
+  color: var(--color-brand-character);
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: 0.02em;
+}
+.content-items--values-split .content-item h3 {
+  margin: 0 0 0.55rem;
+  color: var(--block-heading);
+  font-size: clamp(1.12rem, 1.7vw, 1.35rem);
+}
+.content-items--values-split .content-item p {
+  max-width: 48ch;
+  line-height: 1.7;
+  color: var(--block-muted);
+}
+@media (max-width: 48rem) {
+  .content-section--values-split > .container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .content-section--values-split .content-section__values-intro {
+    position: static;
+  }
+  .content-section--values-split .section-heading h2 {
+    max-width: none;
+  }
+}
