@@ -58,3 +58,13 @@ test('content-section renders every item without slicing', () => {
   assert.doesNotMatch(source, /\.slice\(/);
   assert.match(source, /block\.items/);
 });
+
+test('case-study-grid renders image fallbacks, tags, outcomes, and optional detail links', () => {
+  const source = readBlock('CaseStudyGridBlock');
+  assert.match(source, /item\.image/);
+  assert.match(source, /case-study-card__visual/);
+  assert.match(source, /item\.tags/);
+  assert.match(source, /item\.outcome/);
+  assert.match(source, /item\.href/);
+  assert.match(source, /aria-labelledby=/);
+});
