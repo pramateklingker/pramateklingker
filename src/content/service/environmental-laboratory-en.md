@@ -12,6 +12,8 @@ seo:
 blocks:
   - id: 1
     component: rich-text
+    schema:
+      type: WebPageElement
     content: |
       Layanan pengujian laboratorium lingkungan.
 updatedDate: 2026-12-03T00:00:00Z
