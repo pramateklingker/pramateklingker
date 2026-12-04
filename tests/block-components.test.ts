@@ -68,3 +68,11 @@ test('case-study-grid renders image fallbacks, tags, outcomes, and optional deta
   assert.match(source, /item\.href/);
   assert.match(source, /aria-labelledby=/);
 });
+
+test('content-section values-split places its heading beside numbered principles', () => {
+  const source = readBlock('ContentSectionBlock');
+  assert.match(source, /isValuesSplit/);
+  assert.match(source, /content-section--values-split/);
+  assert.match(source, /content-items--values-split/);
+  assert.match(source, /itemsLayout/);
+});
