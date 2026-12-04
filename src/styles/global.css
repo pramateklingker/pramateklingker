@@ -1396,3 +1396,221 @@ a:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* FAQ block */
+.faq-list {
+  border-top: 1px solid var(--block-border);
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--block-border);
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary h3 {
+  margin: 0;
+  color: var(--block-heading);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.faq-item__indicator {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.25rem;
+}
+
+.faq-item__indicator::before,
+.faq-item__indicator::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--block-heading);
+  content: "";
+}
+
+.faq-item__indicator::after {
+  transform: rotate(90deg);
+  transition: transform 160ms ease;
+}
+
+.faq-item[open] .faq-item__indicator::after {
+  transform: rotate(0deg);
+}
+
+.faq-item__answer {
+  padding: 0 0 var(--space-6);
+  color: var(--block-muted);
+}
+
+.faq-item__answer p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.faq-item__answer p + p {
+  margin-top: var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-item__indicator::after {
+    transition: none;
+  }
+}
+
+/* How-to block */
+.howto-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto-step {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--block-border);
+}
+
+.howto-step__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--block-accent);
+  color: var(--block-accent-fg);
+  font-weight: 800;
+}
+
+.howto-step__body h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--block-heading);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.3;
+}
+
+.howto-step__description {
+  margin: 0;
+  color: var(--block-muted);
+}
+
+.howto-block--timeline .howto-steps {
+  position: relative;
+}
+
+.howto-block--timeline .howto-steps::before {
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  left: 1.125rem;
+  width: 2px;
+  background: var(--block-border);
+  content: "";
+}
+
+.howto-block--timeline .howto-step__number {
+  position: relative;
+  z-index: 1;
+  background: var(--block-bg);
+  border: 2px solid var(--block-accent);
+  color: var(--block-accent);
+}
+
+.howto-block--compact .howto-step {
+  grid-template-columns: 1fr;
+  padding-block: var(--space-3);
+}
+
+.howto-block--compact .howto-step__number {
+  display: none;
+}
+
+/* How-to block */
+.howto-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.howto-step {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--block-border);
+}
+
+.howto-step__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--block-accent);
+  color: var(--block-accent-fg);
+  font-weight: 800;
+}
+
+.howto-step__body h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--block-heading);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.3;
+}
+
+.howto-step__description {
+  margin: 0;
+  color: var(--block-muted);
+}
+
+.howto-block--timeline .howto-steps {
+  position: relative;
+}
+
+.howto-block--timeline .howto-steps::before {
+  position: absolute;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  left: 1.125rem;
+  width: 2px;
+  background: var(--block-border);
+  content: "";
+}
+
+.howto-block--timeline .howto-step__number {
+  position: relative;
+  z-index: 1;
+  background: var(--block-bg);
+  border: 2px solid var(--block-accent);
+  color: var(--block-accent);
+}
+
+.howto-block--compact .howto-step {
+  grid-template-columns: 1fr;
+  padding-block: var(--space-3);
+}
+
+.howto-block--compact .howto-step__number {
+  display: none;
+}

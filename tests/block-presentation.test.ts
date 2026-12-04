@@ -116,3 +116,26 @@ test('content-section grids collapse on mobile', () => {
   assert.match(globalStyles, /@media \(max-width: 64rem\)/);
   assert.match(globalStyles, /@media \(max-width: 48rem\)/);
 });
+
+test('faq uses a native details accordion with a CSS indicator', () => {
+  assert.ok(globalStyles.includes('.faq-item'));
+  assert.ok(globalStyles.includes('.faq-item__indicator'));
+  assert.match(globalStyles, /\.faq-item\[open\]\s+\.faq-item__indicator/);
+  assert.match(globalStyles, /\.faq-item summary\s*\{[\s\S]*?cursor:\s*pointer/);
+});
+
+test('howto provides default steps plus dedicated timeline and compact layouts', () => {
+  assert.ok(globalStyles.includes('.howto-steps'), 'missing default steps layout');
+  for (const layout of ['timeline', 'compact']) {
+    assert.ok(globalStyles.includes(`.howto-block--${layout}`), `missing howto layout ${layout}`);
+  }
+  assert.ok(globalStyles.includes('.howto-step__number'));
+});
+
+test('howto provides default steps plus dedicated timeline and compact layouts', () => {
+  assert.ok(globalStyles.includes('.howto-steps'), 'missing default steps layout');
+  for (const layout of ['timeline', 'compact']) {
+    assert.ok(globalStyles.includes(`.howto-block--${layout}`), `missing howto layout ${layout}`);
+  }
+  assert.ok(globalStyles.includes('.howto-step__number'));
+});
