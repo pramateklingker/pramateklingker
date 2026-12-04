@@ -76,3 +76,12 @@ test('content-section values-split places its heading beside numbered principles
   assert.match(source, /content-items--values-split/);
   assert.match(source, /itemsLayout/);
 });
+
+
+test('content-section feature-list centers its heading and renders an icon-led grid variant', () => {
+  const source = readBlock('ContentSectionBlock');
+  assert.match(source, /isFeatureList/);
+  assert.match(source, /content-section--feature-list/);
+  assert.match(source, /align=\{isFeatureList \? 'center' : 'left'\}/);
+  assert.match(source, /layout === 'feature-list'/);
+});
