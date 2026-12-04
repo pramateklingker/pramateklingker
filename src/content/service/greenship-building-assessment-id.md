@@ -11,10 +11,9 @@ seo:
   description: Greenship Building Assessment.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Layanan assessment rating green building.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Layanan assessment rating green building."
+updatedDate: 2026-12-05T00:00:00Z
 locale: id
 featuredImage:
   src: /images/placeholder-service.svg

@@ -10,7 +10,7 @@ const homepageEn = readFileSync(new URL('../src/content/homepage/home-en.md', im
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 test('registry contains only active project blocks', () => {
-  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'rich-text', 'contact-panel', 'content-section', 'case-study-grid', 'timeline', 'faq', 'howto', 'heading', 'paragraph']);
+  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'contact-panel', 'content-section', 'case-study-grid', 'timeline', 'faq', 'howto', 'heading', 'paragraph']);
   assert.deepEqual(Object.keys(blockRegistry).sort(), [...BLOCK_NAMES].sort());
 });
 
@@ -40,22 +40,8 @@ test('service-list requires at least one valid service ID', () => {
   }));
 });
 
-test('rich-text supports WebPageElement while decorative and CTA blocks reject schema types', () => {
-  assert.doesNotThrow(() => blockSchema.parse({
-    id: 1,
-    component: 'rich-text',
-    content: 'Isi yang terlihat di halaman.',
-    schema: { type: 'WebPageElement' },
-  }));
-  assert.throws(() => blockSchema.parse({
-    id: 1, component: 'rich-text', content: 'Isi', schema: { type: 'FAQPage' },
-  }));
-  assert.throws(() => blockSchema.parse({
-    id: 1, component: 'hero', title: 'Judul', schema: { type: 'FAQPage' },
-  }));
-  assert.throws(() => blockSchema.parse({
-    id: 3, component: 'cta', title: 'Hubungi', schema: { type: 'HowTo' },
-  }));
+test('removed rich-text identifier is rejected by the strict block registry', () => {
+  assert.throws(() => blockSchema.parse({ id: 1, component: 'rich-text', content: 'No longer supported.' }));
 });
 
 test('unknown block and unknown props are rejected', () => {

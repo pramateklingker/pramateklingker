@@ -37,10 +37,6 @@ test('only the homepage hero emits an H1', () => {
 test('headless blocks avoid unlabeled section landmarks', () => {
   for (const name of BLOCK_NAMES) {
     const source = readBlock(blockRegistry[name].renderer);
-    if (name === 'rich-text') {
-      assert.doesNotMatch(source, /<section\b/, 'rich-text has no guaranteed heading and must use a div');
-      continue;
-    }
     assert.match(source, /aria-labelledby=/, `${name} must label its section`);
   }
 });

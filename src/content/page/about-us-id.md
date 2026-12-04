@@ -11,10 +11,9 @@ seo:
   description: Informasi profil organisasi menunggu verifikasi.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Informasi profil organisasi menunggu verifikasi dan persetujuan pemilik.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Informasi profil organisasi menunggu verifikasi dan persetujuan pemilik."
+updatedDate: 2026-12-05T00:00:00Z
 locale: id
 translationPageId: 21
 publishedDate: 2026-12-03T00:00:00Z

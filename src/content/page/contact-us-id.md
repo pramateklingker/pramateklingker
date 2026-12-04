@@ -11,10 +11,9 @@ seo:
   description: Informasi kontak resmi menunggu verifikasi.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Informasi kontak resmi akan ditampilkan setelah diverifikasi pemilik.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Informasi kontak resmi akan ditampilkan setelah diverifikasi pemilik."
+updatedDate: 2026-12-05T00:00:00Z
 locale: id
 translationPageId: 25
 ---

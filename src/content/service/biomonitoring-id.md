@@ -11,10 +11,9 @@ seo:
   description: Pengawasan biomonitor.
 blocks:
   - id: 1
-    component: rich-text
-    content: |
-      Layanan pengawasan biomonitor.
-updatedDate: 2026-12-03T00:00:00Z
+    component: paragraph
+    text: "Layanan pengawasan biomonitor."
+updatedDate: 2026-12-05T00:00:00Z
 locale: id
 featuredImage:
   src: /images/placeholder-service.svg

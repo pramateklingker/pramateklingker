@@ -43,7 +43,6 @@ The current runtime registry is `src/lib/blocks/registry.ts`. Only these identif
 | `hero` | PRD page-structure block | `id`, `title` | `description`, `image {src, alt}` | Hero branch in `BlockRenderer.astro` |
 | `service-list` | PRD catalog block; project adapter | `id`, `title`, `serviceIds[]` | none | ServiceList branch in `BlockRenderer.astro` |
 | `cta` | PRD catalog block | `id`, `title` | `description`, `action` | CTA branch in `BlockRenderer.astro` |
-| `rich-text` | Retained project extension for existing Page/Service content; not claimed as a PRD catalog identifier | `id`, `content` | `schema: { type: WebPageElement }` | RichText branch in `BlockRenderer.astro` |
 | `contact-panel` | PRD catalog block | `id`, `title` | `channels[]` | ContactPanel branch in `BlockRenderer.astro` |
 
 ### 3.1 Explicit project adapter: service-list
@@ -61,10 +60,6 @@ This preserves the existing editorial selection of homepage services while using
 
 `case-study-grid` presents verified project or field-work documentation as responsive cards. Each item requires a title and factual description. Images are optional and should use repository-local assets; when omitted, the renderer uses a branded visual fallback. Tags are limited to four per item. `outcome` is optional and must describe a substantiated result; do not add invented performance figures or client claims. `href` is an optional detail-page URL.
 
-## 3.3 Explicit project extension: rich-text
-
-Existing Page and Service documents use `rich-text`. It is retained temporarily as a project extension so content is not lost during the transition. Its content is Markdown authored in the repository. It must not be used for arbitrary untrusted HTML. A later content migration may adopt a canonical PRD editorial block after its exact props contract is selected.
-
 ### 3.4 Strict behavior
 
 - Block IDs are positive integers and unique within their owning document.
@@ -74,7 +69,6 @@ Existing Page and Service documents use `rich-text`. It is retained temporarily 
 - The renderer has an explicit branch for every registered identifier; no generic silent fallback exists.
 - Block order is the original frontmatter array order.
 - Block-level Schema.org is opt-in and registry-controlled; it is separate from the owning page's `schema.type`.
-- The current approved mapping is `rich-text` → `WebPageElement`, with visible block content mapped to `text`, a stable `@id` derived from the canonical page URL and block ID, and `isPartOf` pointing to the page URL.
 - `hero`, `service-list`, `cta`, and `contact-panel` currently have no block-level Schema.org mapping. Unsupported declarations fail Zod validation.
 - Do not assign generic `Thing` to decorative or structural blocks. Add future FAQ/HowTo/ItemList mappings only with a matching content contract, visible-content parity, and tests.
 

@@ -70,13 +70,7 @@ test('wide page and service shells no longer constrain block bands', () => {
   assert.doesNotMatch(shellRule, /width:\s*min\(/);
 });
 
-test('rich-text keeps its reading-container contract and gains long-form spacing', () => {
-  const richTextRule = globalStyles.match(/\.rich-text\s*\{([^}]+)\}/)?.[1] ?? '';
-  assert.match(richTextRule, /width:\s*auto/);
-  assert.match(richTextRule, /margin-inline:\s*0/);
-  assert.match(globalStyles, /\.rich-text > :first-child/);
-  assert.match(globalStyles, /\.rich-text blockquote/);
-});
+
 
 test('page and service headers no longer wrap blocks in constrained containers', () => {
   const headerRule = globalStyles.match(/\.page-template__header,\s*\n\.service-page__header\s*\{([^}]+)\}/)?.[1] ?? '';
@@ -239,7 +233,7 @@ test('CTA panel has distinct brand surfaces, centered content, and responsive sp
 
 
 test('simple blocks receive distinct editorial presentation rather than browser-default styling', () => {
-  for (const selector of ['.heading-block h2', '.paragraph-block p', '.contact-panel__list li', '.rich-text blockquote', '.rich-text th']) {
+  for (const selector of ['.heading-block h2', '.paragraph-block p', '.contact-panel__list li']) {
     assert.ok(globalStyles.includes(selector), `missing presentation rule ${selector}`);
   }
   assert.match(globalStyles, /\.contact-panel__list\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2/);
