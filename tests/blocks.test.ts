@@ -39,7 +39,16 @@ test('service-list requires at least one valid service ID', () => {
   }));
 });
 
-test('decorative and CTA blocks reject unsupported Schema.org pairing', () => {
+test('rich-text supports WebPageElement while decorative and CTA blocks reject schema types', () => {
+  assert.doesNotThrow(() => blockSchema.parse({
+    id: 1,
+    component: 'rich-text',
+    content: 'Isi yang terlihat di halaman.',
+    schema: { type: 'WebPageElement' },
+  }));
+  assert.throws(() => blockSchema.parse({
+    id: 1, component: 'rich-text', content: 'Isi', schema: { type: 'FAQPage' },
+  }));
   assert.throws(() => blockSchema.parse({
     id: 1, component: 'hero', title: 'Judul', schema: { type: 'FAQPage' },
   }));
