@@ -1,0 +1,36 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import type { CaseStudyGridBlockData } from '../../lib/blocks/registry';
+interface Props { block: CaseStudyGridBlockData; }
+const { block } = Astro.props;
+const surface = block.surface ?? 'canvas';
+---
+<section class:list={['block-section', 'case-study-grid', `block-section--${surface}`]} aria-labelledby={`case-study-title-${block.id}`}>
+  <Container width="wide">
+    <SectionHeading id={`case-study-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="center" />
+    <ul class="case-study-grid__list">
+      {block.items.map((item, index) => <li class="case-study-card">
+        <article class="case-study-card__inner">
+          <div class="case-study-card__media">
+            {item.image
+              ? <img src={item.image.src} alt={item.image.alt} loading="lazy" decoding="async" />
+              : <div class="case-study-card__visual" aria-hidden="true">
+                  <span class="case-study-card__visual-index">{String(index + 1).padStart(2, '0')}</span>
+                  <svg viewBox="0 0 120 90" focusable="false"><path d="M18 68 42 44l16 14 24-29 20 18" /><path d="M78 29h24v24" /><circle cx="42" cy="44" r="4" /><circle cx="58" cy="58" r="4" /></svg>
+                </div>}
+          </div>
+          <div class="case-study-card__content">
+            {item.tags.length > 0 && <ul class="case-study-card__tags" aria-label="Kategori">
+              {item.tags.map((tag) => <li>{tag}</li>)}
+            </ul>}
+            <h3>{item.title}</h3>
+            <p class="case-study-card__description">{item.description}</p>
+            {item.outcome && <p class="case-study-card__outcome"><span aria-hidden="true">↗</span>{item.outcome}</p>}
+            {item.href && <a class="case-study-card__link" href={item.href}>Pelajari lebih lanjut <span aria-hidden="true">→</span></a>}
+          </div>
+        </article>
+      </li>)}
+    </ul>
+  </Container>
+</section>
