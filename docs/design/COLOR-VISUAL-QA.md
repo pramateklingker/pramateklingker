@@ -1,16 +1,16 @@
 # Validasi Otomatis dan QA Visual Warna — Pramateklingker
 
-> ID: DS-COLOR-005 · Versi: 1.0.0 · 4 Desember 2026  
-> Status: seluruh quality gate otomatis lulus; inspeksi visual/manual masih terbuka.  
-> Commit yang diuji: `363f6ec0efdd084ab4d3b82bb37a7426aaf01744`.
+> ID: DS-COLOR-005 · Versi: 1.1.0 · 4 Desember 2026  
+> Status: quality gate otomatis lulus; inspeksi screenshot dan pixel sampling representatif selesai; keyboard/accessibility QA masih terbuka.  
+> Commit kode yang diuji: `a76967dc30d2efe29741875187d0429d200aeb08`.
 
 ## 1. Hasil CI
 
-GitHub Actions [run #203](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232) berstatus **success**.
+GitHub Actions [run #208](https://github.com/pramateklingker/pramateklingker/actions/runs/47247112580) berstatus **success**.
 
 | Pemeriksaan | Hasil |
 |---|---|
-| `npm test` | 62/62 lulus |
+| `npm test` | 63/63 lulus |
 | `npm run validate` | 26 dokumen, 22 route, 0 issue |
 | `npm run check` | 44 file diperiksa, 0 error |
 | `npm run build` | 22 halaman berhasil dibangun |
@@ -23,7 +23,7 @@ Dokumen `src/content/service/environmental-consulting-licensing-en.md` sebelumny
 
 ## 3. Regression test kontras
 
-`tests/color-system.test.ts` kini membaca reference/semantic tokens dari blok `@theme`, menyelesaikan alias `var()` dan campuran warna sRGB yang digunakan footer, lalu menghitung relative luminance dan contrast ratio sesuai formula WCAG.
+`tests/color-system.test.ts` membaca reference/semantic tokens dari blok `@theme`, menyelesaikan alias `var()` dan campuran warna sRGB yang digunakan footer, lalu menghitung relative luminance dan contrast ratio sesuai formula WCAG.
 
 Pasangan semantic yang dijaga oleh test meliputi:
 - Primary text pada canvas dan surface.
@@ -36,7 +36,7 @@ Pasangan semantic yang dijaga oleh test meliputi:
 - Muted inverse footer text pada Deep Charcoal.
 - Focus ring Burgundy pada canvas/surface dan focus ring putih pada CTA gelap.
 
-Test ini memeriksa pasangan token yang dipilih; ia tidak otomatis memindai seluruh pixel hasil render atau membuktikan semua komponen WCAG 2.2 AA.
+Test memeriksa pasangan token yang dipilih; ia tidak otomatis memindai seluruh pixel hasil render atau membuktikan semua komponen WCAG 2.2 AA.
 
 ## 4. State CSS yang ditambahkan
 
@@ -46,7 +46,7 @@ Test ini memeriksa pasangan token yang dipilih; ia tidak otomatis memindai selur
 
 Aturan CSS belum menjadi bukti bahwa state tersebut tampil benar pada semua browser/OS. Simulasi aktual tetap masuk checklist manual.
 
-## 5. Screenshot browser
+## 5. Screenshot dan inspeksi visual
 
 Sembilan screenshot dihasilkan dengan Playwright Chromium pada production preview:
 
@@ -57,20 +57,42 @@ Sembilan screenshot dihasilkan dengan Playwright Chromium pada production previe
 | Service Indonesia | Ya | — | Ya |
 | Service Inggris | Ya | — | Ya |
 
-[Unduh artifact screenshot frontend-visual-qa](https://github.com/pramateklingker/pramateklingker/actions/runs/47246105232/artifacts/15793644104).
+[Unduh artifact screenshot frontend-visual-qa](https://github.com/pramateklingker/pramateklingker/actions/runs/47247112580/artifacts/15793972575).
 
-**Penting:** screenshot berhasil dibuat, tetapi belum menjalani inspeksi visual manusia atau pixel sampling. Status capture bukan status visual pass.
+### 5.1 Hasil inspeksi manual
+
+Kesembilan screenshot telah diperiksa untuk hierarchy, clipping, overlap, dan responsivitas dasar.
+
+- Homepage ID/EN: hero, service cards, CTA, header, dan footer tampil konsisten; tidak terlihat horizontal overflow atau clipping pada viewport yang diuji.
+- Halaman layanan ID/EN: heading, breadcrumb, rich text, CTA, dan footer tampil dalam satu kolom baca yang konsisten.
+- Temuan awal: rich text pada service page terlalu sempit di mobile karena `.container--reading` dan `.rich-text` sama-sama menerapkan gutter horizontal.
+- Perbaikan: `.rich-text` kini menggunakan `width: auto` dan `margin-inline: 0`, sehingga hanya container induk yang mengatur gutter. Regression test ditambahkan dan screenshot diambil ulang pada CI run #208.
+- Setelah perbaikan, lebar baca mobile lebih proporsional; tidak ditemukan clipping atau overflow horizontal pada screenshot yang diperiksa.
+
+### 5.2 Pixel sampling representatif
+
+Sampling dilakukan pada screenshot homepage desktop Chromium. Nilai foreground/background diambil dari pixel hasil render; rasio dihitung ulang dengan formula WCAG relative luminance.
+
+| Area | Foreground sampel | Background sampel | Rasio |
+|---|---|---|---:|
+| Hero text | `#263238` | `#FFF2DA` (titik gradient yang disampling) | 11.88:1 |
+| CTA heading | `#FFFFFF` | `#547C78` | 4.63:1 |
+| CTA button | `#263238` | `#FFF2A5` | 11.59:1 |
+| Footer muted text | `#E1E2E3` | `#263238` | 10.15:1 |
+
+Catatan: sampling ini bersifat representatif, bukan pemindaian seluruh pixel atau seluruh posisi gradient. Teal top accent pada card tetap dekoratif (Teal/White sekitar 2.49:1) dan tidak boleh menjadi satu-satunya indikator batas kontrol.
 
 ## 6. Checklist manual yang masih terbuka
 
-- [ ] Periksa hierarchy, whitespace, clipping, overlap, dan responsivitas pada sembilan screenshot.
+- [x] Inspeksi dasar sembilan screenshot: hierarchy, clipping, overlap, dan responsivitas.
+- [x] Pixel sampling representatif pada hero gradient, CTA, tombol CTA, dan footer.
 - [ ] Uji keyboard-only: skip link, desktop/mobile navigation, submenu, breadcrumb, CTA, service cards, dan seluruh focus ring.
 - [ ] Uji forced-colors dan prefers-contrast pada browser/OS yang mendukung.
 - [ ] Uji zoom 200% dan reflow pada lebar 320 CSS px.
-- [ ] Periksa warna komposit gradient, alpha, shadow, dan footer pada pixel hasil render.
+- [ ] Sampling komprehensif untuk seluruh area gradient, alpha, shadow, border, dan semua template.
 - [ ] Uji setidaknya Chromium dan satu browser engine lain.
 - [ ] Lakukan manual WCAG 2.2 AA review; dokumentasikan temuan dan persetujuan pemilik proyek.
 
 ## 7. Kesimpulan
 
-Semua pemeriksaan otomatis yang tersedia pada workflow saat ini lulus. Tahap 6/6 tetap **In progress** sampai screenshot diperiksa, interaksi keyboard dan preferensi kontras diuji di browser, serta review manual diselesaikan. Tidak ada klaim sertifikasi WCAG atau sign-off visual pada laporan ini.
+Seluruh pemeriksaan otomatis lulus, sembilan screenshot telah diperiksa secara visual, dan pixel sampling representatif telah dilakukan. Tahap 6/6 tetap **In progress** sampai keyboard interaction, preferensi kontras, zoom, cross-browser, dan manual accessibility review diselesaikan. Tidak ada klaim sertifikasi WCAG atau sign-off aksesibilitas.

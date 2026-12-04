@@ -369,9 +369,9 @@ Dokumen ini dapat dijadikan checklist ketika design system dan halaman mulai dir
 
 ### 12.3 Pemeriksaan visual
 
-- [ ] Homepage dan seluruh template halaman memakai sistem warna yang konsisten.
-- [ ] Header, navigasi, footer, tombol, link, form, kartu, dan badge sudah diperiksa.
-- [~] Screenshot desktop/tablet/mobile telah dihasilkan untuk homepage dan halaman layanan ID/EN; inspeksi visual manual belum dilakukan.
+- [~] Homepage dan template layanan ID/EN telah diperiksa melalui screenshot; template lain belum dicakup.
+- [~] Header, navigasi, footer, tombol, link, dan kartu diperiksa pada screenshot; form/badge belum dicakup karena belum menjadi komponen aktif.
+- [~] Screenshot desktop/tablet/mobile homepage dan service ID/EN telah dihasilkan dan diperiksa untuk clipping/overflow dasar; pengujian interaksi dan cross-browser masih terbuka.
 - [ ] Tidak ada penggunaan aksen yang berlebihan.
 - [ ] Kontras teks pada gambar/banner telah diperiksa.
 - [ ] Perbedaan status aktif dan fokus dapat diketahui tanpa mengandalkan warna saja.
@@ -429,8 +429,8 @@ Setiap perubahan harus mencatat tanggal, versi, ringkasan, alasan, dan status pe
 | Komposisi final per halaman | Belum dipetakan | Terapkan pada rancangan halaman setelah design direction |
 | State hover/pressed/disabled final | Belum diuji | Validasi bersama spesifikasi komponen |
 | Dark mode | Di luar cakupan v1.0 | Jangan implementasikan tanpa keputusan baru |
-| Pengujian WCAG pada UI aktual | Parsial — pasangan semantic token diuji otomatis; rendered/manual audit belum dilakukan | Lanjutkan keyboard, pixel, forced-colors, zoom, dan manual WCAG 2.2 AA review |
-| Screenshot desktop/mobile | Tersedia sebagai artifact CI untuk homepage dan service page ID/EN | Inspeksi manual dan catat temuan visual sebelum sign-off |
+| Pengujian WCAG pada UI aktual | Parsial — pasangan semantic token diuji otomatis dan pixel sampling representatif dilakukan; keyboard/manual audit belum selesai | Lanjutkan keyboard, forced-colors, zoom, cross-browser, dan manual WCAG 2.2 AA review |
+| Screenshot desktop/mobile | Tersedia sebagai artifact CI dan telah diperiksa secara visual untuk layout dasar; gutter rich-text mobile diperbaiki | Lanjutkan keyboard, forced-colors, zoom, cross-browser, dan manual WCAG review |
 | Lokasi dan format token teknis | Belum ditetapkan | Ikuti Technical Architecture PRD saat implementasi |
 
 ## 15. Status implementasi prototipe
