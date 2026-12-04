@@ -385,8 +385,8 @@ a:hover {
 
 /* Reusable block foundations */
 .rich-text {
-  width: min(calc(100% - 2 * var(--layout-gutter)), var(--layout-content-reading));
-  margin-inline: auto;
+  width: auto;
+  margin-inline: 0;
   padding-block: var(--space-12);
   font-size: var(--font-size-base);
 }
