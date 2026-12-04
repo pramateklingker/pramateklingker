@@ -16,11 +16,11 @@ blocks:
       type: WebPageElement
     content: |
       Layanan pengujian laboratorium lingkungan.
-updatedDate: 2026-12-03T00:00:00Z
+updatedDate: 2026-12-04T00:00:00Z
 locale: en
 translationServiceId: 102
 relatedServiceIds: [104, 106, 108, 110, 112]
 featuredImage:
-  src: /images/placeholder-service.svg
-  alt: Abstract illustration of environmental laboratory
+  src: /images/environmental-laboratory-featured.jpg
+  alt: Environmental laboratory illustration with water sample testing equipment and analytical instruments
 ---
