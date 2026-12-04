@@ -26,3 +26,22 @@ test('site identity is centralized for header and footer', () => {
   assert.ok(footer.includes("import { siteConfig }"));
   assert.ok(footer.includes('siteConfig.name'));
 });
+
+
+test('footer renders content-managed grouped navigation and company identity', () => {
+  assert.ok(footer.includes('site-footer__main'));
+  assert.ok(footer.includes('site-footer__navigation'));
+  assert.ok(footer.includes('site-footer__group'));
+  assert.ok(footer.includes('groupedItems.map'));
+  assert.ok(footer.includes('siteConfig.name'));
+  assert.ok(footer.includes('site-footer__bottom'));
+});
+
+test('footer menu schema supports optional navigation group labels', async () => {
+  const { menuItemSchema } = await import('../src/lib/validation/common.ts');
+  assert.deepEqual(menuItemSchema.parse({ label: 'Layanan', url: '/service/', group: 'Layanan' }), {
+    label: 'Layanan',
+    url: '/service/',
+    group: 'Layanan',
+  });
+});
