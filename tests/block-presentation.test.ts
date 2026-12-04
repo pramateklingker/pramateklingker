@@ -206,3 +206,12 @@ test('values-split uses asymmetric desktop columns, teal markers, and mobile sta
   assert.match(globalStyles, /\.content-items--values-split \.content-item__number[\s\S]*?var\(--color-brand-primary\)/);
   assert.match(globalStyles, /@media \(max-width: 48rem\)[\s\S]*?\.content-section--values-split > \.container[\s\S]*?grid-template-columns:\s*1fr/);
 });
+
+
+test('feature-list uses a centered intro and responsive three-column icon-led layout', () => {
+  assert.match(globalStyles, /\.content-section--feature-list \.section-heading\s*\{[\s\S]*?text-align:\s*center/);
+  assert.match(globalStyles, /\.content-section--feature-list \.content-items--feature\s*\{[\s\S]*?repeat\(3, minmax\(0, 1fr\)\)/);
+  assert.match(globalStyles, /@media \(max-width: 64rem\)[\s\S]*?\.content-section--feature-list \.content-items--feature\s*\{[\s\S]*?repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(globalStyles, /@media \(max-width: 42rem\)[\s\S]*?\.content-section--feature-list \.content-items--feature\s*\{[\s\S]*?minmax\(0, 1fr\)/);
+  assert.match(globalStyles, /\.content-section--feature-list \.content-item__number svg\s*\{[\s\S]*?stroke:\s*currentColor/);
+});
