@@ -1,0 +1,52 @@
+---
+import Container from '../ui/Container.astro';
+import type { EditorialBlockData } from '../../lib/blocks/registry';
+interface Props { block: EditorialBlockData; }
+const { block } = Astro.props;
+const surface = block.surface ?? 'canvas';
+---
+<section class:list={['block-section', 'editorial-block', `block-section--${surface}`]} aria-labelledby={`editorial-title-${block.id}`}>
+  <Container width="reading">
+    <h2 id={`editorial-title-${block.id}`} class="editorial-block__title">{block.title}</h2>
+    <div class="editorial-block__content">
+      {block.content.map((item) => {
+        if (item.type === 'paragraph') {
+          return <p class="editorial-block__paragraph">{item.text}</p>;
+        }
+        if (item.type === 'list') {
+          const ListTag = item.ordered ? 'ol' : 'ul';
+          return (
+            <ListTag class="editorial-block__list">
+              {item.items.map((li) => <li>{li}</li>)}
+            </ListTag>
+          );
+        }
+        if (item.type === 'image') {
+          return (
+            <figure class="editorial-block__figure">
+              <img src={item.src} alt={item.alt ?? ''} loading="lazy" />
+              {item.caption && <figcaption class="editorial-block__caption">{item.caption}</figcaption>}
+            </figure>
+          );
+        }
+        if (item.type === 'table') {
+          return (
+            <div class="editorial-block__table-wrapper">
+              <table class="editorial-block__table">
+                <thead>
+                  <tr>{item.headers.map((h) => <th>{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {item.rows.map((row) => (
+                    <tr>{row.map((cell) => <td>{cell}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+        return null;
+      })}
+    </div>
+  </Container>
+</section>

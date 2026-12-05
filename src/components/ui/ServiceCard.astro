@@ -8,9 +8,11 @@ interface Props {
 const { title, description, href, actionLabel } = Astro.props as Props;
 ---
 <article class="service-card">
-  <h3>{title}</h3>
-  <p>{description}</p>
-  <a class="service-card__link" href={href}>
-    {actionLabel} <span aria-hidden="true">→</span>
-  </a>
+  <div class="service-card__inner">
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <a class="service-card__link" href={href}>
+      {actionLabel} <span aria-hidden="true">→</span>
+    </a>
+  </div>
 </article>

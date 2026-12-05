@@ -49,9 +49,20 @@ const blocks = (service.data.blocks as unknown[]) || [];
   ]} />
   <article class="service-page">
     <header class="service-page__header">
-      <p class="service-page__eyebrow">Layanan</p>
-      <h1>{service.data.title}</h1>
-      {service.data.intro && <p class="service-page__intro">{service.data.intro}</p>}
+      <div class="service-page__header-title">
+        <p class="service-page__eyebrow">Layanan</p>
+        <h1>{service.data.title}</h1>
+      </div>
+      <div class="service-page__header-body">
+        <div class="service-page__header-content">
+          {service.data.intro && <p class="service-page__intro">{service.data.intro}</p>}
+        </div>
+        {service.data.featuredImage && typeof service.data.featuredImage === 'object' && 'src' in service.data.featuredImage && (
+          <div class="service-page__hero-image">
+            <img src={(service.data.featuredImage as any).src} alt={(service.data.featuredImage as any).alt ?? service.data.title} loading="lazy" />
+          </div>
+        )}
+      </div>
     </header>
     <BlockRenderer blocks={blocks} services={services} pages={pages} locale={locale} />
   </article>

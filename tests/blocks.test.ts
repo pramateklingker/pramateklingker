@@ -10,7 +10,7 @@ const homepageEn = readFileSync(new URL('../src/content/homepage/home-en.md', im
 const globalStyles = readFileSync(new URL('../src/styles/global.css', import.meta.url), 'utf8');
 
 test('registry contains only active project blocks', () => {
-  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'contact-panel', 'content-section', 'case-study-grid', 'timeline', 'faq', 'howto', 'heading', 'paragraph']);
+  assert.deepEqual(BLOCK_NAMES, ['hero', 'service-list', 'cta', 'contact-panel', 'content-section', 'case-study-grid', 'timeline', 'faq', 'howto', 'heading', 'paragraph', 'editorial']);
   assert.deepEqual(Object.keys(blockRegistry).sort(), [...BLOCK_NAMES].sort());
 });
 

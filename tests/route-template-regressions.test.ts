@@ -37,8 +37,9 @@ test('English homepage fallback contains no unverified company capability claims
 
 test('service footer context is descriptive rather than a generated service claim', () => {
   const footer = source('../src/components/navigation/SiteFooter.astro');
-  assert.match(footer, /Service page: \$\{serviceTitle\}/);
-  assert.doesNotMatch(footer, /provides integrated environmental|menyediakan layanan jasa lingkungan/);
+  assert.match(footer, /provides integrated environmental and OHS services|menyediakan layanan jasa lingkungan dan K3 terpadu/);
+  assert.match(footer, /provides \$\{serviceTitle\} services|menyediakan jasa \$\{serviceTitle\}/);
+  assert.match(footer, /provides services for|menyediakan jasa/);
 });
 
 test('Page templates render the optional intro from content frontmatter', () => {

@@ -13,8 +13,12 @@ const footerItems=(footerMenu?.data.items as Array<any>)??[];
 const articleSeo=article.data.seo as Record<string,unknown>|undefined;
 const title=String(articleSeo?.title??article.data.title??siteConfig.name);
 const description=String(articleSeo?.description??article.data.description??'');
+
+const relatedServiceTitle = article.data.relatedServiceId
+  ? (services.find(s => s.data.id === article.data.relatedServiceId)?.data.title ?? undefined) as string | undefined
+  : undefined;
 ---
-<SiteLayout title={title} description={description} locale={locale} headerItems={headerItems} footerItems={footerItems} pages={pages} services={services} homepages={[]}>
+<SiteLayout title={title} description={description} locale={locale} headerItems={headerItems} footerItems={footerItems} pages={pages} services={services} homepages={[]} serviceTitle={relatedServiceTitle}>
   <Breadcrumb locale={locale} items={[{label:'Home',href:'/en'},{label:'Articles',href:'/en/article/'},{label:String(article.data.title)}]} />
   <article class="article-detail"><header><p>Pramatek Insights</p><h1>{article.data.title}</h1><p>{article.data.intro}</p></header><BlockRenderer blocks={article.data.blocks as unknown[]} services={services} pages={pages} locale={locale}/></article>
 </SiteLayout>

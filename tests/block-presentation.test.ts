@@ -143,7 +143,7 @@ const serviceContent = readFileSync(
 
 test('environmental consulting service uses structured editorial blocks, not rich-text', () => {
   assert.doesNotMatch(serviceContent, /component:\s*rich-text/);
-  for (const component of ['heading', 'paragraph', 'content-section', 'howto', 'faq', 'cta']) {
+  for (const component of ['editorial', 'content-section', 'howto', 'faq', 'cta']) {
     assert.match(serviceContent, new RegExp('component:\\s*' + component));
   }
   assert.match(serviceContent, /layout:\s*bento/);
@@ -158,9 +158,9 @@ test('service detail has responsive editorial hero and controlled reading rhythm
 
 
 test('environmental consulting service applies the approved brand color palette', () => {
-  assert.match(globalStyles, /\.service-page__header\s*\{[\s\S]*?background:\s*var\(--color-bg-canvas\)/);
-  assert.match(globalStyles, /\.service-page__eyebrow\s*\{[\s\S]*?background:\s*var\(--color-brand-primary\)/);
-  assert.match(globalStyles, /\.service-page__header h1\s*\{[\s\S]*?color:\s*var\(--color-brand-character\)/);
+  assert.match(globalStyles, /\.service-page__header\s*\{[\s\S]*?background:\s*var\(--color-bg-inverse\)/);
+  assert.match(globalStyles, /\.service-page__eyebrow\s*\{[\s\S]*?color:\s*var\(--color-brand-primary\)/);
+  assert.match(globalStyles, /\.service-page__header h1\s*\{[\s\S]*?color:\s*var\(--color-text-inverse\)/);
   assert.match(globalStyles, /\.service-page \.heading-block h2\s*\{[\s\S]*?border-left:[\s\S]*?var\(--color-brand-primary\)/);
 });
 
