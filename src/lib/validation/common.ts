@@ -22,6 +22,7 @@ export const imageSchema = z
   .object({
     src: z.string().min(1),
     alt: z.string().min(1),
+    caption: z.string().trim().min(1).optional(),
   })
   .strict();
 

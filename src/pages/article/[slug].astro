@@ -15,7 +15,7 @@ const title=String(articleSeo?.title??article.data.title??siteConfig.name);
 const description=String(articleSeo?.description??article.data.description??'');
 
 const relatedServiceTitle = article.data.relatedServiceId
-  ? services.find(s => s.data.id === article.data.relatedServiceId)?.data.title
+  ? (services.find(s => s.data.id === article.data.relatedServiceId)?.data.title ?? undefined) as string | undefined
   : undefined;
 ---
 <SiteLayout title={title} description={description} locale={locale} headerItems={headerItems} footerItems={footerItems} pages={pages} services={services} homepages={[]} serviceTitle={relatedServiceTitle}>

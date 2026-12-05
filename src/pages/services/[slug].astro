@@ -59,7 +59,7 @@ const blocks = (service.data.blocks as unknown[]) || [];
         </div>
         {service.data.featuredImage && (
           <div class="service-page__hero-image">
-            <img src={service.data.featuredImage.src} alt={service.data.featuredImage.alt} loading="lazy" />
+            <img src={service.data.featuredImage.src} alt={service.data.featuredImage.alt ?? service.data.title} loading="lazy" />
           </div>
         )}
       </div>
