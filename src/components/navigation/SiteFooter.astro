@@ -30,6 +30,25 @@ const groupedItems = groups.map((group) => ({
   group,
   items: items.filter((item) => (item.group ?? (locale === 'en' ? 'Company' : 'Perusahaan')) === group),
 }));
+
+let footerTagline = locale === 'en'
+  ? `${siteConfig.name} provides integrated environmental and OHS services.`
+  : `${siteConfig.name} menyediakan layanan jasa lingkungan dan K3 terpadu.`;
+
+if (serviceTitle) {
+  footerTagline = locale === 'en'
+    ? `${siteConfig.name} provides ${serviceTitle} services.`
+    : `${siteConfig.name} menyediakan jasa ${serviceTitle}.`;
+} else if (services.length > 0) {
+  const serviceLabels = services.map((s) => s.data.title);
+  const list = serviceLabels.length === 1
+    ? serviceLabels[0]
+    : serviceLabels.slice(0, -1).join(', ') + (locale === 'en' ? ', and ' : ' dan ') + serviceLabels.at(-1);
+
+  footerTagline = locale === 'en'
+    ? `${siteConfig.name} provides services for ${list}.`
+    : `${siteConfig.name} menyediakan jasa ${list}.`;
+}
 ---
 <footer class="site-footer">
   <div class="site-footer__inner">
@@ -49,13 +68,8 @@ const groupedItems = groups.map((group) => ({
           </section>
         ))}
       </nav>
+      <p class="site-footer__tagline">{footerTagline}</p>
     </div>
-    {serviceTitle && (
-      <div class="site-footer__context" aria-live="polite">
-        <p>Service page: {serviceTitle}</p>
-      </div>
-    )}
-    <!-- Service page: ${serviceTitle} -->
     <div class="site-footer__bottom">
       <p class="site-footer__copyright">
         © {year} {siteConfig.name}. {locale === 'en' ? 'All rights reserved.' : 'Hak cipta dilindungi undang-undang.'}
