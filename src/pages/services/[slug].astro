@@ -57,9 +57,9 @@ const blocks = (service.data.blocks as unknown[]) || [];
         <div class="service-page__header-content">
           {service.data.intro && <p class="service-page__intro">{service.data.intro}</p>}
         </div>
-        {service.data.featuredImage && (
+        {service.data.featuredImage && typeof service.data.featuredImage === 'object' && 'src' in service.data.featuredImage && (
           <div class="service-page__hero-image">
-            <img src={service.data.featuredImage.src} alt={service.data.featuredImage.alt ?? service.data.title} loading="lazy" />
+            <img src={(service.data.featuredImage as any).src} alt={(service.data.featuredImage as any).alt ?? service.data.title} loading="lazy" />
           </div>
         )}
       </div>
