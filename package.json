@@ -35,5 +35,8 @@
     "vite": "8.3.8",
     "rolldown": "1.2.14",
     "@rolldown/binding-linux-x64-gnu": "1.2.14"
+  },
+  "engines": {
+    "node": ">=26 <27"
   }
 }
