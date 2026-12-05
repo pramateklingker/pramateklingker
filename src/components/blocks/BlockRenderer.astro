@@ -11,6 +11,7 @@ import FaqBlock from './FaqBlock.astro';
 import HowtoBlock from './HowtoBlock.astro';
 import HeadingBlock from './HeadingBlock.astro';
 import ParagraphBlock from './ParagraphBlock.astro';
+import EditorialBlock from './EditorialBlock.astro';
 interface Props { blocks: unknown[]; services: Array<{data:Record<string,any>}>; pages: Array<{data:Record<string,any>}>; locale:'id'|'en'; }
 const {blocks=[],services=[],pages=[],locale}=Astro.props as Props;
 const localePrefix=locale==='en'?'/en':'';
@@ -29,5 +30,6 @@ const parsedBlocks=blocks.map((block)=>blockSchema.parse(block));
   {block.component === 'howto' && <HowtoBlock block={block}/>}
   {block.component === 'heading' && <HeadingBlock block={block}/>}
   {block.component === 'paragraph' && <ParagraphBlock block={block}/>}
+  {block.component === 'editorial' && <EditorialBlock block={block}/>}
  </>
 ))}

@@ -11,15 +11,14 @@ seo:
   description: Consult on AMDAL, UKL-UPL, SPPL, DELH/DPLH, environmental technical approvals, and supporting documents based on your business activities and applicable requirements.
 blocks:
   - id: 1
-    component: heading
-    level: 2
-    text: Start with your activity and its environmental context
-  - id: 2
-    component: paragraph
-    text: Understanding environmental obligations begins by reviewing the type of business activity, its scale or capacity, location, operating processes, and potential environmental impacts. This initial screening helps identify which environmental documents and approvals may be relevant.
-  - id: 3
-    component: paragraph
-    text: Not every business is required to prepare an AMDAL. The applicable instrument—AMDAL, UKL-UPL, or SPPL—is determined by the criteria and regulations relevant to each business and/or activity.
+    component: editorial
+    title: Start with your activity and its environmental context
+    surface: canvas
+    content:
+      - type: paragraph
+        text: Understanding environmental obligations begins by reviewing the type of business activity, its scale or capacity, location, operating processes, and potential environmental impacts. This initial screening helps identify which environmental documents and approvals may be relevant.
+      - type: paragraph
+        text: Not every business is required to prepare an AMDAL. The applicable instrument—AMDAL, UKL-UPL, or SPPL—is determined by the criteria and regulations relevant to each business and/or activity.
   - id: 4
     component: content-section
     title: Environmental documents covered by the consultation

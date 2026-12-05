@@ -7,15 +7,33 @@ const { block } = Astro.props;
 const surface = block.surface ?? 'canvas';
 const layout = block.layout ?? 'default';
 ---
-<section class:list={['block-section', `block-section--${surface}`, 'howto-block', `howto-block--${layout}`]} aria-labelledby={`howto-title-${block.id}`}>
+<section class:list={['block-section', `block-section--${surface}`, 'howto-block', `howto-block--${layout}`, block.featuredImage && 'howto-block--split']} aria-labelledby={`howto-title-${block.id}`}>
   <Container width="wide">
-    <SectionHeading id={`howto-title-${block.id}`} title={block.title} description={block.description} align="left" />
-    <ol class="howto-steps">
-      {block.steps.map((step, index) => <li class="howto-step">
-        <span class="howto-step__number" aria-hidden="true">{index + 1}</span>
-        <div class="howto-step__body"><h3>{step.title}</h3>{step.description && <p class="howto-step__description">{step.description}</p>}</div>
-      </li>)}
-    </ol>
+    <SectionHeading id={`howto-title-${block.id}`} title={block.title} description={block.description} align="center" />
+    
+    <div class:list={['howto-block__content', block.featuredImage && 'howto-block__grid']}>
+      {block.featuredImage ? (
+        <div class="howto-block__image-column">
+          <figure class="howto-block__featured-image">
+            <img src={block.featuredImage.src} alt={block.featuredImage.alt} loading="lazy" />
+            {block.featuredImage.caption && <figcaption class="howto-block__image-caption">{block.featuredImage.caption}</figcaption>}
+          </figure>
+        </div>
+      ) : null}
+
+      <div class="howto-block__steps-column">
+        <ol class="howto-steps">
+          {block.steps.map((step, index) => <li class="howto-step">
+            <span class="howto-step__number" aria-hidden="true">{index + 1}</span>
+            <div class="howto-step__body">
+              <h3>{step.title}</h3>
+              {step.description && <p class="howto-step__description">{step.description}</p>}
+            </div>
+          </li>)}
+        </ol>
+      </div>
+    </div>
+
     {block.note && <p class="howto-block__note">{block.note}</p>}
   </Container>
 </section>

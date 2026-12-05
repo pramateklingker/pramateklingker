@@ -9,16 +9,59 @@ const layout = block.layout ?? 'numbered-grid';
 const isValuesSplit = layout === 'values-split';
 const isFeatureList = layout === 'feature-list';
 const itemsLayout = layout === 'feature-list' ? 'feature' : layout;
+
+// Sort items: featured first, then by original order
+const sortedItems = block.items?.length
+  ? [...block.items].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0))
+  : [];
+
+// Counter for non-featured items (for numbering)
+let nonFeaturedIndex = 0;
 ---
 <section class:list={['block-section', 'content-section', `block-section--${surface}`, isValuesSplit && 'content-section--values-split', isFeatureList && 'content-section--feature-list']} aria-labelledby={`content-section-title-${block.id}`}>
   <Container width="wide">
-    {isValuesSplit ? <div class="content-section__values-intro"><SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="left" /></div> : <SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align={isFeatureList ? 'center' : 'left'} />}
-    {block.items?.length ? <ol class:list={['content-items', `content-items--${itemsLayout}`, isValuesSplit && 'content-items--values-split']}>
-      {block.items.map((item, index) => <li class="content-item">
-        <span class="content-item__number" aria-hidden="true">{layout === 'feature-list' ? <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4L19 6" /></svg> : String(index + 1).padStart(2, '0')}</span>
-        <div class="content-item__body"><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div>
-      </li>)}
+    {isValuesSplit ? 
+      <div class="content-section__values-intro">
+        <SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align="left" />
+      </div> 
+      : 
+      <SectionHeading id={`content-section-title-${block.id}`} title={block.title} eyebrow={block.eyebrow} description={block.description} align={isFeatureList ? 'center' : 'left'} />
+    }
+    {sortedItems.length ? <ol class:list={['content-items', `content-items--${itemsLayout}`, isValuesSplit && 'content-items--values-split']}>
+      {sortedItems.map((item) => {
+        const isFeatured = item.featured && layout === 'bento';
+        if (!isFeatured) nonFeaturedIndex++;
+        return <li class:list={['content-item', isFeatured && 'content-item--featured']}>
+          {!isFeatured && <span class="content-item__number" aria-hidden="true">{layout === 'feature-list' ? <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12 4 4L19 6" /></svg> : String(nonFeaturedIndex).padStart(2, '0')}</span>}
+          {isFeatured && item.image ? (
+            <div class="content-item__image">
+              <img src={item.image.src} alt={item.image.alt} loading="lazy" />
+            </div>
+          ) : (
+            <div class="content-item__body"><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div>
+          )}
+        </li>;
+      })}
     </ol> : null}
     {block.note && <p class="content-section__note">{block.note}</p>}
   </Container>
 </section>
+<style>
+  .content-item__image {
+    width: 100%;
+    height: 100%;
+    min-height: 20rem;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+  .content-item__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .content-item__image:hover img {
+    transform: scale(1.05);
+  }
+</style>

@@ -9,23 +9,29 @@ schema:
 seo:
   title: Konsultasi & Perizinan Lingkungan | Pramatek
   description: Konsultasi AMDAL, UKL-UPL, SPPL, DELH/DPLH, persetujuan teknis, dan dokumen lingkungan sesuai kebutuhan kegiatan usaha.
+featuredImage:
+  src: /images/service/konsultasi-perijinan-lingkungan.webp
+  alt: Ilustrasi layanan konsultasi dan perizinan lingkungan
 blocks:
   - id: 1
-    component: heading
-    level: 2
-    text: Mulai dari kebutuhan dan karakteristik kegiatan
-  - id: 2
-    component: paragraph
-    text: Pemenuhan kewajiban lingkungan perlu dimulai dengan memahami jenis kegiatan, skala atau kapasitas, lokasi, proses operasional, serta potensi dampaknya. Hasil penapisan tersebut menjadi dasar untuk mengidentifikasi dokumen dan persetujuan yang relevan.
-  - id: 3
-    component: paragraph
-    text: Tidak semua usaha wajib menyusun AMDAL. Kebutuhan AMDAL, UKL-UPL, atau SPPL ditentukan berdasarkan kriteria dan ketentuan yang berlaku untuk masing-masing jenis usaha dan/atau kegiatan.
+    component: editorial
+    title: Mulai dari kebutuhan dan karakteristik kegiatan
+    surface: canvas
+    content:
+      - type: paragraph
+        text: Pemenuhan kewajiban lingkungan perlu dimulai dengan memahami jenis kegiatan, skala atau kapasitas, lokasi, proses operasional, serta potensi dampaknya. Hasil penapisan tersebut menjadi dasar untuk mengidentifikasi dokumen dan persetujuan yang relevan.
+      - type: paragraph
+        text: Tidak semua usaha wajib menyusun AMDAL. Kebutuhan AMDAL, UKL-UPL, atau SPPL ditentukan berdasarkan kriteria dan ketentuan yang berlaku untuk masing-masing jenis usaha dan/atau kegiatan.
   - id: 4
     component: content-section
     title: Dokumen lingkungan yang dapat dikonsultasikan
     layout: bento
     surface: canvas
     items:
+      - featured: true
+        image:
+          src: /images/service/konsultasi-perijinan-lingkungan-02.webp
+          alt: Ilustrasi dokumen lingkungan AMDAL
       - title: AMDAL
         description: Analisis Mengenai Dampak Lingkungan untuk rencana usaha dan/atau kegiatan yang memenuhi kriteria wajib AMDAL. Proses penyusunannya dapat mencakup Kerangka Acuan, ANDAL, serta RKL-RPL sesuai ketentuan.
       - title: UKL-UPL
@@ -73,6 +79,9 @@ blocks:
         description: Kebutuhan pekerjaan, data pendukung, keluaran, jadwal, dan tanggung jawab dibahas sebelum penawaran disusun.
       - title: Penyusunan dan pendampingan
         description: Pekerjaan dilakukan berdasarkan ruang lingkup yang telah disepakati dan ketentuan yang berlaku.
+    featuredImage:
+      src: /images/service/konsultasi-perijinan-lingkungan-03.webp
+      alt: Ilustrasi tahapan awal konsultasi lingkungan
     note: Tahapan aktual dapat berbeda menurut jenis kegiatan, kondisi dokumen, dan persyaratan instansi berwenang. Konsultasi tidak berarti persetujuan pemerintah pasti diterbitkan.
   - id: 7
     component: content-section
