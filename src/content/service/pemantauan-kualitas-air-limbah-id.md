@@ -10,8 +10,8 @@ seo:
   title: Pemantauan Kualitas Air Limbah | Pramatek
   description: Layanan pemantauan dan pengujian air limbah untuk evaluasi instalasi pengolahan, pemenuhan baku mutu, serta dukungan pelaporan lingkungan.
 featuredImage:
-  src: /images/service/pemantauan-kualitas-air-limbah.webp
-  alt: Petugas mengambil contoh air limbah pada titik pemantauan instalasi pengolahan air limbah
+  src: /images/placeholder-service.svg
+  alt: Ilustrasi pemantauan kualitas air limbah
 blocks:
   - id: 1
     component: editorial
