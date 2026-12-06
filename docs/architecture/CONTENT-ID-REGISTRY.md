@@ -44,6 +44,7 @@
 | 111 | service | en | greenship-building-assessment | src/content/service/greenship-building-assessment-en.md | /en/services/greenship-building-assessment | Active |
 | 112 | service | id | rohs-soc-test | src/content/service/rohs-soc-test-id.md | /services/rohs-soc-test | Active |
 | 113 | service | en | rohs-soc-testing | src/content/service/rohs-soc-testing-en.md | /en/services/rohs-soc-testing | Active |
+| 114 | service | id | pengujian-limbah-b3-tclp | src/content/service/pengujian-limbah-b3-tclp-id.md | /services/pengujian-limbah-b3-tclp | Preview |
 | 200 | category | id | panduan | docs/archive/CONTENT-SEEDS-NON-PUBLIC.md | — | Archived; reserved |
 | 201 | category | en | guides | docs/archive/CONTENT-SEEDS-NON-PUBLIC.md | — | Archived; reserved |
 | 202 | category | id | regulasi | docs/archive/CONTENT-SEEDS-NON-PUBLIC.md | — | Archived; reserved |
