@@ -2937,6 +2937,14 @@ a:hover {
   outline-offset: 4px;
 }
 
+@media (prefers-contrast: more) {
+  .button-link:focus-visible,
+  .cta-section .button-link:focus-visible {
+    outline-width: 4px;
+    outline-offset: 4px;
+  }
+}
+
 @media (max-width: 48rem) {
   .cta-section.block-section {
     padding-block: 2.25rem;
