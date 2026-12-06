@@ -3185,3 +3185,5 @@ a:hover {
 @media (prefers-reduced-motion: reduce) {
   .faq-item { transition: none; }
 }
+@font-face {font-family: 'Plus Jakarta Sans';src: url('https://cdn.jsdelivr.net/fontsource/plus-jakarta-sans@5.2.8/weight@400.woff2') format('woff2');font-display: swap;}
+@font-face {font-family: 'Sora';src: url('https://cdn.jsdelivr.net/fontsource/sora@6.0.0/weight@400.woff2') format('woff2');font-display: swap;}
