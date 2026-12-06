@@ -12,17 +12,17 @@
  * Usage:
  * <ChecklistCard id="checklist" title="Persyaratan Dokumen" items={[{label: "KTP", detail: "Foto copy", required: true}]} />
  */
----
 import { ui } from '../../config/ui.ts';
-import { blockSchema } from '../../lib/blocks/registry';
-const { id, title, description, items, note } = Astro.props as {
+
+interface Props {
   id: string;
   title: string;
   description?: string;
-  items: Array<{label: string; detail?: string; required?: boolean}>;
+  items: Array<{ label: string; detail?: string; required?: boolean }>;
   note?: string;
-};
-const hasRequired = items.some((item) => item.required);
+}
+
+const { id, title, description, items, note } = Astro.props;
 ---
 <section id={id} class="my-10 rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-7" aria-labelledby={`${id}-title`}>
   <div class="mb-5 flex items-start gap-3">
@@ -33,7 +33,7 @@ const hasRequired = items.some((item) => item.required);
     </div>
   </div>
   <ul class="divide-y divide-zinc-100">
-    {items.map((item: {label: string; detail?: string; required?: boolean}) => (
+    {items.map((item) => (
       <li class="flex gap-3 py-4">
         <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-emerald-300 text-xs text-emerald-700" aria-hidden="true">✓</span>
         <div class="flex-1">
